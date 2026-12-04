@@ -43,5 +43,17 @@
   "status": "scheduled via Zernio for 2026-11-29 12:30 ET",
   "file": "shorts/2026-11-29_airplane-window-hole.mp4",
   "zernio_post_id": "6b0aa3b561a3d908c1622b02"
+ },
+ {
+  "date": "2026-12-04",
+  "slug": "centennial-light-bulb",
+  "title": "The Lightbulb That Never Died",
+  "topic": "Centennial Light Livermore fire station burning since 1901 (Guinness), Phoebus cartel 1924 capped bulbs at 1,000 hours",
+  "category": "history-science",
+  "video_id": null,
+  "slot": "2026-12-04 12:30 America/New_York",
+  "status": "hosted, awaiting Zernio scheduling",
+  "file": "shorts/2026-12-04_centennial-light-bulb.mp4",
+  "zernio_post_id": null
  }
 ]
