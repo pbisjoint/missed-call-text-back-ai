@@ -12,7 +12,7 @@ every number confirmed by 2 credible sources (Wikipedia and blogs are not primar
 - Sentence 2 states the ANSWER (or the startling fact) outright. It must contain the manifest `answer_key`.
 - Then proof (1 to 2 sentences, a number or mechanism), then ONE twist as the last sentence. Stop there:
   no recap, no call to action.
-- 65 to 80 words total, 5 to 10 sentences, numbers written as words (no digits), ~26-36 s of speech.
+- 65 to 80 words total, 5 to 10 sentences, numbers written as words (no digits). Speech runs about 2.9 words per second, so the 26 s gate needs about 74+ words (check_script.py prints the estimate); 65-73 word scripts fail the gate.
 - Titles unchanged: Title Case, ONE emotion emoji at the end, 30 to 50 characters, <= 100.
 
 ## 2. Demonstration shot (mandatory)
