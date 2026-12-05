@@ -31,14 +31,24 @@ def load_lines(path):
     return open(path).read()
 
 
+ABBR = ("Mr.", "Mrs.", "Ms.", "Dr.", "St.", "vs.", "Jr.", "Sr.", "No.", "U.S.", "a.m.", "p.m.")
+
+
 def sentences(text):
-    parts = re.split(r"(?<=[.!?])\s+", text.strip())
-    return [p.strip() for p in parts if p.strip()]
+    t = text.strip()
+    for i, a in enumerate(ABBR):
+        t = t.replace(a, a.replace(".", f"\u2024"))          # protect abbreviation dots
+    parts = re.split(r"(?<=[.!?])\s+", t)
+    return [p.replace("\u2024", ".").strip() for p in parts if p.strip()]
 
 
 def domain(u):
-    h = urlparse(u).netloc.lower() if "//" in u else u.lower()
-    return re.sub(r"^www\.", "", h)
+    """registrable domain: science.nasa.gov and www.nasa.gov both count as nasa.gov (one source)."""
+    h = (urlparse(u).netloc.lower() if "//" in u else u.lower()).split(":")[0]
+    parts = h.split(".")
+    if len(parts) >= 3 and parts[-2] in ("co", "com", "org", "ac", "gov", "net") and len(parts[-1]) == 2:
+        return ".".join(parts[-3:])
+    return ".".join(parts[-2:]) if len(parts) >= 2 else h
 
 
 def load_published(p):
@@ -78,6 +88,17 @@ def main(argv):
     published = load_published(pub_path)
     looks = json.load(open(looks_path))
 
+    if args and args[0] == "--pick":
+        n, exp = schedule(published)
+        bank = json.load(open(os.path.join(os.path.dirname(HERE), "state", "idea_bank.json")))
+        lane = LANE.get(exp, "object")
+        el = [i for i in bank if i["status"] == "candidate" and i["lane"] == lane and i["model_ok"] and i["total"] >= 16 and "skip" not in i["risk"].lower()]
+        el.sort(key=lambda i: (-i["total"], -i.get("famous_bonus", 0)))
+        print(f"lane {lane}: {len(el)} eligible (risk text containing 'skip' is excluded)")
+        for i in el[:5]:
+            print(f"  {i['id']} total {i['total']} hero {i['hero']} risk: {i['risk']} | {i['hook']}")
+        return 0
+
     if args and args[0] == "--schedule":
         n, exp = schedule(published)
         ok, last2 = allowed_looks(published, looks)
@@ -99,13 +120,15 @@ def main(argv):
     wc = len(words(text))
     check(65 <= wc <= 80, f"script words {wc} (need 65-80)")
     check(5 <= len(sents) <= 10, f"sentences {len(sents)} (need 5-10)")
+    est = wc / 2.92 + 0.9
+    check(est >= 26.0, f"estimated video length {est:.1f} s (gate needs 26-48 s; about 74+ words)")
     check(not re.search(r"\d", text), "no digits in script (numbers as words)")
     hook_w = len(words(sents[0])) if sents else 99
     check(hook_w <= 7, f"hook has {hook_w} words (max 7): {sents[0] if sents else ''}")
-    check(not any(sents[0].lower().startswith(b) for b in BANNED_OPEN) if sents else False, "hook has no banned opener")
+    check(not any(re.match(r"\s*" + re.escape(b) + r"\b", sents[0].lower()) for b in BANNED_OPEN) if sents else False, "hook has no banned opener")
     key = (m.get("answer_key") or "").lower().strip()
     check(bool(key) and len(sents) > 1 and key in sents[1].lower(), f"answer_key '{key}' appears in sentence 2")
-    check(not any(c in sents[-1].lower() for c in CTA) if sents else False, "last sentence is the twist, no call to action")
+    check(not any(re.search(r"\b" + re.escape(c) + r"\b", sents[-1].lower()) for c in CTA) if sents else False, "last sentence is the twist, no call to action")
 
     check(m.get("lane") in ("object", "people"), "lane is object or people")
     n, exp = schedule(published)

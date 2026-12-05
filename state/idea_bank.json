@@ -248,8 +248,10 @@
   ],
   "risk": "count and year need two sources",
   "verified": false,
-  "status": "candidate",
-  "pitched": "2026-12-05"
+  "status": "used",
+  "pitched": "2026-12-05",
+  "used": "2026-12-05",
+  "slug": "rubber-ducks-ocean-1992"
  },
  {
   "id": "A10",
@@ -1115,6 +1117,90 @@
    "US Army"
   ],
   "risk": "no dog model",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A21",
+  "lane": "object",
+  "hook": "Why does a compass point north?",
+  "answer": "Earth's liquid iron outer core makes a magnetic field; the needle lines up with it, and magnetic north drifts every year",
+  "demo_shot": "a compass needle swings and settles as field lines flow past",
+  "hero": "seadogs_compass",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 3,
+   "fresh": 2,
+   "seen": 2,
+   "oneimg": 3
+  },
+  "total": 19,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "NOAA NCEI magnetic north",
+   "NASA"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A22",
+  "lane": "object",
+  "hook": "Why is it called a jerrycan?",
+  "answer": "German 1930s fuel can copied by the Allies in WWII; 'Jerry' was Allied slang for Germans",
+  "demo_shot": "a cutaway jerrycan filling and pouring without a spill",
+  "hero": "metal_jerrycan_green",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 2,
+   "oneimg": 3
+  },
+  "total": 20,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "Imperial War Museums",
+   "Smithsonian"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A23",
+  "lane": "object",
+  "hook": "Why do clocks run clockwise?",
+  "answer": "Early clocks copied the shadow of a sundial in the northern hemisphere, which moves that way",
+  "demo_shot": "a sundial shadow sweeping then morphing into clock hands",
+  "hero": "mantel_clock_01",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 2,
+   "fresh": 2,
+   "seen": 2,
+   "oneimg": 3
+  },
+  "total": 18,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "Royal Museums Greenwich",
+   "Britannica"
+  ],
+  "risk": "ok",
   "verified": false,
   "status": "candidate",
   "pitched": "2026-12-05"
