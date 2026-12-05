@@ -4,7 +4,7 @@
   "slot_et": "12:30",
   "topic": "hydrant cap colors NFPA 291",
   "category": "everyday-objects",
-  "title": "The Secret Code On Fire Hydrants \ud83e\udd14",
+  "title": "The Secret Code On Fire Hydrants 🤔",
   "video_id": "r78gmXtXu34",
   "file": "shorts/2026-11-26_hydrant-color-codes_v2.mp4",
   "note": "v2 (fixed numbers/glow), uploaded manually by user; old upload _BtYt38VLPg removed",
@@ -55,7 +55,7 @@
  {
   "date": "2026-11-28",
   "slug": "manhole-covers-round",
-  "title": "Why Are Manhole Covers Round? \ud83d\udd73\ufe0f",
+  "title": "Why Are Manhole Covers Round? 🕳️",
   "topic": "manhole covers round: square falls through diagonal, circle constant width, 300 lb",
   "category": "everyday-objects",
   "video_id": null,
@@ -167,6 +167,47 @@
    "dup_ratio": 0.0
   },
   "known_flaw": "AUSTRALIA label slides partly off-frame in the final ~0.4 s",
+  "baseline": {
+   "views": null,
+   "like_rate_pct": null,
+   "avg_watch_s": null,
+   "watch_share_pct": null
+  },
+  "studio": {
+   "viewed_pct": null,
+   "swiped_pct": null
+  }
+ },
+ {
+  "date": "2026-12-06",
+  "slug": "microwave-candy-bar-1945",
+  "title": "The Melted Candy Bar That Invented Microwaves 🍫",
+  "topic": "1945 Percy Spencer (Raytheon) notices candy melting near a radar magnetron, popcorn test, patent filed Oct 8 1945, refrigerator-sized first ovens, ~90% of US homes",
+  "category": "science-history",
+  "video_id": null,
+  "slot": "2026-12-06 12:30 America/New_York",
+  "status": "scheduled (Zernio, 2026-12-06 12:30 ET)",
+  "file": "shorts/2026-12-06_microwave-candy-bar-1945.mp4",
+  "zernio_post_id": "6b144e942c096ae224c79b0d",
+  "lane": "people",
+  "test_group": "B",
+  "test_n": 2,
+  "look_id": "L2-clear-sky",
+  "hero": "vintage_microwave",
+  "answer_key": "magnetron",
+  "script_words": 78,
+  "hook_words": 6,
+  "demo_shot": {
+   "start_s": 10.1,
+   "seconds": 4.0
+  },
+  "gate": {
+   "duration_s": 29.03,
+   "lufs": -16.5,
+   "peak_dbfs": -1.2,
+   "dup_ratio": 0.0
+  },
+  "known_flaw": "voice made with the v1 Chatterbox script: uneven pace between lines (2.4-3.7 words/s) and ~0.65 s sentence gaps; v2 voice script (take checks, even pacing) first used on the next short",
   "baseline": {
    "views": null,
    "like_rate_pct": null,

@@ -1,4 +1,4 @@
-# HANDOFF: run the ShoeBilly_ vertical 3D animated Shorts channel (snapshot 2026-12-05 04:26 UTC)
+# HANDOFF: run the ShoeBilly_ vertical 3D animated Shorts channel (snapshot 2026-12-05 17:50 UTC)
 
 This single file is everything: the strategy, the rules, the exact operating procedure, every script verbatim, and the live state
 (published log + idea bank). Built by Claude (Sonnet 5.5) in a cloud sandbox. Latest copy of this file:
@@ -75,7 +75,7 @@ C. Disk: if under 3 GB free, delete old render intermediates in work/out (frame 
 D. Metrics log: for every published.json entry without a "baseline" object that is >=2 days old and lacks metrics_48h (>=7 days, no metrics_7d): pull views, likes, comments (Zernio analytics or YouTube Studio), like_rate = likes/views, average view duration if available; write them into that entry. Ask the user for Studio Viewed vs Swiped away % once per new entry.
 E. Topic: `python3 pipeline/check_script.py --schedule` (expected lane A/B and allowed looks) then `--pick` (best eligible pitch). RE-VERIFY every number with 2 credible non-Wikipedia sources (web search); reject failing pitches (status "rejected" + reason). Download the hero model (Poly Haven slug in `hero`) and LOOK at a test frame before building. After picking: mark pitch "used" with date; add >=3 new scored pitches; keep >=30 candidates. Reject defamatory, medical-advice, tragedy-exploiting, private-person topics.
 F. Script: write `voN/lines.json` = [{"id","text","gap"}] (hook, then sentences; gaps 0.3 s, hook 0.35). Write `voN/manifest.json` (lane, test_group, look_id, hero, answer_key, demo_shot{desc,start_s,seconds}, facts[{claim,sources[]}], numbers_verified_twice). Run `python3 pipeline/check_script.py voN/lines.json voN/manifest.json` until `RESULT: PASS`.
-G. Voice: `venv_tts/bin/python scripts/cb_vo.py voN 0.35 0.5 0.7 7` -> vo.wav, timings.json, words.json (if the word-timing step crashes on PyAV, run `venv_tts/bin/python scripts/align_words.py voN`). Update manifest demo_shot.start_s from timings.
+G. Voice (v2): `venv_tts/bin/python scripts/cb_vo.py voN` (defaults 0.35 0.5 0.7 7; `CB_PRESET=hype` for 0.60/0.35/0.8). It re-generates any take whose words do not match the script (3 tries), evens the pace between lines, masters with two-pass loudnorm, then runs align_words.py itself (script-matched words.json) and writes voice_report.json: READ IT (attempts, wer, tempo). Optional per-line `say` respelling or pronunciations.json for names. Update manifest demo_shot.start_s from timings.
 H. Scene: copy scripts/short_ducks.py to a new scene script (it is the latest template; it imports zshorts.py). Change VO, LOOK_ID, shot list, props, 3D text and key moments; follow the look card; calm camera (cam_shot, no shake). Run `venv/bin/python scene.py plan` (writes out/sb_meta.json). ALWAYS render low-res QA stills of every shot first (`stills <outdir> 360 640 12 <frames...>`), LOOK at them, fix clipping/whitish glow/tiny subjects/text cut off, then render full: `nohup venv/bin/python scene.py anim out/<name>_frames 540 960 4 1 <N> > log 2>&1 &` (resumable).
 I. Assemble: `CAP_ACCENT=<look caption_accent> python3 scripts/assemble60b.py out/<name>_frames voN out/<name>.mp4 540 960 out/sb_meta.json` (30->60 fps minterpolate, zooms, whips, bloom, captions, sfx, -16 LUFS).
 J. Gate: `python3 scripts/gate60.py out/<name>.mp4 out/sb_meta.json <demo_start_s> <demo_seconds>` must print no FAIL; also view ~12 sampled frames (hook visible by 2 s, captions legible, text inside frame, nothing clipped) and re-check facts against the script. Fix once and recheck; if still failing do NOT publish, report.
@@ -179,7 +179,7 @@ metrics_48h, metrics_7d, studio (viewed_pct / swiped_pct, filled only when the u
 """zshorts.py - headless-Blender (bpy) helpers for Zach-D-style 3D shorts.
 Import from a script run with:  venv/bin/python -I your_scene.py   (bpy is a pip wheel)
 """
-import os, json, math, random, urllib.request
+import os, json, math, random, urllib.request, hashlib
 import bpy
 from mathutils import Vector, Matrix
 
@@ -391,10 +391,33 @@ def camera(follow, keys, lens=24, shake=0.05, aim_height=1.0, f_end=96):
     bpy.context.scene.camera = cam
     return cam
 
+def _scene_fingerprint():
+    """sha256 over the running scene script + every file named in PROVENANCE_FILES (colon separated, e.g. timings.json:words.json) + resolution/fps/samples."""
+    import hashlib, sys
+    h = hashlib.sha256(); s = bpy.context.scene
+    files = [os.path.abspath(sys.argv[0])] + [f for f in os.environ.get("PROVENANCE_FILES", "").split(":") if f]
+    for f in files:
+        if os.path.isfile(f): h.update(open(f, "rb").read())
+    h.update(f"{s.render.resolution_x}x{s.render.resolution_y}@{s.render.fps}:{getattr(s.cycles, 'samples', 0)}".encode())
+    return h.hexdigest()
+
 def render(out_dir, start=1, end=96, step=2, prefix="f_"):
-    """step=2 renders every 2nd frame (draft/cloud budget); rebuild fps with ffmpeg."""
+    """step=2 renders every 2nd frame (draft/cloud budget); rebuild fps with ffmpeg.
+    Resumable renders (use_overwrite False) keep old frames, so the output dir carries a .provenance.json: if the scene script / inputs changed since the
+    frames were written, the render stops instead of mixing old and new pictures. Set FRESH_FRAMES=1 to wipe the stale frames and start over."""
+    import json, glob
     os.makedirs(out_dir, exist_ok=True)
     s = bpy.context.scene
+    fp = _scene_fingerprint(); pp = os.path.join(out_dir, ".provenance.json")
+    if os.path.isfile(pp):
+        old = json.load(open(pp)).get("fingerprint")
+        if old != fp:
+            if os.environ.get("FRESH_FRAMES") == "1":
+                for f in glob.glob(os.path.join(out_dir, prefix + "*.png")): os.remove(f)
+            else:
+                raise SystemExit(f"STALE FRAMES in {out_dir}: the scene script or its inputs changed since these frames were rendered. "
+                                 f"Delete the folder or re-run with FRESH_FRAMES=1. (Mixing old and new frames makes visible jumps.)")
+    json.dump({"fingerprint": fp, "script": os.path.basename(__import__("sys").argv[0])}, open(pp, "w"))
     s.frame_start, s.frame_end, s.frame_step = start, end, step
     s.render.filepath = os.path.join(out_dir, prefix)
     bpy.ops.render.render(animation=True)
@@ -963,55 +986,396 @@ else:
 
 ````python
 """usage: cb_vo.py <outdir> [exaggeration] [cfg_weight] [temperature] [seed]
-Reads <outdir>/lines.json [{id,text,gap}], synthesizes with Chatterbox (MIT) line by line, trims, lays out on a timeline,
-masters (EQ, compression, loudnorm) -> vo.wav (48 kHz), writes timings.json (per line) and words.json (Whisper word timings)."""
-import os, sys, json, subprocess
+Chatterbox narration, v2 (fixes found in the audit of the v1 script and the ChatGPT "Ashen" copy of it).
+
+Reads <outdir>/lines.json [{id,text,gap, optional: say, exaggeration, cfg, temperature}] and writes
+  vo_raw.wav        un-mastered timeline (24 kHz)
+  vo.wav            mastered 48 kHz, two-pass loudnorm to -16 LUFS / -1.5 dBTP (v1 was single-pass, drifted +-0.4 LU)
+  timings.json      per line start/end/attempts/wer/rate
+  words.json        word timings matched to the SCRIPT words (per-line Whisper + reconcile, via align_words.py; CB_WORDS=0 to skip)
+  voice_report.json what happened to every take, so a bad voice is never a mystery
+
+What v2 adds over v1
+  1. Whisper decode through ffmpeg/numpy. v1 let faster-whisper decode with PyAV, and av==19 + faster-whisper==1.2.1 (the pinned pair)
+     crashes with "open() got an unexpected keyword argument 'metadata_errors'" AFTER 8 minutes of synthesis.
+  2. Every take is checked: transcript vs script (word error rate, numbers normalised), speech rate, hallucinated tail.
+     A bad take is re-generated with a new seed (CB_TRIES, default 3); the best take wins. v1 shipped whatever came out.
+  3. Even pacing: each line is time-stretched (pitch preserved) toward the median speech rate, clamped to 0.93x-1.12x.
+     v1 lines ranged from 2.4 to 3.7 words/s, which the ear hears as the narrator speeding up and slowing down.
+  4. Energy-based trimming relative to each take's own peak (v1 used a fixed absolute threshold that clipped soft endings),
+     raised-cosine fades, per-take peak normalisation before the mix (no clipping into the compressor).
+  5. Optional: say (respelling for TTS only, captions keep text), pronunciations.json {word: respelling},
+     CB_REF=<wav> reference voice, per-line exaggeration/cfg/temperature overrides, CB_PRESET=calm|hype.
+Env: CB_TRIES=3 CB_VERIFY=1 CB_WPS=<target words/s or 0 to disable> CB_WORDS=1 CB_REF= CB_PRESET=calm CB_GAP_SCALE=1.0 CB_MAX_WER=0.20
+Test hook: CB_FAKE_DIR=<dir with <id>.<attempt>.wav> replaces the model (used by the tests, never needed in production)."""
+import os, sys, json, re, subprocess, difflib
 os.environ.setdefault("TQDM_DISABLE", "1")
-import numpy as np, soundfile as sf, torch
-out = sys.argv[1]; ex = float(sys.argv[2]) if len(sys.argv) > 2 else 0.35
-cfg = float(sys.argv[3]) if len(sys.argv) > 3 else 0.5; tp = float(sys.argv[4]) if len(sys.argv) > 4 else 0.7
-seed = int(sys.argv[5]) if len(sys.argv) > 5 else 7
+import numpy as np, soundfile as sf
+
+PRESETS = {"calm": (0.35, 0.5, 0.7), "hype": (0.60, 0.35, 0.8)}   # exaggeration, cfg_weight, temperature
+out = sys.argv[1]; preset = PRESETS.get(os.environ.get("CB_PRESET", "calm"), PRESETS["calm"])
+ex = float(sys.argv[2]) if len(sys.argv) > 2 else preset[0]; cfg = float(sys.argv[3]) if len(sys.argv) > 3 else preset[1]
+tp = float(sys.argv[4]) if len(sys.argv) > 4 else preset[2]; seed = int(sys.argv[5]) if len(sys.argv) > 5 else 7
+TRIES = max(1, int(os.environ.get("CB_TRIES", 3))); VERIFY = os.environ.get("CB_VERIFY", "1") == "1"; MAXWER = float(os.environ.get("CB_MAX_WER", 0.20))
+WPS = float(os.environ.get("CB_WPS", -1)); GAP_SCALE = float(os.environ.get("CB_GAP_SCALE", 1.0)); REF = os.environ.get("CB_REF") or None
 lines = json.load(open(os.path.join(out, "lines.json")))
-from chatterbox.tts import ChatterboxTTS
-m = ChatterboxTTS.from_pretrained(device="cpu"); SR = m.sr
-def trim(w, thr=0.012, pad=int(0.04 * SR)):
-    idx = np.where(np.abs(w) > thr)[0]
-    return w if len(idx) == 0 else w[max(idx[0] - pad, 0): idx[-1] + pad]
-tracks, t, timings = [], 0.4, []
+pron_p = os.path.join(out, "pronunciations.json"); PRON = json.load(open(pron_p)) if os.path.isfile(pron_p) else {}
+FAKE = os.environ.get("CB_FAKE_DIR")
+SR = 24000
+if not FAKE:
+    import torch
+    from chatterbox.tts import ChatterboxTTS
+    model = ChatterboxTTS.from_pretrained(device="cpu"); SR = model.sr
+
+# ---------------------------------------------------------------- helpers
+def ffmpeg_f32(arr, sr, filt):
+    """run a float32 mono array through an ffmpeg filter and return float32 (pitch-preserving atempo etc.)."""
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", filt, "-f", "f32le", "-ar", str(sr), "-ac", "1", "-"],
+                       input=arr.astype(np.float32).tobytes(), capture_output=True, check=True)
+    return np.frombuffer(r.stdout, dtype=np.float32).copy()
+def to16k(arr, sr):
+    from scipy.signal import resample_poly
+    from math import gcd
+    g = gcd(16000, sr); return resample_poly(arr, 16000 // g, sr // g).astype(np.float32)
+_wm = None
+def whisper():
+    global _wm
+    if _wm is None:
+        from faster_whisper import WhisperModel
+        _wm = WhisperModel("base.en", device="cpu", compute_type="int8")
+    return _wm
+def transcribe(arr16, words=True):
+    segs, _ = whisper().transcribe(arr16, word_timestamps=words, language="en", beam_size=5, condition_on_previous_text=False)   # numpy in: PyAV is never involved
+    return [w for sg in segs for w in sg.words]
+NUMW = set("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion percent oh".split())
+def norm_tokens(text):
+    t = text.lower().replace("-", " ").replace("%", " percent ")
+    toks = re.sub(r"[^a-z0-9 ]", " ", t).split(); res = []
+    for w in toks:
+        n = "NUM" if (w in NUMW or any(c.isdigit() for c in w)) else w
+        if n == "NUM" and res and res[-1] == "NUM": continue
+        res.append(n)
+    return res
+def wer(ref, hyp):
+    a, b = norm_tokens(ref), norm_tokens(hyp)
+    if not a: return 0.0
+    d = list(range(len(b) + 1))
+    for i in range(1, len(a) + 1):
+        prev, d[0] = d[0], i
+        for j in range(1, len(b) + 1):
+            cur = min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] != b[j - 1])); prev, d[j] = d[j], cur
+    return d[len(b)] / len(a)
+def trim_energy(w, floor_db=-45.0, lead_s=0.03, tail_s=0.10, hop=0.005):
+    """trim to the first/last 5 ms frame within floor_db of this take's own peak; keep a little lead/tail for breath and consonant releases."""
+    h = max(1, int(hop * SR)); n = len(w) // h
+    if n == 0: return w
+    e = np.sqrt(np.mean(w[:n * h].reshape(n, h) ** 2, axis=1) + 1e-12); peak = e.max()
+    idx = np.where(e > peak * 10 ** (floor_db / 20))[0]
+    if len(idx) == 0: return w
+    a = max(int(idx[0] * h - lead_s * SR), 0); b = min(int((idx[-1] + 1) * h + tail_s * SR), len(w)); return w[a:b]
+def fade(w, fi_s=0.012, fo_s=0.045):
+    fi, fo = int(fi_s * SR), int(fo_s * SR)
+    if len(w) > fi + fo:
+        w[:fi] *= 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, fi)); w[-fo:] *= 0.5 + 0.5 * np.cos(np.linspace(0, np.pi, fo))
+    return w
+def tts_text(L):
+    t = L.get("say") or L["text"]
+    for k, v in PRON.items(): t = re.sub(rf"\b{re.escape(k)}\b", v, t)
+    return t
+def synth(L, attempt):
+    if FAKE:
+        p = os.path.join(FAKE, f"{L['id']}.{attempt}.wav")
+        if not os.path.isfile(p): p = os.path.join(FAKE, f"{L['id']}.0.wav")
+        a, s = sf.read(p, dtype="float32"); assert s == SR, "fake take must be 24 kHz"; return a if a.ndim == 1 else a[:, 0]
+    import torch
+    torch.manual_seed(seed + attempt * 101)
+    kw = dict(exaggeration=L.get("exaggeration", ex), cfg_weight=L.get("cfg", cfg), temperature=L.get("temperature", tp))
+    if REF: kw["audio_prompt_path"] = REF
+    return model.generate(tts_text(L), **kw).squeeze().numpy().astype(np.float32)
+
+# ---------------------------------------------------------------- take every line (with checks)
+takes, report = [], []
 for L in lines:
-    torch.manual_seed(seed)
-    w = m.generate(L["text"], exaggeration=ex, cfg_weight=cfg, temperature=tp).squeeze().numpy().astype(np.float32)
-    w = trim(w); fi = int(0.01 * SR); w[:fi] *= np.linspace(0, 1, fi); w[-fi:] *= np.linspace(1, 0, fi)
-    d = len(w) / SR; timings.append({"id": L["id"], "text": L["text"], "start": round(t, 3), "end": round(t + d, 3)})
-    tracks.append((t, w)); print("LINE", L["id"], round(d, 2), flush=True); t += d + L["gap"]
+    nwords = len(L["text"].split()); best = None; log = []
+    for att in range(TRIES):
+        w = synth(L, att); w = w / max(float(np.abs(w).max()), 1e-6) * 0.7                      # per-take peak normalise (-3 dBFS)
+        w = trim_energy(w); d = len(w) / SR; rate = nwords / d; wr = 0.0; tail_cut = False; why = []
+        if VERIFY:
+            ws = transcribe(to16k(w, SR)); hyp = " ".join(x.word for x in ws); wr = wer(L["text"], hyp)
+            if ws and d - ws[-1].end > 0.45: w = w[: int((ws[-1].end + 0.25) * SR)]; d = len(w) / SR; rate = nwords / d; tail_cut = True   # hallucinated tail
+            if wr > MAXWER: why.append(f"wer {wr:.2f}")
+        if not 1.6 <= rate <= 5.0: why.append(f"rate {rate:.2f} w/s")
+        log.append({"attempt": att, "wer": round(wr, 3), "dur": round(d, 2), "rate": round(rate, 2), "tail_cut": tail_cut, "rejected": why})
+        score = wr + (0.5 if why else 0.0)
+        if best is None or score < best[0]: best = (score, w, wr)
+        if not why: best = (score, w, wr); break
+    takes.append(best[1]); report.append({"id": L["id"], "text": L["text"], "attempts": log, "chosen_wer": round(best[2], 3)})
+
+# ---------------------------------------------------------------- even pacing: stretch each line toward the median rate
+rates = [len(L["text"].split()) / (len(w) / SR) for L, w in zip(lines, takes)]
+target = WPS if WPS > 0 else float(np.median(rates))
+for i, (L, w) in enumerate(zip(lines, takes)):
+    if WPS == 0: break
+    f = float(np.clip(target / rates[i], 0.93, 1.12))
+    if abs(f - 1) > 0.02: takes[i] = fade(ffmpeg_f32(w, SR, f"atempo={f:.4f}")); report[i]["tempo"] = round(f, 3)
+
+# ---------------------------------------------------------------- timeline
+t, tracks, timings = 0.4, [], []
+for L, w, r in zip(lines, takes, report):
+    w = fade(w.copy()); d = len(w) / SR
+    timings.append({"id": L["id"], "text": L["text"], "start": round(t, 3), "end": round(t + d, 3), "attempts": len(r["attempts"]), "wer": r["chosen_wer"], "rate": round(len(L["text"].split()) / d, 2)})
+    tracks.append((t, w)); print("LINE", L["id"], round(d, 2), "attempts", len(r["attempts"]), "wer", r["chosen_wer"], flush=True); t += d + L["gap"] * GAP_SCALE
 buf = np.zeros(int((t + 0.8) * SR), dtype=np.float32)
 for s, w in tracks: a = int(s * SR); buf[a:a + len(w)] += w
-raw = os.path.join(out, "vo_raw.wav"); sf.write(raw, buf, SR)
-chain = "highpass=f=80,equalizer=f=250:width_type=q:w=1:g=-1.5,acompressor=threshold=-21dB:ratio=3:attack=4:release=70:makeup=4,equalizer=f=3200:width_type=q:w=1:g=2.5,lowpass=f=11000,loudnorm=I=-16:TP=-1.5:LRA=7"
-subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", chain, "-ar", "48000", os.path.join(out, "vo.wav")], check=True)
+sf.write(os.path.join(out, "vo_raw.wav"), buf, SR)
+
+# ---------------------------------------------------------------- master: EQ + compression, then TWO-PASS loudnorm (linear) to -16 LUFS / -1.5 dBTP
+chain = "highpass=f=80,equalizer=f=250:width_type=q:w=1:g=-1.5,acompressor=threshold=-21dB:ratio=3:attack=4:release=70:makeup=4,equalizer=f=3200:width_type=q:w=1:g=2.5,lowpass=f=11000"
+pre = os.path.join(out, "vo_pre.wav")
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(out, "vo_raw.wav"), "-af", chain, "-ar", "48000", pre], check=True)
+p1 = subprocess.run(["ffmpeg", "-nostats", "-i", pre, "-af", "loudnorm=I=-16:TP=-1.5:LRA=7:print_format=json", "-f", "null", "-"], capture_output=True, text=True, check=True).stderr
+m = json.loads(p1[p1.rindex("{"): p1.rindex("}") + 1])
+ln = (f"loudnorm=I=-16:TP=-1.5:LRA=7:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", pre, "-af", ln, "-ar", "48000", os.path.join(out, "vo.wav")], check=True); os.remove(pre)
 json.dump(timings, open(os.path.join(out, "timings.json"), "w"), indent=1)
-from faster_whisper import WhisperModel
-wm = WhisperModel("base.en", device="cpu", compute_type="int8")
-segs, _ = wm.transcribe(os.path.join(out, "vo.wav"), word_timestamps=True, language="en", beam_size=5, condition_on_previous_text=False)
-words = [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)} for sg in segs for w in sg.words]
-json.dump(words, open(os.path.join(out, "words.json"), "w"), indent=1); print("WORDS", len(words), "END", round(t, 2), flush=True)
+
+# ---------------------------------------------------------------- word timings: per-line Whisper (script line as prompt) reconciled to the SCRIPT tokens
+nwords = 0
+if os.environ.get("CB_WORDS", "1") == "1":
+    here = os.path.dirname(os.path.abspath(__file__))
+    r = subprocess.run([sys.executable, os.path.join(here, "align_words.py"), out], capture_output=True, text=True)
+    if r.returncode == 0 and os.path.isfile(os.path.join(out, "words.json")):
+        nwords = len(json.load(open(os.path.join(out, "words.json")))); print(r.stdout.strip().splitlines()[-1], flush=True)
+    else:                                                    # fallback: whole-file transcription (ffmpeg decode), '90' '%' merged
+        print("align_words.py failed, using the plain transcript:", (r.stderr or "")[-300:], flush=True)
+        raw16 = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", os.path.join(out, "vo.wav"), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
+        words = []
+        for w in transcribe(np.frombuffer(raw16, dtype=np.float32).copy()):
+            tok = {"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)}
+            if tok["w"] in ("%", "%.", "%,") and words: words[-1]["w"] += tok["w"]; words[-1]["e"] = tok["e"]
+            else: words.append(tok)
+        json.dump(words, open(os.path.join(out, "words.json"), "w"), indent=1); nwords = len(words)
+json.dump({"settings": {"exaggeration": ex, "cfg": cfg, "temperature": tp, "seed": seed, "preset": os.environ.get("CB_PRESET", "calm"), "target_wps": round(target, 2),
+           "verify": VERIFY, "tries": TRIES, "ref": REF}, "lines": report, "loudnorm_in": {"I": m["input_i"], "TP": m["input_tp"], "LRA": m["input_lra"]}},
+          open(os.path.join(out, "voice_report.json"), "w"), indent=1)
+print("WORDS", nwords, "END", round(t, 2), flush=True)
 ````
 
-### 7.4 Word alignment fallback
+### 7.4 Word alignment (per-line Whisper, reconciled to the script tokens)
 `align_words.py`
 
 ````python
-"""usage: align_words.py <vo_dir>  -> words.json [{w,s,e}] from vo.wav via faster-whisper (decodes with ffmpeg, avoids PyAV)."""
+"""align_words.py <vo_dir>  ->  raw_words.json (per-line Whisper, clamped to each line's window) then words.json (script-matched).
+Per-line decoding (idea from the ChatGPT repo): each narrated line is transcribed on its own audio slice with the script line as
+initial_prompt, so a word can never drift into the neighbouring line. Decodes with ffmpeg (avoids the PyAV crash).
+Run inside venv_tts:  python3 scripts/align_words.py vo9"""
 import os, sys, json, subprocess
+os.environ.setdefault("TQDM_DISABLE", "1")
 import numpy as np, soundfile as sf
 d = sys.argv[1]; tmp = os.path.join(d, "vo16k.wav")
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(d, "vo.wav"), "-ac", "1", "-ar", "16000", tmp], check=True)
-a, _ = sf.read(tmp, dtype="float32")
+audio, _ = sf.read(tmp, dtype="float32"); lines = json.load(open(os.path.join(d, "timings.json")))
 from faster_whisper import WhisperModel
-wm = WhisperModel("base.en", device="cpu", compute_type="int8")
-segs, _ = wm.transcribe(a, word_timestamps=True, language="en", beam_size=5, condition_on_previous_text=False)
-words = [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)} for sg in segs for w in sg.words]
-json.dump(words, open(os.path.join(d, "words.json"), "w"), indent=1); print(len(words), "words")
+wm = WhisperModel("base.en", device="cpu", compute_type="int8", cpu_threads=2)
+raw = []
+for L in lines:
+    st = max(0, round((L["start"] - 0.05) * 16000)); en = min(len(audio), round((L["end"] + 0.05) * 16000))
+    segs, _ = wm.transcribe(audio[st:en], word_timestamps=True, language="en", beam_size=5, condition_on_previous_text=False, initial_prompt=L["text"])
+    for sg in segs:
+        for w in sg.words or []:
+            if not w.word.strip(): continue
+            b = max(L["start"], st / 16000 + w.start); e = min(L["end"], max(b, st / 16000 + w.end))
+            raw.append({"word": w.word.strip(), "start": round(b, 4), "end": round(e, 4), "probability": float(w.probability), "line": L["id"]})
+json.dump(raw, open(os.path.join(d, "raw_words.json"), "w"), indent=1); print(len(raw), "raw words")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import align_reconcile; align_reconcile.run(d)
+````
+
+### 7.4b Script-token reconciliation
+`align_reconcile.py`
+
+````python
+"""align_reconcile.py <vo_dir> - make words.json trustworthy.
+Takes the raw Whisper words (raw_words.json, or words.json the first time), merges split tokens ("1" + ",000", "hand" + "-blown"),
+assigns each word to its script line by time, then matches EVERY scripted word to measured speech (strict, from the ChatGPT repo's
+reconcile_words.py). Output words.json holds the SCRIPT's own words ("nineteen", "oh", "one") with measured start/end,
+so scene scripts can look up cues by plain script words. Fails loudly if a scripted word has no measured speech.
+No timing is ever invented."""
+import sys, os, json, re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from reconcile_words import reconcile
+def run(d):
+    lines = json.load(open(os.path.join(d, "lines.json"))); tim = json.load(open(os.path.join(d, "timings.json")))
+    rawp = os.path.join(d, "raw_words.json")
+    if not os.path.exists(rawp): os.replace(os.path.join(d, "words.json"), rawp)
+    raw = json.load(open(rawp)); merged = []
+    for w in raw:                                   # merge split tokens
+        t = w["w"] if "w" in w else w["word"]
+        item = {"word": t, "start": w.get("s", w.get("start")), "end": w.get("e", w.get("end")), "probability": w.get("probability", 0.9)}
+        if "line" in w: item["line"] = w["line"]
+        if merged and merged[-1].get("line") == item.get("line") and (t[:1] in ",-." and t[1:2].isalnum() or (re.fullmatch(r"\d", merged[-1]["word"][-1:]) and t[:1] == ",")):
+            merged[-1]["word"] += t; merged[-1]["end"] = item["end"]
+        elif merged and merged[-1].get("line") == item.get("line") and merged[-1]["word"].startswith("$") and re.fullmatch(r"(thousand|million|billion|trillion)[.,]?", t.lower()):
+            merged[-1]["word"] += " " + t; merged[-1]["end"] = item["end"]                     # "$1.5" + "million" -> one measured interval
+        else: merged.append(item)
+    for w in merged:                                 # line by time (only when the aligner did not already set it)
+        if "line" in w: continue
+        for T in tim:
+            if T["start"] - 0.08 <= w["start"] <= T["end"] + 0.12: w["line"] = T["id"]; break
+        else: w["line"] = min(tim, key=lambda T: abs(T["start"] - w["start"]))["id"]
+    project = {"_lines": [{"id": l["id"], "text": l["text"]} for l in lines]}
+    words, rep = reconcile(project, merged)
+    for x in words: x["w"], x["s"], x["e"] = x["word"], x["start"], x["end"]      # legacy keys used by assemble60b/captions60/scene scripts
+    json.dump(words, open(os.path.join(d, "words.json"), "w"), indent=1); json.dump(rep, open(os.path.join(d, "transcript_qa.json"), "w"), indent=1)
+    print("RECONCILED", len(words), "caption words;", "all script words matched:", rep["all_script_words_matched"], "| low confidence:", len(rep["low_confidence_matches"]))
+    if not rep["all_script_words_matched"]: raise SystemExit("script words missing from speech")
+
+
+if __name__ == "__main__": run(sys.argv[1])
+````
+
+### 7.4c Spoken-form generator for numerals (50%, 21st, $1.5 million, 1990s)
+`reconcile_words.py`
+
+````python
+"""Strict script/transcript reconciliation using observed word intervals only."""
+import functools,json,re,math
+from pathlib import Path
+
+ONES="zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS="zero ten twenty thirty forty fifty sixty seventy eighty ninety".split()
+def spell(n):
+    if n<20:return ONES[n]
+    if n<100:return TENS[n//10]+(" "+ONES[n%10] if n%10 else "")
+    if n<1000:return ONES[n//100]+" hundred"+(" "+spell(n%100) if n%100 else "")
+    for size,name in ((10**12,"trillion"),(10**9,"billion"),(10**6,"million"),(10**3,"thousand")):
+        if n>=size:return spell(n//size)+" "+name+(" "+spell(n%size) if n%size else "")
+    return str(n)
+ORD_IRREG={"one":"first","two":"second","three":"third","five":"fifth","eight":"eighth","nine":"ninth","twelve":"twelfth"}
+def spell_ordinal(n):
+    words=spell(n).split(); last=words[-1]
+    if last in ORD_IRREG:words[-1]=ORD_IRREG[last]
+    elif last.endswith("y"):words[-1]=last[:-1]+"ieth"
+    else:words[-1]=last+"th"
+    return " ".join(words)
+def spell_decimal(txt):
+    whole,_,frac=txt.partition(".")
+    out=spell(int(whole.replace(",","") or 0)) if whole else "zero"
+    return out+" point "+" ".join(ONES[int(c)] for c in frac) if frac else out
+def norm(s):return re.sub(r"[^a-z0-9]","",s.casefold())
+def _int_spoken(n):
+    out=[spell(n)]
+    if n in (100,1000,1000000,1000000000):out.append("a "+spell(n).split(" ",1)[1] if " " in spell(n) else spell(n))   # "a hundred", "a thousand"
+    if 1100<=n<=2099:
+        hi,lo=n//100,n%100
+        out.append(spell(hi)+" hundred"+(" "+spell(lo) if lo else ""))
+        if lo==0:out.append(spell(hi)+" hundred")
+        elif lo<10:out+= [spell(hi)+" oh "+spell(lo),spell(hi)+" o "+spell(lo)]    # year style: nineteen oh one
+        else:out.append(spell(hi)+" "+spell(lo))                                   # nineteen twenty four
+    return out
+def _int_forms(n):return {norm(x) for x in _int_spoken(n)}
+def word_forms(s):
+    """All spoken spellings a transcriber may print for one token: plain, digits, %, $, decimals, ordinals, decades, hyphenated numeric compounds, ranges."""
+    raw=s.casefold().strip(" \t.,;:!?\"'()[]")
+    out={norm(raw)}
+    if re.fullmatch(r"[\d,]+",raw) and raw.replace(",",""):out|=_int_forms(int(raw.replace(",","")))
+    m=re.fullmatch(r"([\d,]*\.\d+|[\d,]+)\s*%",raw)                       # 50%  3.5%
+    if m:
+        body=m.group(1);out.add(norm(spell_decimal(body)+" percent"))
+        if "." not in body:out.add(norm(spell(int(body.replace(",","")))+" percent"))
+    m=re.fullmatch(r"\$([\d,]*\.?\d+)(?:\s*(thousand|million|billion|trillion|k|m|b))?",raw)   # $5  $1.5 million
+    if m:
+        unit={"k":"thousand","m":"million","b":"billion"}.get(m.group(2),m.group(2));body=m.group(1)
+        out.add(norm(spell_decimal(body)+(" "+unit if unit else "")+" dollars"));out.add(norm(spell_decimal(body)+(" "+unit if unit else "")+" dollar"))
+        if "." in body and unit:out.add(norm(spell_decimal(body)+" "+unit+" dollars"))
+    m=re.fullmatch(r"(\d{1,3}(?:,\d{3})*|\d+)\.(\d+)",raw)                 # 3.5  0.25
+    if m:out.add(norm(spell_decimal(raw.replace(",",""))))
+    m=re.fullmatch(r"(\d+)(st|nd|rd|th)",raw.replace(",",""))                 # 21st
+    if m:out.add(norm(spell_ordinal(int(m.group(1)))))
+    m=re.fullmatch(r"(\d{3,4})s",raw)                                          # 1990s
+    if m:
+        n=int(m.group(1))
+        if n%10==0 and 1100<=n<=2099:
+            hi,lo=n//100,n%100;tens=TENS[lo//10]
+            out.add(norm(spell(hi)+" "+tens[:-1]+"ies" if tens.endswith("y") else spell(hi)+" "+tens+"s"))
+            if lo==0:out.add(norm(spell(hi)+" hundreds"))
+    if "-" in raw and re.search(r"\d",raw) and not re.fullmatch(r"[\d,]+[–—-][\d,]+",raw):   # 1,000-year-old
+        parts=[p for p in re.split(r"[-–—]",raw) if p]
+        if parts:
+            acc={""}
+            for p in parts:acc={a+b for a in acc for b in word_forms(p)}
+            out|=acc
+    # A transcribed numeric range is one measured interval, not invented sub-word timings.
+    m=re.fullmatch(r"([\d,]+)[–—-]([\d,]+)",raw)
+    if m:
+        a,b=(int(m.group(i).replace(",","")) for i in (1,2))
+        out.update(norm(x+" to "+y) for x in _int_spoken(a) for y in _int_spoken(b))
+    return out
+
+def forms(tokens):
+    result={""}
+    for token in tokens:result={a+b for a in result for b in word_forms(token)}
+    return result
+
+def reconcile_line(text,raw,line):
+    expected=text.split()
+    n,m=len(expected),len(raw)
+    if not n or not m:raise ValueError(f"Missing observed speech for line {line}")
+    for w in raw:
+        if not (math.isfinite(float(w["start"])) and math.isfinite(float(w["end"])) and w["end"]>=w["start"]):
+            raise ValueError(f"Invalid measured word interval in line {line}")
+    if any(a["start"]>b["start"] for a,b in zip(raw,raw[1:])):raise ValueError(f"Unordered measured words in line {line}")
+    # Precompute only small contiguous group spellings. No approximate substitution is accepted.
+    ef={(i,k):forms(expected[i:i+k]) for i in range(n) for k in range(1,min(8,n-i)+1)}
+    rf={(j,k):forms([w["word"] for w in raw[j:j+k]]) for j in range(m) for k in range(1,min(4,m-j)+1)}
+    @functools.lru_cache(None)
+    def solve(i,j):
+        if i==n:
+            return (sum(2+float(x.get("probability",0)) for x in raw[j:]),tuple(("skip",k,1) for k in range(j,m)))
+        if j==m:return None
+        candidates=[]
+        # Unexpected raw words are retained in the report, never displayed as scripted captions.
+        tail=solve(i,j+1)
+        if tail is not None:candidates.append((tail[0]+2+float(raw[j].get("probability",0)),(("skip",j,1),)+tail[1]))
+        for k in range(1,min(8,n-i)+1):
+            for q in range(1,min(4,m-j)+1):
+                if not (ef[i,k]&rf[j,q]):continue
+                tail=solve(i+k,j+q)
+                if tail is None:continue
+                cost=.025*(k+q-2)+.002*sum(1-float(w.get("probability",0)) for w in raw[j:j+q])
+                candidates.append((tail[0]+cost,(("match",i,k,j,q),)+tail[1]))
+        return min(candidates,key=lambda x:x[0]) if candidates else None
+    result=solve(0,0)
+    if result is None:
+        raise ValueError(f"Line {line} cannot be matched to every scripted token using observed intervals: expected={text!r}; observed={' '.join(w['word'] for w in raw)!r}")
+    out=[];extras=[];low=[]
+    for op in result[1]:
+        if op[0]=="skip":
+            extras.append(dict(raw[op[1]]));continue
+        _,i,k,j,q=op;chunk=raw[j:j+q]
+        canonical=" ".join(expected[i:i+k])
+        # Preserve a numeric transcription as a single displayed interval where possible.
+        display=chunk[0]["word"] if q==1 and k>1 and re.search(r"\d",chunk[0]["word"]) else canonical
+        probability=min(float(w.get("probability",0)) for w in chunk)
+        item={"word":display,"start":chunk[0]["start"],"end":max(w["end"] for w in chunk),"probability":probability,"line":line,"script_text":canonical,"observed":[w["word"] for w in chunk],"expected_tokens":k}
+        out.append(item)
+        if probability<.35:low.append({"script_text":canonical,"probability":probability,"start":item["start"],"end":item["end"]})
+    assert sum(w["expected_tokens"] for w in out)==n
+    return out,extras,low
+
+def reconcile(project,raw):
+    clean=[];report={"expected_words":sum(len(l["text"].split()) for l in project["_lines"]),"raw_words":len(raw),"lines":[],"unexpected_words":[],"low_confidence_matches":[],"requires_listener_review":True,"timings_invented":False}
+    for l in project["_lines"]:
+        words,extras,low=reconcile_line(l["text"],[w for w in raw if w["line"]==l["id"]],l["id"])
+        clean.extend(words);report["unexpected_words"].extend(extras)
+        report["low_confidence_matches"].extend(dict(x,line=l["id"]) for x in low)
+        report["lines"].append({"line":l["id"],"matched_expected_words":sum(w["expected_tokens"] for w in words),"unexpected_raw_words":len(extras)})
+    if any(x["start"]>y["start"] for x,y in zip(clean,clean[1:])):raise ValueError("Non-monotonic reconciled words")
+    report["caption_intervals"]=len(clean)
+    report["matched_expected_words"]=sum(w["expected_tokens"] for w in clean)
+    report["all_script_words_matched"]=report["expected_words"]==report["matched_expected_words"]
+    report["high_confidence_unexpected"]=[w for w in report["unexpected_words"] if float(w.get("probability",0))>=.65]
+    return clean,report
 ````
 
 ### 7.5 Captions (current word coloured by CAP_ACCENT)
@@ -1380,15 +1744,20 @@ st = pr["streams"][0]; dur = float(pr["format"]["duration"]); W, H = st["width"]
 raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", mp4, "-vf", "scale=108:192,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
 a = np.frombuffer(raw, np.uint8).reshape(-1, 192, 108).astype(np.float32); n = len(a)
 d = np.abs(np.diff(a, axis=0)).mean(axis=(1, 2)); dup = float((d < 0.02).mean())
+fps_v = (lambda q: float(q[0]) / float(q[1]))(fr.split("/")) if "/" in fr else float(fr)
+run = best = 0                                                   # longest run of consecutive near-identical frames = a frozen picture
+for x in (d < 0.02):
+    run = run + 1 if x else 0; best = max(best, run)
+frozen_s = best / max(fps_v, 1)
 r = subprocess.run(["ffmpeg", "-nostats", "-i", mp4, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
 I = re.findall(r"I:\s+(-?[\d.]+) LUFS", r); Pk = re.findall(r"Peak:\s+(-?[\d.]+) dBFS", r); lufs = float(I[-1]) if I else -99; peak = float(Pk[-1]) if Pk else 0
 hook_move = float(np.abs(a[min(6, n - 1)] - a[0]).mean() + np.abs(a[min(30, n - 1)] - a[0]).mean())
 res = {"fps_is_60": fr == "60/1", "size_ok": (W, H) == (540, 960), "duration_26_48": 26.0 <= dur <= 48.0, "loudness_ok": abs(lufs + 16) <= 1.5, "peak_ok": peak <= -1.0,
-       "hook_moves": hook_move > 1.0, "frames_unique": dup < 0.06, "no_shake": not meta.get("shake")}
+       "hook_moves": hook_move > 1.0, "frames_unique": dup < 0.06, "no_frozen_picture": frozen_s <= 0.5, "no_shake": not meta.get("shake")}
 if demo:
     s0, s1 = int(demo[0] * 60), min(int((demo[0] + demo[1]) * 60), n - 1)
     res["demo_moves_2s"] = demo[1] >= 2.0 and float(d[s0:s1].mean()) > 0.4
-res.update(duration=round(dur, 2), lufs=lufs, peak_dbfs=peak, frames=n, dup_ratio=round(dup, 3), hook_move=round(hook_move, 2))
+res.update(duration=round(dur, 2), lufs=lufs, peak_dbfs=peak, frames=n, dup_ratio=round(dup, 3), frozen_run_s=round(frozen_s, 2), hook_move=round(hook_move, 2))
 for k, v in res.items():
     print(("PASS " if v is True else "FAIL " if v is False else "INFO ") + f"{k}: {v}")
 json.dump(res, open(mp4 + ".gate.json", "w"), indent=1); sys.exit(0 if all(v for v in res.values() if isinstance(v, bool)) else 1)
@@ -1436,7 +1805,7 @@ json.dump(res, open(mp4 + ".gate.json", "w"), indent=1); sys.exit(0 if all(v for
   "slot_et": "12:30",
   "topic": "hydrant cap colors NFPA 291",
   "category": "everyday-objects",
-  "title": "The Secret Code On Fire Hydrants \ud83e\udd14",
+  "title": "The Secret Code On Fire Hydrants 🤔",
   "video_id": "r78gmXtXu34",
   "file": "shorts/2026-11-26_hydrant-color-codes_v2.mp4",
   "note": "v2 (fixed numbers/glow), uploaded manually by user; old upload _BtYt38VLPg removed",
@@ -1487,7 +1856,7 @@ json.dump(res, open(mp4 + ".gate.json", "w"), indent=1); sys.exit(0 if all(v for
  {
   "date": "2026-11-28",
   "slug": "manhole-covers-round",
-  "title": "Why Are Manhole Covers Round? \ud83d\udd73\ufe0f",
+  "title": "Why Are Manhole Covers Round? 🕳️",
   "topic": "manhole covers round: square falls through diagonal, circle constant width, 300 lb",
   "category": "everyday-objects",
   "video_id": null,
@@ -1599,6 +1968,47 @@ json.dump(res, open(mp4 + ".gate.json", "w"), indent=1); sys.exit(0 if all(v for
    "dup_ratio": 0.0
   },
   "known_flaw": "AUSTRALIA label slides partly off-frame in the final ~0.4 s",
+  "baseline": {
+   "views": null,
+   "like_rate_pct": null,
+   "avg_watch_s": null,
+   "watch_share_pct": null
+  },
+  "studio": {
+   "viewed_pct": null,
+   "swiped_pct": null
+  }
+ },
+ {
+  "date": "2026-12-06",
+  "slug": "microwave-candy-bar-1945",
+  "title": "The Melted Candy Bar That Invented Microwaves 🍫",
+  "topic": "1945 Percy Spencer (Raytheon) notices candy melting near a radar magnetron, popcorn test, patent filed Oct 8 1945, refrigerator-sized first ovens, ~90% of US homes",
+  "category": "science-history",
+  "video_id": null,
+  "slot": "2026-12-06 12:30 America/New_York",
+  "status": "scheduled (Zernio, 2026-12-06 12:30 ET)",
+  "file": "shorts/2026-12-06_microwave-candy-bar-1945.mp4",
+  "zernio_post_id": "6b144e942c096ae224c79b0d",
+  "lane": "people",
+  "test_group": "B",
+  "test_n": 2,
+  "look_id": "L2-clear-sky",
+  "hero": "vintage_microwave",
+  "answer_key": "magnetron",
+  "script_words": 78,
+  "hook_words": 6,
+  "demo_shot": {
+   "start_s": 10.1,
+   "seconds": 4.0
+  },
+  "gate": {
+   "duration_s": 29.03,
+   "lufs": -16.5,
+   "peak_dbfs": -1.2,
+   "dup_ratio": 0.0
+  },
+  "known_flaw": "voice made with the v1 Chatterbox script: uneven pace between lines (2.4-3.7 words/s) and ~0.65 s sentence gaps; v2 voice script (take checks, even pacing) first used on the next short",
   "baseline": {
    "views": null,
    "like_rate_pct": null,
@@ -2344,9 +2754,10 @@ json.dump(res, open(mp4 + ".gate.json", "w"), indent=1); sys.exit(0 if all(v for
    "Smithsonian"
   ],
   "risk": "candy type varies by source: use the common ground only",
-  "verified": false,
-  "status": "candidate",
-  "pitched": "2026-12-05"
+  "verified": true,
+  "status": "used",
+  "pitched": "2026-12-05",
+  "used": "2026-12-06"
  },
  {
   "id": "B07",
@@ -2820,6 +3231,122 @@ json.dump(res, open(mp4 + ".gate.json", "w"), indent=1); sys.exit(0 if all(v for
    "Britannica"
   ],
   "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "B21",
+  "lane": "people",
+  "hook": "A dog walk invented Velcro.",
+  "answer": "George de Mestral picked burrs off his dog's fur in 1941 and copied their hooks",
+  "demo_shot": "burrs stick to fur, close-up shows hooks, two strips grip",
+  "hero": "burr or dog model",
+  "model_ok": null,
+  "scores": {
+   "visual": 2,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 2,
+   "fresh": 2,
+   "seen": 2,
+   "oneimg": 2
+  },
+  "total": 16,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "Velcro history",
+   "Smithsonian",
+   "Britannica"
+  ],
+  "risk": "check 1941 date and 1955 patent from two non-Wikipedia sources; model_ok unchecked",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "B22",
+  "lane": "people",
+  "hook": "Gun sights accidentally invented Super Glue.",
+  "answer": "Harry Coover found cyanoacrylate stuck to everything in 1942 and shelved it, then rediscovered it in 1951",
+  "demo_shot": "clear gunsight lens glued shut by a drop",
+  "hero": "super glue tube",
+  "model_ok": null,
+  "scores": {
+   "visual": 2,
+   "hook": 3,
+   "verifiable": 2,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 2
+  },
+  "total": 18,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "Eastman/Kodak history",
+   "Smithsonian",
+   "Science History Institute"
+  ],
+  "risk": "1942 versus 1951 details differ by source: use common ground only; model_ok unchecked",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A24",
+  "lane": "object",
+  "hook": "Bubble wrap was meant as wallpaper.",
+  "answer": "Two inventors sealed shower curtains together in 1957 to make textured wallpaper",
+  "demo_shot": "bubbles pop across a wall roll",
+  "hero": "bubble wrap",
+  "model_ok": null,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 2,
+   "fresh": 2,
+   "seen": 2,
+   "oneimg": 3
+  },
+  "total": 18,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "Sealed Air history",
+   "Smithsonian",
+   "Science History Institute"
+  ],
+  "risk": "model_ok unchecked, bubble wrap may need a procedural model",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A25",
+  "lane": "object",
+  "hook": "A fallen ship spring became the Slinky.",
+  "answer": "Navy engineer Richard James watched a tension spring walk off a shelf in 1943",
+  "demo_shot": "spring steps down a staircase",
+  "hero": "slinky or coil spring",
+  "model_ok": null,
+  "scores": {
+   "visual": 3,
+   "hook": 2,
+   "verifiable": 3,
+   "twist": 2,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 19,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "Strong National Museum of Play",
+   "Smithsonian",
+   "Britannica"
+  ],
+  "risk": "model_ok unchecked, coil can be built procedurally",
   "verified": false,
   "status": "candidate",
   "pitched": "2026-12-05"

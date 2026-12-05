@@ -1,7 +1,7 @@
 """zshorts.py - headless-Blender (bpy) helpers for Zach-D-style 3D shorts.
 Import from a script run with:  venv/bin/python -I your_scene.py   (bpy is a pip wheel)
 """
-import os, json, math, random, urllib.request
+import os, json, math, random, urllib.request, hashlib
 import bpy
 from mathutils import Vector, Matrix
 
@@ -213,10 +213,33 @@ def camera(follow, keys, lens=24, shake=0.05, aim_height=1.0, f_end=96):
     bpy.context.scene.camera = cam
     return cam
 
+def _scene_fingerprint():
+    """sha256 over the running scene script + every file named in PROVENANCE_FILES (colon separated, e.g. timings.json:words.json) + resolution/fps/samples."""
+    import hashlib, sys
+    h = hashlib.sha256(); s = bpy.context.scene
+    files = [os.path.abspath(sys.argv[0])] + [f for f in os.environ.get("PROVENANCE_FILES", "").split(":") if f]
+    for f in files:
+        if os.path.isfile(f): h.update(open(f, "rb").read())
+    h.update(f"{s.render.resolution_x}x{s.render.resolution_y}@{s.render.fps}:{getattr(s.cycles, 'samples', 0)}".encode())
+    return h.hexdigest()
+
 def render(out_dir, start=1, end=96, step=2, prefix="f_"):
-    """step=2 renders every 2nd frame (draft/cloud budget); rebuild fps with ffmpeg."""
+    """step=2 renders every 2nd frame (draft/cloud budget); rebuild fps with ffmpeg.
+    Resumable renders (use_overwrite False) keep old frames, so the output dir carries a .provenance.json: if the scene script / inputs changed since the
+    frames were written, the render stops instead of mixing old and new pictures. Set FRESH_FRAMES=1 to wipe the stale frames and start over."""
+    import json, glob
     os.makedirs(out_dir, exist_ok=True)
     s = bpy.context.scene
+    fp = _scene_fingerprint(); pp = os.path.join(out_dir, ".provenance.json")
+    if os.path.isfile(pp):
+        old = json.load(open(pp)).get("fingerprint")
+        if old != fp:
+            if os.environ.get("FRESH_FRAMES") == "1":
+                for f in glob.glob(os.path.join(out_dir, prefix + "*.png")): os.remove(f)
+            else:
+                raise SystemExit(f"STALE FRAMES in {out_dir}: the scene script or its inputs changed since these frames were rendered. "
+                                 f"Delete the folder or re-run with FRESH_FRAMES=1. (Mixing old and new frames makes visible jumps.)")
+    json.dump({"fingerprint": fp, "script": os.path.basename(__import__("sys").argv[0])}, open(pp, "w"))
     s.frame_start, s.frame_end, s.frame_step = start, end, step
     s.render.filepath = os.path.join(out_dir, prefix)
     bpy.ops.render.render(animation=True)
