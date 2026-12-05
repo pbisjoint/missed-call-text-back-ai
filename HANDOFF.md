@@ -1,4 +1,4 @@
-# HANDOFF: run the ShoeBilly_ vertical 3D animated Shorts channel (snapshot 2026-12-05 02:28 UTC)
+# HANDOFF: run the ShoeBilly_ vertical 3D animated Shorts channel (snapshot 2026-12-05 04:26 UTC)
 
 This single file is everything: the strategy, the rules, the exact operating procedure, every script verbatim, and the live state
 (published log + idea bank). Built by Claude (Sonnet 5.5) in a cloud sandbox. Latest copy of this file:
@@ -1563,6 +1563,47 @@ json.dump(res, open(mp4 + ".gate.json", "w"), indent=1); sys.exit(0 if all(v for
    "avg_watch_s": null,
    "watch_share_pct": null,
    "note": "pre-v7; views/likes from Zernio synced 2026-12-04 21:29 UTC, watch time from Windsor Shorts feed; views are first-day only"
+  },
+  "studio": {
+   "viewed_pct": null,
+   "swiped_pct": null
+  }
+ },
+ {
+  "date": "2026-12-05",
+  "slug": "rubber-ducks-ocean-1992",
+  "title": "The Ducks That Crossed an Ocean",
+  "topic": "1992 Ever Laurel container spill, 28,800 bath toys (7,200 ducks), Alaska landfall ~10 months later, Ebbesmeyer/Ingraham ocean-current model, later Hawaii/Australia",
+  "category": "science-history",
+  "video_id": null,
+  "slot": "2026-12-05 12:30 America/New_York",
+  "status": "scheduled (Zernio, 2026-12-05 12:30 ET)",
+  "file": "shorts/2026-12-05_rubber-ducks-ocean.mp4",
+  "zernio_post_id": "6b1392743d77ff0d6eb75792",
+  "lane": "object",
+  "test_group": "A",
+  "test_n": 1,
+  "look_id": "L4-sunset-gold",
+  "hero": "rubber_duck_toy",
+  "answer_key": "bath toys",
+  "script_words": 75,
+  "hook_words": 6,
+  "demo_shot": {
+   "start_s": 6.83,
+   "seconds": 4.4
+  },
+  "gate": {
+   "duration_s": 26.63,
+   "lufs": -16.4,
+   "peak_dbfs": -1.3,
+   "dup_ratio": 0.0
+  },
+  "known_flaw": "AUSTRALIA label slides partly off-frame in the final ~0.4 s",
+  "baseline": {
+   "views": null,
+   "like_rate_pct": null,
+   "avg_watch_s": null,
+   "watch_share_pct": null
   },
   "studio": {
    "viewed_pct": null,
