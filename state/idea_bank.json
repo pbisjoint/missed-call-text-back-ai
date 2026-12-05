@@ -1,1 +1,1122 @@
-[]
+[
+ {
+  "id": "A01",
+  "lane": "object",
+  "hook": "Why do baseballs have stitches?",
+  "answer": "108 double-stitched red seams hold the cover on and give the ball its grip and spin",
+  "demo_shot": "a fastball's seams catch air and the ball curves",
+  "hero": "baseball_01",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 2,
+   "verifiable": 3,
+   "twist": 2,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 19,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "MLB",
+   "Rawlings"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A02",
+  "lane": "object",
+  "hook": "Why do soccer balls have patches?",
+  "answer": "Twelve pentagons and twenty hexagons make a near-sphere out of flat panels",
+  "demo_shot": "flat panels fold up into the ball",
+  "hero": "football",
+  "model_ok": true,
+  "scores": {
+   "visual": 2,
+   "hook": 2,
+   "verifiable": 3,
+   "twist": 2,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 18,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "FIFA",
+   "Britannica"
+  ],
+  "risk": "confirm the football model is a soccer ball",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A03",
+  "lane": "object",
+  "hook": "Why does a tape measure hook wobble?",
+  "answer": "It is loose by exactly the hook's thickness so inside and outside readings both come out right",
+  "demo_shot": "hook slides in for an outside edge, out for an inside edge",
+  "hero": "measuring_tape_01",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 2,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 20,
+  "famous_bonus": 1,
+  "sources_to_check": [
+   "Stanley",
+   "engineering explainer"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A04",
+  "lane": "object",
+  "hook": "Why do smoke alarms chirp at night?",
+  "answer": "Cold night air drops the battery voltage below the alarm's low-battery threshold",
+  "demo_shot": "battery voltage bar sags as the temperature falls",
+  "hero": "fire_alarm",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 2,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 2
+  },
+  "total": 19,
+  "famous_bonus": 1,
+  "sources_to_check": [
+   "NFPA",
+   "alarm maker FAQ"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A05",
+  "lane": "object",
+  "hook": "Why are tires black?",
+  "answer": "Carbon black is mixed into the rubber to make it strong and heat-resistant",
+  "demo_shot": "a pale rubber ring turns black and survives a wear test",
+  "hero": "old_tyre",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 2,
+   "verifiable": 2,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 19,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "tire maker",
+   "ACS"
+  ],
+  "risk": "check the 1912 claim before using",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A06",
+  "lane": "object",
+  "hook": "Why do highway barriers look like that?",
+  "answer": "The sloped base lifts a car's tires so it slides along the wall instead of smashing it",
+  "demo_shot": "a tire rides up the slope and the car turns parallel",
+  "hero": "concrete_road_barrier",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 2,
+   "verifiable": 2,
+   "twist": 2,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 18,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "FHWA",
+   "NJDOT"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A07",
+  "lane": "object",
+  "hook": "Why do power lines have orange balls?",
+  "answer": "They make the wires visible to low-flying aircraft",
+  "demo_shot": "a plane's view: invisible wire, then bright balls appear",
+  "hero": "modular_electricity_poles",
+  "model_ok": true,
+  "scores": {
+   "visual": 2,
+   "hook": 2,
+   "verifiable": 3,
+   "twist": 2,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 18,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "FAA",
+   "utility"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A08",
+  "lane": "object",
+  "hook": "Why are some streetlights orange?",
+  "answer": "Sodium lamps give a lot of light for little power and spare astronomers' skies",
+  "demo_shot": "orange vs white light spectrum over a street",
+  "hero": "street_lamp_01",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 2,
+   "verifiable": 2,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 19,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "Flagstaff dark-sky",
+   "IDA"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A09",
+  "lane": "object",
+  "hook": "Thousands of ducks crossed the ocean.",
+  "answer": "A 1992 container spill sent 28,800 bath toys drifting and mapped ocean currents",
+  "demo_shot": "ducks scatter across a map of the Pacific",
+  "hero": "rubber_duck_toy",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 2,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 20,
+  "famous_bonus": 1,
+  "sources_to_check": [
+   "NOAA",
+   "Ebbesmeyer interviews"
+  ],
+  "risk": "count and year need two sources",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A10",
+  "lane": "object",
+  "hook": "Why does a spray can rattle?",
+  "answer": "A steel ball inside mixes the settled pigment back into the paint",
+  "demo_shot": "the ball shakes the paint from clear to uniform colour",
+  "hero": "spray_paint_bottles",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 2,
+   "verifiable": 3,
+   "twist": 2,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 19,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "can maker",
+   "chemistry reference"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A11",
+  "lane": "object",
+  "hook": "Why are bananas curved?",
+  "answer": "They grow upward toward light, bending against gravity",
+  "demo_shot": "a banana hand grows and bends toward the sun",
+  "hero": "bananas",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 2,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 20,
+  "famous_bonus": 1,
+  "sources_to_check": [
+   "botany source",
+   "grower association"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A12",
+  "lane": "object",
+  "hook": "Why do onions make you cry?",
+  "answer": "Cutting releases a gas that reacts with your eye's moisture",
+  "demo_shot": "sliced onion releases a cloud that reaches an eye",
+  "hero": "yellow_onion",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 2,
+   "verifiable": 3,
+   "twist": 2,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 2
+  },
+  "total": 18,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "ACS",
+   "Science 2002 study"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A13",
+  "lane": "object",
+  "hook": "Why does cooking gas smell like eggs?",
+  "answer": "Gas is naturally odorless; companies add a smelly chemical so leaks are noticed",
+  "demo_shot": "clear gas cloud turns visible yellow when scent is added",
+  "hero": "propane_tank",
+  "model_ok": true,
+  "scores": {
+   "visual": 2,
+   "hook": 2,
+   "verifiable": 3,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 2,
+   "oneimg": 2
+  },
+  "total": 17,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "NPGA",
+   "PHMSA"
+  ],
+  "risk": "do not mention the 1937 disaster",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A14",
+  "lane": "object",
+  "hook": "Why do ad clocks say ten ten?",
+  "answer": "The hands frame the logo and look like a smile",
+  "demo_shot": "hands sweep to ten ten around a logo",
+  "hero": "wall_clock",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 1,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 19,
+  "famous_bonus": 1,
+  "sources_to_check": [
+   "watchmaker statements",
+   "design history"
+  ],
+  "risk": "origin is contested: skip unless two firm sources",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A15",
+  "lane": "object",
+  "hook": "The moon rock that was just wood.",
+  "answer": "A museum's prized moon rock was found to be petrified wood",
+  "demo_shot": "a rock cracks open to wood grain",
+  "hero": "moon_rock_01",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 1,
+   "oneimg": 3
+  },
+  "total": 19,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "Reuters",
+   "Rijksmuseum"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A16",
+  "lane": "object",
+  "hook": "Why do screwdrivers slip out?",
+  "answer": "The cross was designed so the driver slips out before overtightening",
+  "demo_shot": "driver slips out at the torque limit",
+  "hero": "screwdriver",
+  "model_ok": true,
+  "scores": {
+   "visual": 2,
+   "hook": 2,
+   "verifiable": 2,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 2,
+   "oneimg": 2
+  },
+  "total": 16,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "Phillips history",
+   "engineering source"
+  ],
+  "risk": "screw is procedural, partial",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A17",
+  "lane": "object",
+  "hook": "Why is snooze exactly nine minutes?",
+  "answer": "Early clock gears forced a near-ten-minute delay that stuck",
+  "demo_shot": "gear tooth count drives the delay",
+  "hero": "alarm_clock_01",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 1,
+   "twist": 2,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 2
+  },
+  "total": 17,
+  "famous_bonus": 1,
+  "sources_to_check": [
+   "clock history",
+   "clockmaker"
+  ],
+  "risk": "contested: skip unless two firm sources",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A18",
+  "lane": "object",
+  "hook": "Why do jeans have a tiny pocket?",
+  "answer": "It was built to hold a pocket watch",
+  "demo_shot": "a pocket watch slides into the jeans pocket",
+  "hero": "vintage_pocket_watch",
+  "model_ok": true,
+  "scores": {
+   "visual": 2,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 20,
+  "famous_bonus": 1,
+  "sources_to_check": [
+   "Levi's archive",
+   "fashion history"
+  ],
+  "risk": "jeans are procedural, partial",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A19",
+  "lane": "object",
+  "hook": "Red, right, returning: what is it?",
+  "answer": "Keep red marker buoys on your right when heading into harbor",
+  "demo_shot": "a boat passes red and green buoys",
+  "hero": "ocean_buoy",
+  "model_ok": true,
+  "scores": {
+   "visual": 2,
+   "hook": 2,
+   "verifiable": 3,
+   "twist": 2,
+   "fresh": 3,
+   "seen": 1,
+   "oneimg": 2
+  },
+  "total": 15,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "US Coast Guard",
+   "NOAA"
+  ],
+  "risk": "low score on recognition",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "A20",
+  "lane": "object",
+  "hook": "Why are wrenches angled?",
+  "answer": "The fifteen-degree head lets you flip the wrench in a tight space",
+  "demo_shot": "wrench flips to take two bites on a bolt",
+  "hero": "combination_wrench",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 2,
+   "verifiable": 2,
+   "twist": 2,
+   "fresh": 3,
+   "seen": 2,
+   "oneimg": 3
+  },
+  "total": 17,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "tool maker",
+   "engineering source"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "B01",
+  "lane": "people",
+  "hook": "He ignored the missile alarm.",
+  "answer": "Stanislav Petrov judged a 1983 launch warning a false alarm and did not report it",
+  "demo_shot": "console flashes red, he waits, nothing arrives",
+  "hero": "vintage_spacecraft_instrument",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 2,
+   "oneimg": 2
+  },
+  "total": 19,
+  "famous_bonus": 1,
+  "sources_to_check": [
+   "BBC",
+   "Arms Control Association"
+  ],
+  "risk": "no tragedy: stress the false alarm and the sunlight-on-clouds cause",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "B02",
+  "lane": "people",
+  "hook": "A square peg, a round hole.",
+  "answer": "Apollo 13's crew built a CO2 filter adapter from bags, tape and cardboard",
+  "demo_shot": "square cartridge adapts to a round socket",
+  "hero": "vintage_spacecraft_instrument",
+  "model_ok": true,
+  "scores": {
+   "visual": 2,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 20,
+  "famous_bonus": 1,
+  "sources_to_check": [
+   "NASA",
+   "NASA oral history"
+  ],
+  "risk": "cartridge is procedural, partial",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "B03",
+  "lane": "people",
+  "hook": "He drank bacteria on purpose.",
+  "answer": "Barry Marshall swallowed H. pylori to prove it causes ulcers and won a Nobel",
+  "demo_shot": "flask raised, drunk; microscope slide shows the bug",
+  "hero": "chemistry_set",
+  "model_ok": true,
+  "scores": {
+   "visual": 2,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 2,
+   "oneimg": 2
+  },
+  "total": 18,
+  "famous_bonus": 1,
+  "sources_to_check": [
+   "Nobel Prize org",
+   "NIH"
+  ],
+  "risk": "history only, no medical advice",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "B04",
+  "lane": "people",
+  "hook": "He sold insulin for one dollar.",
+  "answer": "Banting, Best and Collip each sold the insulin patent for one dollar",
+  "demo_shot": "coin changes hands, vial lines up",
+  "hero": "vintage_microscope",
+  "model_ok": true,
+  "scores": {
+   "visual": 2,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 2,
+   "oneimg": 2
+  },
+  "total": 18,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "University of Toronto",
+   "Nobel Prize org"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "B05",
+  "lane": "people",
+  "hook": "Marie Curie's notebooks still glow.",
+  "answer": "Her notes remain radioactive and are kept in lead-lined boxes",
+  "demo_shot": "a notebook in a box reads on a counter",
+  "hero": "binder_notebook",
+  "model_ok": true,
+  "scores": {
+   "visual": 2,
+   "hook": 3,
+   "verifiable": 2,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 19,
+  "famous_bonus": 1,
+  "sources_to_check": [
+   "Science Museum",
+   "BNF France"
+  ],
+  "risk": "exact half-life wording needs two sources",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "B06",
+  "lane": "people",
+  "hook": "A melted candy bar invented microwaves.",
+  "answer": "Percy Spencer noticed a snack melting near radar equipment in 1945",
+  "demo_shot": "snack melts, then a box cooks food",
+  "hero": "vintage_microwave",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 2,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 20,
+  "famous_bonus": 1,
+  "sources_to_check": [
+   "Raytheon",
+   "Smithsonian"
+  ],
+  "risk": "candy type varies by source: use the common ground only",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "B07",
+  "lane": "people",
+  "hook": "The pigeon who saved a battalion.",
+  "answer": "Cher Ami flew a message after being shot, helping save about 200 soldiers",
+  "demo_shot": "pigeon flies through smoke carrying a message",
+  "hero": null,
+  "model_ok": false,
+  "scores": {
+   "visual": 1,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 2,
+   "oneimg": 3
+  },
+  "total": 18,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "Smithsonian",
+   "US Army"
+  ],
+  "risk": "no pigeon model",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "B08",
+  "lane": "people",
+  "hook": "The bear that joined the army.",
+  "answer": "Wojtek carried artillery shells for Polish troops and was enlisted",
+  "demo_shot": "bear carries a crate",
+  "hero": null,
+  "model_ok": false,
+  "scores": {
+   "visual": 1,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 2,
+   "oneimg": 3
+  },
+  "total": 18,
+  "famous_bonus": 1,
+  "sources_to_check": [
+   "Polish Institute",
+   "BBC"
+  ],
+  "risk": "no bear model",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "B09",
+  "lane": "people",
+  "hook": "The dog who waited nine years.",
+  "answer": "Hachiko kept returning to a station after his owner died",
+  "demo_shot": "dog sits at a station",
+  "hero": null,
+  "model_ok": false,
+  "scores": {
+   "visual": 1,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 2,
+   "fresh": 2,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 17,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "Tokyo records",
+   "BBC"
+  ],
+  "risk": "emotional-bait risk: skip",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "B10",
+  "lane": "people",
+  "hook": "The horse that carried shells.",
+  "answer": "Sergeant Reckless made dozens of ammunition trips in one Korean War battle",
+  "demo_shot": "horse climbs a hill with boxes",
+  "hero": null,
+  "model_ok": false,
+  "scores": {
+   "visual": 1,
+   "hook": 2,
+   "verifiable": 3,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 1,
+   "oneimg": 2
+  },
+  "total": 15,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "US Marine Corps",
+   "Smithsonian"
+  ],
+  "risk": "no horse model",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "B11",
+  "lane": "people",
+  "hook": "The dogs that ran the serum.",
+  "answer": "Sled dog teams relayed diphtheria serum to Nome in 1925",
+  "demo_shot": "sled team crosses ice",
+  "hero": null,
+  "model_ok": false,
+  "scores": {
+   "visual": 1,
+   "hook": 3,
+   "verifiable": 2,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 2,
+   "oneimg": 2
+  },
+  "total": 16,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "National Park Service",
+   "Alaska archives"
+  ],
+  "risk": "Balto vs Togo credit contested",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "B12",
+  "lane": "people",
+  "hook": "Two minutes to land on a river.",
+  "answer": "Captain Sullenberger landed on the Hudson in 2009 and everyone survived",
+  "demo_shot": "plane glides to the river",
+  "hero": null,
+  "model_ok": false,
+  "scores": {
+   "visual": 1,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 19,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "NTSB",
+   "FAA"
+  ],
+  "risk": "no plane model",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "B13",
+  "lane": "people",
+  "hook": "He rode a rocket sled.",
+  "answer": "John Stapp survived a rocket sled stop and showed humans can take huge g forces",
+  "demo_shot": "sled stops hard",
+  "hero": null,
+  "model_ok": false,
+  "scores": {
+   "visual": 1,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 1,
+   "oneimg": 3
+  },
+  "total": 17,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "USAF",
+   "Smithsonian"
+  ],
+  "risk": "no sled model",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "B14",
+  "lane": "people",
+  "hook": "The first X-ray was his wife's hand.",
+  "answer": "Wilhelm Roentgen imaged Bertha's hand, ring and bones, in 1895",
+  "demo_shot": "a hand lights up as bones",
+  "hero": null,
+  "model_ok": false,
+  "scores": {
+   "visual": 1,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 2,
+   "oneimg": 3
+  },
+  "total": 18,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "Nobel Prize org",
+   "NLM"
+  ],
+  "risk": "hand is procedural, partial",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "B15",
+  "lane": "people",
+  "hook": "They flipped a coin to fly first.",
+  "answer": "The Wright brothers tossed a coin before the first powered flight in 1903",
+  "demo_shot": "coin spins then glider rolls",
+  "hero": null,
+  "model_ok": false,
+  "scores": {
+   "visual": 1,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 3,
+   "fresh": 2,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 18,
+  "famous_bonus": 1,
+  "sources_to_check": [
+   "Library of Congress",
+   "Smithsonian"
+  ],
+  "risk": "no aircraft model",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "B16",
+  "lane": "people",
+  "hook": "The first computer bug was a moth.",
+  "answer": "Grace Hopper's team taped a moth into a logbook in 1947",
+  "demo_shot": "tweezers lift a moth from a relay",
+  "hero": null,
+  "model_ok": false,
+  "scores": {
+   "visual": 1,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 2,
+   "oneimg": 3
+  },
+  "total": 18,
+  "famous_bonus": 1,
+  "sources_to_check": [
+   "Smithsonian",
+   "US Navy"
+  ],
+  "risk": "moth is procedural",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "B17",
+  "lane": "people",
+  "hook": "Could you patent the sun?",
+  "answer": "Jonas Salk did not patent the polio vaccine",
+  "demo_shot": "vial in sunlight",
+  "hero": "vintage_microscope",
+  "model_ok": true,
+  "scores": {
+   "visual": 2,
+   "hook": 3,
+   "verifiable": 2,
+   "twist": 2,
+   "fresh": 3,
+   "seen": 2,
+   "oneimg": 2
+  },
+  "total": 16,
+  "famous_bonus": 1,
+  "sources_to_check": [
+   "Murrow interview records",
+   "March of Dimes"
+  ],
+  "risk": "avoid value claims",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "B18",
+  "lane": "people",
+  "hook": "One officer stopped a nuclear torpedo.",
+  "answer": "Vasili Arkhipov withheld his consent to launch during the 1962 crisis",
+  "demo_shot": "three keys, one stays turned",
+  "hero": null,
+  "model_ok": false,
+  "scores": {
+   "visual": 1,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 1,
+   "oneimg": 2
+  },
+  "total": 16,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "National Security Archive",
+   "Bulletin of the Atomic Scientists"
+  ],
+  "risk": "no submarine model",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "B19",
+  "lane": "people",
+  "hook": "He broke ribs before breaking Mach one.",
+  "answer": "Chuck Yeager closed the hatch with a broom handle after a horse fall",
+  "demo_shot": "broom handle slides into the latch",
+  "hero": "wooden_broom",
+  "model_ok": true,
+  "scores": {
+   "visual": 2,
+   "hook": 3,
+   "verifiable": 2,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 2,
+   "oneimg": 3
+  },
+  "total": 18,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "Smithsonian",
+   "Yeager memoir"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ },
+ {
+  "id": "B20",
+  "lane": "people",
+  "hook": "The dog who became a sergeant.",
+  "answer": "Stubby served in World War One and was promoted for his service",
+  "demo_shot": "dog salutes",
+  "hero": null,
+  "model_ok": false,
+  "scores": {
+   "visual": 1,
+   "hook": 2,
+   "verifiable": 3,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 1,
+   "oneimg": 2
+  },
+  "total": 15,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "Smithsonian",
+   "US Army"
+  ],
+  "risk": "no dog model",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-05"
+ }
+]

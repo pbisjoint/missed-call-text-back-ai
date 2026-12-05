@@ -2,7 +2,12 @@
 usage: captions.py <vo_dir> <out_dir> <w> <h> <duration_s>   (needs PIL: use system python3)"""
 import sys, os, re, json, difflib
 from PIL import Image, ImageDraw, ImageFont
-FPS = int(os.environ.get("CAPFPS", 24)); YELLOW = (255, 225, 26, 255); WHITE = (255, 255, 255, 255)
+FPS = int(os.environ.get("CAPFPS", 24)); WHITE = (255, 255, 255, 255)
+def _accent():
+    h = os.environ.get("CAP_ACCENT", "#FFE11A").lstrip("#")
+    try: return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), 255)
+    except Exception: return (255, 225, 26, 255)
+YELLOW = _accent()   # current-word colour; override per look with CAP_ACCENT=#RRGGBB
 FONTS = ["/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].ttf", "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf",
          "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
 def font(size):
@@ -41,6 +46,8 @@ def chunks(sw, W=360, maxw=3):
     return out
 def draw_chunk(W, H, chunk, active, scale=1.0):
     words = [c["t"] for c in chunk]; size = int(W * 0.13 * scale); f = font(size); sp = f.getlength(" "); ws = [f.getlength(t) for t in words]; tot = sum(ws) + sp * (len(words) - 1)
+    while tot > W * 0.86 and size > 12:   # auto-shrink so long words never clip
+        size = int(size * 0.92); f = font(size); sp = f.getlength(' '); ws = [f.getlength(t) for t in words]; tot = sum(ws) + sp * (len(words) - 1)
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = (W - tot) / 2; y = int(H * 0.64); sw_ = max(3, int(size * 0.16))
     for i, t in enumerate(words):
         col = YELLOW if i == active else WHITE
