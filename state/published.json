@@ -167,12 +167,6 @@
    "dup_ratio": 0.0
   },
   "known_flaw": "AUSTRALIA label slides partly off-frame in the final ~0.4 s",
-  "baseline": {
-   "views": null,
-   "like_rate_pct": null,
-   "avg_watch_s": null,
-   "watch_share_pct": null
-  },
   "studio": {
    "viewed_pct": null,
    "swiped_pct": null
@@ -208,12 +202,6 @@
    "dup_ratio": 0.0
   },
   "known_flaw": "voice made with the v1 Chatterbox script: uneven pace between lines (2.4-3.7 words/s) and ~0.65 s sentence gaps; v2 voice script (take checks, even pacing) first used on the next short",
-  "baseline": {
-   "views": null,
-   "like_rate_pct": null,
-   "avg_watch_s": null,
-   "watch_share_pct": null
-  },
   "studio": {
    "viewed_pct": null,
    "swiped_pct": null
