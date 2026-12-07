@@ -334,5 +334,37 @@
    "dup_ratio": 0.001
   },
   "known_flaw": "made one day ahead by user request on 2026-12-07; sources are trade and history sites (Hagerty, Invention and Technology, We Are The Mighty, Core77), no museum source found; uses the Germany/Wehrmacht origin only as history"
+ },
+ {
+  "date": "2026-12-09",
+  "slug": "streetlights-orange",
+  "title": "Why Streetlights Are Orange \ud83e\udd2f",
+  "topic": "Orange streetlights are sodium lamps; low-pressure sodium emits nearly one wavelength (~589 nm) so colours vanish under it; very efficient; astronomers filter the single line; Flagstaff ordinance specifies low-pressure sodium",
+  "category": "how-things-work-science",
+  "video_id": null,
+  "slot": "2026-12-09 12:30 America/New_York",
+  "slot_n": 1,
+  "status": "scheduled (Zernio, 2026-12-09 12:30 ET)",
+  "file": "shorts/2026-12-09_streetlights-orange.mp4",
+  "zernio_post_id": "6b170cccac431aa38e976f9a",
+  "lane": "object",
+  "test_group": "A",
+  "test_n": 7,
+  "look_id": "L6-night-neon",
+  "hero": "street_lamp_02",
+  "answer_key": "sodium",
+  "script_words": 69,
+  "hook_words": 5,
+  "demo_shot": {
+   "start_s": 10.47,
+   "seconds": 3.33
+  },
+  "gate": {
+   "duration_s": 31.3,
+   "lufs": -16.0,
+   "peak_dbfs": -1.2,
+   "dup_ratio": 0.0
+  },
+  "known_flaw": "made ahead by user request on 2026-12-07; lamp tube and bar emissives bloom to a cream tone; S7 lantern sits near the left frame edge; sources: RP Photonics, Frostburg State, Astronomy.com, KNAU, DarkSky"
  }
 ]
