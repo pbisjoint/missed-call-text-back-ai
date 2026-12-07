@@ -121,7 +121,12 @@ def main(argv):
     check(65 <= wc <= 80, f"script words {wc} (need 65-80)")
     check(5 <= len(sents) <= 10, f"sentences {len(sents)} (need 5-10)")
     est = wc / 2.92 + 0.9
-    check(est >= 26.0, f"estimated video length {est:.1f} s (gate needs 26-48 s; about 74+ words)")
+    tim_p = os.path.join(os.path.dirname(os.path.abspath(args[0])), "timings.json")
+    if os.path.isfile(tim_p):   # voice already synthesised: the measured length beats the words-per-second guess
+        tl = json.load(open(tim_p)); est = max(t["end"] for t in tl) + 1.7
+        check(26.0 <= est <= 48.0, f"measured video length {est:.1f} s (voice timings + 1.7 s tail; gate needs 26-48 s)")
+    else:
+        check(est >= 26.0, f"estimated video length {est:.1f} s (gate needs 26-48 s; about 74+ words)")
     check(not re.search(r"\d", text), "no digits in script (numbers as words)")
     hook_w = len(words(sents[0])) if sents else 99
     check(hook_w <= 7, f"hook has {hook_w} words (max 7): {sents[0] if sents else ''}")
