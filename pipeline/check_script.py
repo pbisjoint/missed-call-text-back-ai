@@ -10,7 +10,7 @@ MANIFEST_JSON fields: lane (object|people), test_group (A|B), look_id, hero (Pol
   answer_key (phrase that must appear in sentence 2), demo_shot {desc,start_s,seconds},
   facts [{claim, sources:[url,url,...]}], numbers_verified_twice (true)
 """
-import sys, os, re, json
+import os, sys, os, re, json
 from urllib.parse import urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -137,7 +137,7 @@ def main(argv):
         # two groups the schedule gives for that day: base = tests logged before today, the day's groups = ORDER[base], ORDER[base+1].
         try:
             from zoneinfo import ZoneInfo; import datetime as _dt
-            today = _dt.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+            today = os.environ.get("CHECK_DATE") or _dt.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
         except Exception:
             today = ""
         base = sum(1 for e in published if e.get("test_group") and str(e.get("date", "")) < today)
