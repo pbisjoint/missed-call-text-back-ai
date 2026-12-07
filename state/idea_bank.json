@@ -1177,8 +1177,9 @@
   ],
   "risk": "ok",
   "verified": false,
-  "status": "candidate",
-  "pitched": "2026-12-05"
+  "status": "used",
+  "pitched": "2026-12-05",
+  "used": "2026-12-08"
  },
  {
   "id": "A23",
@@ -1494,6 +1495,93 @@
    "hardware history"
   ],
   "risk": "weak twist: check for a better angle before using",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08"
+ },
+ {
+  "id": "A30",
+  "lane": "object",
+  "hook": "Why do pencils come in yellow?",
+  "answer": "Koh-I-Noor sold a yellow pencil in 1889 to signal top-quality Chinese graphite, and rivals copied the colour",
+  "demo_shot": "pencil gets painted yellow as graphite glows",
+  "hero": "pencil",
+  "model_ok": null,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 2,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 2,
+   "oneimg": 3
+  },
+  "total": 19,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "Smithsonian Magazine",
+   "Atlas Obscura",
+   "Staedtler or Dixon history"
+  ],
+  "risk": "check the exact year and the graphite claim with two sources",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08"
+ },
+ {
+  "id": "A31",
+  "lane": "object",
+  "hook": "Why do zippers say YKK?",
+  "answer": "YKK is the Japanese maker Yoshida Kogyo Kabushikikaisha, the world's biggest zipper producer",
+  "demo_shot": "zipper pull closes and letters glow",
+  "hero": "zipper",
+  "model_ok": null,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 2,
+   "fresh": 3,
+   "seen": 2,
+   "oneimg": 3
+  },
+  "total": 19,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "Forbes or Bloomberg",
+   "company history page",
+   "Smithsonian"
+  ],
+  "risk": "company name only, no claims about quality",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08"
+ },
+ {
+  "id": "A32",
+  "lane": "object",
+  "hook": "Why do golf balls have dimples?",
+  "answer": "Dimples make the air flow cling longer, cutting drag so the ball flies much farther",
+  "demo_shot": "smooth ball and dimpled ball fly side by side",
+  "hero": "golf ball",
+  "model_ok": null,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 2,
+   "fresh": 2,
+   "seen": 2,
+   "oneimg": 3
+  },
+  "total": 18,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "NASA Glenn",
+   "USGA",
+   "Smithsonian"
+  ],
+  "risk": "keep distance claims vague unless two sources give the same number",
   "verified": false,
   "status": "candidate",
   "pitched": "2026-12-08"

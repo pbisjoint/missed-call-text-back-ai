@@ -302,5 +302,37 @@
    "dup_ratio": 0.0
   },
   "known_flaw": "made one day ahead by user request on 2026-12-07; generic red tube with no logo or mascot; whip transitions show a brief black gap at one cut; audio trimmed 0.7 dB to pass peak gate"
+ },
+ {
+  "date": "2026-12-08",
+  "slug": "jerrycan-name-origin",
+  "title": "Why It's Called a Jerrycan Is Wild \ud83e\udd2f",
+  "topic": "Why a jerrycan is called that: Jerry = British slang for Germans; German Wehrmacht-Einheitskanister designed 1937 (Muller, Grunvogel), thousands stockpiled by 1939, British met it in Norway 1940, Allies copied it and kept the nickname",
+  "category": "hidden-meaning-of-everyday-objects",
+  "video_id": null,
+  "slot": "2026-12-08 18:30 America/New_York",
+  "slot_n": 2,
+  "status": "scheduled (Zernio, 2026-12-08 18:30 ET)",
+  "file": "shorts/2026-12-08_jerrycan-name-origin.mp4",
+  "zernio_post_id": "6b16f6eb8d2704e2bf7c25fb",
+  "lane": "object",
+  "test_group": "A",
+  "test_n": 6,
+  "look_id": "L1-dusk-lot",
+  "hero": "metal_jerrycan_green",
+  "answer_key": "Jerry",
+  "script_words": 71,
+  "hook_words": 6,
+  "demo_shot": {
+   "start_s": 15.0,
+   "seconds": 4.2
+  },
+  "gate": {
+   "duration_s": 31.27,
+   "lufs": -16.0,
+   "peak_dbfs": -1.2,
+   "dup_ratio": 0.001
+  },
+  "known_flaw": "made one day ahead by user request on 2026-12-07; sources are trade and history sites (Hagerty, Invention and Technology, We Are The Mighty, Core77), no museum source found; uses the Germany/Wehrmacht origin only as history"
  }
 ]
