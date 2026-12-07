@@ -1379,8 +1379,9 @@
   ],
   "risk": "tone: handle gently; verify family account of the request from two sources; procedural can model",
   "verified": false,
-  "status": "candidate",
-  "pitched": "2026-12-07"
+  "status": "used",
+  "pitched": "2026-12-07",
+  "used": "2026-12-08"
  },
  {
   "id": "A27",
@@ -1410,5 +1411,91 @@
   "verified": false,
   "status": "candidate",
   "pitched": "2026-12-07"
+ },
+ {
+  "id": "B24",
+  "lane": "people",
+  "hook": "He sold the Eiffel Tower. Twice.",
+  "answer": "Con man Victor Lustig posed as a government official and sold the Eiffel Tower for scrap in 1925, then tried again",
+  "demo_shot": "tower model shrinks into a scrap pile as a briefcase of cash opens",
+  "hero": "eiffel or tower prop",
+  "model_ok": null,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 2,
+   "oneimg": 2
+  },
+  "total": 19,
+  "famous_bonus": 1,
+  "sources_to_check": [
+   "Smithsonian Magazine",
+   "Britannica",
+   "History.com"
+  ],
+  "risk": "documented historical fraud, fine; no real-person mockery; check model",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08"
+ },
+ {
+  "id": "A28",
+  "lane": "object",
+  "hook": "Why do wine bottles have a dent?",
+  "answer": "The punt strengthens the base and helps the bottle stack and stand steady; its original purpose is debated",
+  "demo_shot": "bottle base cutaway showing the dome",
+  "hero": "wine bottle",
+  "model_ok": null,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 2,
+   "twist": 2,
+   "fresh": 3,
+   "seen": 2,
+   "oneimg": 3
+  },
+  "total": 18,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "Wine Spectator or Wine Folly",
+   "glassmaker source",
+   "Smithsonian"
+  ],
+  "risk": "explanations disputed: only claim what two sources agree on",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08"
+ },
+ {
+  "id": "A29",
+  "lane": "object",
+  "hook": "Why do keys have a hole?",
+  "answer": "The hole is for hanging and carrying, a design from the days of keys kept on rings and hooks",
+  "demo_shot": "key swings on a hook then slides onto a ring",
+  "hero": "key prop",
+  "model_ok": null,
+  "scores": {
+   "visual": 3,
+   "hook": 2,
+   "verifiable": 2,
+   "twist": 2,
+   "fresh": 2,
+   "seen": 2,
+   "oneimg": 3
+  },
+  "total": 16,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "locksmith association",
+   "hardware history"
+  ],
+  "risk": "weak twist: check for a better angle before using",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08"
  }
 ]
