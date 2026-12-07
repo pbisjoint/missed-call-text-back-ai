@@ -4,7 +4,7 @@
   "slot_et": "12:30",
   "topic": "hydrant cap colors NFPA 291",
   "category": "everyday-objects",
-  "title": "The Secret Code On Fire Hydrants 🤔",
+  "title": "The Secret Code On Fire Hydrants \ud83e\udd14",
   "video_id": "r78gmXtXu34",
   "file": "shorts/2026-11-26_hydrant-color-codes_v2.mp4",
   "note": "v2 (fixed numbers/glow), uploaded manually by user; old upload _BtYt38VLPg removed",
@@ -55,7 +55,7 @@
  {
   "date": "2026-11-28",
   "slug": "manhole-covers-round",
-  "title": "Why Are Manhole Covers Round? 🕳️",
+  "title": "Why Are Manhole Covers Round? \ud83d\udd73\ufe0f",
   "topic": "manhole covers round: square falls through diagonal, circle constant width, 300 lb",
   "category": "everyday-objects",
   "video_id": null,
@@ -175,7 +175,7 @@
  {
   "date": "2026-12-06",
   "slug": "microwave-candy-bar-1945",
-  "title": "The Melted Candy Bar That Invented Microwaves 🍫",
+  "title": "The Melted Candy Bar That Invented Microwaves \ud83c\udf6b",
   "topic": "1945 Percy Spencer (Raytheon) notices candy melting near a radar magnetron, popcorn test, patent filed Oct 8 1945, refrigerator-sized first ovens, ~90% of US homes",
   "category": "science-history",
   "video_id": null,
@@ -206,5 +206,37 @@
    "viewed_pct": null,
    "swiped_pct": null
   }
+ },
+ {
+  "date": "2026-12-07",
+  "slug": "tape-measure-hook",
+  "title": "Why Does a Tape Measure Hook Wobble? \ud83e\udd14",
+  "topic": "The loose tape measure hook slides exactly its own thickness so inside and outside readings are both true; a bent hook or missing tab causes error",
+  "category": "how-things-work",
+  "video_id": null,
+  "slot": "2026-12-07 12:30 America/New_York",
+  "slot_n": 1,
+  "status": "scheduled (Zernio, 2026-12-07 12:30 ET)",
+  "file": "shorts/2026-12-07_tape-measure-hook.mp4",
+  "zernio_post_id": "6b1699fe4c133dec2f3299a6",
+  "lane": "object",
+  "test_group": "A",
+  "test_n": 4,
+  "look_id": "L3-studio-white",
+  "hero": "measuring_tape_01",
+  "answer_key": "thickness",
+  "script_words": 79,
+  "hook_words": 6,
+  "demo_shot": {
+   "start_s": 2.5,
+   "seconds": 3.6
+  },
+  "gate": {
+   "duration_s": 26.35,
+   "lufs": -15.9,
+   "peak_dbfs": -1.0,
+   "dup_ratio": 0.0
+  },
+  "known_flaw": "giant stylised hook (not to scale); no second-source video verification of the 1/16 inch figure beyond patents and tool sites"
  }
 ]

@@ -80,8 +80,9 @@
   ],
   "risk": "ok",
   "verified": false,
-  "status": "candidate",
-  "pitched": "2026-12-05"
+  "status": "used",
+  "pitched": "2026-12-05",
+  "used": "2026-12-07"
  },
  {
   "id": "A04",
@@ -1321,5 +1322,92 @@
   "verified": false,
   "status": "candidate",
   "pitched": "2026-12-05"
+ },
+ {
+  "id": "A26",
+  "lane": "object",
+  "hook": "Why do zippers say YKK?",
+  "answer": "Yoshida Kogyo Kabushikigaisha, the Japanese company that makes about half of the world's zippers",
+  "demo_shot": "zipper teeth lock one by one under the slider",
+  "hero": "zipper or jacket",
+  "model_ok": null,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 2,
+   "fresh": 3,
+   "seen": 2,
+   "oneimg": 3
+  },
+  "total": 19,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "YKK corporate history",
+   "Smithsonian",
+   "Britannica"
+  ],
+  "risk": "check market share claim from two non-company sources; model_ok unchecked",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-07"
+ },
+ {
+  "id": "B23",
+  "lane": "people",
+  "hook": "The inventor is buried in the can.",
+  "answer": "Pringles inventor Fredric Baur asked for some of his ashes to be buried in a Pringles can",
+  "demo_shot": "stacked chips slide into the tall can",
+  "hero": "chip can",
+  "model_ok": null,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 3,
+   "fresh": 3,
+   "seen": 2,
+   "oneimg": 3
+  },
+  "total": 20,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "Smithsonian",
+   "NPR or Cincinnati Enquirer obituary",
+   "Mental Floss"
+  ],
+  "risk": "tone: handle gently; verify family account of the request from two sources; procedural can model",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-07"
+ },
+ {
+  "id": "A27",
+  "lane": "object",
+  "hook": "Why are pencils hexagonal?",
+  "answer": "Six sides grip comfortably, use less wood, and stop the pencil rolling off a desk as easily as a round one",
+  "demo_shot": "round pencil rolls off a slope while hexagonal one stays",
+  "hero": "pencil",
+  "model_ok": null,
+  "scores": {
+   "visual": 3,
+   "hook": 2,
+   "verifiable": 2,
+   "twist": 2,
+   "fresh": 2,
+   "seen": 2,
+   "oneimg": 3
+  },
+  "total": 16,
+  "famous_bonus": 0,
+  "sources_to_check": [
+   "Faber-Castell",
+   "Smithsonian",
+   "Britannica"
+  ],
+  "risk": "explanations differ by source: keep to claims two sources share; model_ok unchecked",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-07"
  }
 ]
