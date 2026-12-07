@@ -91,7 +91,7 @@
   "answer": "Cold night air drops the battery voltage below the alarm's low-battery threshold",
   "demo_shot": "battery voltage bar sags as the temperature falls",
   "hero": "fire_alarm",
-  "model_ok": true,
+  "model_ok": false,
   "scores": {
    "visual": 3,
    "hook": 3,
@@ -110,7 +110,8 @@
   "risk": "ok",
   "verified": false,
   "status": "candidate",
-  "pitched": "2026-12-05"
+  "pitched": "2026-12-05",
+  "note": "hero fire_alarm is a wall pull station, not a smoke alarm; needs a different hero"
  },
  {
   "id": "A05",
@@ -202,7 +203,7 @@
   "hook": "Why are some streetlights orange?",
   "answer": "Sodium lamps give a lot of light for little power and spare astronomers' skies",
   "demo_shot": "orange vs white light spectrum over a street",
-  "hero": "street_lamp_01",
+  "hero": "street_lamp_02",
   "model_ok": true,
   "scores": {
    "visual": 3,
@@ -220,9 +221,10 @@
    "IDA"
   ],
   "risk": "ok",
-  "verified": false,
-  "status": "candidate",
-  "pitched": "2026-12-05"
+  "verified": true,
+  "status": "used",
+  "pitched": "2026-12-05",
+  "used": "2026-12-09"
  },
  {
   "id": "A09",

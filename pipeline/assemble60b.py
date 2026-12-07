@@ -53,7 +53,7 @@ S.append(("boom", "sine=f=46:d=1.2,afade=t=out:st=0.04:d=1.1", SJ["boom"], 2.6))
 si, parts = [], []
 for i, (lab, src, dl, g) in enumerate(S):
     si += ["-f", "lavfi", "-i", src]; d = ms(dl); parts.append(f"[{i + 1}]adelay={d}|{d},volume={g}[a{i}]")
-fc = ";".join(parts) + ";[0]anull[vo];[vo]" + "".join(f"[a{i}]" for i in range(len(S))) + f"amix=inputs={len(S) + 1}:normalize=0,alimiter=limit=0.85:level=0,atrim=0:{D:.3f}[a]"
+fc = ";".join(parts) + ";[0]anull[vo];[vo]" + "".join(f"[a{i}]" for i in range(len(S))) + f"amix=inputs={len(S) + 1}:normalize=0,alimiter=limit=0.85:level=0,apad=whole_dur={D:.3f},atrim=0:{D:.3f}[a]"
 sfx = os.path.join(tmp, "audio.wav"); run("ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(vodir, "vo.wav"), *si, "-filter_complex", fc, "-map", "[a]", sfx)
 # ---- 5) true-60fps effects pass -> encoder
 dec = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", joined, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
