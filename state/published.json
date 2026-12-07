@@ -238,5 +238,37 @@
    "dup_ratio": 0.0
   },
   "known_flaw": "giant stylised hook (not to scale); no second-source video verification of the 1/16 inch figure beyond patents and tool sites"
+ },
+ {
+  "date": "2026-12-07",
+  "slug": "apollo-13-mailbox",
+  "title": "Apollo 13 Was Saved By Duct Tape \ud83d\ude2e",
+  "topic": "Apollo 13 CO2 filter adapter ('the mailbox'): square command-module filters vs round lander sockets, designed by Mission Control engineers and built by the crew from bags, cardboard and duct tape",
+  "category": "strange-true-history",
+  "video_id": null,
+  "slot": "2026-12-07 18:30 America/New_York",
+  "slot_n": 2,
+  "status": "scheduled (Zernio, 2026-12-07 18:30 ET)",
+  "file": "shorts/2026-12-07_apollo-13-mailbox.mp4",
+  "zernio_post_id": "6b16a15f02892e88c61bea80",
+  "lane": "people",
+  "test_group": "B",
+  "test_n": 3,
+  "look_id": "L6-night-neon",
+  "hero": "vintage_spacecraft_instrument",
+  "answer_key": "duct tape",
+  "script_words": 77,
+  "hook_words": 6,
+  "demo_shot": {
+   "start_s": 17.8,
+   "seconds": 5.5
+  },
+  "gate": {
+   "duration_s": 29.26,
+   "lufs": -16.0,
+   "peak_dbfs": -1.2,
+   "dup_ratio": 0.0
+  },
+  "known_flaw": "hook line has a faint ASR artifact after the last word (words aligned fine); astronauts and cabin are stylised blocks"
  }
 ]

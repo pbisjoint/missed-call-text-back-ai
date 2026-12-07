@@ -615,8 +615,9 @@
   ],
   "risk": "cartridge is procedural, partial",
   "verified": false,
-  "status": "candidate",
-  "pitched": "2026-12-05"
+  "status": "used",
+  "pitched": "2026-12-05",
+  "used": "2026-12-07"
  },
  {
   "id": "B03",
