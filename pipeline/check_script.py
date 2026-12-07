@@ -133,7 +133,21 @@ def main(argv):
     check(m.get("lane") in ("object", "people"), "lane is object or people")
     n, exp = schedule(published)
     if exp:
-        check(m.get("test_group") == exp and m.get("lane") == LANE[exp], f"test_group {m.get('test_group')} matches schedule (expected {exp}, test short {n + 1}/10)")
+        # V8 two-slot days: the two shorts of one day may come in either order (slot order alternates by day parity), so accept the
+        # two groups the schedule gives for that day: base = tests logged before today, the day's groups = ORDER[base], ORDER[base+1].
+        try:
+            from zoneinfo import ZoneInfo; import datetime as _dt
+            today = _dt.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+        except Exception:
+            today = ""
+        base = sum(1 for e in published if e.get("test_group") and str(e.get("date", "")) < today)
+        day = [ORDER[i] for i in (base, base + 1) if i < len(ORDER)]
+        done_today = [e.get("test_group") for e in published if e.get("test_group") and str(e.get("date", "")) >= today]
+        left = list(day)
+        for g in done_today:
+            if g in left: left.remove(g)
+        ok_group = m.get("test_group") in left and m.get("lane") == LANE.get(m.get("test_group"))
+        check(ok_group, f"test_group {m.get('test_group')} is one of today's two scheduled groups {day} still open {left} (test short {n + 1}/10; V8 two-slot rule)")
     else:
         notes.append("NOTE test complete (10 shorts); report results, do not change the mix without the user")
 
