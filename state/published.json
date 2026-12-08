@@ -170,6 +170,14 @@
   "studio": {
    "viewed_pct": null,
    "swiped_pct": null
+  },
+  "metrics_48h": {
+   "views": 1228,
+   "likes": 12,
+   "comments": 0,
+   "like_rate": 0.0098,
+   "measured": "2026-12-08",
+   "note": "measured about 3 days after publish (Zernio analytics, YouTube); avg view duration not pulled"
   }
  },
  {
