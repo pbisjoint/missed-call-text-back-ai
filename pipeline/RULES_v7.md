@@ -15,6 +15,9 @@ Source: PLAYBOOK_v9.md sections 8-9 (own data + YouTube statements + deep resear
 13. After any short passes the +26 h check or beats 3x the channel median, the siblings (rule 7) must be a DIFFERENT object type and a different look; same answer-shape, new scene, new demo, new camera grammar. Never swap only the topic into the same shot list (YouTube Generic or Repetitive Content test: materially varied). Never copy another channel's titles, characters, logos or footage; copy structures only.
 14. Series: name the E1 group "Hidden Reasons" in notes and descriptions only if it reads naturally; do not add series or playlist steps the tools cannot do. Do not add a watermark or change the look for this amendment.
 15. Evidence grade: the census had full per-upload data for only 2 channels (n=48 for Zack). Family medians are small-n and descriptive. Do not change slots, cadence, length or title opener because of it. Length (22-60 s), title opener and upload time were null levers in the data.
+16. (v9.4, API census 2026-12-09) At least half of new pitches must address the viewer: "you/your" in the title or a direct question. High-median Zack-adjacent channels (Low Poly Shorts, LowPolyPaws, ZawPolyShorts) do this more in their top quartile than their bottom.
+17. Once per 7 days make ONE test short of 20-24 s (a single idea, no recap) and log "test_len20": true in published.json. For that short only the length gate is 18-34 s and the 26 s minimum does not apply (run gate60.py with GATE_MIN_S=18); all other gates stay. Do not conclude anything before about 8 tests.
+18. Do not raise volume and do not copy anyone's posting times (the census showed no link between cadence or time and median views). Playbook section 11 has the evidence.
 # <<< END AMENDMENT <<<
 
 # RULES v7 (from 2026-12-05). Overrides the zach-shorts-creator skill (v6) where they conflict.

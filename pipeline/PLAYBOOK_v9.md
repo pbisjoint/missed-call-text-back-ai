@@ -171,3 +171,30 @@ Within the object family the winners had a physical stake (safety, danger). Weak
 **Experiments (no extra work, run inside the existing A/B lane test):** the family tag lets us compare E1 vs E2/E4 vs E7 retrospectively. Judge on log(views at 26 h and 72 h) against the channel median, never on hit rate (a 20% to 40% hit-rate difference needs about 81 shorts per arm). The census suggested 10 tests; only these are free: (1) E1 siblings vs other families, (2) animal/body vs object, (3) physical-anomaly story vs other people stories, (4) 12:30 vs 18:30 (expect null; reported anyway). Do not run emoji-less titles, a watermark or a second-language channel without the user.
 
 **New pitches:** idea_bank A41-A46 and A48 (object, E1/E6) and B25-B27 (people, E5) were added from the census topic list with topic_gate scores; heroes are unconfirmed (the daily chain checks Poly Haven and drops any topic without a usable model).
+
+
+## 11. v9.4 API census (2026-12-09): 68 channels pulled with the YouTube Data API, "booming" subset analysed
+
+Method: yt.py (read-only API, key kept outside the repo) pulled the last 50 uploads per channel; kept Shorts <= 90 s; judged by MEDIAN views of uploads >= 14 days old (not hits). 29 channels qualified; most small "3D science" copycats (17-160 subs) sit at about 1k median views, i.e. exactly our floor, so copying Zack's look alone gives no lift.
+
+**Booming Zack-adjacent channels (median views per Short, subs, cadence, length)**
+- Low Poly Shorts: 5.9M median, 1.33M subs, about 1 Short per 6 days, 39 s, posts 23:00 UTC (6 PM ET). Top: "You've Never Touched Anything" 54.5M, "Why You Shouldn't Point Lasers At Planes" 25M. No emoji. Body/danger/"you" topics. Music credit lines in the description.
+- ZawPolyShorts: 3.7M median on 175k subs, about 1 per 8 days, 18 s, cat POV ("What Your Cat Thinks When You Leave The House?" 21M).
+- LowPolyPaws: 808k median, 247k subs, 1.4 per day, 20 s, fixed cat template ("What Your Cat Thinks When ...?"), floor about 215k, best 4.2M. Proof that a repeatable relatable template can hold a high floor.
+- Zeck Felms: 1.8M median, 20 s, "<Place> Mistakes You Should Know" + 😨 format (20.8M best).
+- Nicklies (Korean game-animation memes): 857k median, 11-26 s, 13:00 UTC.
+- Mark Rober (12.7M median, 50 s) and Kurzgesagt Shorts (1.4M, 72 s) are brand-carried and not copyable.
+- Zack D. Films (last 50): 5 fixed UTC posting hours (13, 15, 18, 20, 22), no tags, empty descriptions, median 35 s.
+
+**Patterns shared by the high-median channels (descriptive, n = 5 channels, not causal)**
+1. Low volume does not hurt: the top three post 1 every 6-8 days or less. High median came from concept quality, not frequency.
+2. Second-person, viewer-centred titles ("You", "Your") appear more among each channel's top quartile than its bottom quartile for 4 of 5 hit-type channels (Low Poly Shorts 50% vs 25%, NicklIes 33% vs 0%). Question titles likewise (Low Poly Shorts 58% vs 8%).
+3. Topics are universal and personal: the viewer's own body, their pet, a risk they take (lasers at planes, sleep paralysis, "You've never touched anything").
+4. Shorter than ours: four of five hit-type channels run 18-24 s (Low Poly Shorts 39 s). Within each channel top and bottom quartiles had about equal length, so length alone is not the lever, but our 26-48 s may be longer than needed for single-idea Shorts.
+5. Titles carry the packaging: tags empty on nearly all, descriptions empty or credits only. Do not spend effort on tags.
+6. Emoji is not universal: Low Poly Shorts uses none and has the highest median; Zack and Zeck Felms use exactly one. Keep one emoji (no evidence either way within channel).
+
+**Adopted (rules 16-18 in RULES_v7.md amendment)**
+- 16: at least half of pitches use the viewer in the title ("you/your") or a direct question.
+- 17: one test short per 7 days at 20-24 s with ONE idea and no recap, tagged "test_len20" in published.json (the length gate for that short is 18-34 s; GATE_V9 cadence still applies). Judge by 26 h views vs our median, n too small to conclude before about 8 tests.
+- 18: do not increase volume and do not copy posting times (Zack's 5 slots and Low Poly Shorts's one slot differ).
