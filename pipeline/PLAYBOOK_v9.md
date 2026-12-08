@@ -134,3 +134,40 @@ Hit-rate tests (20% to 30%) need ~290 Shorts per arm, so never judge on hit rate
 - [ ] logged in published.json with frame0 and topic_gate_total; 26 h verdict scheduled
 
 **Top siblings to produce after a hit (mechanism: everyday object whose shape/feature solves a hidden problem):** pencils hexagonal, stop signs octagons, honeycomb hexagons, coin ridges, pen-cap hole, soda can dome, egg shape, bubble roundness (full 50-idea list is in the research report; 8 pitches with available Poly Haven heroes are already in idea_bank A33-A40).
+
+
+## 10. v9.3 census addendum (2026-12-08): copy the booming mechanics, not the videos
+
+**What the census really delivered:** about 60 channels named, about 40 with dated subscriber counts, but full 48-upload data for only 2 (Zack D. Films, His Story). Upload times, tags, descriptions, pinned comments, first frames and loops are not visible from public trackers for any channel. So this section keeps only what is measured and drops the rest. The 200-channel table is not achievable without the YouTube Data API (needs an API key from the user; not assumed).
+
+**Who is actually booming (and what transfers)**
+- Zack D. Films: 30.0M subs, about 4.9 uploads a day, median 4.87M views over the last 48 Shorts, 50% reached 5M+, 10% reached 10M+, best 6.5x median. All titles end in exactly one emoji; median length 0:35.
+- His Story: 8.5 uploads a day at 1:47 median; 28-day subscriber gain fell from +920K (Oct) to +180K (early Dec). Volume did not protect growth. We do not copy volume.
+- Low Poly Shorts: 1.29M subs from only 99 videos (about 1 per 2-3 days). Proves that a few strong Shorts can carry a channel.
+- Zack-style copycats (NYKentertain survival/game tricks, Zeck Felms parody) grew by keeping the look and changing the topic angle. Our angle: everyday-object hidden reasons plus true stories.
+
+**What moves views inside Zack's own data (n=48, small, descriptive)**
+| Family | Median views |
+|---|---|
+| Animal sympathy / rescue (n=3) | about 9.7M |
+| Survival / hypothetical (n=2) | about 7.6M |
+| Body and animal mechanism (n=5) | about 7.1M |
+| Fiction / folktale tags (n=4) | about 5.9M |
+| History / economic mechanism (n=5) | about 5.4M |
+| Craft or trick how-to (n=4) | about 4.9M |
+| Strange true people stories (n=12) | about 4.5M (one 31.5M outlier) |
+| Everyday object how/why (n=7) | about 3.5M, heavy upper tail (revolving doors 11.7M, chainsaw pants 8.9M) |
+| Abstract psychology / business (n=6) | about 3.4M (lowest) |
+Within the object family the winners had a physical stake (safety, danger). Weak true-story subtype: "person faked X" pranks.
+
+**Null levers (do not chase):** length between 22 and 60 s, How/Why/statement openers, posting time of day (YouTube's Shorts lead: not something they optimise for, except news), daily volume. Our slots, 2/day cap and lengths stay as they are.
+
+**Copied structures:** one emotion emoji at the end of every title; cold open on the consequence or anomaly; shot change about every 2.5 s; fast narration; re-using a winning mechanism within days; a recognisable visual signature. We already do all of these.
+
+**Newly adopted (rules 11-15 in RULES_v7.md amendment):** family tagging and logging; lane B filter (no prank stories, no psychology); siblings must vary object, look and scene structure (originality and monetization policy); evidence-grade discipline.
+
+**Policy facts to respect (official):** from 1 Oct 2026 channels that re-upload or lightly edit others' clips lose Shorts reach; the July 2026 Generic or Repetitive Content rule targets interchangeable templated videos; stylised animation does not need the AI label; from 1 Feb 2027 Shorts revenue sharing needs 10M qualified Shorts views over 90 days.
+
+**Experiments (no extra work, run inside the existing A/B lane test):** the family tag lets us compare E1 vs E2/E4 vs E7 retrospectively. Judge on log(views at 26 h and 72 h) against the channel median, never on hit rate (a 20% to 40% hit-rate difference needs about 81 shorts per arm). The census suggested 10 tests; only these are free: (1) E1 siblings vs other families, (2) animal/body vs object, (3) physical-anomaly story vs other people stories, (4) 12:30 vs 18:30 (expect null; reported anyway). Do not run emoji-less titles, a watermark or a second-language channel without the user.
+
+**New pitches:** idea_bank A41-A48 (object, E1/E2/E6) and B25-B27 (people, E5) were added from the census topic list with topic_gate scores; heroes are unconfirmed (the daily chain checks Poly Haven and drops any topic without a usable model).

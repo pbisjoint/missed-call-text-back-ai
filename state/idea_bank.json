@@ -1887,5 +1887,302 @@
   "status": "candidate",
   "pitched": "2026-12-08",
   "origin": "deep research report 2026-12-08"
+ },
+ {
+  "id": "A41",
+  "lane": "object",
+  "hook": "Why do pen caps have a hole?",
+  "answer": "The hole lets air through so a swallowed cap does not fully block the windpipe",
+  "demo_shot": "a cap lodged in a pipe, air streams through the hole",
+  "hero": "pen_cap TBD",
+  "model_ok": null,
+  "family": "E1",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 2,
+   "debate": 2,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 12,
+  "sources_to_check": [
+   "ISO 11540 standard summary",
+   "a medical or safety body"
+  ],
+  "risk": "model needs check",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08",
+  "origin": "census report 2026-12-08"
+ },
+ {
+  "id": "A42",
+  "lane": "object",
+  "hook": "Why do train tracks sit on rocks?",
+  "answer": "Crushed stone spreads the load, drains water and stops the track from shifting sideways",
+  "demo_shot": "a train passes; rails bed into stone vs bare ground",
+  "hero": "gravel+rail TBD",
+  "model_ok": null,
+  "family": "E1",
+  "topic_gate": {
+   "riddle_fame": 2,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 2,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 12,
+  "sources_to_check": [
+   "Network Rail or Federal Railroad Administration",
+   "engineering explainer"
+  ],
+  "risk": "model needs check",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08",
+  "origin": "census report 2026-12-08"
+ },
+ {
+  "id": "A43",
+  "lane": "object",
+  "hook": "Why do bridges have toothed gaps?",
+  "answer": "Steel expands in heat, so the teeth let the deck grow without buckling",
+  "demo_shot": "a bridge deck expands and the teeth close up",
+  "hero": "bridge TBD",
+  "model_ok": null,
+  "family": "E1",
+  "topic_gate": {
+   "riddle_fame": 2,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 2,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 12,
+  "sources_to_check": [
+   "FHWA or a civil engineering source",
+   "engineering explainer"
+  ],
+  "risk": "model needs check",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08",
+  "origin": "census report 2026-12-08"
+ },
+ {
+  "id": "A44",
+  "lane": "object",
+  "hook": "Why do sinks curve under the drain?",
+  "answer": "The U-bend traps water that blocks sewer gas",
+  "demo_shot": "water fills the bend, a gas cloud stops at the water",
+  "hero": "sink_pipe TBD",
+  "model_ok": null,
+  "family": "E1",
+  "topic_gate": {
+   "riddle_fame": 2,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 2,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 12,
+  "sources_to_check": [
+   "plumbing code body",
+   "Britannica"
+  ],
+  "risk": "model needs check",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08",
+  "origin": "census report 2026-12-08"
+ },
+ {
+  "id": "A45",
+  "lane": "object",
+  "hook": "What catches a falling elevator?",
+  "answer": "Safety brakes grip the guide rails when the cable cannot hold",
+  "demo_shot": "cable snaps, wedges clamp the rails, car stops",
+  "hero": "elevator TBD",
+  "model_ok": null,
+  "family": "E1",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 14,
+  "sources_to_check": [
+   "Otis history (1854)",
+   "ASME elevator standard"
+  ],
+  "risk": "model needs check",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08",
+  "origin": "census report 2026-12-08"
+ },
+ {
+  "id": "A46",
+  "lane": "object",
+  "hook": "Why do skyscrapers hide giant pendulums?",
+  "answer": "A tuned mass damper swings against the sway and cancels it",
+  "demo_shot": "tower sways in wind, the huge ball swings the other way",
+  "hero": "skyscraper+ball TBD",
+  "model_ok": null,
+  "family": "E6",
+  "topic_gate": {
+   "riddle_fame": 2,
+   "ubiquity": 2,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 12,
+  "sources_to_check": [
+   "Taipei 101 official",
+   "an engineering source"
+  ],
+  "risk": "model needs check; Taipei 101 damper weight needs two sources",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08",
+  "origin": "census report 2026-12-08"
+ },
+ {
+  "id": "A47",
+  "lane": "object",
+  "hook": "Why do plane windows have a tiny hole?",
+  "answer": "A breather hole balances pressure between the panes so the outer pane takes the load",
+  "demo_shot": "a cabin pressurises and air bleeds through the hole",
+  "hero": "plane_window TBD",
+  "model_ok": null,
+  "family": "E1",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 14,
+  "sources_to_check": [
+   "Boeing or an airline engineer",
+   "aviation safety source"
+  ],
+  "risk": "model needs check",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08",
+  "origin": "census report 2026-12-08"
+ },
+ {
+  "id": "A48",
+  "lane": "object",
+  "hook": "Why do plane windows have round corners?",
+  "answer": "Square corners concentrate stress and cracked early jet fuselages, so round corners spread it",
+  "demo_shot": "square corner crack vs round corner holds",
+  "hero": "plane_window TBD",
+  "model_ok": null,
+  "family": "E6",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 2,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 13,
+  "sources_to_check": [
+   "de Havilland Comet investigation",
+   "aviation history source"
+  ],
+  "risk": "model needs check; keep distinct from A47",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08",
+  "origin": "census report 2026-12-08"
+ },
+ {
+  "id": "B25",
+  "lane": "people",
+  "hook": "The jet that ran out of fuel.",
+  "answer": "A units mix-up put pounds where kilograms were needed, and the pilot glided to a landing",
+  "demo_shot": "a jet glides and lands on a strip",
+  "hero": "jet_plane TBD",
+  "model_ok": null,
+  "family": "E5",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 2,
+   "visual_payoff": 3,
+   "debate": 2,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 12,
+  "sources_to_check": [
+   "Canadian TSB or Transport Canada report",
+   "aviation history source"
+  ],
+  "risk": "Gimli Glider 1983; verify numbers twice",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08",
+  "origin": "census report 2026-12-08"
+ },
+ {
+  "id": "B26",
+  "lane": "people",
+  "hook": "The walkway that fell in one night.",
+  "answer": "A swapped rod design doubled the load on a connection, and the skywalk collapsed",
+  "demo_shot": "hanging walkways sag and drop",
+  "hero": "walkway TBD",
+  "model_ok": null,
+  "family": "E5",
+  "topic_gate": {
+   "riddle_fame": 2,
+   "ubiquity": 2,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 12,
+  "sources_to_check": [
+   "NIST report",
+   "ASCE case study"
+  ],
+  "risk": "sensitive casualty subject: keep stylised, no graphic content, verify numbers",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08",
+  "origin": "census report 2026-12-08"
+ },
+ {
+  "id": "B27",
+  "lane": "people",
+  "hook": "The bridge that danced itself apart.",
+  "answer": "Wind set up a twisting flutter that grew until the deck broke",
+  "demo_shot": "a bridge twists in the wind then drops",
+  "hero": "bridge TBD",
+  "model_ok": null,
+  "family": "E5",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 2,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 13,
+  "sources_to_check": [
+   "University of Washington Tacoma Narrows archive",
+   "engineering explainer"
+  ],
+  "risk": "Tacoma Narrows 1940; verify; stylised",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08",
+  "origin": "census report 2026-12-08"
  }
 ]
