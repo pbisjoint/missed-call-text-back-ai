@@ -23,6 +23,10 @@ res = {"fps_is_60": fr == "60/1", "size_ok": (W, H) == (540, 960), "duration_26_
 if demo:
     s0, s1 = int(demo[0] * 60), min(int((demo[0] + demo[1]) * 60), n - 1)
     res["demo_moves_2s"] = demo[1] >= 2.0 and float(d[s0:s1].mean()) > 0.4
+n_sh = len(meta.get("order", [])); avg_sh = dur / max(n_sh, 1)
+cad = n_sh >= 11 and avg_sh <= 2.9                              # PLAYBOOK v9: 11+ shots, average shot <= 2.9 s
+if os.environ.get("GATE_V9") == "1": res["cadence_v9"] = cad    # enforced only when GATE_V9=1 (new shorts); older shorts just report it
+else: res["cadence_info"] = f"{n_sh} shots, avg {avg_sh:.2f}s, v9 {'ok' if cad else 'below target'}"
 res.update(duration=round(dur, 2), lufs=lufs, peak_dbfs=peak, frames=n, dup_ratio=round(dup, 3), frozen_run_s=round(frozen_s, 2), hook_move=round(hook_move, 2))
 for k, v in res.items():
     print(("PASS " if v is True else "FAIL " if v is False else "INFO ") + f"{k}: {v}")
