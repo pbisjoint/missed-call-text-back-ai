@@ -406,5 +406,37 @@
    "dup_ratio": 0.0
   },
   "known_flaw": "made ahead by user request; radium glow is stylised (the notebooks do not visibly glow); 3D text small for a moment during pop on COAT POCKET; sources: Christian Science Monitor, Gizmodo, Business Insider, EPA via Ecoticias, My Modern Met"
+ },
+ {
+  "date": "2026-12-10",
+  "slug": "marshall-drank-bacteria",
+  "title": "He Drank Bacteria To Prove A Point \ud83e\udd2f",
+  "topic": "Barry Marshall swallowed a broth of Helicobacter pylori to prove it causes gastritis/ulcers; putrid breath and vomiting; endoscopy showed gastritis; cured with antibiotics; no permission asked; shared 2005 Nobel Prize",
+  "category": "wacky-but-true",
+  "video_id": null,
+  "slot": "2026-12-10 12:30 America/New_York",
+  "slot_n": 1,
+  "status": "scheduled (Zernio, 2026-12-10 12:30 ET)",
+  "file": "shorts/2026-12-10_marshall-drank-bacteria.mp4",
+  "zernio_post_id": "6b17d22da121809f0752a537",
+  "lane": "people",
+  "test_group": "B",
+  "test_n": 9,
+  "look_id": "L2-clear-sky",
+  "hero": "chemistry_set",
+  "answer_key": "pylori",
+  "script_words": 74,
+  "hook_words": 5,
+  "demo_shot": {
+   "start_s": 2.93,
+   "seconds": 4.23
+  },
+  "gate": {
+   "duration_s": 32.87,
+   "lufs": -16.0,
+   "peak_dbfs": -1.2,
+   "dup_ratio": 0.0
+  },
+  "known_flaw": "stylised props (stomach is a plain ellipsoid, flat medal); sources: Lasker Foundation, Britannica, BMJ, Nobel Prize, UWA"
  }
 ]
