@@ -118,15 +118,18 @@ def main(argv):
         (notes if cond else fails).append(("PASS " if cond else "FAIL ") + msg)
 
     wc = len(words(text))
-    check(65 <= wc <= 80, f"script words {wc} (need 65-80)")
+    SHORT = os.environ.get("CHECK_SHORT") == "1"   # v9.5 short mode: object lane 20-28 s
+    lo_w, hi_w = (48, 68) if SHORT else (65, 80)
+    min_s, max_s = (18.0, 34.0) if SHORT else (26.0, 48.0)
+    check(lo_w <= wc <= hi_w, f"script words {wc} (need {lo_w}-{hi_w}{' short mode' if SHORT else ''})")
     check(5 <= len(sents) <= 10, f"sentences {len(sents)} (need 5-10)")
     est = wc / 2.92 + 0.9
     tim_p = os.path.join(os.path.dirname(os.path.abspath(args[0])), "timings.json")
     if os.path.isfile(tim_p):   # voice already synthesised: the measured length beats the words-per-second guess
         tl = json.load(open(tim_p)); est = max(t["end"] for t in tl) + 1.7
-        check(26.0 <= est <= 48.0, f"measured video length {est:.1f} s (voice timings + 1.7 s tail; gate needs 26-48 s)")
+        check(min_s <= est <= max_s, f"measured video length {est:.1f} s (voice timings + 1.7 s tail; gate needs {min_s:.0f}-{max_s:.0f} s)")
     else:
-        check(est >= 26.0, f"estimated video length {est:.1f} s (gate needs 26-48 s; about 74+ words)")
+        check(est >= min_s, f"estimated video length {est:.1f} s (gate needs {min_s:.0f}-{max_s:.0f} s)")
     check(not re.search(r"\d", text), "no digits in script (numbers as words)")
     hook_w = len(words(sents[0])) if sents else 99
     check(hook_w <= 7, f"hook has {hook_w} words (max 7): {sents[0] if sents else ''}")
@@ -191,6 +194,15 @@ def main(argv):
         f0 = (m.get("frame0") or "").strip()
         check(len(f0) >= 12, "manifest frame0 describes the hero already moving at frame 0 (min 12 chars)")
         check(not re.search(r"title card|logo|black|establishing|static", f0.lower()), "frame0 is not a title card, logo, black or static establishing shot")
+
+    # PLAYBOOK v9.5 (from 2026-12-11): every short declares ONE bold test variable
+    if _today >= "2026-12-11":
+        t = m.get("test") or {}
+        VARS = {"you_title", "frame1_motion_body", "len20", "loopback", "warm_end", "body_danger_topic", "pinned_question", "reversal_last2s", "template_series", "story_midpoint_twist"}
+        check(t.get("variable") in VARS, f"manifest test.variable in {sorted(VARS)} (got {t.get('variable')})")
+        check(len((t.get("hypothesis") or "").strip()) >= 20 and bool((t.get("metric") or "").strip()), "manifest test has hypothesis (>=20 chars) and metric")
+        title = (m.get("title") or (sents[0] if sents else ""))
+        check(bool(re.search(r"\b(you|your|you're|you've)\b|\?", title, re.I)) or bool((m.get("counterintuitive_claim") or "").strip()), "title addresses the viewer (you/your), is a question, or manifest counterintuitive_claim is set")
 
     for x in notes + fails:
         print(x)

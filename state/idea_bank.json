@@ -2157,5 +2157,518 @@
   "status": "candidate",
   "pitched": "2026-12-08",
   "origin": "census report 2026-12-08"
+ },
+ {
+  "id": "A49",
+  "lane": "object",
+  "hook": "Never throw water on this fire.",
+  "answer": "Water sinks, flashes to steam and carries burning grease up as a fireball",
+  "demo_shot": "a cup of water hits a pan and the flame leaps",
+  "hero": "frying_pan TBD",
+  "model_ok": null,
+  "family": "E7",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 14,
+  "sources_to_check": [
+   "NFPA cooking safety",
+   "local fire department guidance"
+  ],
+  "risk": "simulation heavy: fake with stylised flame sprites; no cooking advice beyond known fire-safety",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "deeper research report 2026-12-09"
+ },
+ {
+  "id": "A50",
+  "lane": "object",
+  "hook": "Why does your microwave door have holes?",
+  "answer": "The holes are far smaller than the microwave wavelength, so light passes and the waves bounce back",
+  "demo_shot": "light streams through, wave pulses bounce off the mesh",
+  "hero": "microwave TBD (have vintage_microwave)",
+  "model_ok": null,
+  "family": "E1",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 2,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 13,
+  "sources_to_check": [
+   "FDA microwave oven radiation page",
+   "a physics source"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "deeper research report 2026-12-09"
+ },
+ {
+  "id": "A51",
+  "lane": "object",
+  "hook": "Are you really safe in a car in lightning?",
+  "answer": "The metal shell carries the current around you; the tires are not what protects you",
+  "demo_shot": "bolt hits a car roof and flows along the shell to the ground",
+  "hero": "car TBD",
+  "model_ok": null,
+  "family": "E7",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 14,
+  "sources_to_check": [
+   "NOAA National Weather Service",
+   "NIST or a physics source"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "deeper research report 2026-12-09"
+ },
+ {
+  "id": "A52",
+  "lane": "object",
+  "hook": "Why do woodpeckers never get concussions?",
+  "answer": "Recent work found the head acts like a stiff hammer, not a shock absorber",
+  "demo_shot": "bird head hits a trunk, animation of motion",
+  "hero": "bird rig TBD",
+  "model_ok": null,
+  "family": "E2",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 2,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 13,
+  "sources_to_check": [
+   "Van Wassenbergh et al., Current Biology 2022",
+   "a news write-up of that study"
+  ],
+  "risk": "needs a bird model/rig",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "deeper research report 2026-12-09"
+ },
+ {
+  "id": "A53",
+  "lane": "object",
+  "hook": "Why does a bridge wobble when you walk?",
+  "answer": "In 2000 a crowd's steps fell into sync with the sway and fed it",
+  "demo_shot": "figures on a bridge, steps sync, the deck swings",
+  "hero": "bridge TBD + instanced people",
+  "model_ok": null,
+  "family": "E5",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 2,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 13,
+  "sources_to_check": [
+   "Arup reports on London Millennium Bridge",
+   "Royal Academy of Engineering"
+  ],
+  "risk": "needs crowd instancing",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "deeper research report 2026-12-09"
+ },
+ {
+  "id": "A54",
+  "lane": "object",
+  "hook": "Why is wombat poop a cube?",
+  "answer": "Uneven stiffness along the intestine wall shapes the cube",
+  "demo_shot": "a cutaway gut forms a cube",
+  "hero": "wombat TBD",
+  "model_ok": null,
+  "family": "E2",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 2,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 3
+  },
+  "topic_gate_total": 14,
+  "sources_to_check": [
+   "Yang et al., Soft Matter 2021",
+   "Georgia Tech press release"
+  ],
+  "risk": "needs an animal model",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "deeper research report 2026-12-09"
+ },
+ {
+  "id": "A55",
+  "lane": "object",
+  "hook": "The skyscraper a student saved.",
+  "answer": "Wind from the corners threatened a 59-storey tower and bolted joints replaced welds",
+  "demo_shot": "tower sways under wind, braces bolt up",
+  "hero": "skyscraper TBD",
+  "model_ok": null,
+  "family": "E5",
+  "topic_gate": {
+   "riddle_fame": 2,
+   "ubiquity": 2,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 12,
+  "sources_to_check": [
+   "The New Yorker, The Fifty-Nine-Story Crisis (1995)",
+   "Citicorp engineering accounts"
+  ],
+  "risk": "story details disputed in places: verify",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "deeper research report 2026-12-09"
+ },
+ {
+  "id": "A56",
+  "lane": "object",
+  "hook": "Why do airlines dim the lights before landing?",
+  "answer": "So your eyes are already adapted if an evacuation in the dark is needed",
+  "demo_shot": "cabin dims and eyes widen on an exit sign",
+  "hero": "airplane cabin TBD",
+  "model_ok": null,
+  "family": "E1",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 2,
+   "debate": 3,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 13,
+  "sources_to_check": [
+   "FAA statement",
+   "an airline or aviation source"
+  ],
+  "risk": "keep as mechanism not advice",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "deeper research report 2026-12-09"
+ },
+ {
+  "id": "A57",
+  "lane": "object",
+  "hook": "The ship that sank 1,300 metres into its voyage.",
+  "answer": "Vasa sank in 1628 because it was top-heavy and built with mismatched rulers",
+  "demo_shot": "a tall ship heels over in a gust and goes under",
+  "hero": "ship TBD",
+  "model_ok": null,
+  "family": "E5",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 2,
+   "visual_payoff": 3,
+   "debate": 2,
+   "demand_proof": 3
+  },
+  "topic_gate_total": 13,
+  "sources_to_check": [
+   "Vasa Museum",
+   "a naval history source"
+  ],
+  "risk": "check distance and ruler claim with two sources",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "deeper research report 2026-12-09"
+ },
+ {
+  "id": "A58",
+  "lane": "object",
+  "hook": "Why do grapes make plasma in a microwave?",
+  "answer": "Two grape halves focus the microwaves at the touching point",
+  "demo_shot": "grape pair sparks",
+  "hero": "grapes TBD",
+  "model_ok": null,
+  "family": "E8",
+  "topic_gate": {
+   "riddle_fame": 2,
+   "ubiquity": 2,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 12,
+  "sources_to_check": [
+   "Khattak et al., PNAS 2019",
+   "a physics news piece"
+  ],
+  "risk": "safety: do not encourage trying it",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "deeper research report 2026-12-09"
+ },
+ {
+  "id": "A59",
+  "lane": "object",
+  "hook": "Why do escalators have brushes on the sides?",
+  "answer": "They keep feet and laces away from the gap",
+  "demo_shot": "a lace drifts toward the gap and the brush pushes it back",
+  "hero": "escalator TBD",
+  "model_ok": null,
+  "family": "E1",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 2,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 13,
+  "sources_to_check": [
+   "ASME A17.1 skirt deflector description",
+   "an escalator maker"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "deeper research report 2026-12-09"
+ },
+ {
+  "id": "A60",
+  "lane": "object",
+  "hook": "Why do pigeons bob their heads?",
+  "answer": "The head holds still against the world while the body moves, like a camera",
+  "demo_shot": "pigeon walks, background frozen",
+  "hero": "pigeon TBD",
+  "model_ok": null,
+  "family": "E2",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 2,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 13,
+  "sources_to_check": [
+   "Frost, Journal of Experimental Biology 1978",
+   "a university ornithology source"
+  ],
+  "risk": "needs a bird model",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "deeper research report 2026-12-09"
+ },
+ {
+  "id": "B29",
+  "lane": "people",
+  "hook": "The $125 million feet-and-metres mistake.",
+  "answer": "One team used pounds-force and the other newtons, so Mars Climate Orbiter dipped too low",
+  "demo_shot": "a probe skims the atmosphere and burns",
+  "hero": "spacecraft TBD",
+  "model_ok": null,
+  "family": "E5",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 2,
+   "visual_payoff": 3,
+   "debate": 2,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 12,
+  "sources_to_check": [
+   "NASA mishap investigation board report (1999)",
+   "JPL statement"
+  ],
+  "risk": "verify numbers twice",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "deeper research report 2026-12-09"
+ },
+ {
+  "id": "B30",
+  "lane": "people",
+  "hook": "The bridge with one cracked link.",
+  "answer": "The Silver Bridge fell in 1967 because one eyebar had no backup",
+  "demo_shot": "a chain link snaps and the deck drops",
+  "hero": "bridge TBD",
+  "model_ok": null,
+  "family": "E5",
+  "topic_gate": {
+   "riddle_fame": 2,
+   "ubiquity": 2,
+   "visual_payoff": 3,
+   "debate": 2,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 11,
+  "sources_to_check": [
+   "NTSB report",
+   "a civil engineering history source"
+  ],
+  "risk": "sensitive casualty subject: stylised, no graphic content",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "deeper research report 2026-12-09"
+ },
+ {
+  "id": "B31",
+  "lane": "people",
+  "hook": "Why sea otters hold hands.",
+  "answer": "They sleep holding paws so the group does not drift apart",
+  "demo_shot": "otters float together",
+  "hero": "otter TBD",
+  "model_ok": null,
+  "family": "E4",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 2,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 13,
+  "sources_to_check": [
+   "Monterey Bay Aquarium",
+   "a marine biology source"
+  ],
+  "risk": "needs an animal model; E4 family is the top performer in Zack's data",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "deeper research report 2026-12-09"
+ },
+ {
+  "id": "A61",
+  "lane": "object",
+  "hook": "Why does your keyboard have bumps on F and J?",
+  "answer": "They let your fingers find home row without looking",
+  "demo_shot": "two fingers find the bumps",
+  "hero": "keyboard TBD",
+  "model_ok": null,
+  "family": "E1",
+  "topic_gate": {
+   "riddle_fame": 2,
+   "ubiquity": 3,
+   "visual_payoff": 2,
+   "debate": 2,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 11,
+  "sources_to_check": [
+   "Britannica or a typing history source",
+   "an ergonomics source"
+  ],
+  "risk": "low surprise: keep it short (about 18 s)",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "deeper research report 2026-12-09"
+ },
+ {
+  "id": "A62",
+  "lane": "object",
+  "hook": "Why is red always on top?",
+  "answer": "Colour-blind drivers read position; red is on top by standard",
+  "demo_shot": "a traffic light shown to a colour-blind view",
+  "hero": "traffic light TBD",
+  "model_ok": null,
+  "family": "E1",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 14,
+  "sources_to_check": [
+   "MUTCD",
+   "a colour-vision source"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "deeper research report 2026-12-09"
+ },
+ {
+  "id": "A63",
+  "lane": "object",
+  "hook": "Why do jeans have tiny metal rivets?",
+  "answer": "Miners kept tearing pockets, so a tailor added rivets in an 1873 patent",
+  "demo_shot": "a pocket tears and a rivet holds",
+  "hero": "jeans TBD",
+  "model_ok": null,
+  "family": "E6",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 2,
+   "debate": 2,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 12,
+  "sources_to_check": [
+   "Levi Strauss & Co. archives",
+   "US patent record"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "deeper research report 2026-12-09"
+ },
+ {
+  "id": "A64",
+  "lane": "object",
+  "hook": "Why do magnets scare doctors?",
+  "answer": "Two small magnets can pinch gut walls together through tissue",
+  "demo_shot": "two magnets close on a wall of tissue",
+  "hero": "magnets TBD",
+  "model_ok": null,
+  "family": "E7",
+  "topic_gate": {
+   "riddle_fame": 2,
+   "ubiquity": 2,
+   "visual_payoff": 2,
+   "debate": 2,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 10,
+  "sources_to_check": [
+   "CPSC warnings",
+   "a paediatric surgery journal"
+  ],
+  "risk": "borderline medical: mechanism only, no advice; weak, keep low priority",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "deeper research report 2026-12-09"
  }
 ]
