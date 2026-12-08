@@ -9,6 +9,7 @@ Source: PLAYBOOK_v9.md sections 8-9 (own data + YouTube statements + deep resear
 7. Judge each short against the channel's OWN median at the same age (about 1.2-1.4k at 26 h = floor). PASS >= 6k, NEAR 2.4-6k, FAIL < 2.4k at +26 h. After a PASS (or any short > 3x median) produce 2-3 sibling shorts within 72 h that reuse its MECHANISM (same shape of answer on a different famous object), taken from idea_bank by the same riddle type.
 8. Log in published.json for every short: "frame0" and "topic_gate_total". Do NOT change slot times, the 2/day cap or the A/B lane order by yourself; the user decides after the 14-day comparison (the research suggests gaps of 12 h or more may beat 6 h, so report the slot 1 vs slot 2 numbers).
 9. Monetization note for reports: from 2027-02-01 Shorts revenue needs 10M Shorts views per 90 days; Shorts are a discovery engine for now.
+10. Gate: run gate60.py with GATE_V9=1 (needs >= 11 shots, average shot <= 2.9 s) and keep the same pass/fail rules as before. Playbook section 9 has the pre-publish checklist.
 # <<< END AMENDMENT <<<
 
 # RULES v7 (from 2026-12-05). Overrides the zach-shorts-creator skill (v6) where they conflict.
