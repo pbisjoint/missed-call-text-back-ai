@@ -438,5 +438,41 @@
    "dup_ratio": 0.0
   },
   "known_flaw": "stylised props (stomach is a plain ellipsoid, flat medal); sources: Lasker Foundation, Britannica, BMJ, Nobel Prize, UWA"
+ },
+ {
+  "date": "2026-12-10",
+  "slug": "tires-black",
+  "title": "Why Are Tires Black? \ud83e\udd14",
+  "topic": "Carbon black (soot) makes tires black and tough; natural rubber is off-white and early tires were white; pale tires lasted about five thousand miles; soot boosted wear resistance about tenfold; also pulls heat from the tread and blocks sunlight damage; up to thirty percent of a tire is carbon black; whitewalls keep a stripe with no soot",
+  "category": "hidden meaning of everyday objects",
+  "video_id": null,
+  "slot": "2026-12-10 18:30 America/New_York",
+  "slot_n": 2,
+  "status": "scheduled (Zernio, 2026-12-10 18:30 ET)",
+  "file": "shorts/2026-12-10_tires-black.mp4",
+  "zernio_post_id": "6b180c4b8aa94ef5836487f1",
+  "lane": "object",
+  "test_group": "A",
+  "test_n": 10,
+  "look_id": "L4-sunset-gold",
+  "hero": "old_tyre",
+  "answer_key": "carbon black",
+  "script_words": 76,
+  "hook_words": 4,
+  "demo_shot": {
+   "start_s": 13.67,
+   "seconds": 2.53
+  },
+  "gate": {
+   "duration_s": 28.7,
+   "lufs": -16.0,
+   "peak_dbfs": -1.3,
+   "dup_ratio": 0.0,
+   "cadence_v9": true,
+   "shots": 14
+  },
+  "playbook": "v9",
+  "verdict_check": "2026-12-11 20:45 ET (+26 h): PASS >=6k, NEAR 2.4-6k, FAIL <2.4k",
+  "known_flaw": "stylised props (tire is a smooth torus, heat blobs and UV rays are symbolic); transcript flagged low-confidence words five and thirty (script matched all 76 words); sources: Goodyear, Michelin Tire Digest, Mental Floss, Jalopnik, Capital One, Orion Engineered Carbons"
  }
 ]

@@ -138,8 +138,9 @@
   ],
   "risk": "check the 1912 claim before using",
   "verified": false,
-  "status": "candidate",
-  "pitched": "2026-12-05"
+  "status": "used",
+  "pitched": "2026-12-05",
+  "used": "2026-12-10 slot 2"
  },
  {
   "id": "A06",
