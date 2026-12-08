@@ -701,9 +701,11 @@
    "BNF France"
   ],
   "risk": "exact half-life wording needs two sources",
-  "verified": false,
-  "status": "candidate",
-  "pitched": "2026-12-05"
+  "verified": true,
+  "status": "used",
+  "pitched": "2026-12-05",
+  "used": "2026-12-09",
+  "note": "hook reworded to \"still radioactive\" (notebooks do not literally glow)"
  },
  {
   "id": "B06",

@@ -366,5 +366,37 @@
    "dup_ratio": 0.0
   },
   "known_flaw": "made ahead by user request on 2026-12-07; lamp tube and bar emissives bloom to a cream tone; S7 lantern sits near the left frame edge; sources: RP Photonics, Frostburg State, Astronomy.com, KNAU, DarkSky"
+ },
+ {
+  "date": "2026-12-09",
+  "slug": "curie-notebooks-radioactive",
+  "title": "Curie's Notebooks Are Still Radioactive \ud83d\ude2e",
+  "topic": "Marie Curie's papers, furniture and cookbooks are still radioactive from radium-226 (half-life about 1,600 years); kept in lead-lined boxes at the Bibliotheque nationale de France; visitors sign a waiver; she carried radium bottles in her coat pocket",
+  "category": "strange-true-history",
+  "video_id": null,
+  "slot": "2026-12-09 18:30 America/New_York",
+  "slot_n": 2,
+  "status": "scheduled (Zernio, 2026-12-09 18:30 ET)",
+  "file": "shorts/2026-12-09_curie-notebooks-radioactive.mp4",
+  "zernio_post_id": "6b175a7d953ba803fbc9c579",
+  "lane": "people",
+  "test_group": "B",
+  "test_n": 8,
+  "look_id": "L5-overcast-cool",
+  "hero": "binder_notebook",
+  "answer_key": "radium",
+  "script_words": 74,
+  "hook_words": 6,
+  "demo_shot": {
+   "start_s": 6.9,
+   "seconds": 3.23
+  },
+  "gate": {
+   "duration_s": 31.0,
+   "lufs": -16.0,
+   "peak_dbfs": -1.4,
+   "dup_ratio": 0.0
+  },
+  "known_flaw": "made ahead by user request; radium glow is stylised (the notebooks do not visibly glow); 3D text small for a moment during pop on COAT POCKET; sources: Christian Science Monitor, Gizmodo, Business Insider, EPA via Ecoticias, My Modern Met"
  }
 ]
