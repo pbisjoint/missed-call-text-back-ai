@@ -170,4 +170,4 @@ Within the object family the winners had a physical stake (safety, danger). Weak
 
 **Experiments (no extra work, run inside the existing A/B lane test):** the family tag lets us compare E1 vs E2/E4 vs E7 retrospectively. Judge on log(views at 26 h and 72 h) against the channel median, never on hit rate (a 20% to 40% hit-rate difference needs about 81 shorts per arm). The census suggested 10 tests; only these are free: (1) E1 siblings vs other families, (2) animal/body vs object, (3) physical-anomaly story vs other people stories, (4) 12:30 vs 18:30 (expect null; reported anyway). Do not run emoji-less titles, a watermark or a second-language channel without the user.
 
-**New pitches:** idea_bank A41-A48 (object, E1/E2/E6) and B25-B27 (people, E5) were added from the census topic list with topic_gate scores; heroes are unconfirmed (the daily chain checks Poly Haven and drops any topic without a usable model).
+**New pitches:** idea_bank A41-A46 and A48 (object, E1/E6) and B25-B27 (people, E5) were added from the census topic list with topic_gate scores; heroes are unconfirmed (the daily chain checks Poly Haven and drops any topic without a usable model).

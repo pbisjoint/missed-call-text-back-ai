@@ -2051,33 +2051,6 @@
   "origin": "census report 2026-12-08"
  },
  {
-  "id": "A47",
-  "lane": "object",
-  "hook": "Why do plane windows have a tiny hole?",
-  "answer": "A breather hole balances pressure between the panes so the outer pane takes the load",
-  "demo_shot": "a cabin pressurises and air bleeds through the hole",
-  "hero": "plane_window TBD",
-  "model_ok": null,
-  "family": "E1",
-  "topic_gate": {
-   "riddle_fame": 3,
-   "ubiquity": 3,
-   "visual_payoff": 3,
-   "debate": 3,
-   "demand_proof": 2
-  },
-  "topic_gate_total": 14,
-  "sources_to_check": [
-   "Boeing or an airline engineer",
-   "aviation safety source"
-  ],
-  "risk": "model needs check",
-  "verified": false,
-  "status": "candidate",
-  "pitched": "2026-12-08",
-  "origin": "census report 2026-12-08"
- },
- {
   "id": "A48",
   "lane": "object",
   "hook": "Why do plane windows have round corners?",
@@ -2098,7 +2071,7 @@
    "de Havilland Comet investigation",
    "aviation history source"
   ],
-  "risk": "model needs check; keep distinct from A47",
+  "risk": "model needs check; A47 premise (breather hole) was already published 2026-11-29, so this is the round-corner premise only",
   "verified": false,
   "status": "candidate",
   "pitched": "2026-12-08",
