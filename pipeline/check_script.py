@@ -176,6 +176,22 @@ def main(argv):
               f"fact has 2+ distinct non-Wikipedia sources: {f.get('claim', '')[:60]}")
     check(m.get("numbers_verified_twice") is True, "numbers_verified_twice is true")
 
+    # PLAYBOOK v9.2 (from 2026-12-11): topic gate and frame-0 declaration are mandatory
+    try:
+        from zoneinfo import ZoneInfo; import datetime as _d2
+        _today = os.environ.get("CHECK_DATE") or _d2.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+    except Exception:
+        _today = "9999"
+    if _today >= "2026-12-11":
+        tg = m.get("topic_gate") or {}
+        keys = ["riddle_fame", "ubiquity", "visual_payoff", "debate", "demand_proof"]
+        okg = all(isinstance(tg.get(k), int) and 0 <= tg[k] <= 3 for k in keys)
+        check(okg and sum(tg[k] for k in keys) >= 10, f"topic_gate 5 scores 0-3 sum >= 10 (got {tg})")
+        check(okg and tg["riddle_fame"] >= 2 and tg["visual_payoff"] >= 2, "topic_gate: riddle_fame >= 2 and visual_payoff >= 2")
+        f0 = (m.get("frame0") or "").strip()
+        check(len(f0) >= 12, "manifest frame0 describes the hero already moving at frame 0 (min 12 chars)")
+        check(not re.search(r"title card|logo|black|establishing|static", f0.lower()), "frame0 is not a title card, logo, black or static establishing shot")
+
     for x in notes + fails:
         print(x)
     print("RESULT:", "PASS" if not fails else f"FAIL ({len(fails)})")

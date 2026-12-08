@@ -1591,5 +1591,301 @@
   "verified": false,
   "status": "candidate",
   "pitched": "2026-12-08"
+ },
+ {
+  "id": "A33",
+  "lane": "object",
+  "hook": "Why do onions make you cry?",
+  "answer": "cutting releases a sulfur gas that turns eye moisture into a mild irritant",
+  "demo_shot": "onion is sliced, gas wisps drift up to the eye line",
+  "hero": "yellow_onion",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 2,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 20,
+  "famous_bonus": 1,
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 2,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 13,
+  "sources_to_check": [
+   "American Chemical Society",
+   "Science Friends / Scientific American"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08",
+  "origin": "deep research report 2026-12-08"
+ },
+ {
+  "id": "A34",
+  "lane": "object",
+  "hook": "Why do clocks show IIII?",
+  "answer": "four I's balance the face against VIII and may date to royal preference; the true reason is debated",
+  "demo_shot": "clock face with IV vs IIII swapping, halves balance",
+  "hero": "wall_clock",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 2,
+   "fresh": 3,
+   "seen": 2,
+   "oneimg": 3
+  },
+  "total": 19,
+  "famous_bonus": 1,
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 2,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 13,
+  "sources_to_check": [
+   "Britannica",
+   "Smithsonian / Horological sources"
+  ],
+  "risk": "medium",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08",
+  "origin": "deep research report 2026-12-08"
+ },
+ {
+  "id": "A35",
+  "lane": "object",
+  "hook": "Why don't birds get shocked on power lines?",
+  "answer": "current takes the easy wire path and there is no voltage difference across the bird",
+  "demo_shot": "bird sits on wire, current flows around it",
+  "hero": "modular_electricity_poles",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 2,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 20,
+  "famous_bonus": 1,
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 14,
+  "sources_to_check": [
+   "Scientific American",
+   "Physics World / utility explainers"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08",
+  "origin": "deep research report 2026-12-08"
+ },
+ {
+  "id": "A36",
+  "lane": "object",
+  "hook": "Why does snooze last nine minutes?",
+  "answer": "early alarm clock gears made nine minutes a mechanical convenience, and the habit stuck",
+  "demo_shot": "clock gear teeth tick and the snooze bar slides",
+  "hero": "alarm_clock_01",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 2,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 20,
+  "famous_bonus": 1,
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 14,
+  "sources_to_check": [
+   "Time / Mental Floss",
+   "Britannica or horology sources"
+  ],
+  "risk": "medium",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08",
+  "origin": "deep research report 2026-12-08"
+ },
+ {
+  "id": "A37",
+  "lane": "object",
+  "hook": "Why does propane smell like rotten eggs?",
+  "answer": "propane is odorless, so a sulfur chemical is added to make leaks noticeable",
+  "demo_shot": "tank valve leaks, scent cloud reaches a nose",
+  "hero": "propane_tank",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 2,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 20,
+  "famous_bonus": 0,
+  "topic_gate": {
+   "riddle_fame": 2,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 2,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 12,
+  "sources_to_check": [
+   "U.S. Propane Gas Association",
+   "Consumer Product Safety / NFPA"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08",
+  "origin": "deep research report 2026-12-08"
+ },
+ {
+  "id": "A38",
+  "lane": "object",
+  "hook": "Why do spray paint cans rattle?",
+  "answer": "a steel ball inside mixes settled pigment and solvent",
+  "demo_shot": "can is shaken, ball swirls the paint inside",
+  "hero": "spray_paint_bottles",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 2,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 20,
+  "famous_bonus": 1,
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 2,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 13,
+  "sources_to_check": [
+   "Rust-Oleum / Krylon",
+   "Mental Floss / How Stuff Works"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08",
+  "origin": "deep research report 2026-12-08"
+ },
+ {
+  "id": "A39",
+  "lane": "object",
+  "hook": "Why do wine bottles have a dent?",
+  "answer": "the punt strengthens the base, helps stacking, and catches sediment",
+  "demo_shot": "bottle cut-away shows the punt trapping sediment",
+  "hero": "wine_bottles_01",
+  "model_ok": true,
+  "scores": {
+   "visual": 3,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 2,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 20,
+  "famous_bonus": 1,
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 14,
+  "sources_to_check": [
+   "Wine Spectator / Wine Folly",
+   "Britannica or Decanter"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08",
+  "origin": "deep research report 2026-12-08"
+ },
+ {
+  "id": "A40",
+  "lane": "object",
+  "hook": "Why is a football called a pigskin?",
+  "answer": "early balls used inflated pig bladders and the nickname stuck",
+  "demo_shot": "bladder inflates into the ball shape",
+  "hero": "football",
+  "model_ok": true,
+  "scores": {
+   "visual": 2,
+   "hook": 3,
+   "verifiable": 3,
+   "twist": 2,
+   "fresh": 3,
+   "seen": 3,
+   "oneimg": 3
+  },
+  "total": 19,
+  "famous_bonus": 1,
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 2,
+   "debate": 2,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 12,
+  "sources_to_check": [
+   "Smithsonian Magazine",
+   "NFL / Pro Football Hall of Fame"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-08",
+  "origin": "deep research report 2026-12-08"
  }
 ]

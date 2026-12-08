@@ -95,3 +95,42 @@ All hook-retention percentages, "viewed vs swiped 70-90%" ranges, the 28-30 day 
 15. **Universality gate raised:** only ideas that are a famous riddle or an everyday "why" most adults have wondered; score 3 required, not 2.
 16. **Lane purity check:** before the next A/B round, compare lane A vs B results at n>=6 each; if B (people) is not beating A, stop mixing lanes to keep the niche signal clean.
 17. **Ask for Studio screenshots** (viewed vs swiped, avg % viewed) for the manhole and two floor Shorts: that is the only way to learn WHY manhole burst.
+
+## 9. v9.2 fold-in of the deep research report (2026-12-08)
+**Calibration (do not over-react):** our ~1.2k floor equals vidIQ's median first Short (1,362); manhole (31,890) is 3.6x the median best-of-first-ten (8,832). With a 20.9% 10k rate, 1 hit in 9 happens by chance about 41% of the time: no evidence we are below average, none that we are above. Judge against our own median.
+
+**Proven/official (high confidence):** Shorts rank per viewer on choose-to-view vs swipe, average view duration, average % viewed, likes, surveys. Upload time, gaps and cadence carry no ranking weight (TeamYouTube FAQ, Sep 2026). Re-uploads lose reach (1 Oct 2026). Videos can get most views a month or more after upload.
+**Null within-channel (low value, keep for consistency only):** emoji, title length, hashtags, tags.
+**Real levers:** frame 0 and the first line (viewed vs swiped), topic curiosity already attached to the subject (famous riddles, strange true events), retention and loops, number of independent attempts, and 12 h+ gaps (OverseerOS: <3 h gap median 14.2k vs 22.4k at 12-48 h; our slots are 6 h apart, to be reported at day 14, not changed).
+**Vendor claims to ignore:** seed batch of 200-500, "swipe <30% = 4x", 48 h decay paper, 50-60 s Shorts get 22x.
+
+**Zack teardown, verified (vidIQ 7 Dec 2026):** 30.0M subs, ~4.9 uploads/day, median length 0:35, last 48 Shorts range 0.89M-31.5M (35x spread). Top: "The Stray Bullet That Changed Direction" 31.5M (strange true event), "Why Revolving Doors Have Side Doors" 11.7M (everyday-object why), "How Microwaves Work" 3.5M. Emoji matches the emotion (curiosity, dread, sympathy). Pipeline: Blender add-on for one-click assets, shared asset library, templates for every stage, Cascadeur, After Effects, EmberGen. Hook wording, shot counts, tags and comment behaviour are NOT public. Lane implication: people/strange-true-event lane has the higher ceiling, object lane the steadier floor.
+
+**Policy:** 16 Jul 2026 inauthentic-content split (generic/repetitive templates; unsatisfying content; AI personas on sensitive topics). Vary environment, camera grammar and script shape; keep research visibly original. Animated, non-photorealistic content: AI disclosure sits in the description and does not change reach. From 2027-02-01: 10M Shorts views per 90 days for Shorts revenue.
+
+**Compute note:** the report suggests EEVEE at 1080x1920. EEVEE fails in this sandbox (no EGL), so we stay on Cycles CPU + OIDN at 540x960 and compensate with fewer, better-framed shots. Revisit if a GPU/EGL environment appears.
+
+**Experiment plan (alternate A/B, judge on continuous metrics not "reached 10k"):**
+1. Baseline: Studio viewed-vs-swiped, average % viewed, shown-in-feed for all Shorts (needs the user; Chrome is not connected).
+2. Frame 0 motion-first vs static opening: 12-20 per arm, adopt at +5 pts viewed.
+3. Topic gate (>=10/15) vs generic why: 20-30 per arm, adopt if median ratio >= 1.5x.
+4. People lane vs object lane: 20 per arm (the running A/B already does this).
+5. Loop ending vs comment-question ending: APV +5 pts.
+6. 20-22 s vs 28-30 s cut.
+7. Multi-language audio (ES/PT) later; wordless-first visuals help.
+8. 1/day vs 2/day crossover is OPTIONAL and only on the user's request.
+Hit-rate tests (20% to 30%) need ~290 Shorts per arm, so never judge on hit rate.
+
+**Pre-publish checklist (all must be true)**
+- [ ] topic_gate sum >= 10 (riddle_fame >= 2, visual_payoff >= 2); 2+ non-Wikipedia sources per fact
+- [ ] frame 0 = hero already moving doing the surprising thing, legible muted
+- [ ] line 1 is the riddle (<= 7 words); line 2 gives a partial answer that opens a second loop
+- [ ] payoff by ~70% of runtime; last frame loops into frame 0; twist last; no mid-video CTA
+- [ ] 26-34 s; a cut or camera move every ~2 s; captions with current word highlighted; 3D text on key words
+- [ ] clear natural voice (not a real person's); no claimable music
+- [ ] 9:16, public, not made for kids, containsSyntheticMedia false, Entertainment (24)
+- [ ] Title Case + one emotion emoji; description = question + sources
+- [ ] look differs from last two and from the other short that day; gate passes (GATE_V9=1)
+- [ ] logged in published.json with frame0 and topic_gate_total; 26 h verdict scheduled
+
+**Top siblings to produce after a hit (mechanism: everyday object whose shape/feature solves a hidden problem):** pencils hexagonal, stop signs octagons, honeycomb hexagons, coin ridges, pen-cap hole, soda can dome, egg shape, bubble roundness (full 50-idea list is in the research report; 8 pitches with available Poly Haven heroes are already in idea_bank A33-A40).

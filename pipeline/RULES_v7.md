@@ -1,3 +1,16 @@
+# >>> AMENDMENT v9.2 (2026-12-08): READ THIS FIRST, IT OVERRIDES THE RULES BELOW WHERE THEY CONFLICT <<<
+Source: PLAYBOOK_v9.md sections 8-9 (own data + YouTube statements + deep research report). Binding for every short made from 2026-12-09 on.
+1. Frame 0 = the hero object already MOVING and doing the surprising thing, readable with the sound off. No title card, logo, black frame or slow establishing shot. Hook text may sit on top. Put a one-line description in manifest "frame0".
+2. Topic gate (manifest "topic_gate", five ints 0-3): riddle_fame, ubiquity, visual_payoff, debate, demand_proof. Need sum >= 10, riddle_fame >= 2, visual_payoff >= 2. check_script.py enforces it from 2026-12-11. New pitches in idea_bank carry a topic_gate; prefer the highest topic_gate_total.
+3. Script: line 1 = the riddle as a viewer would say it (<= 7 words); line 2 gives a counter-intuitive PARTIAL answer that opens a second loop while still containing answer_key; payoff lands by about 70% of runtime; twist last; the last frame loops into frame 0.
+4. Pace: a cut or significant camera move about every 1.5-2.5 s, one SFX per visual event (when the pipeline has SFX), no music that could draw a claim.
+5. Never: a subscribe/CTA mid-video, a title card opener, borrowed clips, a synthetic voice imitating a real person.
+6. Packaging: Title Case, <= 45 chars preferred, ONE emotion emoji; description = the question + "Sources: ..."; hashtags are neutral, keep the usual 3-5 incl. #Shorts. After publishing, if a Zernio comment tool can post a top-level comment on the video, add ONE debate prompt (e.g. "Which one would YOU pick?"); if not, skip silently.
+7. Judge each short against the channel's OWN median at the same age (about 1.2-1.4k at 26 h = floor). PASS >= 6k, NEAR 2.4-6k, FAIL < 2.4k at +26 h. After a PASS (or any short > 3x median) produce 2-3 sibling shorts within 72 h that reuse its MECHANISM (same shape of answer on a different famous object), taken from idea_bank by the same riddle type.
+8. Log in published.json for every short: "frame0" and "topic_gate_total". Do NOT change slot times, the 2/day cap or the A/B lane order by yourself; the user decides after the 14-day comparison (the research suggests gaps of 12 h or more may beat 6 h, so report the slot 1 vs slot 2 numbers).
+9. Monetization note for reports: from 2027-02-01 Shorts revenue needs 10M Shorts views per 90 days; Shorts are a discovery engine for now.
+# <<< END AMENDMENT <<<
+
 # RULES v7 (from 2026-12-05). Overrides the zach-shorts-creator skill (v6) where they conflict.
 
 Approved by the user on 2026-12-05 ("whatever gets the millions of views") after the strategy doc
