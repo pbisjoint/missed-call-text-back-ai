@@ -12,7 +12,14 @@
   "video_length_s": 22,
   "subs_gained": 11,
   "retention_end_pct_est": 80,
-  "traffic_note": "Shorts feed almost all; search terms tiny (sus 1.8%, paradox 0.9%); a long-form video suggested it 16.7%; external = Google Search 100% of external"
+  "traffic_note": "Shorts feed almost all; search terms tiny (sus 1.8%, paradox 0.9%); a long-form video suggested it 16.7%; external = Google Search 100% of external",
+  "audience": {
+   "new_viewers_pct": 99.8,
+   "casual_pct": 0.2,
+   "regular_pct": 0.1,
+   "note": "<0.1% regular; unique viewers 15.3k; daily unique peak ~9.6k around Nov 29, ~0 from about Nov 30; viewers-also-watch: not enough data",
+   "subs_gained": 11
+  }
  },
  "jerrycan-name-origin": {
   "age": "7h45m",
@@ -33,7 +40,20 @@
   "age": "13h44m",
   "views": 1100,
   "likes": 25,
-  "comments": 2
+  "comments": 2,
+  "engaged_views": 427,
+  "stayed_to_watch_pct": 37.5,
+  "swiped_away_pct": 62.4,
+  "unique_viewers": null,
+  "retention": "not processed (up to 2 days)",
+  "traffic_pct": {
+   "shorts_feed": 96.9,
+   "youtube_search": 2.4,
+   "other_youtube_features": 0.6,
+   "channel_pages": 0.1
+  },
+  "external": "not enough data",
+  "curve": "views reach ~1.1k by ~5 h then flat (seed batch used up)"
  },
  "channel_28d": {
   "views": 41800,
@@ -43,6 +63,11 @@
  "derived": {
   "manhole_views_per_unique": 2.1,
   "manhole_engaged_share_of_views": 0.49,
-  "jerrycan_engaged_share_of_views": 0.42
- }
+  "jerrycan_engaged_share_of_views": 0.42,
+  "pringles_engaged_share": 0.388,
+  "subs_per_1k_unique_manhole": 0.72,
+  "likes_per_view_manhole": 0.0122,
+  "likes_per_view_pringles": 0.0227
+ },
+ "logged_2": "2026-12-09T07:18Z (user phone 14:17-14:18)"
 }

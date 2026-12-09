@@ -80,7 +80,8 @@
    "swiped_pct": 25.1,
    "avg_view_pct": 100.1,
    "engaged_views": 15500,
-   "logged": "2026-12-09T07:15Z (user phone 14:15, UTC+7)"
+   "logged": "2026-12-09T07:15Z (user phone 14:15, UTC+7)",
+   "new_viewers_pct": 99.8
   }
  },
  {
@@ -325,6 +326,12 @@
    "views": 1064,
    "likes": 24,
    "status": "at 8 h, on the floor band; 26 h reading due 2026-12-09 ~19:30Z"
+  },
+  "studio": {
+   "viewed_pct": 37.5,
+   "swiped_pct": 62.4,
+   "engaged_views": 427,
+   "logged": "2026-12-09T07:18Z (user phone 14:17-14:18)"
   }
  },
  {
