@@ -76,8 +76,11 @@
    "note": "pre-v7; views/likes from Zernio synced 2026-12-04 21:29 UTC, watch time from Windsor Shorts feed"
   },
   "studio": {
-   "viewed_pct": null,
-   "swiped_pct": null
+   "viewed_pct": 74.9,
+   "swiped_pct": 25.1,
+   "avg_view_pct": 100.1,
+   "engaged_views": 15500,
+   "logged": "2026-12-09T07:15Z (user phone 14:15, UTC+7)"
   }
  },
  {
@@ -354,7 +357,14 @@
    "peak_dbfs": -1.2,
    "dup_ratio": 0.001
   },
-  "known_flaw": "made one day ahead by user request on 2026-12-07; sources are trade and history sites (Hagerty, Invention and Technology, We Are The Mighty, Core77), no museum source found; uses the Germany/Wehrmacht origin only as history"
+  "known_flaw": "made one day ahead by user request on 2026-12-07; sources are trade and history sites (Hagerty, Invention and Technology, We Are The Mighty, Core77), no museum source found; uses the Germany/Wehrmacht origin only as history",
+  "studio": {
+   "viewed_pct": 40.8,
+   "swiped_pct": 59.2,
+   "avg_view_pct": 52.1,
+   "engaged_views": 223,
+   "logged": "2026-12-09T07:15Z (user phone 14:15, UTC+7)"
+  }
  },
  {
   "date": "2026-12-09",

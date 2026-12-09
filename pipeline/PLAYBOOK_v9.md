@@ -223,6 +223,8 @@ Method: yt.py (read-only API, key kept outside the repo) pulled the last 50 uplo
 
 Purpose (user, 2026-12-09): @shoebilly_67 is the test bed for a much bigger channel. Add a dated line here after every clear result (variable, n, effect, confidence). Empty until the first tests finish (earliest verdicts: tire short 2026-12-11).
 
+- 2026-12-09 (first Studio viewed-vs-swiped readings, user screenshots, n=2): manhole (31.9k views, loops) stayed-to-watch 74.9% / swiped 25.1%, avg view 100.1%, 15.3k unique viewers for 31.9k views (2.1 views each), engaged views 15.5k (49% of views), +11 subs; jerrycan at 7h45m: stayed 40.8% / swiped 59.2%, avg view 52.1%, engaged views 223 of 536 (42%), 0 subs. Gap = 34 pts of stayed-to-watch. Reading: the floor shorts lose the viewer in the first seconds (hook or packaging), the hit holds three quarters and loops. Benchmark for every readout: target stayed >= 65% and engaged/views ratio >= 45%; below 50% stayed is a hook failure regardless of topic. Confidence: n=2, jerrycan is 7.75 h old, retention curve not processed yet. Portable: yes (viewed-vs-swiped is the Shorts metric YouTube surfaces).
+
 
 ## 14. v9.6 Gen Z mode and own-audience numbers (2026-12-09)
 
