@@ -277,7 +277,14 @@
    "peak_dbfs": -1.2,
    "dup_ratio": 0.0
   },
-  "known_flaw": "hook line has a faint ASR artifact after the last word (words aligned fine); astronauts and cabin are stylised blocks"
+  "known_flaw": "hook line has a faint ASR artifact after the last word (words aligned fine); astronauts and cabin are stylised blocks",
+  "verdict_26h": {
+   "checked": "2026-12-09T01:45Z",
+   "views": 43,
+   "likes": 1,
+   "status": "FAIL (below floor)",
+   "note": "43 views at 26 h vs ~1.2k floor of slot-1 shorts: evening 18:30 slot suspect, or this short was not tested; compare jerrycan (slot 2, 291 views at 2 h)"
+  }
  },
  {
   "date": "2026-12-08",
@@ -309,7 +316,13 @@
    "peak_dbfs": -1.3,
    "dup_ratio": 0.0
   },
-  "known_flaw": "made one day ahead by user request on 2026-12-07; generic red tube with no logo or mascot; whip transitions show a brief black gap at one cut; audio trimmed 0.7 dB to pass peak gate"
+  "known_flaw": "made one day ahead by user request on 2026-12-07; generic red tube with no logo or mascot; whip transitions show a brief black gap at one cut; audio trimmed 0.7 dB to pass peak gate",
+  "verdict_26h_early": {
+   "checked": "2026-12-09T01:45Z",
+   "views": 1064,
+   "likes": 24,
+   "status": "at 8 h, on the floor band; 26 h reading due 2026-12-09 ~19:30Z"
+  }
  },
  {
   "date": "2026-12-08",
