@@ -2670,5 +2670,509 @@
   "status": "candidate",
   "pitched": "2026-12-09",
   "origin": "deeper research report 2026-12-09"
+ },
+ {
+  "id": "A65",
+  "lane": "object",
+  "hook": "Why is your voice different on recordings?",
+  "answer": "On a recording you hear air-carried sound only; in your head bone conduction adds low tones",
+  "demo_shot": "a head with sound paths: air to ear vs bone to ear",
+  "hero": "head TBD",
+  "model_ok": null,
+  "family": "E2",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 3
+  },
+  "topic_gate_total": 15,
+  "sources_to_check": [
+   "a hearing science source (e.g. Scientific American)",
+   "a university audiology page"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "Gen Z mode 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A66",
+  "lane": "object",
+  "hook": "Why do your earbuds always tangle?",
+  "answer": "A 2007 PNAS study found strings tumbled in a box knot within seconds, more often the longer they are",
+  "demo_shot": "a cable tumbles in a box and knots",
+  "hero": "earbuds or cable TBD",
+  "model_ok": null,
+  "family": "E11",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 14,
+  "sources_to_check": [
+   "Raymer and Smith, PNAS 2007",
+   "a science news write-up"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "Gen Z mode 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A67",
+  "lane": "object",
+  "hook": "Why does your phone get hot?",
+  "answer": "Chips turn power into heat; fast charging and heavy apps add more, and the case traps it",
+  "demo_shot": "heat glows from the chip through the back",
+  "hero": "smartphone TBD",
+  "model_ok": null,
+  "family": "E11",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 2,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 13,
+  "sources_to_check": [
+   "a chip or battery engineering source",
+   "manufacturer support page"
+  ],
+  "risk": "no brand names",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "Gen Z mode 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A68",
+  "lane": "object",
+  "hook": "Why do your controller sticks drift?",
+  "answer": "Wear and dirt change the sensors under the stick so it reports movement you did not make",
+  "demo_shot": "cross-section of a stick, worn track, cursor creeps",
+  "hero": "game controller TBD (generic)",
+  "model_ok": null,
+  "family": "E11",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 3
+  },
+  "topic_gate_total": 15,
+  "sources_to_check": [
+   "iFixit teardown explanation",
+   "an engineering source"
+  ],
+  "risk": "generic controller, no brand",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "Gen Z mode 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A69",
+  "lane": "object",
+  "hook": "Why does lag happen in games?",
+  "answer": "Data packets queue, get delayed or lost on the way to the server",
+  "demo_shot": "packets race along a path, one gets stuck",
+  "hero": "router/server TBD",
+  "model_ok": null,
+  "family": "E11",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 3
+  },
+  "topic_gate_total": 15,
+  "sources_to_check": [
+   "Cloudflare learning centre on latency",
+   "a networking source"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "Gen Z mode 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A70",
+  "lane": "object",
+  "hook": "Why do QR codes have three big squares?",
+  "answer": "They let a camera find the code's position and rotation from any angle",
+  "demo_shot": "a code spins, three squares lock the view",
+  "hero": "qr code TBD",
+  "model_ok": null,
+  "family": "E11",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 2,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 13,
+  "sources_to_check": [
+   "Denso Wave (inventor) page",
+   "ISO/IEC 18004 summary"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "Gen Z mode 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A71",
+  "lane": "object",
+  "hook": "What your alarm thinks when you hit snooze.",
+  "answer": "POV comedy: the alarm's view of your morning; ends on a reversal; mechanism fact about the nine-minute snooze",
+  "demo_shot": "alarm clock reacts to a hand slamming it",
+  "hero": "alarm_clock_01",
+  "model_ok": null,
+  "family": "E10",
+  "topic_gate": {
+   "riddle_fame": 2,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 13,
+  "sources_to_check": [
+   "Smithsonian or a clock history source for the nine-minute origin",
+   "a sleep science source"
+  ],
+  "risk": "object POV humour; vary structure vs cat templates",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "Gen Z mode 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A72",
+  "lane": "object",
+  "hook": "What your phone thinks at one percent.",
+  "answer": "POV comedy: the phone begs for a charger; fact about battery percent being an estimate",
+  "demo_shot": "phone dims and shakes, a cable arrives",
+  "hero": "smartphone TBD",
+  "model_ok": null,
+  "family": "E10",
+  "topic_gate": {
+   "riddle_fame": 2,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 13,
+  "sources_to_check": [
+   "an engineering source on battery gauges",
+   "manufacturer support page"
+  ],
+  "risk": "object POV humour",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "Gen Z mode 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A73",
+  "lane": "object",
+  "hook": "Why do you hear your name in a crowd?",
+  "answer": "The cocktail party effect: your brain keeps scanning unattended speech for personally important words",
+  "demo_shot": "a noisy crowd fades except one name lighting up",
+  "hero": "head or crowd TBD",
+  "model_ok": null,
+  "family": "E2",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 3
+  },
+  "topic_gate_total": 15,
+  "sources_to_check": [
+   "Cherry 1953 study via a review",
+   "Moray 1959 or a modern review"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "Gen Z mode 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A74",
+  "lane": "object",
+  "hook": "Why do you jerk awake when falling asleep?",
+  "answer": "A hypnic jerk happens as muscles relax and the brain misreads the drop in tone as a fall",
+  "demo_shot": "a body twitches on a bed",
+  "hero": "body or bed TBD",
+  "model_ok": null,
+  "family": "E2",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 3
+  },
+  "topic_gate_total": 15,
+  "sources_to_check": [
+   "Sleep Foundation",
+   "a sleep journal or NIH page"
+  ],
+  "risk": "explain only, no medical advice",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "Gen Z mode 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A75",
+  "lane": "object",
+  "hook": "Why do you get brain freeze?",
+  "answer": "Cold touching the palate makes blood vessels narrow then widen quickly and the nerves report it as head pain",
+  "demo_shot": "an icy drink hits the palate, vessel widens",
+  "hero": "head cutaway TBD",
+  "model_ok": null,
+  "family": "E2",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 3
+  },
+  "topic_gate_total": 15,
+  "sources_to_check": [
+   "Cleveland Clinic or Mayo Clinic",
+   "a peer-reviewed headache study"
+  ],
+  "risk": "explain only, no medical advice",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "Gen Z mode 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A76",
+  "lane": "object",
+  "hook": "Why can't you tickle yourself?",
+  "answer": "The brain predicts the touch of your own movement and tones the sensation down",
+  "demo_shot": "two hands, one predicted signal fades",
+  "hero": "hands TBD",
+  "model_ok": null,
+  "family": "E2",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 14,
+  "sources_to_check": [
+   "Blakemore et al., Nature Neuroscience 1998",
+   "a science news piece"
+  ],
+  "risk": "ok",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "Gen Z mode 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A77",
+  "lane": "object",
+  "hook": "Why do you see stars when you stand up?",
+  "answer": "Standing drops blood pressure briefly, so the retina and brain get less blood for a second",
+  "demo_shot": "a body stands, the view tunnels and sparkles",
+  "hero": "body TBD",
+  "model_ok": null,
+  "family": "E2",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 14,
+  "sources_to_check": [
+   "Mayo Clinic",
+   "NHS"
+  ],
+  "risk": "explain only, no medical advice",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "Gen Z mode 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A78",
+  "lane": "object",
+  "hook": "Can you survive jumping before an elevator hits?",
+  "answer": "No: the speed barely changes in the time you can jump, so the jump does not help",
+  "demo_shot": "elevator drops, a figure jumps, same speed",
+  "hero": "elevator TBD",
+  "model_ok": null,
+  "family": "E7",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 3
+  },
+  "topic_gate_total": 15,
+  "sources_to_check": [
+   "a physics explainer (e.g. MythBusters episode or a university page)",
+   "engineering sources"
+  ],
+  "risk": "stylised, no gore",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "Gen Z mode 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A79",
+  "lane": "object",
+  "hook": "What if you fell into a black hole?",
+  "answer": "You would be stretched thin by tidal forces long before the centre (spaghettification)",
+  "demo_shot": "a figure stretches toward a dark sphere",
+  "hero": "figure + sphere",
+  "model_ok": null,
+  "family": "E7",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 3
+  },
+  "topic_gate_total": 15,
+  "sources_to_check": [
+   "NASA black hole page",
+   "a physics source"
+  ],
+  "risk": "simple stylised effect",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "Gen Z mode 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A80",
+  "lane": "object",
+  "hook": "Why do energy drinks wake you up?",
+  "answer": "Caffeine blocks adenosine receptors, so the tired signal does not land",
+  "demo_shot": "caffeine molecules block receptor slots",
+  "hero": "can TBD (no brand)",
+  "model_ok": null,
+  "family": "E11",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 3
+  },
+  "topic_gate_total": 15,
+  "sources_to_check": [
+   "a pharmacology or Harvard Health source",
+   "NIH"
+  ],
+  "risk": "explain only, no health advice, no brand",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "Gen Z mode 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A81",
+  "lane": "object",
+  "hook": "Why do you yawn when others yawn?",
+  "answer": "Contagious yawning is linked to social and empathy circuits; the exact reason is still debated",
+  "demo_shot": "a row of figures yawning one after another",
+  "hero": "figures TBD",
+  "model_ok": null,
+  "family": "E2",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 3
+  },
+  "topic_gate_total": 15,
+  "sources_to_check": [
+   "a peer-reviewed review",
+   "a science news source"
+  ],
+  "risk": "state debate honestly",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "Gen Z mode 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A82",
+  "lane": "object",
+  "hook": "Why do clouds not fall?",
+  "answer": "Droplets are tiny and updrafts hold them; a cloud weighs hundreds of tonnes",
+  "demo_shot": "a cloud with a weigh-scale gag",
+  "hero": "cloud TBD",
+  "model_ok": null,
+  "family": "E2",
+  "topic_gate": {
+   "riddle_fame": 2,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 2
+  },
+  "topic_gate_total": 13,
+  "sources_to_check": [
+   "NOAA or a Met Office source",
+   "USGS"
+  ],
+  "risk": "verify the tonnes figure twice",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "Gen Z mode 2026-12-09",
+  "audience": "genz"
  }
 ]

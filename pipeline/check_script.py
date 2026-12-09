@@ -198,7 +198,7 @@ def main(argv):
     # PLAYBOOK v9.5 (from 2026-12-11): every short declares ONE bold test variable
     if _today >= "2026-12-11":
         t = m.get("test") or {}
-        VARS = {"you_title", "frame1_motion_body", "len20", "loopback", "warm_end", "body_danger_topic", "pinned_question", "reversal_last2s", "template_series", "story_midpoint_twist"}
+        VARS = {"you_title", "frame1_motion_body", "len20", "loopback", "warm_end", "body_danger_topic", "pinned_question", "reversal_last2s", "template_series", "story_midpoint_twist", "debate_end", "object_pov", "genz_register", "gamer_tech_topic"}
         check(t.get("variable") in VARS, f"manifest test.variable in {sorted(VARS)} (got {t.get('variable')})")
         check(len((t.get("hypothesis") or "").strip()) >= 20 and bool((t.get("metric") or "").strip()), "manifest test has hypothesis (>=20 chars) and metric")
         title = (m.get("title") or (sents[0] if sents else ""))

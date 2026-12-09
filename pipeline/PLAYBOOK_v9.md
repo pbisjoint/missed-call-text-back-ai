@@ -222,3 +222,16 @@ Method: yt.py (read-only API, key kept outside the repo) pulled the last 50 uplo
 ## 13. Transferable learnings for the main channel (test-bed log)
 
 Purpose (user, 2026-12-09): @shoebilly_67 is the test bed for a much bigger channel. Add a dated line here after every clear result (variable, n, effect, confidence). Empty until the first tests finish (earliest verdicts: tire short 2026-12-11).
+
+
+## 14. v9.6 Gen Z mode and own-audience numbers (2026-12-09)
+
+**Own audience (Windsor, 30 days):** age 13-17 18.8% (male 14.6), 18-24 14.8 (male 11.3), 25-34 26.6 (male 19.3), 35-44 24.6, 45+ 15.2; male 67.9%, female 31.8%. One third of viewers are already Gen Z, mostly male teens. Source file: state/analytics_2026-12-09.json.
+
+**Own retention (avg view %, views):** manhole 100.1% (31,876), ducks 90.7% (1,234), hydrant 86.0% (2,495), airplane window 82.5% (1,237), candy bar 79.2% (1,123), lightbulb 59.7% (1,194), oil barrel 55.8% (1,398). Interpretation: below about 60% never leaves the floor; 80-90% alone does not break out; the hit looped (100%+) and also got 389 likes. Shares 0-3 and comments 0-4 on every short, so engagement triggers are the gap. Unique viewers, new vs returning viewers and Shorts stayed-to-watch are NOT available through Windsor; the user can read them in Studio.
+
+**Gen Z evidence (third-party 2026 surveys):** comedy and memes 67% and educational how-to 44% of 18-27 US Gen Z short-form viewers (Attest); 72% negative or cautious about AI-generated content (Attest); 65% say personally relevant content matters more than what everyone talks about (YouTube Culture and Trends); 62% of Gen Z viewers watch 6-10 pm (Google intent report); 63% use YouTube daily (Attest). These are survey claims, not causal.
+
+**Plan:** (1) tag every short with family and test variable (rules 19-25); (2) Gen Z register in scripts; (3) comedy reversal or object POV in the last 2 s; (4) gamer/tech/body topics (E11, E2) plus object POV humour (E10); (5) share and comment triggers; (6) cross-post to TikTok and Instagram as soon as the user connects them in Zernio (only YouTube is connected now); (7) log retention, shares and subs per short; (8) read verdicts against own median, never hit rate.
+
+**Risk to watch:** AI backlash. Our voice is synthetic; animation needs no AI label, but avoid anything that feels templated; vary structure per rules 13-14.
