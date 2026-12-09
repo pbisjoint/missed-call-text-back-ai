@@ -64,6 +64,15 @@ def schedule(published):
     return n, exp
 
 
+def interim_lanes(date_str):
+    """After the 10-short A/B test (rule 30): every day has ONE object + ONE people short; slot 1 lane by day-of-year parity
+    (odd day: slot 1 object, slot 2 people; even day: slot 1 people, slot 2 object) - the pattern used since 2026-12-07.
+    The user decides any change of the mix after the 7-day readout."""
+    import datetime as _dd
+    doy = _dd.date.fromisoformat(date_str).timetuple().tm_yday
+    return ("object", "people") if doy % 2 else ("people", "object")
+
+
 def allowed_looks(published, looks):
     used = [e.get("look_id") for e in published if e.get("look_id")]
     last2 = used[-2:]
@@ -104,6 +113,15 @@ def main(argv):
         ok, last2 = allowed_looks(published, looks)
         print(f"test shorts so far: {n}/10")
         print(f"expected group today: {exp} ({LANE.get(exp)})" if exp else "test complete: read results, ask the user before changing the mix")
+        if not exp:
+            try:
+                from zoneinfo import ZoneInfo; import datetime as _dt
+                _d = os.environ.get("CHECK_DATE") or _dt.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+                l1, l2 = interim_lanes(_d)
+                done = [(e.get("slot"), e.get("lane")) for e in published if str(e.get("date", "")) == _d]
+                print(f"INTERIM LANES (rule 30) for {_d}: slot 1 (12:30 PM) = {l1}, slot 2 (6:30 PM) = {l2}; already published that date: {done}")
+            except Exception as ex:
+                print("interim lane error", ex)
         print(f"last two looks: {last2}; allowed looks: {ok}")
         return 0
 
@@ -160,6 +178,13 @@ def main(argv):
         check(ok_group, f"test_group {m.get('test_group')} is one of today's two scheduled groups {day} still open {left} (test short {n + 1}/10; V8 two-slot rule)")
     else:
         notes.append("NOTE test complete (10 shorts); report results, do not change the mix without the user")
+        try:
+            from zoneinfo import ZoneInfo; import datetime as _dt3
+            _t = os.environ.get("CHECK_DATE") or _dt3.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+            _have = [e.get("lane") for e in published if str(e.get("date", "")) == _t]
+            check(m.get("lane") not in _have, f"interim lane rule 30: lane {m.get('lane')} not yet published for {_t} (one object + one people per day; already: {_have})")
+        except Exception as ex:
+            notes.append(f"NOTE interim lane check skipped: {ex}")
 
     ok_looks, last2 = allowed_looks(published, looks)
     check(m.get("look_id") in ok_looks, f"look {m.get('look_id')} differs from last two {last2} and last hdri (allowed: {ok_looks})")
@@ -167,7 +192,8 @@ def main(argv):
     hero = m.get("hero") or ""
     base = "/home/claude/work/assets/ph"
     have = os.path.isdir(os.path.join(base, hero)) or os.path.isdir(os.path.join(base, hero + "_1k"))
-    check(bool(hero) and have, f"hero model '{hero}' is downloaded in assets/ph")
+    proc = hero.startswith("procedural:")   # rule 33: builds and people-lane scenes may use our own procedural geometry (original, no licence issue)
+    check(bool(hero) and (have or proc), f"hero model '{hero}' is downloaded in assets/ph or is 'procedural:<name>' (own geometry)")
 
     d = m.get("demo_shot") or {}
     check(bool(d.get("desc")) and float(d.get("seconds", 0)) >= 2.0, f"demo shot defined and >= 2.0 s ({d.get('seconds')})")
@@ -200,11 +226,31 @@ def main(argv):
     # PLAYBOOK v9.5 (from 2026-12-11): every short declares ONE bold test variable
     if _today >= "2026-12-11":
         t = m.get("test") or {}
-        VARS = {"you_title", "frame1_motion_body", "len20", "loopback", "warm_end", "body_danger_topic", "pinned_question", "reversal_last2s", "template_series", "story_midpoint_twist", "debate_end", "object_pov", "genz_register", "gamer_tech_topic", "build_format", "scale_zoom", "escalation_format"}
+        VARS = {"you_title", "frame1_motion_body", "len20", "loopback", "warm_end", "body_danger_topic", "pinned_question", "reversal_last2s", "template_series", "story_midpoint_twist", "debate_end", "object_pov", "genz_register", "gamer_tech_topic", "build_format", "scale_zoom", "escalation_format", "silent_open", "title_shape", "guess_number", "caption_style", "sfx_only", "sibling_of_winner", "human_voice", "tone_cold_vs_warm", "comedy_derail"}
         check(t.get("variable") in VARS, f"manifest test.variable in {sorted(VARS)} (got {t.get('variable')})")
+        if _today >= "2026-12-11":
+            check(t.get("arm") in ("treatment", "control"), f"manifest test.arm is treatment or control (state/queue_plan.json arm_definitions); got {t.get('arm')}")
         check(len((t.get("hypothesis") or "").strip()) >= 20 and bool((t.get("metric") or "").strip()), "manifest test has hypothesis (>=20 chars) and metric")
         title = (m.get("title") or (sents[0] if sents else ""))
         check(bool(re.search(r"\b(you|your|you're|you've)\b|\?", title, re.I)) or bool((m.get("counterintuitive_claim") or "").strip()), "title addresses the viewer (you/your), is a question, or manifest counterintuitive_claim is set")
+
+
+    # RULES v9.8 (from 2026-12-11): MASTERPIECE SCORECARD, format, variation ledger (rules 30-33)
+    if _today >= "2026-12-11":
+        FORMATS = {"build", "escalation", "zoom", "pov", "mechanism", "object_mystery", "animal", "body", "gamer_tech", "story", "disaster"}
+        check(m.get("format") in FORMATS, f"manifest format in {sorted(FORMATS)} (got {m.get('format')})")
+        VAR_SET = {"setting", "palette", "camera", "structure", "character", "sound"}
+        varied = set(m.get("varied") or [])
+        check(len(varied & VAR_SET) >= 3, f"variation ledger: >= 3 of {sorted(VAR_SET)} changed vs the last 3 shorts (got {sorted(varied)})")
+        mp = m.get("masterpiece") or {}
+        ITEMS = ["f0_payoff_moving", "hook_viewer", "one_aha", "comment_trigger", "loop", "warm_or_reversal_end", "cuts_pace", "sound", "captions", "varied3"]
+        items = mp.get("items") or {}
+        has_all = all(k in items and isinstance(items[k], bool) for k in ITEMS)
+        check(has_all, f"masterpiece.items has all 10 booleans {ITEMS}")
+        score = sum(1 for k in ITEMS if items.get(k) is True)
+        check(has_all and mp.get("score") == score and score >= 9, f"masterpiece score {score}/10 (need >= 9 and mp.score equal to the count of true items; got {mp.get('score')})")
+        check(isinstance(mp.get("weakest3"), list) and len(mp.get("weakest3")) == 3, "masterpiece.weakest3 lists the three weakest shots/parts (rule 27 improve loop)")
+        check(bool((m.get("comment_trigger") or "").strip()), "manifest comment_trigger names the share/comment trigger (guessable number, myth, debate end, friend-tag)")
 
     for x in notes + fails:
         print(x)
