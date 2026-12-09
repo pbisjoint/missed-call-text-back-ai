@@ -18,7 +18,12 @@ frozen_s = best / max(fps_v, 1)
 r = subprocess.run(["ffmpeg", "-nostats", "-i", mp4, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
 I = re.findall(r"I:\s+(-?[\d.]+) LUFS", r); Pk = re.findall(r"Peak:\s+(-?[\d.]+) dBFS", r); lufs = float(I[-1]) if I else -99; peak = float(Pk[-1]) if Pk else 0
 hook_move = float(np.abs(a[min(6, n - 1)] - a[0]).mean() + np.abs(a[min(30, n - 1)] - a[0]).mean())
-res = {"fps_is_60": fr == "60/1", "size_ok": (W, H) in ((540, 960), (1080, 1920)), "duration_26_48": float(__import__("os").environ.get("GATE_MIN_S","26")) <= dur <= float(__import__("os").environ.get("GATE_MAX_S","48")), "loudness_ok": abs(lufs + 16) <= 1.5, "peak_ok": peak <= -1.0,
+# rule 35/36: the first word must be audible inside the first 0.15 s (GATE_V10=0 disables)
+import subprocess as _sp, re as _re
+_o = _sp.run(["ffmpeg", "-hide_banner", "-nostats", "-t", "0.15", "-i", mp4, "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
+_m = _re.search(r"mean_volume: (-?[0-9.]+|-inf) dB", _o)
+v0_ok = True if __import__("os").environ.get("GATE_V10", "1") != "1" else bool(_m and _m.group(1) != "-inf" and float(_m.group(1)) > -50)
+res = {"fps_is_60": fr == "60/1", "size_ok": (W, H) in ((540, 960), (1080, 1920)), "duration_26_48": float(__import__("os").environ.get("GATE_MIN_S","26")) <= dur <= float(__import__("os").environ.get("GATE_MAX_S","48")), "loudness_ok": abs(lufs + 16) <= 1.5, "peak_ok": peak <= -1.0, "voice_at_frame0": v0_ok,
        "hook_moves": hook_move > 1.0, "frames_unique": dup < 0.06, "no_frozen_picture": frozen_s <= 0.5, "no_shake": not meta.get("shake")}
 if demo:
     s0, s1 = int(demo[0] * 60), min(int((demo[0] + demo[1]) * 60), n - 1)

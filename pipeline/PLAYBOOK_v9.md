@@ -251,6 +251,8 @@ Purpose (user, 2026-12-09): @shoebilly_67 is the test bed for a much bigger chan
   7. Engagement counters seen on screen: Stitches 7.6M likes/25K comments, Vessels 70K comments, Armor 11K, Toenails 17K, McFlurry 20K comments.
   Adopted from the Dec 11 shorts as constants across all arms (rule 35): trim the voice lead silence to <= 0.1 s so the first word lands by 0.1 s; frame 0 = tight close-up of the payoff object (already rule 33); keep seamless loop line. Not adopted: his long shots (our gate keeps avg shot <= 6 s on builds until our own data says otherwise), catalogue music.
 
+- 2026-12-09 "Copy strat" implemented as rule 36 (see RULES_v7). New checks: check_script (title <= 8 words + one trailing emoji, flip_open, loop_flow, premise guard vs 1,500 Zack titles; a near-copy such as "How Do Stitches Work" fails, "Why Are Manhole Covers Round" passes) and gate60 voice_at_frame0. Old shorts fail voice_at_frame0 by design (manhole starts at -91 dB for the first 0.15 s). To read in 7 days: flip_open true vs false stayed-to-watch, n small. Open check: record one of OUR shorts on the phone the same way to compare playback loudness (his six all played at -14.2 LUFS; ours target -16).
+
 
 ## 14. v9.6 Gen Z mode and own-audience numbers (2026-12-09)
 

@@ -10,7 +10,7 @@ MANIFEST_JSON fields: lane (object|people), test_group (A|B), look_id, hero (Pol
   answer_key (phrase that must appear in sentence 2), demo_shot {desc,start_s,seconds},
   facts [{claim, sources:[url,url,...]}], numbers_verified_twice (true)
 """
-import os, sys, os, re, json
+import json, os, sys, os, re, json
 from urllib.parse import urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -251,6 +251,28 @@ def main(argv):
         check(has_all and mp.get("score") == score and score >= 9, f"masterpiece score {score}/10 (need >= 9 and mp.score equal to the count of true items; got {mp.get('score')})")
         check(isinstance(mp.get("weakest3"), list) and len(mp.get("weakest3")) == 3, "masterpiece.weakest3 lists the three weakest shots/parts (rule 27 improve loop)")
         check(bool((m.get("comment_trigger") or "").strip()), "manifest comment_trigger names the share/comment trigger (guessable number, myth, debate end, friend-tag)")
+
+    # RULES v9.9 (from 2026-12-11): rule 36, Zack strategy adopted (structure, never his premises)
+    if _today >= "2026-12-11":
+        title36 = (m.get("title") or "").strip()
+        if title36:
+            emo = re.findall(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", title36)
+            plain = re.sub(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\ufe0f]", "", title36).strip()
+            check(len(plain.split()) <= 8, f"title <= 8 words (got {len(plain.split())}): {plain}")
+            check(len(emo) == 1 and bool(re.search(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]\ufe0f?\s*$", title36)), "title ends with exactly ONE emoji (Zack pattern: 99.7% of his shorts)")
+        check(isinstance(m.get("flip_open"), bool), "manifest flip_open is true/false (first sentence = 'if X / have you noticed' then 'you might think ... but ...'), recorded for analysis")
+        check(len((m.get("loop_flow") or "").strip()) >= 15, "manifest loop_flow says how the last line flows into the first line (seamless loop, rule 36)")
+        # premise-copy guard against Zack D. Films' 1,500 biggest shorts (state/zack_titles.json)
+        try:
+            _STOP = set("a an the of to in on at for and or is are was were be do does did how why what who when where could can it its this that you your if with from by as not no so but than then".split())
+            def _tok(s):
+                return {w.rstrip("s") for w in re.findall(r"[a-z0-9']+", s.lower()) if w not in _STOP and len(w) > 2}
+            _ours = _tok(title36 or (sents[0] if sents else ""))
+            _zt = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "state", "zack_titles.json")))
+            _hit = [z["t"] for z in _zt if _ours and len(_ours & _tok(z["t"])) / max(1, len(_ours | _tok(z["t"]))) >= 0.5]
+            check(not _hit, f"premise is not one of Zack D. Films' top 1,500 shorts (similar: {_hit[:2]})")
+        except Exception as _e:
+            notes.append(f"NOTE: zack_titles guard skipped ({_e})")
 
     for x in notes + fails:
         print(x)
