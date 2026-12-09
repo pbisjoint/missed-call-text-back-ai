@@ -152,7 +152,8 @@ def main(argv):
         check(est >= min_s, f"estimated video length {est:.1f} s (gate needs {min_s:.0f}-{max_s:.0f} s)")
     check(not re.search(r"\d", text), "no digits in script (numbers as words)")
     hook_w = len(words(sents[0])) if sents else 99
-    check(hook_w <= 7, f"hook has {hook_w} words (max 7): {sents[0] if sents else ''}")
+    _hmax = 12 if m.get("flip_open") is True else 7   # rule 36: a flip opener ("If X, you'd think Y") may use up to 12 words
+    check(hook_w <= _hmax, f"hook has {hook_w} words (max {_hmax}; 12 only with flip_open true): {sents[0] if sents else ''}")
     check(not any(re.match(r"\s*" + re.escape(b) + r"\b", sents[0].lower()) for b in BANNED_OPEN) if sents else False, "hook has no banned opener")
     key = (m.get("answer_key") or "").lower().strip()
     check(bool(key) and len(sents) > 1 and key in sents[1].lower(), f"answer_key '{key}' appears in sentence 2")

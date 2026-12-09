@@ -133,7 +133,7 @@ for i, (L, w) in enumerate(zip(lines, takes)):
     if abs(f - 1) > 0.02: takes[i] = fade(ffmpeg_f32(w, SR, f"atempo={f:.4f}")); report[i]["tempo"] = round(f, 3)
 
 # ---------------------------------------------------------------- timeline
-t, tracks, timings = 0.4, [], []
+t, tracks, timings = float(os.environ.get("CB_LEAD", 0.05)), [], []   # rule 35: first word at ~0.05 s (was 0.4)
 for L, w, r in zip(lines, takes, report):
     w = fade(w.copy()); d = len(w) / SR
     timings.append({"id": L["id"], "text": L["text"], "start": round(t, 3), "end": round(t + d, 3), "attempts": len(r["attempts"]), "wer": r["chosen_wer"], "rate": round(len(L["text"].split()) / d, 2)})
