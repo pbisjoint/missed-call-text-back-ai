@@ -235,3 +235,18 @@ Purpose (user, 2026-12-09): @shoebilly_67 is the test bed for a much bigger chan
 **Plan:** (1) tag every short with family and test variable (rules 19-25); (2) Gen Z register in scripts; (3) comedy reversal or object POV in the last 2 s; (4) gamer/tech/body topics (E11, E2) plus object POV humour (E10); (5) share and comment triggers; (6) cross-post to TikTok and Instagram as soon as the user connects them in Zernio (only YouTube is connected now); (7) log retention, shares and subs per short; (8) read verdicts against own median, never hit rate.
 
 **Risk to watch:** AI backlash. Our voice is synthetic; animation needs no AI label, but avoid anything that feels templated; vary structure per rules 13-14.
+
+
+## 15. v9.7 outlier scan (2026-12-09): what small channels with giant Shorts actually do
+
+**Method:** YouTube Data API search (12 queries, videos under 75 s, published within 45 days, ordered by views), 414 Shorts from 386 under-300k-subscriber channels. 112 Shorts had 500k+ views. IMPORTANT BIAS: the sample is chosen by view count and search relevance, so counts show which formats exist among hits, NOT true hit rates.
+
+**Biggest small-channel hits in the sample:** "When does a star become a saw?" 59.1M views, 36.9k subs, 20 s; "Why most baby kangaroos never leave the pouch" 40.8M, 46k subs, 49 s; ZawPolyShorts cat POV 7-20M, 18 s; "How a tree becomes a zombie-proof treehouse" 16.5M, 22.9k subs, 67 s; "How a hole on a beach becomes a tsunami tower" 16.5M, 15.2k subs, 64 s; "Your fingers never actually touch (3D zoom to atoms)" 14.9M, 17.4k subs, 63 s; "How a hole in a hill becomes a house" 11.7M, 124k subs, 70 s; "How bulletproof vests actually work" 5.0M, 11.5k subs, 58 s; "Why is there a dark crack on your wooden spoon" 5.9M, 8.1k subs, 62 s (everyday object); "So you built a mechanical watch" 4.6M, 6.7k subs, 65 s. Like rates 0.4-3.4%; comments under 0.1% of views almost everywhere (so low comment counts are normal, not our failure).
+
+**Formats that carry the hits:** (1) "How a [X] becomes [Y]" build/transform, 60-70 s; (2) escalation/comparison "When does X become Y" 20 s; (3) pet/object POV (38 sampled); (4) "How X works" (26 sampled, 17 of 26 over 500k); (5) scale zoom; (6) animal fact. In the sample "Why ...?" titles (46) and "What if" titles (36) were mostly in the low-view tail (median about 1.4k-2k views), which is exactly our current title style.
+
+**Packaging checks (hits vs non-hits among small channels):** you/your 29% vs 39%; question marks 56% vs 54%; emoji 33% vs 44%; tags present 38% vs 54%; median length 38 s vs 42 s. None separates hits, so the visual format and concept matter more than title tricks. Length bands: hit share was 36-39% under 25 s, 17% at 35-50 s, and 30% at 50-75 s (the build/zoom formats), i.e. 35-50 s was the weakest band.
+
+**What changes for us (rule 29):** test build_format, scale_zoom and escalation_format as bold test variables; stop defaulting to "Why ...?" titles; treat you/your titles as a test, not a rule; keep object-explainer shorts but pick "how it works" mechanisms with a process we can animate; aim object riddles at 18-28 s or build formats at 45-65 s, avoid 35-50 s.
+
+**Limits:** search-based, English-weighted sample, selection by views, one 45-day window; per-format counts are small (n=3-46). Not causal.

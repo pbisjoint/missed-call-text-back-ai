@@ -3174,5 +3174,229 @@
   "pitched": "2026-12-09",
   "origin": "Gen Z mode 2026-12-09",
   "audience": "genz"
+ },
+ {
+  "id": "A83",
+  "lane": "object",
+  "hook": "How a hole in the ground becomes a bunker.",
+  "answer": "Satisfying step-by-step 3D build: dig, brace, line, roof, furnish",
+  "demo_shot": "dig, build and fill a hidden shelter in props",
+  "hero": "terrain+props TBD",
+  "model_ok": null,
+  "family": "E12",
+  "topic_gate": {
+   "riddle_fame": 2,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 3
+  },
+  "topic_gate_total": 14,
+  "sources_to_check": [
+   "engineering/construction explainer for the real steps (shoring, drainage, ventilation)",
+   "building code summary"
+  ],
+  "risk": "build_format 45-65 s; props only; no real-world danger instructions",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "outlier scan 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A84",
+  "lane": "object",
+  "hook": "How a shipping container becomes a house.",
+  "answer": "Cut, frame, insulate, wire, furnish: real conversion steps",
+  "demo_shot": "a steel box turns into a home in 8 steps",
+  "hero": "shipping container TBD",
+  "model_ok": null,
+  "family": "E12",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 3
+  },
+  "topic_gate_total": 15,
+  "sources_to_check": [
+   "a container-home builder guide",
+   "building code source"
+  ],
+  "risk": "build_format",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "outlier scan 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A85",
+  "lane": "object",
+  "hook": "How a tree becomes a treehouse.",
+  "answer": "Pick the tree, build the platform on bolts that allow growth, add walls and roof",
+  "demo_shot": "a platform rises on a tree",
+  "hero": "tree TBD",
+  "model_ok": null,
+  "family": "E12",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 3
+  },
+  "topic_gate_total": 15,
+  "sources_to_check": [
+   "a tree-house builder or arborist guidelines",
+   "engineering explainer"
+  ],
+  "risk": "build_format; do not copy a competitor's exact build",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "outlier scan 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A86",
+  "lane": "object",
+  "hook": "Your fingers never actually touch anything.",
+  "answer": "Electron clouds repel, so surfaces never truly make contact: zoom from finger to atoms",
+  "demo_shot": "camera zooms from a fingertip to atoms",
+  "hero": "hand+atoms TBD",
+  "model_ok": null,
+  "family": "E13",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 3
+  },
+  "topic_gate_total": 15,
+  "sources_to_check": [
+   "a physics source (e.g. Caltech/Fermilab explainer)",
+   "a university page"
+  ],
+  "risk": "scale_zoom 45-65 s; do not copy another channel's zoom",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "outlier scan 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A87",
+  "lane": "object",
+  "hook": "Zoom into a coin until it is atoms.",
+  "answer": "A coin's metal is a lattice of atoms mostly empty space",
+  "demo_shot": "a coin zooms down to lattice",
+  "hero": "coin TBD",
+  "model_ok": null,
+  "family": "E13",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 2,
+   "demand_proof": 3
+  },
+  "topic_gate_total": 14,
+  "sources_to_check": [
+   "NIST or a physics explainer",
+   "Britannica"
+  ],
+  "risk": "scale_zoom",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "outlier scan 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A88",
+  "lane": "object",
+  "hook": "When does a ball become a planet?",
+  "answer": "Escalating size comparison with a punchline end",
+  "demo_shot": "the ball grows past larger and larger objects",
+  "hero": "ball + scale objects",
+  "model_ok": null,
+  "family": "E14",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 3,
+   "demand_proof": 3
+  },
+  "topic_gate_total": 15,
+  "sources_to_check": [
+   "NASA planet scale data",
+   "an astronomy source"
+  ],
+  "risk": "escalation_format 18-24 s; verify sizes twice",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "outlier scan 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A89",
+  "lane": "object",
+  "hook": "How does a mechanical watch tick?",
+  "answer": "A spring, gear train and escapement release energy in equal ticks",
+  "demo_shot": "gears and escapement move in close-up",
+  "hero": "pocket watch (vintage_pocket_watch)",
+  "model_ok": null,
+  "family": "E12",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 2,
+   "demand_proof": 3
+  },
+  "topic_gate_total": 14,
+  "sources_to_check": [
+   "Hodinkee or a watchmaking source",
+   "an engineering source"
+  ],
+  "risk": "how-it-works process; 28-45 s or build format",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "outlier scan 2026-12-09",
+  "audience": "genz"
+ },
+ {
+  "id": "A90",
+  "lane": "object",
+  "hook": "How do bulletproof vests stop a bullet?",
+  "answer": "Layers of woven fibre catch and spread the impact over a wider area",
+  "demo_shot": "fibre layers stretch and catch a round",
+  "hero": "vest/fibre TBD",
+  "model_ok": null,
+  "family": "E12",
+  "topic_gate": {
+   "riddle_fame": 3,
+   "ubiquity": 3,
+   "visual_payoff": 3,
+   "debate": 2,
+   "demand_proof": 3
+  },
+  "topic_gate_total": 14,
+  "sources_to_check": [
+   "NIJ standard description",
+   "a materials science source"
+  ],
+  "risk": "mechanism only; stylised, no gore; competitor covered it, make it ours",
+  "verified": false,
+  "status": "candidate",
+  "pitched": "2026-12-09",
+  "origin": "outlier scan 2026-12-09",
+  "audience": "genz"
  }
 ]

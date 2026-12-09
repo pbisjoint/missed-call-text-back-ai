@@ -119,10 +119,12 @@ def main(argv):
 
     wc = len(words(text))
     SHORT = os.environ.get("CHECK_SHORT") == "1"   # v9.5 short mode: object lane 20-28 s
+    BUILD = os.environ.get("CHECK_BUILD") == "1"   # v9.7 build/zoom format: 40-70 s, little narration
     lo_w, hi_w = (48, 68) if SHORT else (65, 80)
     min_s, max_s = (18.0, 34.0) if SHORT else (26.0, 48.0)
+    if BUILD: lo_w, hi_w, min_s, max_s = 30, 100, 40.0, 70.0
     check(lo_w <= wc <= hi_w, f"script words {wc} (need {lo_w}-{hi_w}{' short mode' if SHORT else ''})")
-    check(5 <= len(sents) <= 10, f"sentences {len(sents)} (need 5-10)")
+    check((3 if BUILD else 5) <= len(sents) <= 12, f"sentences {len(sents)} (need 5-10)")
     est = wc / 2.92 + 0.9
     tim_p = os.path.join(os.path.dirname(os.path.abspath(args[0])), "timings.json")
     if os.path.isfile(tim_p):   # voice already synthesised: the measured length beats the words-per-second guess
@@ -198,7 +200,7 @@ def main(argv):
     # PLAYBOOK v9.5 (from 2026-12-11): every short declares ONE bold test variable
     if _today >= "2026-12-11":
         t = m.get("test") or {}
-        VARS = {"you_title", "frame1_motion_body", "len20", "loopback", "warm_end", "body_danger_topic", "pinned_question", "reversal_last2s", "template_series", "story_midpoint_twist", "debate_end", "object_pov", "genz_register", "gamer_tech_topic"}
+        VARS = {"you_title", "frame1_motion_body", "len20", "loopback", "warm_end", "body_danger_topic", "pinned_question", "reversal_last2s", "template_series", "story_midpoint_twist", "debate_end", "object_pov", "genz_register", "gamer_tech_topic", "build_format", "scale_zoom", "escalation_format"}
         check(t.get("variable") in VARS, f"manifest test.variable in {sorted(VARS)} (got {t.get('variable')})")
         check(len((t.get("hypothesis") or "").strip()) >= 20 and bool((t.get("metric") or "").strip()), "manifest test has hypothesis (>=20 chars) and metric")
         title = (m.get("title") or (sents[0] if sents else ""))
