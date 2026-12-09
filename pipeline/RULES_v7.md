@@ -108,3 +108,5 @@ lane, test_group (A/B), look_id, hook_words, script_words, answer_key, demo_shot
 metrics_48h, metrics_7d, studio (viewed_pct / swiped_pct, filled only when the user supplies them).
 
 34. Pass metric (2026-12-09). The seed batch (~1.2k views) is judged on Studio "Stayed to watch". Primary readout per short at +26 h = stayed-to-watch (target >= 65%, < 50% = hook failure, diagnose the first 2 s: payoff object in frame 1, riddle the viewer already knows, no human-figure opener without a visual hook). Average view % is secondary (ducks 90.7% and airplane 82.5% stayed at the floor). The audience is 99.8% new viewers, so never spend script words on series, "part 2" or follow-for-more. At each 26 h readout ask the user for ONE Engagement-tab screenshot per short.
+
+35. Voice at frame 0 (2026-12-09, from the six-short screen-recording analysis). After TTS and before whisper timing, trim leading silence so the first word starts within 0.1 s (ffmpeg silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05). Our shorts had 0.44 s of dead air at the start. Applies to every short from 2026-12-11; a constant across experiment arms, log it as such.
