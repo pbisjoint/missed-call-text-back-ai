@@ -217,3 +217,8 @@ Method: yt.py (read-only API, key kept outside the repo) pulled the last 50 uplo
 **Experiments (3 weeks, about 42 shorts, 2/day):** one variable per short (rule 19). Only large effects are detectable (about 10 points of stayed-to-watch or APV with about 17 shorts per arm); views and hit rate are not. The 8 planned: you-title vs object title; frame 1 in motion vs static reveal; 20-24 s vs 32-38 s; warm vs neutral ending (log only); loop-back vs hard end; body/danger vs everyday object topics; pinned question vs none; sibling within 48 h of a 5x hit (descriptive). Pre-register: read at 24 h, 72 h, 7 d; never move the goalposts.
 
 **Gaps:** top-15 lists were complete only for ZawPolyShorts; first-frame, retention and comment data of other channels is not observable from outside.
+
+
+## 13. Transferable learnings for the main channel (test-bed log)
+
+Purpose (user, 2026-12-09): @shoebilly_67 is the test bed for a much bigger channel. Add a dated line here after every clear result (variable, n, effect, confidence). Empty until the first tests finish (earliest verdicts: tire short 2026-12-11).
