@@ -2,7 +2,7 @@
  {
   "date": "2026-12-09",
   "slug": "too-sigma-for-gravity",
-  "title": "Too Sigma For Gravity 🗿",
+  "title": "Too Sigma For Gravity \ud83d\uddff",
   "series": "too_sigma",
   "length_s": 10.4,
   "file": "shorts/2026-12-09_too-sigma-for-gravity.mp4",
@@ -18,7 +18,7 @@
  {
   "date": "2026-12-11",
   "slug": "nobody-can-poop",
-  "title": "In This Town, Nobody Can Poop 💀",
+  "title": "In This Town, Nobody Can Poop \ud83d\udc80",
   "series": "in_this_town",
   "length_s": 63.2,
   "file": "shorts/2026-12-11_nobody-can-poop.mp4",
@@ -29,6 +29,23 @@
    "res": "1080x1920",
    "lufs": -14.0,
    "tp": -1.3,
+   "voice_wps_overall": 3.65
+  }
+ },
+ {
+  "date": "2026-12-11",
+  "slug": "skibidi-only",
+  "title": "In This Town, Nobody Can Say Anything But Skibidi \ud83d\udc80",
+  "series": "in_this_town",
+  "length_s": 64.8,
+  "file": "shorts/2026-12-11_skibidi-only.mp4",
+  "publish_at": "2026-12-12T23:30:00Z",
+  "video_id": "Pjhq20QZRyE",
+  "gate": {
+   "fps": 30,
+   "res": "1080x1920",
+   "lufs": -14.0,
+   "tp": -1.2,
    "voice_wps_overall": 3.65
   }
  }
