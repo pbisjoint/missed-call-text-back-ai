@@ -48,5 +48,22 @@
    "tp": -1.2,
    "voice_wps_overall": 3.65
   }
+ },
+ {
+  "date": "2026-12-11",
+  "slug": "lies-shrink",
+  "title": "IN THIS TOWN, EVERY LIE MAKES YOU SMALLER!!!",
+  "series": "in_this_town",
+  "length_s": 67.4,
+  "file": "shorts/2026-12-11_lies-shrink.mp4",
+  "publish_at": "2026-12-13T23:30:00Z",
+  "video_id": "c9rSSQbogRk",
+  "gate": {
+   "fps": 30,
+   "res": "1080x1920",
+   "lufs": -14.0,
+   "tp": -1.4,
+   "voice": "user_clone_chatterbox"
+  }
  }
 ]
