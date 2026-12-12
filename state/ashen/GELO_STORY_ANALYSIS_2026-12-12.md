@@ -215,6 +215,7 @@ So: the cold "Nobody can X" gag peaked in October and is gone from his current o
 - Cuts: 487, all hard cuts (a flash frame at 2, a dark dip at 0). Median luminance step at a cut is 16 grey levels; 14% jump more than 40.
 - Rate: 0.60 (S1), 0.72, 0.77, 0.76, 0.81, 0.64 (S6) cuts per second; median shot 1.2-1.4 s. Shot lengths: 16% under 0.8 s, 44% 0.8-1.4 s, 33% 1.4-2.2 s, 7% over 2.2 s. The rate is flat across the runtime (0.66-0.84 per decile): no acceleration at the climax. Object-motion energy peaks at 70-90% of the runtime.
 - Cut vs voice: 30% of cuts land within 150 ms of a caption/segment start (13% expected by chance); 76% of segment starts have a cut within 0.3 s; 45% of cuts land 0-120 ms before a word onset (29% after); only 11% fall inside pauses over 0.35 s.
+- Walk cycle (rough, from motion periodicity): 33 of 273 shots of 1.2 s or more (12%) show a clear repeating motion, dominant period median 0.40 s (about 2.5 cycles per second, p25-p75 0.33-0.47 s). Only 2 of our shots qualified, so no comparison is possible. Treat as a hint, not a measurement; a real walk check needs hand-picked walking shots.
 - Per story: S3 (the emotional one) has the fewest static shots (2%) and the most push-ins (77%); S4 has the highest static share (20%) and most object motion; S1 is slowest and most static (21%).
 
 ## 21. Pixel framing (hand coded: 60 frames evenly in time, 59 random shots; all stories)
