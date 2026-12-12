@@ -140,3 +140,63 @@ Ours: the gags (carrot mayor, pebble dog, tiny weddings, haircuts) never point a
 4. Visuals: about 30% close-ups with a face change on emotion lines, at least 10 locations, one aerial top-down and one extreme low angle per story, one prop insert that matters later (a calendar, a clock).
 5. Captions: colour one key noun in about 40% of captions, rotating colours.
 6. Limits of this pass: his voice is probably Gelo's own human recording or a TTS, I cannot tell; sound events include music hits, not only effects; shot-type shares are a hand count of 80 shots; one story (S6) was cut off in the recording.
+
+---
+
+# PART 3 (2026-12-12): the ChatGPT browser extraction
+
+Source: three files the user brought back from ChatGPT (it browses in Chrome): SoyGelo @Gelo2MC (Spanish), Gelo Stories @GeloStories98 (English), and a copycat search. Raw files stay in /home/claude/work/gelo3 and are NOT pushed (they hold public commenters' text). Every number below was recomputed from them by script.
+
+## 13. How good is the data
+| File | It said | Solid | Missing or cut |
+|---|---|---|---|
+| Spanish @Gelo2MC | DONE | 40/40 Shorts, both comment sorts to the end (71,279 unique top-level comments), 25 long-video rows, English-twin search through all 344 grid entries | description and hashtags (player data returned none; not independently confirmed), tags and category, only the top 2 comments kept |
+| English @GeloStories98 | PARTIAL | 40/40 Shorts, 39/40 comment lists | tags and category, full comment table, 6 absolute dates, one 3,024-comment list (renderer crashed) |
+| Copycat map | DONE | 60 results, 56 distinct Shorts | ran 4 of the 8 queries, 0 of the 24 date filters, 15 results per query instead of 60, 25 of 43 channel names inspected, no joined dates, no 5-most-popular, no title counts. Treat it as a sample, not a map. |
+
+Cross-check between the two independent Gelo runs: channel header 787k subs and 363 videos match; 8 matched English IDs have the same duration to the second; calendar dates differ by up to 1 day (time zone). Views were read at different times.
+
+## 14. The English channel is a late dub of the Spanish channel
+- Same stories, same titles translated. Lag in October: 0.2 to 5.7 days (median 1.7, n=9). In December: 2 to 3 days (median 3, n=11).
+- 9 of the Spanish top 10 have an English twin. One (the blinking story, 32M Spanish views) has none after the full 344-entry search.
+- October English lifetime views were 11% to 35% of the Spanish twin's (median 21%, n=8).
+- Spanish: 5 Shorts per day on 8-11 Dec, plus one 24-30 min story video a day in December (0.7M-4.7M views each) and 2-4 hour compilations (0.5M-6.3M). English: 4-6 Shorts per day, 344 in the grid.
+- English top 20 spans 12 Oct to 5 Nov; floor is 3.08M. No English Short posted after 5 Nov reached that in 5 weeks. English latest 20 (3 hours to 3 days old): median 11k, best 115k, total 359k. Spanish latest 20 (1-4 days old): median 1.9M, total 52.4M. Ages differ, so no ratio; "cooled" and "too young" cannot be separated.
+- Likes per view stay steady on the English top 20: median 2.7% (1.7%-3.8%).
+- Lengths: Spanish top 20 107-158 s (median 119); English top 20 103-156 s (median 119). Everything is about 2 minutes.
+
+## 15. Premise types: what changed after October
+Spanish top 20 (all-time): 11 "Nobody can X", 5 town-rule, 2 "If X then Y", 1 object-POV, 1 other. Ten of the 11 "Nobody" shorts are from 12-17 Oct.
+Spanish latest 20 (8-11 Dec): 0 "Nobody can X". 4 object-POV ("I'm the ball / pencil / charger / star"), 5 "If X then Y", 3 town-rule, 2 "Half the world", 6 other.
+Hits after 23 Oct inside the Spanish top 20: statue if no girlfriend (25.9M), nobody can say I love you (25.4M), pencil in love with the eraser (23.3M). All three are love.
+Top 4 of the latest 20 by views: change your best friend 9.4M, ball stuck on a roof 7.2M, every step makes you a year older 6.1M, like someone and you turn green 5.1M. Friendship, loneliness, ageing, a crush.
+So: the cold "Nobody can X" gag peaked in October and is gone from his current output. His current best are relationship and emotion premises. Many of his October English titles carry #sad and a shocked or crying emoji.
+
+## 16. Fans: catchphrases, sameness, canon
+- In 17 of the 40 Spanish Shorts a top-2 comment quotes a catchphrase ("and nobody told us the rule", "since you came", "in this town"): 7 of the top 20, up to 7.5k likes.
+- In 7 of the top 20 Spanish Shorts a top-2 comment spells out the whole formula (1.9k-7.2k likes). English: 7 of 77 top-3 comments say the same (every story starts the same way, it is always the mayor, he always ends up in the square), 31-370 likes. Both audiences know the skeleton and joke about it; the Shorts those comments sit under have 22M-44M views (Spanish) and 5M-9M (English). At his scale the sameness is a meme, not yet a cost.
+- Catchphrases belong to him. Reusing his lines tells this exact audience we are a copy. Keep the ban. Build our own.
+- Canon: a top comment on a 10 Dec Short says he reads comments and made about fifty things canon in one video. A 12k-like top comment on a mid-October Short celebrates that the towns merged. Fans ship the hero with the mayor and write about "getting along". Small English comments on new Shorts ask for stories and part 2s.
+- No pinned comment on any of the 80 Shorts (one English list unreadable) and no creator reply on the 39 English lists checked; the Spanish file did not record replies. A pinned question from us is free upside.
+- Comments per view: median 0.005%. The pet Short had 3,024 English comments (0.068%, about 14 times the median). Its top comment is a Minecraft-community in-joke about a crowned pig. One recognisable community reference per Short is a cheap comment lever (one data point).
+- Logic-hole comments (how did they build the town, how did they get the signs) are in the top 3 on several top-20 English Shorts. Arguing about the rule's loopholes is part of the comment volume.
+- Four early English Shorts with 4-7M views have only 0-27 comments each (not explained; possibly limited).
+
+## 17. Copycat sample (4 queries, no filters; relevance order)
+- 60 results = 56 distinct Shorts (54 with a view count) from 43 channel names. Median 3.75k views; 54% under 5k; 26% (14) at 100k or more; 4 at 1M or more.
+- The 4 at 1M+: 8.4M (100 s), 6.6M (43 s), 1.6M (34 s), 1.5M (72 s). Durations 34-100 s, median 58 s. The 14 at 100k+: 24-115 s, median 71 s. Gelo's own: 103-156 s. Length of 135 s is not a requirement for seven figures.
+- The 6.6M one is labelled "3 months ago" (YouTube's rough label), before Gelo's 11 Oct start, so the "In this town" opener was already in use. It is a genre convention, not his invention.
+- Minecraft lane (query 1, 15 results; these surfaced for the Minecraft query, ChatGPT did not confirm each is Minecraft): median 2.0k views. Best: 140k (64 s, 12 days), 28k (171 s, 13 hours), 21k (158 s, 1 day), 8.9k (158 s, 1 day). The three fastest risers use Gelo-like lengths of 158-171 s. So length does not decide it either way.
+- Channels: Mob Rules 11.4k subs, 33 videos, latest 10 uploads span 29 Nov-11 Dec: about 345 subs per video. PaleOak 3.13k subs, 9 videos in total, all since 26 Nov (348 per video). Gibs 3.54k subs, 84 videos (42 per video). Roblox: R6Rants 306k, Gneef 2.44M, Aftertowntales 30.3k (1,515 per video).
+- No large Minecraft "In this town" channel in this sample; the largest is 11.4k. Three channels at 3k-11k subs (Mob Rules, Gibs, PaleOak) are uploading every day or two now. The window is weeks.
+- Volume alone does not grow: 10 of 24 channels with a sub count have under 10 subs per video; the heaviest uploaders (229 videos, 174, 137) sit at 343-854 subs. The five that grew have 345+ subs per video.
+- Not covered: about 18 channel names have no channel row (for example the channel behind a 24 s Short with 480k views). Several channels are named just "In This Town" and are probably different channels.
+
+## 18. Rules from part 3 (added to the playbook as section K)
+1. Keep the ban on his catchphrases. Create our own recurring line and our own recurring character (not a mayor, baker, or love interest of his), and repeat them in every Short so fans can quote them.
+2. Premise mix: alternate a funny rule gag, an emotional payoff (love, friendship, parent and child, loss) and an "I'm an object" POV. Do not make another "Nobody can X" for now.
+3. Length default 60-95 s. Do not go above 95 s unless the user says so. A 2:30 test needs the user's yes.
+4. Each Short gets one recognisable community reference or one arguable loophole to feed comments, and a pinned-comment question (the user posts it) asking for the next rule.
+5. One Short a day is enough: volume without quality shows no growth in this sample.
+6. Before picking a premise, check state/ashen/gelo_premises_taken.txt. The Spanish channel runs about 3 days ahead of the English one, and English copycats follow within days.
+7. Limits: relevance-ordered sample, 4 of 8 queries, no filters, 56 distinct Shorts, channel names that repeat may be different channels, views read at different times.
