@@ -25,3 +25,6 @@ SB-1 (famous-question object Shorts): read about 01-03. A-1 (weird true fox stor
 
 ## Latest headline
 12-23: Shorts feed looked dead on both channels (new uploads 1-3 views). Read `state/next_brief.md` first.
+
+## Update 2026-12-23 18:50 UTC (channel-videos a60f5a9)
+Shoe thief v2 rendered, waiting for quota: `state/ashen/pending_upload.json` -> `replacement` (window 12-25 08:00-23:00Z, Windsor, old account's job). If not done, `c4dRBkvQHsQ` publishes unchanged at 12-25 23:30Z, which is fine. Do not upload either one.
