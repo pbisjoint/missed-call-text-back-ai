@@ -1,5 +1,5 @@
 {
- "status": "RENDERING",
+ "status": "RENDERED_WAITING_FOR_UPLOAD",
  "publish_at": "2026-12-28T12:00:00Z",
  "why": "Autocomplete 2026-12-23: Google US 'eating 12 grapes under the table (meaning / on new year's eve)', 'grapes under the table origin / theory / ritual'; YouTube MX '12 uvas', 'rituales para año nuevo 2027'; YouTube PH 'pampaswerte sa bagong taon 2027'. Ashen's viewers: PH 46%, MX 31%. 12:00Z = 8 pm Manila, 6 am Mexico City; the 12:37Z compile posts the Reel.",
  "title": "Why People Eat 12 Grapes Under The Table 🍇",
@@ -35,5 +35,8 @@
  "reel_caption": "Why people eat 12 grapes under the table 🍇\n\nOne grape for every bell. The table part? That's for love.\nWhich one are you doing this year?\n\n#newyear #12grapes #12uvas #bagongtaon #animation",
  "length_s": 22.5,
  "script": "mc/grape_script.py",
- "route": "Zapier first (it can set the Spanish and Filipino titles, which matter here); Windsor only if Zapier still refuses on 12-27."
+ "route": "Zapier first (it can set the Spanish and Filipino titles, which matter here); Windsor only if Zapier still refuses on 12-27.",
+ "video_url": "https://raw.githubusercontent.com/pbisjoint/missed-call-text-back-ai/af9033ad9518d936cf7bd2be97dbd4b3fa94155d/shorts/2026-12-28_twelve-grapes.mp4",
+ "file": "shorts/2026-12-28_twelve-grapes.mp4",
+ "upload": "Not uploaded yet. Upload ONCE on 12-26 or 12-27 (Windsor 211184 slot resets 08:00Z), private, publish_at 2026-12-28T12:00:00Z; check it is not already there; then add to published.json with reel_file and reel_caption."
 }
