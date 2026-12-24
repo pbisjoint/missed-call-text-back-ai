@@ -1,4 +1,4 @@
-NEWEST 9 (2026-12-24): T0_grade14.md, T0_grade13.md (S1c sheet and render FIRST; caption fix in tools/localize.py).
+NEWEST 10 (2026-12-24): T0_grade15.md: S1c APPROVED TO RENDER. Then T0_grade14.md (L6d, ending of the missing-player story).
 
 **NEWEST 2 (2026-12-24): read `loop/claude/BAR.md`, `loop/claude/CRITIC.md`, `loop/claude/R5_hard_judgment.md`. They override any older quality bar.**
 
