@@ -1,10 +1,10 @@
 """Staple Short V5: pictures + real in-between pictures + captions + sound = the finished file.
   python staple_finish.py <folder with f_*.png and h_*.png and geo_base_0/geometry.json> <voice folder: words.json timings.json> <sound.wav> <out.mp4>
-Same chain and look as finish60_reconstructed_v3.py (ChatGPT). New: the cut 11.60 is 12.20 now, any number of real in-between pictures, a 720p copy under 10 MB."""
+Same chain and look as finish60_reconstructed_v3.py (ChatGPT). New: the cuts lie at 0 2.30 3.30 4.50 5.53 8.80 9.60 10.20 12.20 13.43 s, any number of real in-between pictures, a 720p copy under 10 MB."""
 from pathlib import Path
 import sys,os,subprocess as sp,tempfile,shutil,json,cv2
 HERE=Path(__file__).resolve().parent/'Channel Kit/3 Engines/New film maker';END=13.5;N=405
-FIRST=[0,69,108,141,166,264,288,306,366,403,N]
+FIRST=[0,69,99,135,166,264,288,306,366,403,N]
 src,vo,mix,out=map(Path,sys.argv[1:5]);run=lambda *a,**k:sp.run(list(map(str,a)),check=True,**k)
 miss=[i+1 for i in range(N) if not (src/f'f_{i+1:04d}.png').is_file()];assert not miss,('missing pictures',miss[:20])
 geo={}

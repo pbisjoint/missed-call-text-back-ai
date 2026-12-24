@@ -9,8 +9,8 @@ sys.argv=[str(src),'x',str(G),W,H,spp];ns={'__file__':str(src),'__name__':'film'
 exec(compile(text[:cut].replace("s.render.threads=8",f"s.render.threads={thr}"),str(src),'exec'),ns)
 import bpy
 ns['mask_for']=lambda *a,**k:None
-frame=ns['frame'];s=ns['s'];CUT={69,108,141,166,264,288,306,366,403}
-R=[*range(1,69),*range(112,140),*range(207,225),*range(290,306),*range(307,366),*range(367,403)]
+frame=ns['frame'];s=ns['s'];CUT={69,99,135,166,264,288,306,366,403}
+R=[*range(1,69),*range(100,135),*range(207,225),*range(290,306),*range(307,366),*range(367,403)]
 todo=[float(x) for x in ids] if ids else (list(range(405)) if kind=='base' else R);assert kind=='base' or not CUT&set(R)
 import builtins;P=builtins.print;ns['print']=lambda *a,**k:None if a and a[0]=='GEOMETRY' else P(*a,**k)
 todo=todo[part::parts];t0=time.time();n=0

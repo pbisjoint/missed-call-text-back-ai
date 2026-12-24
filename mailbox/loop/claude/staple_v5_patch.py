@@ -1,4 +1,4 @@
-"""Staple Short: V4 -> V5. Four repairs, nothing else. Pictures 6 to 68 change by 4, pictures 306 to 402 by 3, single pictures elsewhere by 1 and 2. Written and tested by Claude, 24 December 2026.
+"""Staple Short: V4 -> V5. Five repairs, nothing else. Pictures 6 to 68 change by 4, 99 to 140 by 5 (cuts: 99 and 135 instead of 108 and 141), 306 to 402 by 3, single pictures elsewhere by 1 and 2. Written and tested by Claude, 24 December 2026.
   python staple_v4_patch.py <V3 source> <V4 source>      first
   python staple_v5_patch.py <V4 source> <V5 source>
 Stops if the V4 file is not exactly the known one or if one place is not found once."""
@@ -14,8 +14,8 @@ rep("def ease(x):u=max", """for _m in bpy.data.materials:
     if _m.name.startswith('fk_pupil'):
         _i=_m.node_tree.nodes['Principled BSDF'].inputs;_i['Coat Weight'].default_value=0;_i['Specular IOR Level'].default_value=0;_i['Roughness'].default_value=.9
 def ease(x):u=max""")
-# 2. 4.67-5.53 s 'keeps the sheets together': his smile hung down INTO the paper, the sheets cut through his face. He sits .08 higher with legs .08 longer: feet stay where they were, the smile lies on the paper
-rep("wire_u=(ease((t-3.70)/.93) if not outward else u)", "smile_up=.08 if not outward and t>=4.666667 else 0;HM['root'].location.z+=smile_up;wire_depth+=smile_up;wire_u=(ease((t-3.70)/.93) if not outward else u)")
+# 2. 4.50-5.53 s 'keeps the sheets together': his smile hung down INTO the paper, the sheets cut through his face. He sits .08 higher with legs .08 longer: feet stay where they were, the smile lies on the paper
+rep("wire_u=(ease((t-3.70)/.93) if not outward else u)", "smile_up=.08 if not outward and t>=4.4999 else 0;HM['root'].location.z+=smile_up;wire_depth+=smile_up;wire_u=(ease((t-3.70)/.93) if not outward else u)")
 # 3. The voice says 'slides' at 11.53 s and 'out' at 11.86 s (measured in the voice file), the picture had already cut away at 11.60 s. Now he slides 11.56-12.00 s, pops free in the small silence of the 't' at 12.00 s, the cut is at 12.20 s. Before that he still wobbles from the stamp and tests his legs. The crowd blinks in the pause before 'just visiting' (12.78 s)
 rep("elif t<11.60:", "elif t<12.20:")
 rep("u=ease((t-10.20)/(11.60-10.20))", "u=ease((t-10.20)/(12.20-10.20))")
@@ -38,4 +38,8 @@ rep("'strain' if t<1.06 else 'angry';mouth='oh' if t<.20", "'strain' if t<1.09 e
 rep("look=(.10,.88) if t<.20 or loop else (.10,-.25)", "look=(.10,.88) if t<.20 or loop else (.10,-.25) if t<1.09 else (.45,-.10) if t<1.70 else (.05,-.70)")
 rep("*(1-.5*ease((t-1.06)/.8))-.11*release", "*(1-.5*ease((t-1.06)/.8))-.11*release+(.05*math.exp(-9*(t-1.81))*math.sin(2*math.pi*6*(t-1.81)) if 1.81<t<2.3 else 0)+.010*math.sin(2*math.pi*7.5*t)*ease((t-.32)/.2)*(1-ease((t-1.60)/.1))*(0 if loop else 1)")
 rep("look=(mix(.10,.65,release),mix(-.25,.75,release))", "look=(mix(.05,.65,release),mix(-.70,.75,release))")
+# 5. The voice says 'curl in' at 3.17-3.77 s, the leg was straight until 3.70 s. Now the close-up comes at 3.30 s instead of 3.60 s, the leg curls 3.32-3.80 s and clamps tight on 'keeps the' (4.10-4.45 s), and his grin comes at 4.50 s instead of 4.67 s, on 'sheets together'
+rep("cutaway=(3.60<=t<4.666667)", "cutaway=(3.30<=t<4.4999)")
+rep("u=ease((t-start)/(end-start));angle=180 if outward", "u=1. if 3.30<=t<4.4999 else ease((t-start)/(end-start));angle=180 if outward")
+rep("wire_u=(ease((t-3.70)/.93) if not outward else u)", "wire_u=(.80*ease((t-3.32)/.48)-.05*math.sin(math.pi*max(0,min(1,(t-3.80)/.20)))+.20*ease((t-4.10)/.35) if not outward else u)")
 open(dst, "w", encoding="utf-8", newline="\n").write(s); print("V5 written", hashlib.sha256(s.encode()).hexdigest())
