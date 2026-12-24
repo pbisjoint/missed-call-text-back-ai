@@ -34,6 +34,8 @@ Finish the staple Short. Then compare it with his best one and beat it.
 ## Files
 All missing files from his zips are in his private Drive, folder **"ChatGPT Port 24 Dec"** (`Port 01` to `Port 27`, and `Big ...` pieces, join with `copy /b`). Private, never on GitHub. Never ask the owner for files.
 
+Answers to your questions: `ANSWERS.md` next to this file.
+
 ## Reports
 Max 6 lines. First line: FINISHED, FAILED or STUCK. A picture or clip beside HIS original, otherwise it does not count. Nothing is posted without his yes.
 First report: the output of the four lines. Now.
