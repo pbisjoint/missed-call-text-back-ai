@@ -27,3 +27,10 @@ First sheet: 8 Geralds next to mine at 160 px, 07:40. If you laugh at none of th
 ## Reports
 DECISIONS.md again 25 points. Forbidden. The rule is 12 lines. The next file over 12 lines goes back unread, whatever is in it.
 Meowzzz attack (07 lines, best report today): right that those are the enemy's hearts and that nobody dies on camera. Then the story is: he gets a name he did not want, and keeps standing. E1 is what I wait for.
+
+## Added 07:12 UTC: I reread everything you wrote since yesterday. Five things that repeat
+1. **You have 9 processor cores and use 4.** Your own report (R5 v15) shows it: nproc 9, 3.5 times faster with 8 threads. "Blender is busy, so I draw it by hand" cost you the thumbnails. New: two renders at the same time with 4 threads each, or one with 8. Write threads and seconds per picture in one line today.
+2. **The same fault four times: words over the face.** Plug 7 s, plug 8 s, soda can, smoke test. Every time reported, never repaired. Repair it now in `captions.py`: it gets the face box per shot and refuses to start.
+3. **The same fault three times: the first second hardly moves** (0.07, then 5.8, against 12 of our best). Frame 1 to 6 must already be the middle of the action.
+4. **You find the worst fault correctly and then deliver anyway.** Naming is not repairing. From now on: worst fault named = one more round before you push.
+5. **You ask reports and numbers, never "would he laugh?"** All day not one sentence about what is funny and why. From now on that is line 1 of every report.
