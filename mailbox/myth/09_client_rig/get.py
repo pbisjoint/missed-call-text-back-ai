@@ -19,16 +19,21 @@ for k,o in ai['objects'].items():
     h=o['hash']; jobs.append((f'https://resources.download.minecraft.net/{h[:2]}/{h}',f'{R}/assets/objects/{h[:2]}/{h}',h))
 def dl(j):
     u,p,h=(*j,None)[:3]; good=lambda b: h is None or hashlib.sha1(b).hexdigest()==h
+    if h is None:                                                       # Fabric's own server publishes the hash beside the file
+        for a in range(3):
+            try: h=G(u+'.sha1').decode().split()[0]; break
+            except Exception as e: time.sleep(1)
+        else: print('FAIL no hash',u); return 1
     if os.path.exists(p) and os.path.getsize(p) and good(open(p,'rb').read()): return 0
     os.makedirs(os.path.dirname(p),exist_ok=True)
     for a in range(3):
         try:
             d=G(u)
-            if h is None: h=G(u+'.sha1').decode().split()[0]     # Fabric's own server publishes the hash beside the file
             if not good(d): raise ValueError('wrong hash')
-            open(p,'wb').write(d); return 0
+            open(p+'.part','wb').write(d); os.replace(p+'.part',p); return 0
         except Exception as e: err=e; time.sleep(1)
     print('FAIL',u,err); return 1
 with cf.ThreadPoolExecutor(12) as ex: bad=sum(ex.map(dl,jobs))
-json.dump(dict(cp=fcp+cp+['/home/claude/myth/src/client.jar'],main=f['mainClass'],ai=v['assetIndex']['id']),open('run.json','w')); print(len(jobs),'files, failed',bad,round(time.time()-t),'s')
+print(len(jobs),'files, failed',bad,round(time.time()-t),'s')
 if bad: sys.exit('some files failed')
+json.dump(dict(cp=fcp+cp+['/home/claude/myth/src/client.jar'],main=f['mainClass'],ai=v['assetIndex']['id']),open('run.json','w'))
