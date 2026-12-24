@@ -3,7 +3,7 @@
 usage: python localize.py <channel-videos checkout> <engine folder> [--bpy-python PATH]
 Copies export_v2 into <engine folder> and swaps the old machine's /home/claude/... paths for yours.
 Only copies files that are not there yet, so running it again never overwrites your edits. Deletes nothing."""
-import os, sys, pathlib, shutil
+import re, os, sys, pathlib, shutil
 if len(sys.argv) < 3: sys.exit(__doc__)
 repo, E = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve()
 X = repo / "export_v2"
@@ -30,7 +30,13 @@ n = 0
 for p in new:
     if p.suffix != ".py": continue
     t = p.read_text(encoding="utf-8"); u = t
-    if p.name == "run_all.py": u = u.replace('"/home/claude/fox_kit/shoefox.py"', 'os.environ.get("FOX_SCRIPT", "/home/claude/fox_kit/shoefox.py")')
+    if p.name == "run_all.py":                  # FOX_SCRIPT picks the scene file in both runners; a stuck shot must fail loudly
+        u = re.sub(r'"(/home/claude/(?:fox_kit|shoe)/shoefox\.py)"', r'os.environ.get("FOX_SCRIPT", "\1")', u)
+        u = u.replace('log.write("STUCK " + n + "\\n"); break', 'log.write("STUCK " + n + "\\n"); BAD.append(n); break')
+        u = u.replace('log.write("ALLDONE\\n")', 'log.write(("FAILED " + ",".join(BAD) if BAD else "ALLDONE") + "\\n"); sys.exit(1 if BAD else 0)')
+        u = u.replace('def miss(n, h):', 'BAD = []\ndef miss(n, h):')
+    if p.name == "setup.py":                    # wrong Python must stop before anything is installed
+        u = u.replace('run([sys.executable, "-m", "pip", "install", "-q", "--upgrade", "pip"], check=False)', 'if any(x.startswith("STOP") for x in notes): sys.exit("\\n".join(notes))\nrun([sys.executable, "-m", "pip", "install", "-q", "--upgrade", "pip"], check=False)')
     for a, b in RULES: u = u.replace(a, b)
     if u != t: p.write_text(u, encoding="utf-8", newline=""); n += 1
 left = [str(p) for p in new if p.suffix == ".py" and "/home/claude/" in p.read_text(encoding="utf-8") and E.as_posix().find("/home/claude/") < 0 and "fox_kit" in p.parts]
