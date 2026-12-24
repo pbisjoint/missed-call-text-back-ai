@@ -1,6 +1,6 @@
 from drv import Game; import time,json
 g=Game(); t=time.time(); done=0
-while time.time()-t<250:
+while time.time()-t<1500:
     s=g.s
     if s.get('scr') and not s['ov'] and any('know' in b[0] for b in s['scr']['b']) and time.time()-done>2: g.click('know what'); done=time.time(); continue
     if 'me' in s and not s.get('scr'): break

@@ -1,7 +1,7 @@
 """link to the game: one exchange per game tick (1/20 s of game time)"""
 import socket,json,time,math
 class Game:
-    def __init__(s,wait=200):
+    def __init__(s,wait=1500):
         t=time.time()
         while True:
             try:

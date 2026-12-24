@@ -124,7 +124,7 @@ def start(target, w=1920, h=1080):
     if noscreen: a[1:1] = ["-Dorg.lwjgl.glfw.libname=" + str(ns)]
     if WIN: q = T / "java.args"; q.write_text("\n".join('"' + x.replace("\\", "/") + '"' for x in a[1:]), encoding="utf-8"); a = [a[0], "@" + str(q)]      # Windows cuts very long command lines
     p = subprocess.Popen(a, cwd=R / "game", env=env, stdout=open(R / "client.log", "w"), stderr=subprocess.STDOUT, **({"creationflags": 0x200} if WIN else {"start_new_session": True})); (T / "game.pid").write_text(str(p.pid)); print("game started, pid", p.pid)
-    r = subprocess.run([sys.executable, "enter.py"], cwd=R, timeout=400).returncode
+    r = subprocess.run([sys.executable, "enter.py"], cwd=R, timeout=1800).returncode
     if r or p.poll() is not None: print("\n".join((R / "client.log").read_text(errors="replace").splitlines()[-15:])); die("the game did not get into the world, see rig/client.log")
     print("IN THE WORLD")
 def own(target, name):
@@ -137,7 +137,7 @@ def own(target, name):
             if o in s: f.write_text(s.replace(o, name), encoding="utf-8"); n += 1
     (T / "player.txt").write_text(name); print(n, "files now say", name)
     print("Launcher: Installations, New, version fabric-loader-0.20.1-1.21.11, game directory", R / "game", ", resolution 1920x1080, JVM -Xmx3500M. Play, Singleplayer, Kingsfall SMP. Then: rig.py enter")
-def enter(target): sys.exit(subprocess.run([sys.executable, "enter.py"], cwd=pathlib.Path(target).resolve() / "rig", timeout=400).returncode)
+def enter(target): sys.exit(subprocess.run([sys.executable, "enter.py"], cwd=pathlib.Path(target).resolve() / "rig", timeout=1800).returncode)
 def sounds(target, port):
     """meme sounds and effects come from his private Port zips, Minecraft sounds straight out of the game files"""
     import re

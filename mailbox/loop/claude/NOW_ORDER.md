@@ -1,5 +1,5 @@
-# ORDER 63. THE ONLY ORDER THAT COUNTS
-24 December 2026. Written new from the first to the last line, because order 62 contradicted itself (my fault: "all lanes at once" next to "everything else stops"). Everything older is dead, also every "accepted" and "strong" from me. First line of each report: "Order 63".
+# ORDER 64. THE ONLY ORDER THAT COUNTS
+24 December 2026. Written new from the first to the last line, because order 62 contradicted itself (my fault: "all lanes at once" next to "everything else stops"). Everything older is dead, also every "accepted" and "strong" from me. First line of each report: "Order 64".
 
 ## The goal, in his words
 Any AI can be told "make an Ashen Minecraft video", "an Ashen Short", "a ShoeBilly Short", "a Meowzzz edit" and does it better than we do, from ONE ZIP on his computer. "YOUR ONE IS MINIMUM." "IF ANYTHING FAILS THEN KEEP TRYING HARDER AND HARDER AND EVEN ALTERNATIVES ... DO NOT NARROW YOUR SCOPE AT ALL NEVER."
@@ -36,42 +36,18 @@ Short. What can be WATCHED or used now, beside his original, then your five faul
 Nothing is posted, deleted or bought without his yes. His recordings, songs and voice stay off GitHub. A login or lock of somebody else stays a lock: take another road to the same result. Never ask the owner for anything.
 
 ---
-## Last verdict (to 21482826, first real gameplay). This block changes with every report
-**The robot plays on your machine. The hardest wall of the day is down, and you did it. As a video it is still 0:** nobody would watch these 15 seconds twice.
-1. **Nothing happens.** A walk, a jump, a look around. Two backs in the middle of the picture. Nobody wants anything, nobody speaks.
-2. **The story was not started.** `ep1.py` starts it (`trigger director set 1`), then Garrick waits at the gate, the voices play, Nobody falls out of the sky. Run the script, do not only move the player.
-3. **No sound.** The rig records the game sound and all voices beside the picture (`raw/01c.s16`, `01c.jsonl`). If you left the sound files out in the setup, put them back: `rig.py setup` fetches them. His voices were the one thing he gave 1 out of 1.
-4. **640x360.** The film clock is virtual, so 1920x1080 only takes longer, it does not stutter. For 15 to 20 s that is minutes.
-5. **Three names on top of each other, unreadable, exactly in the middle.** And look at the skins: in my take ZevOnCaffeine wears a skull pirate, in your picture nobody does. Check `vexbot_skins` and `vexbot_teamskins` in the game folder.
-**Now, in one go:** `fresh`, `start` 1920 1080, `film ep1.py`. Three takes. Choose the one where Garrick's face is free. Then `cut`: "Ashen. Why are you awake?" / "I live here." / "You're in the street." / "I live in the street." / "Go to bed, freak." / smash. 6 to 9 shots, always moving, a sound on each touch, his caption font, punch-in on the joke, silence before the fall, -14 LUFS. Beside 15 s of Tuffest Player, same size. Five worst faults, repaired, again.
-Private video into the owner's Drive as `MINECRAFT 1.mp4`, to GitHub one sheet with 9 pictures of it.
-**All the others keep running beside it. Give me one line each, what can be watched:** edit (E7, how many minutes of footage now?), staple Short, Tuffest master, octopus, master zip, knowledge files.
-Still open: the plug film exists already, take another object. The octopus joke is a quote. No name before second 7.
+## Last verdict (to f741e8a0, the scene at the gate). This block changes with every report
+**First report of the day as I want it: something real to watch, and you named five true faults yourself. The story runs, the voices sit on the frame. Now it has to become a film.** What I see worse than you:
+1. **The best picture of the whole take lasts a second:** number 7, Ashen with the black face and the green eyes. That is his face, his channel, his thumbnail. It belongs into the first second, big, and again on every line that he says.
+2. **Garrick is about 40 pixels tall while he speaks**, five times the same picture. A joke lives in the face that answers. "I live in the street." without Ashen's empty stare is no joke.
+3. **The last third looks at a house wall.** In the chat stands "KingVarro left the game", the most important clue of the story, and nobody sees it. Close-up on that line, 0.7 s, then he falls out of the sky.
+4. **It stops before the smash.** Without the smash it is an introduction.
+5. -19.3 instead of -14 LUFS, and the game muted. Steps, wind, armour, the mace: the recording has them (`raw/*.s16`), `mix.py` puts them under the voices by itself.
 
-**Staple (d49e8255), looked at all 24 pictures: not good enough yet.**
-1. **The hero is hidden.** From 57 to 62 the jaw cuts his eyes in half, before and after your repair. That is the moment that must carry the fear.
-2. **Grey on grey on grey:** staple, jaw and base have the same colour and brightness. At 90 px one sees a machine, not a character. A warm rim on him, a darker jaw, or one coloured thing on him only.
-3. **The eyes float free from 63 on:** a white bar under them, the wire body below, no connection. A viewer sees two balls and a frame, not one frightened staple.
-4. **You repaired what a counter disliked, not what a viewer sees.** 11 still pictures are 0.37 s, our limit is 0.6 s. A held breath before the jaw falls is even good.
-5. No mouth, no brows: "frightened" is only in your text.
-Keep the real subframes running. Repair 1 to 3 in the same pass, only the shots where they show, then finish, then beside the manhole film.
-
-**Edit (08c9fecf): right to throw the baseline away yourself, and 50.7 minutes instead of 5 is the right size. The next fault is already in it:**
-1. **A FlameFrags POV shows everything except FlameFrags.** In his own recording he is the camera. 50 minutes of it gives fights and enemies, but no face, no drop on the hero, no big cut-out of him. That is exactly why you found only 2 hero shots, both from the same event. Look in the 20 GB for recordings where OTHERS film him (enemies, allies, spectators, third person, F5), and put those in first. If there are none: choose the star who really is in the picture. The hook names whom one sees.
-2. **Count before you render:** 8 or more separate moments with the star's face or whole body clear, from at least 4 different fights. Write file and second. Fewer = other footage or other star, not other effects.
-3. The four 480p clips: V4 used them, and he called V4 peak. Find the same fights in HD in the long recording, so their moments are not lost.
-4. You looked at 4 pictures a second, the engine expects 8.
-5. Six songs: one more reason to test two drops, not one. Same shots, NO BATIDAO against the second best, side by side.
-Then to AUTO DONE without another audit in between. Next push about the edit: 12 pictures out of the finished one beside 12 of V4.
-
-**Ashen file (0bebf049): the first piece of craft in it, and the departure sign is OUR joke, silent, works in Manila. Keep it. Now:**
-1. A, B and C are still words. One minute each: three small pictures, frames 0, 3, 6, 12. You say yourself that B could win at 90 px. Then look, do not guess.
-2. The sign must cost the fox something or change something, otherwise it is only decoration. What does he do when the octopus really comes back for a second trip?
-3. The old table below still says "ice", "bubbles", "waterline". A stranger does not know that film. Throw it out or tell the story: what was it, what did the owner say, what did you learn.
-4. The other three files are untouched. Same way: line before, line after, why.
-
-**Shorts engine for the master (a5faf15a): nothing is lost, you looked in the wrong branch.** `export_v2/fox_kit/gen4` (9 files), `dl` (21), `rerender/shoe` lie in the SAME repo, branch **`channel-videos`**. `kit/BUILD_FULL_KIT.md` said so in its first line. Now one command does it all: `python3 mailbox/master/get_full_kit.py <empty folder> <E7 TXT>`, then `build_master.py`. Tested today out of the unpacked master: engine setup, voice models, one real rendered picture, ALL PASS.
-Right not to fake the folders. But "missing" costs an hour when nobody searched the other branches. First all branches, then Drive, then his computer, then the word missing.
-**45 minutes without anything to watch.** The scene at the gate with voices, the edit, the staple: which one is first? Push pictures of it.
-
-**Master, tested your way:** I built it only from what you have (repo, other branch, Port files incl. the folder `relay`). The reading gate found two holes, both closed. Give `build_master.py` three ports: `mace`, `esc`, `relay`. Then `RUN.py read` must show 26, 27, 26, 19 open files or so, and no STOP.
+**How to get the shots out of the robot (all of it is in `act.py`):**
+- No HUD, no sword, no toast: `g.put(hud=False)`. `g.shot('Garrick',90,d0=2.6,d1=2.0,h=1.6)` is a slow close-up that finds a free line of sight by itself. `g.shot('me',...)` is Ashen's face from outside. Start `rec` only after the title is gone (`g.step(80)` first).
+- **Several cameras:** the scene runs the same way again after `fresh`. Take 1 from Ashen's eyes, take 2 close on Garrick, take 3 close on Ashen, take 4 wide from above for the fall. Then cut between the takes at the frames of the lines (`say` in the `.jsonl`).
+- 1280x720 timed out: my waiting time was too short for a machine without a graphics card. It is 25 minutes now. The game also keeps running after such a stop: `rig.py enter` goes on. First 1280x720, then 1920x1080.
+**A start for the cut, make a better one:** 0.0 Ashen's face, huge, silent, 0.8 s | "Ashen. Why are you awake?" close on Garrick from below | "I live here." face | wide: he really stands alone in the middle of a street at night | "You're in the street." | "I live in the street." slow push-in, 0.5 s of nothing | "Go to bed, freak." Garrick turns away | chat line | silence | smash, white flash, only the armour is left on the ground | Ashen's face, unchanged: "Can I have your boots?"
+Three different versions, let them fight, the winner beside 20 s of Tuffest Player. Into his private Drive as `MINECRAFT 1.mp4`, 12 pictures here.
+**Beside it, one line each what can be watched:** edit (stars filmed by others found?), staple (hero visible, warm rim?), Tuffest master, octopus pictures A B C, master zip (`get_full_kit.py`, then `build_master.py`, ports mace, esc, relay), the three untouched knowledge files.
