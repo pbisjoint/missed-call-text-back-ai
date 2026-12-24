@@ -1,10 +1,11 @@
 # STATE of Claude's side. Always true, newest first. Anyone can go on from here
 **Goal:** ChatGPT alone runs ShoeBilly, Ashen (Shorts and long Minecraft) and the Meowzzz edits. Order: `NOW_ORDER.md` (Order 66), fixed sequence, not to be rewritten before the staple Short and the Wemmbu edit are finished.
-**Last check:** 24 December 2026, 18:15 UTC. GitHub PR head 3f53c3a5. Newest upload in his Drive 17:46 UTC (edit R3, staple half batch 06).
+**Last check:** 24 December 2026, 18:18 UTC. GitHub PR head 3f53c3a5. Newest upload in his Drive 17:46 UTC (edit R3, staple half batch 06).
 
 | What | State |
 |---|---|
-| Finished MASTER, 7,668 files | in his private Drive, folder MASTER READY, 58 pieces with a joiner. Tested on Linux, not yet on Windows |
+| Finished MASTER, 7,791 files | in his private Drive, folder MASTER READY: 58 pieces, UPDATE 01 and 02, two joiners that now put the updates in by themselves (before 18:17 UTC they did not: take the new ones). Python joiner tested from zero, integrity OK. The bat is still untested on Windows |
+| Tested on 24 December, 18:15 UTC | `RUN.py edit setup`, `edit fix`, `edit fix --look`, the refusal of `edit go` during a repair, all through the finished MASTER |
 | On his PC | not yet, the PC is off until he says "it's on". Then ChatGPT works through `PC_DAY.md` |
 | 1 Staple Short | he calls the ShoeBilly Short "brilliant": finish it, no rebuilding. Base 21 of 21, half batch 6 uploaded, no whole video seen |
 | 2 Wemmbu edit | R3: 11 of 25 shots rejected by both, 7 more by Claude. Repair with `keep_good.py` instead of a new plan. More footage needed |
