@@ -20,7 +20,7 @@ All 8 lose more at 3.9-5.1 s than at 2.7-3.9 s. What is being said there:
 - Streetlights: "sodium glows orange", then "In the low pressure kind". Chemistry term.
 - Curie: "radium fades very slowly", then the half-life. Chemistry term.
 - Bottle caps: "You see, the first cap in 1892 had 24 teeth." Date.
-- Manhole loses least after second 4 among the big four: a cover is physically tipping into its own hole.
+- Manhole loses least of all 8 from second 5 to 11: a cover is physically tipping into its own hole.
 So G13 (second-4 rule) now has numbers behind it. "You see" and "Well" at second 2-4 are banned: they announce a lecture.
 Fault in the BEST one: Manhole loses 19% in the first 1.5 s. Its first frame is grey road with a hole cut off by the right edge; the cover is not in shot yet. The winner won in spite of its frame 0. New rule G14: the hero object is whole, large and already moving in frame 0.
 Also: endings are dead air. The last word ends 1.0 to 2.0 s before the video does in all 8. Trim the tail to 0.4 s or less, unless the picture is still delivering the gag.

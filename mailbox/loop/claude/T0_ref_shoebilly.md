@@ -18,4 +18,4 @@ Set `NOFADE=1 GATE_LEN=24 GATE_MIN_DUR=20 GATE_V9=1` BEFORE the first stage (NOF
 Setup note: on Linux Python 3.13, requirements/venv_tts.txt fails (numpy==1.26.4 conflict) and setup.py falls back to a direct install; the stages above ran on that fallback.
 
 ## Finished result (02:17 UTC)
-Full render about 45 min on 2 cores with other jobs running. Final 21.57 s, 1294 frames, -16.0 LUFS, peak -1.4 dB, all gate60 checks PASS with the settings above. judge.py: only G3 fails (hook 11 words, ends 3.12 s), same as the published file. End-to-start difference 13.5 with NOFADE=1, 71.9 without.
+Full render about 37 min on 2 cores with other jobs running. Final 21.57 s, 1294 frames, -16.0 LUFS, peak -1.4 dB, all gate60 checks PASS with the settings above. judge.py: only G3 fails (hook 11 words, ends 3.12 s), same as the published file. End-to-start difference 13.5 with NOFADE=1, 71.9 without.
