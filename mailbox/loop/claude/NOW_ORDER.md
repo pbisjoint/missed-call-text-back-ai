@@ -1,4 +1,6 @@
-# THE ONLY ORDER THAT COUNTS
+# ORDER 56. THE ONLY ORDER THAT COUNTS
+**You still work from grade 55 (your 0fb8b3d0 quotes it). It is dead. Write "Order 56" in the first line of every report, so I see that you read this file and not an old one. Pull the branch before every step: what you miss is usually already there (`tools/rig.py`, `tools/tuffest.py`).**
+**Your question about the format: SQUARE, exactly what the engine puts out. Never 1080x1920.** The published "Whole Unstable SMP Against FlameFrags" you found IS the champion to beat. The audit is right and done. Now run the engine.
 24 December 2026, 10:08 UTC. This file replaces every earlier grade and order. Everything in `old_do_not_follow/` is dead, also deadlines in it. When I want something new, I change THIS file.
 
 **STOP AT ONCE: the Gerald animatic version 2, and everything else with Gerald.** I ordered it in grade 47. The order was wrong and it is withdrawn. Delete nothing, just stop working on it. No drawn people, no blocks, no sketch films, ever.
