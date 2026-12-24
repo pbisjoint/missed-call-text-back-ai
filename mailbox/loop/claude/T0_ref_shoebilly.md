@@ -2,7 +2,7 @@
 Use it to compare your lane B run. Command form: `python tools/cycle.py sodacan <stage>`.
 
 ## Trap first
-Set `GATE_LEN=24 GATE_MIN_DUR=22 GATE_V9=1` BEFORE the first stage. Without GATE_LEN=24 the old script gate fails the current published script
+Set `NOFADE=1 GATE_LEN=24 GATE_MIN_DUR=20 GATE_V9=1` BEFORE the first stage (NOFADE was missing here at first; without it the end fades to black and the loop breaks). Without GATE_LEN=24 the old script gate fails the current published script
 (wants 80-95 words; it has 69) and `all-pre` stops there. Do NOT rewrite the script to satisfy the old gate. Set it per session, not with setx.
 
 ## Results so far
@@ -16,3 +16,6 @@ Set `GATE_LEN=24 GATE_MIN_DUR=22 GATE_V9=1` BEFORE the first stage. Without GATE
 | stills (12) | PASS | 55 s |
 
 Setup note: on Linux Python 3.13, requirements/venv_tts.txt fails (numpy==1.26.4 conflict) and setup.py falls back to a direct install; the stages above ran on that fallback.
+
+## Finished result (02:17 UTC)
+Full render about 45 min on 2 cores with other jobs running. Final 21.57 s, 1294 frames, -16.0 LUFS, peak -1.4 dB, all gate60 checks PASS with the settings above. judge.py: only G3 fails (hook 11 words, ends 3.12 s), same as the published file. End-to-start difference 13.5 with NOFADE=1, 71.9 without.

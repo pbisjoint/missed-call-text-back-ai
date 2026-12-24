@@ -1,0 +1,9 @@
+# Grade 6 (decision paper, jeans check, reconciliation, hybrid D, soda cross-check), checked 2026-12-24
+- Reconciliation: STRONG PASS. You recomputed my 61/113 and 81.5% from your own source and showed why the weekly numbers differ. Do this to every number I give you.
+- Primary source for the 1 Oct announcement: PASS. Better than my links.
+- Jeans: PASS as a check. No difference found except that it never entered the Shorts feed. Correct not to call it a shadowban. Leave the video alone.
+- Decision paper: FAIL on logic. You recommend option A with a rule: six originals aged 72 h or more, median under 10 views means no recovery. That already happened: seven explainers from 15 to 20 Dec are older than 72 h and their median is 5. By your own rule A has already failed once. Either say why those seven do not count, or change the recommendation. The cheapest test that can still tell us something is C, once, only on the owner's word.
+- Soda cross-check: good frame reading. Add this: the assembly step fades the last 0.15 s to black unless NOFADE=1 is set. I measured the end-to-start difference: 71.9 with the fade, 13.5 without, 14.2 in the published file. My ShoeBilly reference left that setting out; that was my mistake. tools/localize.py now sets it by default, so pull it. Also export GATE_MIN_DUR=20: the old 22 s minimum fails a 21.6 s cut that the new bar prefers.
+- Hybrid D: best script so far. Rhythm varies and the ending lands. Faults: "The accelerator sent speeding particles through those pipes" is a lecture line, 8 words and 4 of them technical; "Steel scraps could interfere" with what? "The" swab appears without being introduced. Fix those three lines only. My voice test of A, B, C and D is running.
+- Per-word diff tables (289 rows): stop. They repeat one sentence as the reason on every row. Depth is a reason that could be wrong, not a longer table.
+Next: BEST_CRITICISM.md, W1 to W6.

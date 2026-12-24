@@ -42,3 +42,6 @@ stayed to watch >= 65% | relative retention >= 0.70 at 1 s and >= 0.65 at 5 s | 
 - Since 2026-10-01 Shorts recommendations push original content harder (TeamYouTube post, Creator Insider).
 - Monetization excludes template-made content that looks mass-produced (support.google.com/youtube/answer/1311392). A fox series with one template is exposed to this. Vary structure, set and demonstration per video and say how.
 - Third-party "benchmarks" contradict each other (some say 30-45 s is ideal). Do not import them over our own data without a test.
+
+| G14 frame 0 hero (added 24 Dec) | hero object whole, large and already moving in the first frame; not cropped by an edge, no empty set | Manhole lost 19% by 1.5 s with an almost empty frame 0 (one video, judgment) |
+| G15 tail (added 24 Dec) | at most 0.4 s after the last word unless the picture is still delivering the gag | last word ends 1.0-2.0 s early in 8 of 8 measured Shorts (judgment) |
