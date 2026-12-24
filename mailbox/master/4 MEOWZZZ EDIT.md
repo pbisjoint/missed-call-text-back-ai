@@ -16,9 +16,11 @@ python RUN.py edit go                       # stops when YOU have to look. Do wh
 3. **The drop sits on the hero's FACE**, exactly where the pre-chorus becomes the chorus.
 4. **From the second look on: `python RUN.py edit fix`, never `edit go` again.** `edit go` plans all shots new after every rejected one: on 24 December 19 of 25 shots were approved and 1 of 25 was still there one version later. And `"drop": true` forbids the whole moment, also its good half. `edit fix` keeps approved shots exactly as they are and swaps only the bad ones.
    - Bad shot: `"ok": false` and why. No `"drop"`.
-   - Good shots of an older version: `edit fix --learn <old plan.json>` brings them back.
+   - Good shots of older versions: `edit fix --learn <plan.json of version 1> <plan.json of version 2> ...`. **Always ALL older versions, not only the last one.** On 24 December the best chorus shots of the Wemmbu edit lay forgotten in version 1, and the edit was called "blocked, needs more footage" although every place could be filled.
+   - Keep `work/shots.json`, `work/review/shots_index.json` and every old `plan.json`. They are the memory of what you approved.
    - `edit fix --look` measures every shot: is the hero tracked, how much of the height does he fill. Under 45% nobody sees him on a phone, over 88% head and legs are gone (8 of 9 such shots were rejected).
-   - It says MORE FOOTAGE: then get more footage. Never fill up with weak shots.
+   - It says MORE FOOTAGE: first check that all older versions were learned. Then get more footage. Never fill up with weak shots, never lower a minimum.
+   - The engine calls a picture with little contrast "blank". Grey stone or fog behind a hero you marked and rated 4 or 5 is not blank, `edit fix` knows that (dark pictures and menus stay out).
 5. It is finished when it prints REPAIR DONE (or AUTO DONE at the very first try). Hand over `out/edit_1440.mp4` and `out/UPLOAD.txt`.
 6. Compare the four chorus numbers:
 

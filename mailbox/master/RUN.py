@@ -65,7 +65,7 @@ def check():
     v = lambda c: (subprocess.run(c, capture_output=True, text=True, shell=False).stdout or "").splitlines()[:1] if shutil.which(c[0]) else None
     print("\nTHIS COMPUTER:", platform.system(), platform.release(), "|", os.cpu_count(), "cores | Python", platform.python_version()); f = shutil.disk_usage(pathlib.Path.home()).free / 2**30; print(f"  free space {f:.0f} GB", "" if f > 20 else "  (Shorts need about 20)")
     for c, why in ((["ffmpeg", "-version"], "needed for everything"), (["java", "-version"], "Minecraft. His launcher's own Java 21 is found by rig.py on Windows"), (["git", "--version"], "only to fetch news from GitHub")): print("  " + c[0].ljust(8), "ok" if shutil.which(c[0]) else "NOT FOUND", " ", why)
-    for m, why in (("numpy", "all"), ("cv2", "Minecraft cut, Tuffest, edits. pip name: opencv-python"), ("PIL", "pip name: pillow"), ("scipy", "sound"), ("soundfile", "sound")):
+    for m, why in (("numpy", "all"), ("cv2", "Minecraft cut, Tuffest, edits. pip name: opencv-python"), ("PIL", "pip name: pillow"), ("scipy", "sound"), ("soundfile", "sound"), ("librosa", "beats of the songs, edits only. edit setup installs it")):
         try: __import__(m); s = "ok"
         except Exception: s = "NOT FOUND"
         print("  " + m.ljust(8), s, " ", why)
@@ -206,7 +206,7 @@ def readiness(lane):
         need(bool(shutil.which("java") or os.environ.get("RIG_JAVA")),"Java candidate (version not verified)")
         if platform.system()=="Linux" and (noscreen().get("RIG_NOSCREEN")=="1" or os.environ.get("RIG_NOSCREEN")=="1"):
             need((T/"noscreen/libglfw_noscreen.so").is_file(),"headless library")
-    else: modules=("numpy","cv2","PIL","scipy","soundfile")
+    else: modules=("numpy","cv2","PIL","scipy","soundfile","librosa")   # edit setup installs librosa by itself
     for module in modules:
         try: present=importlib.util.find_spec(module) is not None
         except (ImportError,ValueError): present=False

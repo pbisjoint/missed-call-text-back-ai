@@ -24,7 +24,7 @@ rep("PEEL.location.z=0;ground_before=None;eyes='open' if t<11.10 else 'happy' if
 rep("look=(.45,-.12);cam,tgt=(2.1,-.35,1.15)", "look=(.45,-.12) if t<10.45 else (.25,-.75) if t<10.92 else (.45,.35);cam,tgt=(2.1,-.35,1.15)")
 rep("wire_depth=.38;wire_u=1;body_arc=-.14*ease((t-10.20)/.70)", "wire_depth=.38;wire_u=1;body_arc=.02")
 rep("    insert_foot=None;terminal_tip=None;macro_camera=None\n", """    if cur==PEEL:
-        up=ease((t-10.92)/.44);free=max(0,min(1,(t-11.36)/.24));wire_u=1-ease((t-10.92)/.30);wire_depth=mix(.38,.74,ease((t-10.92)/.34));body_arc=.02-.10*math.sin(math.pi*ease((t-10.55)/.37))+.13*math.sin(math.pi*up)-.05*math.sin(math.pi*free)
+        up=ease((t-10.92)/.44);free=max(0,min(1,(t-11.36)/.24));wire_u=1-ease((t-10.92)/.30)+.7*ease((t-11.36)/.16);wire_depth=mix(.38,.74,ease((t-10.92)/.34));body_arc=.02-.10*math.sin(math.pi*ease((t-10.55)/.37))+.13*math.sin(math.pi*up)-.05*math.sin(math.pi*free)
         HR['root'].location.z=.62+.95*up+.05*math.sin(math.pi*free);HR['root'].rotation_euler.y=math.radians(3.5*math.sin(2*math.pi*4*(t-10.45))*(1 if 10.45<t<10.92 else 0)-9*up);update_wire(HR['mouth_wire'],curve_points(wire_depth,body_arc,mode,wire_u))
         for loc,(g,upl,lo) in zip(HR['eye_orig'],HR['face'].eyes):g.parent.location.z=loc.z+body_arc*(1-(loc.x/.68)**2)
         bpy.context.view_layer.update()
