@@ -14,8 +14,9 @@ import numpy as np
 from scipy.signal import fftconvolve, butter, sosfilt
 SR = 48000; rng = np.random.default_rng(7)
 # ratios of the ringing tones, how fast they die (bigger = faster), base tone in Hz for size 1, share of contact noise, brightness
-MAT = dict(plastic=([1, 1.58, 2.31, 3.47, 4.9, 6.3], 46, 310, .55, 5200), plate=([1, 1.41, 2.09, 2.76, 3.9], 34, 190, .45, 3800), brass=([1, 2.32, 4.25, 6.63, 9.38, 12.2], 7, 980, .25, 11000), glass=([1, 2.65, 5.04, 7.9], 9, 2100, .18, 12000),
-           ceramic=([1, 1.87, 2.93, 4.36, 6.1], 15, 640, .35, 8000), wood=([1, 1.73, 2.61, 3.8], 52, 170, .50, 2600), rubber=([1, 1.5, 2.2], 70, 120, .25, 900), metal=([1, 1.47, 2.09, 2.56, 3.39, 4.08, 5.3], 11, 520, .30, 9000), stone=([1, 1.9, 2.7, 3.9], 60, 420, .7, 5200))
+MAT = dict(plastic=([1, 1.29, 1.59, 1.94, 3.29, 5.1], 88, 375, .60, 5200), plate=([1, 1.41, 2.09, 2.76, 3.9], 62, 230, .50, 4200), brass=([1, 2.32, 4.25, 6.63, 9.38, 12.2], 17, 980, .28, 11000), glass=([1, 2.65, 5.04, 7.9], 32, 1950, .25, 12000),
+           ceramic=([1, 1.59, 2.31, 2.46], 62, 2100, .45, 9000), wood=([1, 1.49, 2.16, 2.85], 46, 960, .55, 4200), rubber=([1, 1.5, 2.2], 78, 120, .25, 900), metal=([1, 1.38, 2.05, 3.6, 4.61, 6.0], 36, 1000, .40, 9000), stone=([1, 1.9, 2.7, 3.9], 60, 420, .7, 5200))
+# checked 24 Dec 2026 against five real CC0 recordings (Freesound 707823 plastic box, 410363 metal, 427389 glass, 615308 cup, 405550 wood): real things ring 2 to 4 times shorter than our first numbers. One object each, so a direction, not a law
 def T(d): return np.arange(int(d * SR)) / SR
 def noise(d): return rng.standard_normal(int(d * SR))
 def bp(x, lo, hi, o=2): return sosfilt(butter(o, [max(lo, 20) / (SR / 2), min(hi, SR / 2 * .98) / (SR / 2)], "band", output="sos"), x)

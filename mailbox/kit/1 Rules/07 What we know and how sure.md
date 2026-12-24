@@ -11,8 +11,9 @@ Change a line here when new data comes in. Never delete the "wrong" list: it sto
 | A dead tail loses people | 8 Shorts, rank correlation 0.69 | fair, one clear exception |
 | Topic decides breakouts | 1 of 24 object Shorts broke 6,000 | good |
 | Upload hour, emoji, title length, colour | no link found | good |
-| Ashen's reach problem is the channel | same style, about 1,245 against 5 views | good |
-| Why Ashen fell | YouTube's 1 October change on re-used clips | likely, not proven |
+| Ashen's reach problem is the channel | same style, about 1,245 against 5 views | good, but part of December was a YouTube fault |
+| Why Ashen fell | unknown. The re-used clip rule of 1 October may play a part; the feed stayed strong 3 weeks after it, and came back twice in November | open |
+| Ashen's long Minecraft videos still get viewers | 4,429 views, 4,024 from subscribers; another 1,383, half from search | two videos |
 | Edits leak after the drop | 2 edits, every frame measured | two videos only |
 
 ## Outside facts (checked 24 Dec 2026, check again after 3 months)
@@ -23,6 +24,7 @@ Change a line here when new data comes in. Never delete the "wrong" list: it sto
 ## Ideas that were WRONG
 | We believed | What was true |
 |---|---|
+| The 1 October rule is the likely cause of Ashen's fall | Said too strongly, by both of us. The feed was at full strength until 20 October |
 | The Meowzzz drop comes too late | It came at 6.6 to 6.9 s. People leave after it |
 | Fast start and dense talk make SMP videos win | Weaker videos do the same |
 | The shoe thief should hide its pile | The twist is the missing shoe. Show the pile once |

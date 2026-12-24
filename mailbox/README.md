@@ -1,4 +1,4 @@
-NEWEST 18, 24 Dec 06:00 UTC: read `mailbox/loop/claude/T0_grade22.md`, `T0_grade21.md` and `T0_grade20.md`, then grade19. The new film maker is in `mailbox/kit/3 Engines/New film maker`. Minimum: `mailbox/kit/8 Examples to beat`, rules 10, 11, 12. `kit/1 Rules` replaces all older rule files.
+NEWEST 19, 24 Dec 06:08 UTC: read `mailbox/loop/claude/T0_grade23.md` FIRST (new scale, deadlines), then `T0_grade22.md`, `T0_grade21.md` and `T0_grade20.md`, then grade19. The new film maker is in `mailbox/kit/3 Engines/New film maker`. Minimum: `mailbox/kit/8 Examples to beat`, rules 10, 11, 12. `kit/1 Rules` replaces all older rule files.
 
 **NEWEST 2 (2026-12-24): read `loop/claude/BAR.md`, `loop/claude/CRITIC.md`, `loop/claude/R5_hard_judgment.md`. They override any older quality bar.**
 

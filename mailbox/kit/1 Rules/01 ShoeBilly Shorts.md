@@ -26,5 +26,8 @@ Channel: @shoebilly_67. One Short a day at most, 12:30 PM New York. (OWNER: qual
 3. Golf ball dimples. 4. The hole at the top of a sink. 5. CD rainbow. 6. Bumps on F and J. 7. Three squares in a QR code.
 Openings already voiced and measured (file `4 State/OPENINGS THAT WORK.md`): soda can, coin, bottle cap.
 
+## When one works
+A Short with 3 times the usual views gets 2 follow-ups within a week, same machine, new object. A topic needs two of these three: people search for it, there is a date coming, the true fact sounds impossible.
+
 ## Do not
 Put Meowzzz edits here. They bring the wrong viewers and, because they use other people's footage, they could cost the channel its reach the way it happened to Ashen (likely, not proven).

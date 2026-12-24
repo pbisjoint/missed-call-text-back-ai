@@ -1,5 +1,7 @@
 # NOW: what is live, what is waiting
-Checked: 24 December 2026, 04:35 UTC (11:35 his time, UTC+7). Rewrite this file whenever something changes. Old states go to LOG.md, not here.
+Checked: 24 December 2026, 06:05 UTC (13:05 his time, UTC+7), with the relay file of the old Zach chat. Rewrite this file whenever something changes. Old states go to LOG.md, not here.
+
+**Never render these again, they are finished and hosted:** goat v2, shoe thief v2, 12 grapes. | The old account was refused by Zapier again on 24 Dec about 05:00 UTC (too many requests). | Ashen order: cats (ShoeBilly 26 Dec), octopus Inky (made 27 Dec, Ashen 29 Dec 23:30 UTC), emus 28 Dec. | A snowflake Short (kkHaWoHBqLM) went public on 23 Dec 23:30 UTC without a note, leave it. | Wish of the old chat: keep 7 finished Shorts in reserve, so one failed day costs nothing.
 
 ## Who is running things
 The old Claude account still runs the daily jobs. The new AI has NOT been given SWITCH. Until then it makes, tests and shows, and posts nothing.

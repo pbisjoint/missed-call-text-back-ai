@@ -70,7 +70,7 @@ If you skip step 4, the next AI starts blind. That is the one failure this kit e
 2. cTzL6UvfnK0 (the creepy fox, never publish) and dXON4bNTdmc (his finished Tuffest Player video, never touch).
 3. An approved still sheet and a measured voice file.
 4. It is the normal test batch from the Shorts feed, a floor and not a success. The goal is a breakout.
-5. Fell in October 2026, before the new videos. Best explanation: YouTube's 1 October change against re-used clips, 61 of 113 public videos are Spizee remixes. Likely, not proven. Not the cause as far as we can see: too many uploads, the new videos. No violation notice was seen; the exact strike history is unknown.
+5. Shorts feed views a day fell from about 7,600 (until 25 October 2026) to 630 and then 22. Reason unknown. The rule against re-used clips of 1 October may play a part, but the feed stayed strong three weeks after it and came back twice in November, so it is not a ban. December also had a YouTube fault. His long Minecraft videos still get viewers from subscribers and search: that is the first lane now.
 6. About 1 to 2.5 s after the drop, when 3 to 6 new places flash by and the star disappears. Wrong idea: that the drop itself, or its position, was the problem.
 7. "Well," or "You see," as second sentence, "and that is why..." as the last, "honestly / crazy / insane".
 8. Only for the moment of the smash: he jumps or falls first, swaps to the mace in the air just before he lands the hit. Otherwise sword or axe.

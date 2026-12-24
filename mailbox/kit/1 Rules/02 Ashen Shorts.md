@@ -4,8 +4,11 @@ Channel: @ashenthefox. After YouTube it also goes to Instagram @ashenthefoxy.
 
 ## The reach problem comes first
 - The same style of video gets about 1,245 views on ShoeBilly and about 5 on Ashen (10 each, 15 to 23 Dec 2026). So the channel is the problem, not the videos. (DATA)
-- The fall started in October 2026: typical week from about 13,700 to 3,100 in one week, 140 by early November. The new stories started in mid December.
-- Best explanation: on 1 October 2026 YouTube said channels that mostly re-use other creators' clips get less Shorts reach. 61 of 113 public Ashen videos have Spizee in the title, with 82% of the views on public videos. Likely, not proven.
+- Shorts feed views a day: 1 to 25 October about 7,600, 26 October to 30 November about 630, 1 to 23 December about 22. (DATA, YouTube report, 24 Dec)
+- **Not a ban.** The feed came back for days: 3 to 5 November (up to 6,605 a day) and 13 to 15 November (up to 7,526).
+- **We do not know the reason.** YouTube's rule of 1 October against re-used clips fits (61 of 113 public videos have Spizee in the title, 82% of the public views), but the feed stayed strong for three weeks AFTER it. Uploads also stopped from 20 to 29 October. And YouTube had a Shorts fault in December (admitted on 21 December). So: "may play a part", never "the cause".
+- Judge the feed only from Shorts uploaded from 24 December on, next to ShoeBilly on the same day.
+- Subscribers and search still come: the long video "I Accidentally Misclicked on The Unstable SMP" got 4,429 views, 4,024 from subscribers, none from Shorts. **So long Minecraft videos are Ashen's first lane, fox Shorts the second.** (LIKELY, two videos)
 - YouTube also said reach is looked at again when a channel moves to original work. No date was given.
 - At 5 views, percentages mean nothing. Never quote "stayed to watch" from under 100 views.
 - Choices for the owner, none taken yet: keep posting originals and wait; hide the re-used clips first; test ONE fox story on ShoeBilly; a new channel he makes himself. The cheapest real test is the one story on ShoeBilly.
