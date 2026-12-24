@@ -27,18 +27,18 @@ Also: endings are dead air. The last word ends 1.0 to 2.0 s before the video doe
 Reach: most sit at 1,060 to 1,400 views, which looks like one test batch. Only a clear jump in the first 6 seconds will change that.
 
 ## 2. Meowzzz edits: the drop loses the audience
-The only two published edits with real data are on ShoeBilly (4,355 and 1,611 views, 16 s each).
+The only two published edits with real data are on ShoeBilly (4,355 and 1,611 views). CORRECTION: true length is 15.02 s, so multiply every second in this table by 0.94; the steep loss is about 7.5 to 9.4 s.
 | second | 0-7 total per second | 8-9 | 9-10 | 10-11 | 14-15 |
 |---|---|--:|--:|--:|--:|
 | FlameFrags | 1 to 5% | 12% | 17% | 9% | 26% |
 | Beyond the Nether | 1 to 9% | 18% | 13% | 13% | 18% |
-The first 8 seconds are the best holding footage either channel has. Then both fall off a cliff at 8 to 10 s. The engine's default puts the song drop at 57% of the length, which is 9.1 s in a 16 s edit. I have not seen the timeline of these two files, so whether the drop itself, a dip before it, or the shots after it is the cause is UNKNOWN. Find out.
+The first 8 seconds are the best holding footage either channel has. Then both fall off a cliff at 8 to 10 s. The engine's default puts the song drop at 57% of the length, which is 8.6 s in a 15 s edit. I have not seen the timeline of these two files, so whether the drop itself, a dip before it, or the shots after it is the cause is UNKNOWN. Find out.
 Candidate test, inside the owner's own reference style (his 10 references have drops from 41% to 84%): drop_frac 0.42 in config/user.json, never in engine.json. Same clips, same song, one change.
 Every edit now needs: the best single shot ON the drop, a new target or location within 1 s after it, no repeat of a pre-drop shot, and the last 1.5 s must show something not seen before.
 
 ## 3. Ashen Shorts: pretty, and still faulty
 Ashen has no usable retention data (about 5 views each), so these are judged by frames and measurement only.
-- Shoe thief v2, the best looking one: shows the entire shoe mountain at 2.0 s, but the story's payoff is "behind him, the whole pile" at about 16 s. It spoils its own ending. 2.7 words/s, a 1.26 s pause.
+- Shoe thief v2, the best looking one: shows the entire shoe mountain at 2.0 s, but the story's payoff is "behind him, the whole pile" at about 16 s. CORRECTION: the real twist is the man's missing shoe, so the fault is that the pile is revealed twice. 2.7 words/s, a 1.26 s pause.
 - Christmas goat v2: 14-word hook ending 3.84 s. Date labels 1966 and 1976 inside seconds 3 to 7 (G13 fail). Best jokes of the set.
 - Twelve grapes: 13-word hook ending 3.2 s. Four countries in 22 s; none gets a payoff. One idea, one joke, one ending.
 - Goldfish: the ending does not return to the start (loop difference 119) and there is a 1.6 s pause.
