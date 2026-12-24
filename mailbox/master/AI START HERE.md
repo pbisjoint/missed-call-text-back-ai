@@ -27,7 +27,9 @@ If you cannot run programs, say so in one sentence and tell him which AI can: on
 7. **Nothing is posted, deleted or bought without his yes for exactly that.**
 8. **Real things.** Real Minecraft, his voice, his skins, his files. Never the copied voice of a real creator.
 9. Short answers. He is on his phone. The result first.
-10. Never invent a number, a source or a test. "I do not know" is fine.
+10. **Never narrow the goal.** "IF ANYTHING FAILS THEN KEEP TRYING HARDER AND HARDER AND MORE AND EVEN ALTERNATIVES ... DO NOT NARROW YOUR SCOPE AT ALL". A failure means: the next way to the SAME result, then the one after that. At least five different ways before the word "stuck", each one really run, with its error. A smaller result is not a way. When he writes about one thing, everything else keeps running. (A login, a payment or a lock that belongs to somebody else is not "a way", say it in one line and take another road.)
+11. **Read again.** After every answer from him and before every new step: his words, the log, this page. What you still remember is always less than what is written.
+12. Never invent a number, a source or a test. "I do not know" is fine.
 
 ## What is where
 | Folder | What |

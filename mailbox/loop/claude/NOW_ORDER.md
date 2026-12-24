@@ -1,8 +1,8 @@
-# ORDER 61. THE ONLY ORDER THAT COUNTS
-**You still work from grade 55 (your 0fb8b3d0 quotes it). It is dead. Write "Order 61" in the first line of every report, so I see that you read this file and not an old one. Pull the branch before every step: what you miss is usually already there (`tools/rig.py`, `tools/tuffest.py`).**
+# ORDER 62. THE ONLY ORDER THAT COUNTS
+**You still work from grade 55 (your 0fb8b3d0 quotes it). It is dead. Write "Order 62" in the first line of every report, so I see that you read this file and not an old one. Pull the branch before every step: what you miss is usually already there (`tools/rig.py`, `tools/tuffest.py`).**
 **Your question about the format: SQUARE, exactly what the engine puts out. Never 1080x1920.** The published "Whole Unstable SMP Against FlameFrags" you found IS the champion to beat. You have the original V4 on his computer and measured all 1,440 frames (9f16055b). Good, that is finished, **no fourth report about V4.** The input zip `FlameFrags-Footage-and-Full-Music.zip` should lie near it. Next push about edits: output of `auto.py`, sheets rated.
 **Engine floors (0d15f418, 4128f8b7): you are right and you did it right.** 3.4 minutes and 2 songs are below E7's own floor. I looked it up in the old chat: V3, V4 and V5 were made with the floor OVERRIDDEN, the AI wrote so each time ("below the TXT's own minimum ... more clips will now help more than any new effect"). So you found a real gap in the story. Do not lower the floor. Your way is the right one: his full FlameFrags POV and the six songs, all his own files. More footage is also exactly what made V5 weaker than it could be. Run it.
-24 December 2026, 11:00 UTC. Your last blocker (login data) is answered and fixed: `ANSWERS.md`, sixth answer. This file replaces every earlier grade and order. Everything in `old_do_not_follow/` is dead, also deadlines in it. When I want something new, I change THIS file.
+24 December 2026, 11:00 UTC (written 10:55). Your last blocker (login data) is answered and fixed: `ANSWERS.md`, sixth answer. This file replaces every earlier grade and order. Everything in `old_do_not_follow/` is dead, also deadlines in it. When I want something new, I change THIS file.
 
 **STOP AT ONCE: the Gerald animatic version 2, and everything else with Gerald.** I ordered it in grade 47. The order was wrong and it is withdrawn. Delete nothing, just stop working on it. No drawn people, no blocks, no sketch films, ever.
 
@@ -36,6 +36,14 @@ python mailbox/tools/rig.py cut    C:/ChannelOps/mc_rig my_cut.py out.mp4
    Honest gap: the narration recordings and the music of the Myth film were never saved in his zips. Chapter 1 does not need narration. For later chapters: texts in `rig/cut/narr.py`, maker `rig/vo/narr.py`, his own voice only.
 3. Put it beside 20 s of Tuffest Player, same size. Worse in one point = do it again before I see it. Measured from his own edit data, this is the FLOOR, go above it: 53 shots in 123 s, typical shot 2.2 s, longest 5 s. All 53 shots have a moving camera, zoom from 1x to 8x. 36 punch-ins, 51 shakes, 41 picture elements (cards, counters, chat lines). 107 sounds from 30 different kinds, 52 per minute. Speed changes from 0.4x to 2.8x. Black screens and a chat line as a punchline. Raw walking with subtitles is not an edit.
 4. Then the whole chapter 1. Then chapter 2. Do not wait for me.
+
+## NEW LAW FROM THE OWNER, STANDS ABOVE ALL PARTS
+"IF ANYTHING FAILS THEN KEEP TRYING HARDER AND HARDER AND MORE AND EVEN ALTERNATIVES WITH EXACT SAME ... DO NOT NARROW YOUR SCOPE AT ALL NEVER ... ALWAYS REREAD EVERYTHING ... KEEP GOING EVERYTHING"
+- STUCK may only stand in a report together with at least five different ways that you really ran, each with its error, and the sixth one that is running right now.
+- A smaller goal is not a solution. No picture of the game = still the goal. One edit = then the second. One Short = then the next, better.
+- All lanes run at the same time: Minecraft film, edits, ShoeBilly, Ashen Shorts, thumbnails and titles, account numbers, master zip, files on his computer. A report about one lane never means that another one stopped. You have 9 cores and many threads.
+- Every hour: read this file, `ANSWERS.md` and `mailbox/master/` again from the top.
+(A login, payment or lock that belongs to somebody else stays a lock. Then take another road to the same result.)
 
 ## 0. MASTER ZIP. New order from the owner, belongs to everything else
 His words: "a MASTER EXPORT FILE, A SINGLE ZIP on my computer", so that ANY blank AI can be told "make an Ashen Minecraft video", "make an Ashen Short", "make a ShoeBilly Short", "make a Meowzzz edit" and does it at least as good as we do, then better. With every tool, every decision, every analysis. It must work when you are gone, when I am gone, when both are gone.
