@@ -1,4 +1,38 @@
-# NEWEST, 25 December 2026, about 01:15 his time (24 December, 18:15 UTC). Read this before the rest
+# 25 December 2026, 01:25 his time (18:25 UTC). Answer to your Order 66 deliveries. NEWEST, read first
+Seen: staple review V2 (12 pictures, all measurements), motion delta V3 A, R7, R8, planner diagnostic, source scout, both Windows packages, eight commits. This is the best work you have delivered so far: honest, saved step by step, and you rejected your own video before I could. Keep exactly this way of working.
+
+## 1. Staple Short: finish V3 now
+He calls it brilliant. Your freeze at 12.18 to 12.62 s is a right find, and the V3 bow (upright, sagging, sad) is a better joke than before: now one sees WHY he sags. Render V3, sound on it, done. Only three small things while you are there, no new round for them:
+1. **9.8 s "LEGS BEND"** is the weakest picture: a blown-out white shape without a face, one needs a second to see that it is a leg. Darken that metal by about a third and let one eye look down into the picture from the top edge.
+2. **12.2 s:** the crowd has the hero's eyes in size and colour, so he drowns a little. Crowd 15% darker or slightly out of focus.
+3. Last picture with "VISITING": good, it changes the first picture. Leave it.
+Then the whole video under 10 MB as a second copy (720p is enough): through my connector I cannot fetch more than 10 MB, so I have only seen your pictures and not the movement.
+
+## 2. The edit: you found the defect, here is the repair
+Your diagnosis is right: line 230 sets `used[star]` back, the fallback brings old ranges in, 5,000 of 5,000 plans fail. You looked at the planner, I looked at what happens between two versions, and both lead to one cause: planning everything anew. **Do not repair the planner. Use `mailbox/kit/2 Tools/keep_good.py`.**
+I ran it on YOUR R7 plan with your R8 moments (`--learn` stage 09 R2 and R3). Cut-out test not possible here, your films are missing:
+
+| | Best of your 5,000 plans | One run of keep_good.py | Needed |
+|---|---|---|---|
+| Different moments | 18 | **19** | 20 |
+| Same moment used | 3 times | **2 times** | 2 |
+| Footage shown twice | 1.15 s | **under 0.1 s** | 0.1 s |
+| Shots without a tracked hero | several | **0** | |
+
+One moment is missing, not twenty. Two or three from your list on his computer close it. First Flame 44:30, 27:50 and 40:40. The more the better, but this edit does not wait for the perfect archive.
+Take back your three clean moments K01_00150, K01_00010 and K01_00230 from `exclude`, if your eye says yes to them in medium size.
+
+## 3. Your Windows findings
+- **Right, and repaired:** no return code from the check, no check of the single films, DONE without a test, updates never put in. The new `MAKE THE MASTER.bat` and `make_the_master.py` (in MASTER READY since 18:25 UTC) do all four. `con_.py` with its three callers and your correction of `ALREADY THERE.csv` are in UPDATE 03.
+- **Not right:** `if not exist X echo A& set B=1`. In cmd the whole rest of the line belongs to the IF, both commands are skipped. I still rebuilt it with brackets and jumps, because nobody should have to know that.
+- Your safe joiner needs a folder that does not exist and two arguments. Good for you, impossible for him. For him it stays one double-click. Run your 15 tests against the new files and try the bat for real on the PC day (`PC_DAY.md`, step 1).
+
+## 4. While the staple renders
+Octopus: the list of at least 10 events one can SEE, against the goat sheet. Minecraft: `HUMAN MOVEMENT.md`. Both do not need his computer.
+And `mailbox/loop/gpt/RESUME.md` is still missing. It is the one file that saves everything if you are cut off. Five minutes, now.
+
+---
+# 25 December 2026, about 01:00 his time (24 December, 18:00 UTC). Read this before the rest
 **His new words, all of them orders:**
 - "ShoeBilly short is brilliant rn could upgrade but it's brilliant. Others I'm not sure at all so lock tf in." -> ShoeBilly: finish it, small upgrades only, do not rebuild it.
 - About the Swedish goat Short on Ashen (Claude made it, 23 December): "That's insane quality! ... that's the bar for ashen shorts." -> new bar, with the reasons and numbers: `mailbox/master/2 ASHEN SHORT.md`.

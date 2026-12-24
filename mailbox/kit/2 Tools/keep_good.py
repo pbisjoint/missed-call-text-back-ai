@@ -115,7 +115,7 @@ taken = {i: S[i] for i in range(len(S)) if i not in free}
 def options(i):
     s0 = S[i]; L = s0["t1"] - s0["t0"]; near = [taken[j] for j in (i - 1, i + 1) if j in taken]; big = s0["kind"] == "end" or abs(s0["t0"] - plan["D"]) < 1e-3; out = []
     used = [t["moment"] for t in taken.values()]; busy = [(t["src"],) + span(t) for t in taken.values()]
-    clash = lambda src, a, b: any(src == q and min(b, d) - max(a, c) > 0.05 for q, c, d in busy)
+    clash = lambda src, a, b: any(src == q and min(b, d) - max(a, c) > 0.01 for q, c, d in busy)
     for k, g in store["good"].items():
         g_span = span(g)[1] - span(g)[0]; sp = min(g["speed"], g_span / L)
         if g["phase"] != s0["phase"] or sp < 0.36 or used.count(g["moment"]) >= 2 or any(n["moment"] == g["moment"] for n in near) or clash(g["src"], g["ss"], g["ss"] + L * sp): continue
