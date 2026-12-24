@@ -25,6 +25,19 @@ Yellow = hook and counters, white = a fact, light blue = a plan. "?!" only on th
 - Grade: ShoeBilly contrast 1.06, saturation 1.12. Fox contrast 1.07, saturation 1.30, gamma 1.02.
 - Colour and brightness do not predict views. They make the character likable and readable. (DATA)
 
+## Sound is built, not sprinkled
+The old engine (`assemble60b_jpg.py`) makes every hit from a 62 Hz tone and every cut from noise. Nothing in it has a material. From now on: `2 Tools/sound/foley.py`, example with 48 sounds in `example_plug_sounds.py`.
+1. **First the list, then the sounds.** Every touch in the film: time from the movement table, what hits what, how big, how hard.
+2. A hit has five parts: contact (2 to 5 ms, bright), body (the material rings), weight (short, low), loose parts (20 to 90 ms later), room.
+3. The important moment inside the sound sits on the picture frame of the contact, not the start of the file. `lead=` does that. Off by 2 frames is already wrong.
+4. The same sound never twice. Second hit harder or brighter, third one hardest.
+5. One film, one best sound. It is 3 to 6 dB louder than all others, and 0.15 to 0.3 s before it there is nothing.
+6. Cuts have no whoosh. Movements have one, as long as the movement and loudest where it is fastest.
+7. One room for everything in one place. A sound without a room floats.
+8. The voice wins: other sounds drop about 7 dB under it, 20 ms fast, 140 ms back.
+9. One sound joke per film that works with closed eyes (the lamp whistles innocently and stops in the middle of a note, caught).
+10. An AI that cannot hear says so, checks the picture of the sound (spectrogram), times and loudness, and asks the owner to listen once.
+
 ## Sound
 - Shorts: effects made in code, no music, no downloads. At most three hits per sentence. Effects drop up to 45% under the voice.
 - First sound before 0.1 s. Silence before a punchline 0.35 to 0.45 s.
