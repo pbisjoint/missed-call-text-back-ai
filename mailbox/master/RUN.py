@@ -25,10 +25,10 @@ def sha(p):
 GUIDE = {"minecraft": "1 ASHEN MINECRAFT VIDEO.md", "ashen": "2 ASHEN SHORT.md", "shoebilly": "3 SHOEBILLY SHORT.md", "edit": "4 MEOWZZZ EDIT.md"}
 R = "Kit/1 Rules/"; S = "Kit/4 State/"
 ALL = ["AI START HERE.md", "5 BETTER THAN US.md", R + "00 Rules for every video.md", R + "05 Voice words and humor.md", R + "06 Pixels sound and export.md", R + "07 What we know and how sure.md", R + "08 Owner orders.md", R + "09 Never do this.md", R + "11 The bar keeps rising.md", R + "12 Every part has a minimum.md", S + "HIS THREE ACCOUNTS.md", S + "LESSONS.md", S + "NOW.md", S + "RESULTS.csv", "Kit/LOG.md", "Chats/HIS WORDS.md"]
-LANE = {"minecraft": [GUIDE["minecraft"], R + "03 Ashen long Minecraft videos.md", R + "13 Thumbnails and titles for long videos.md", S + "MC_THUMBNAIL_PLAYBOOK.md", "mailbox/myth/MACE_DEEP_HANDOFF.md", "mailbox/myth/05_tuffest_edit/v6/edl.py", "mailbox/myth/05_tuffest_edit/v6/script.py", "mailbox/myth/11_film_rig/act.py", "mailbox/myth/11_film_rig/ep1.py", "mailbox/myth/11_film_rig/cut/eng.py"],
-        "ashen": [GUIDE["ashen"], R + "02 Ashen Shorts.md", R + "10 Models faces light and picture.md", S + "topic_queue.md", S + "word_sheets.md", S + "script_packs.md", S + "OPENINGS THAT WORK.md", "Kit/3 Engines/READ ME.md"],
-        "shoebilly": [GUIDE["shoebilly"], R + "01 ShoeBilly Shorts.md", R + "10 Models faces light and picture.md", S + "topic_queue.md", S + "OPENINGS THAT WORK.md", "Kit/3 Engines/READ ME.md", "Kit/3 Engines/New film maker/READ ME.md"],
-        "edit": [GUIDE["edit"], R + "04 Meowzzz edits.md"]}
+LANE = {"minecraft": [GUIDE["minecraft"], "What ChatGPT learned/ashen_minecraft.md", R + "03 Ashen long Minecraft videos.md", R + "13 Thumbnails and titles for long videos.md", S + "MC_THUMBNAIL_PLAYBOOK.md", "mailbox/myth/MACE_DEEP_HANDOFF.md", "mailbox/myth/05_tuffest_edit/v6/edl.py", "mailbox/myth/05_tuffest_edit/v6/script.py", "mailbox/myth/11_film_rig/act.py", "mailbox/myth/11_film_rig/ep1.py", "mailbox/myth/11_film_rig/cut/eng.py"],
+        "ashen": [GUIDE["ashen"], "What ChatGPT learned/ashen_short.md", R + "02 Ashen Shorts.md", R + "10 Models faces light and picture.md", S + "topic_queue.md", S + "word_sheets.md", S + "script_packs.md", S + "OPENINGS THAT WORK.md", "Kit/3 Engines/READ ME.md"],
+        "shoebilly": [GUIDE["shoebilly"], "What ChatGPT learned/shoebilly_short.md", R + "01 ShoeBilly Shorts.md", R + "10 Models faces light and picture.md", S + "topic_queue.md", S + "OPENINGS THAT WORK.md", "Kit/3 Engines/READ ME.md", "Kit/3 Engines/New film maker/READ ME.md"],
+        "edit": [GUIDE["edit"], "What ChatGPT learned/meowzzz_edit.md", R + "04 Meowzzz edits.md"]}
 def rlog(): p = W / "read_log.json"; return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
 def open_files(l):
     d = rlog(); gone = [f for f in ALL + LANE[l] if not (H / f).is_file()]
@@ -97,8 +97,9 @@ def main(a):
             for src, dst in ((a[1], "input"), (a[2], "songs")):
                 (E / dst).mkdir(exist_ok=True); n = 0
                 for f in pathlib.Path(src).rglob("*"):
-                    if f.suffix.lower() in ((".mp4", ".mov", ".mkv", ".webm") if dst == "input" else (".mp3", ".wav", ".m4a", ".flac", ".ogg")): shutil.copy2(f, E / dst / f.name); n += 1
-                print(n, "files into", dst)
+                    if f.suffix.lower() in ((".mp4", ".mov", ".mkv", ".webm") if dst == "input" else (".mp3", ".wav", ".m4a", ".flac", ".ogg", ".opus", ".aac")): shutil.copy2(f, E / dst / f.name); n += 1
+                    elif f.is_file(): print("  NOT USED:", f.name)
+                print(n, "files into", dst); n or die("nothing usable in " + src)
             return go(PY, "scripts/doctor.py", cwd=E)
         if a[0] == "go": return go(PY, "scripts/auto.py", *(a[1:] or ["--watermark", "meowzzz"]), cwd=E)
     if c in ("job", "jobs"): return go(PY, K / "2 Tools/kit.py", *((["new"] + a[1:]) if a[:1] == ["new"] else [c] + a))

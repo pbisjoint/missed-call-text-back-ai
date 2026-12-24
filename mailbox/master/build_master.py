@@ -22,12 +22,13 @@ def put(src, dst, once=False):
         q.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(p, q); seen.setdefault(h, q.relative_to(O).as_posix()); n += 1
     print(f"{n:6} files  {dst.relative_to(O).as_posix()}")
 R = pathlib.Path(a.repo); O.mkdir(parents=True)
-for f in (R / "master").iterdir():
-    if f.is_file(): shutil.copy2(f, O / f.name)
+for f in (R / "master").rglob("*"):
+    if f.is_file() and "__pycache__" not in f.parts: q = O / f.relative_to(R / "master"); q.parent.mkdir(exist_ok=True); shutil.copy2(f, q)
 put(a.kit, O / "Kit"); put(R / "myth", O / "mailbox/myth"); put(R / "tools", O / "mailbox/tools")
 for p in a.port: put(p, O / "Port" / pathlib.Path(p).name, True)
 if a.chats: put(a.chats, O / "Chats")
 if a.private: put(a.private, O / "Private")
+(O / "Port").mkdir(exist_ok=True)
 with open(O / "Port/ALREADY THERE.csv", "w", newline="", encoding="utf-8") as f: w = csv.writer(f); w.writerow(["left out", "is here"]); w.writerows(dup)
 sys.path.insert(0, str(O)); import RUN
 RUN.save(O, O.parent / "MASTER.zip")
