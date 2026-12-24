@@ -715,5 +715,30 @@
    "peak_dbfs": -1.6,
    "dup_ratio": 0.0
   }
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "plug-wider-side",
+  "title": "Why Is One Side Of A Plug Bigger? | Everyday Object Secrets #5 🔌",
+  "topic": "Plug wide prong: one-way fit keeps the hot wire on the narrow side where the switch sits; backwards an appliance can be off yet live",
+  "video_id": "zernio:6b2d0e11924612da9d61cb72",
+  "slot": "2026-12-24 12:30 America/New_York",
+  "status": "scheduled",
+  "gate": "PASS (GATE_V9=1; 22.34 s, -16.2 LUFS, -1.9 dBFS)",
+  "note": "SB-1 n=5 of 10; household class; Everyday Object Secrets #5",
+  "lane": "object",
+  "file": "shorts/2026-12-24_plug-wider-side.mp4",
+  "series": "Everyday Object Secrets #5",
+  "script_words": 67,
+  "hook_words": 10,
+  "zernio_post_id": "6b2d0e11924612da9d61cb72",
+  "search_phrase": "why is one side of a plug bigger than the other",
+  "object_class": "household",
+  "gate_detail": {
+   "duration_s": 22.34,
+   "lufs": -16.2,
+   "peak_dbfs": -1.9,
+   "dup_ratio": 0.0
+  }
  }
 ]
