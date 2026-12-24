@@ -51,3 +51,7 @@ Nothing is posted, deleted or bought without his yes. His recordings, songs and 
 **A start for the cut, make a better one:** 0.0 Ashen's face, huge, silent, 0.8 s | "Ashen. Why are you awake?" close on Garrick from below | "I live here." face | wide: he really stands alone in the middle of a street at night | "You're in the street." | "I live in the street." slow push-in, 0.5 s of nothing | "Go to bed, freak." Garrick turns away | chat line | silence | smash, white flash, only the armour is left on the ground | Ashen's face, unchanged: "Can I have your boots?"
 Three different versions, let them fight, the winner beside 20 s of Tuffest Player. Into his private Drive as `MINECRAFT 1.mp4`, 12 pictures here.
 **Beside it, one line each what can be watched:** edit (stars filmed by others found?), staple (hero visible, warm rim?), Tuffest master, octopus pictures A B C, master zip (`get_full_kit.py`, then `build_master.py`, ports mace, esc, relay), the three untouched knowledge files.
+
+**Zip tool (ce6ab451): works, tested, closed.** It is optional, you write so yourself. So it was the wrong lane for a free thread: 20 minutes without one new picture of the gate scene, the edit or the staple. Dynamic means: the free thread goes to the weakest thing that he will WATCH. Now:
+1. One frame of each lane, as it is at this minute, also half done: gate scene close-up, edit sheet, staple with the hero visible, octopus A B C. One sheet, four rows, no text around it.
+2. Then the master zip itself on his computer, first version, today. A tool for zips is not the zip.
