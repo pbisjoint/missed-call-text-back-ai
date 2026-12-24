@@ -15,7 +15,7 @@ If "make short" does not say which channel, ask that one question.
 3. The rule file of the lane you work on
 4. `1 Rules/05 Voice words and humor.md` and `06 Pixels sound and export.md`
 5. `1 Rules/07 What we know and how sure.md`
-5b. `1 Rules/10`, `11` and `12`: how good every part must be, and why the minimum keeps rising. Then open the pictures in `8 Examples to beat` and keep them open while you work.
+5b. `1 Rules/13` before any thumbnail or title of a long video. `1 Rules/10`, `11` and `12`: how good every part must be, and why the minimum keeps rising. Then open the pictures in `8 Examples to beat` and keep them open while you work.
 6. `4 State/NOW.md` (what is live, what is waiting)
 7. The newest five entries of `LOG.md`
 Only open "6 History" when you need to know why.
