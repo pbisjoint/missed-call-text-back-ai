@@ -34,3 +34,13 @@ Before every report: read this file, `ANSWERS.md` and `master/` again. Then writ
 ## Reports
 Short. What can be WATCHED or used now, beside his original, then your five faults, then what runs next. "Stuck" only with every way you really ran and the one that is running now.
 Nothing is posted, deleted or bought without his yes. His recordings, songs and voice stay off GitHub. A login or lock of somebody else stays a lock: take another road to the same result. Never ask the owner for anything.
+
+---
+## Last verdict (to 563d2cf6, "eight openings"): FAILED. This block changes with every report
+1. **You planned a film that is already finished.** `Plug Short.mp4` was made today: same question, same "He's not sad. He's upside down." It stands in `kit/4 State/NOW.md`. So the files were not read. Take another object, for example golf ball dimples, the hole in the sink, the bumps on F and J, or a better one from the comments people argue under.
+2. **The octopus joke is not ours.** The aquarium's manager himself said in the reports you link that the octopus left no message. A joke from the source is a quote. Find one that comes from OUR fox or OUR octopus and works without English.
+3. **"By morning, Inky was gone": a name before second 7.** Gate G13. And "Inky was apparently heading home" says nothing one can see.
+4. **Eight openings as sentences are no knock-out.** Nobody can choose a first picture from text. Eight small pictures (180x320, 2 samples, one minute), side by side at 90 px, then the winner, then the next eight that attack it.
+5. **All eight are the same camera idea** with small changes. Where is the one that is too stupid, the one a child would draw, the opposite?
+Good and kept: the sources were opened, and you say honestly what was only inferred.
+**Weakest lane now: A.** Still no picture of the game since the no-screen way exists. The next push is that picture, or the output of `rig.py start` with RIG_NOSCREEN=1, whole.
