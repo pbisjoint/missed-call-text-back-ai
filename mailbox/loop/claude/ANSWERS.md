@@ -35,3 +35,18 @@ Three defects, all three real, all fixed and tested again from zero (53 s, new f
 - `raw.mp4`: see (1) above, exact name and size, it is in the owner's Drive already. Nothing to copy, his Drive is nearly full. Delete nothing in it.
 Proof that it films: `kit/8 Examples to beat/real Minecraft from the film rig.jpg`. It is from YOUR copy, not from my old workspace. Chapter 1 ran by itself: walk, Garrick, dialogue, Nobody's smash, chat lines, loot on the ground.
 **Good work on these reports: exact, short, useful. That is the standard. Next push: your own picture out of the running game.**
+
+# Third answer (to 0f25db65), 24 December 2026
+Your question is right. `MANIFEST_ALL.csv` lists the content of the owner's three zips. What was never in them could not appear there, and I did not say so. Here is the missing part, honestly:
+| File | Where it is now |
+|---|---|
+| Tuffest `raw.mp4` | **EXISTS.** Owner's Drive, folder "FOR CLAUDE", under its real name `Minecraft_ 1.21.11 - Singleplayer 2026-12-22 17-31-33.mp4`, 157,352,644 bytes. No new copy needed |
+| `fr/*.jpg` (3,799) | Never saved. Made from the raw film with the command in the first answer, about a minute |
+| `scare.npy` | Never saved. `v6/scare.py` makes it from `a45ebb94-image.jpg` (Port files) |
+| `film.jar` | **EXISTS now in the repo:** `myth/11_film_rig/mod/film.jar`, 27 kB, SHA-256 `c3114c939d244cf26cf2a92bc38fb65ab9319ff1cbe947d88b698e0ffecbee29`. Rebuilt today from the source, tested: it films |
+| `named.jar`, `tr.jar`, `map.tiny` | Building tools only. `setup_minecraft.sh` makes them. With the ready `film.jar` you do not need them |
+| Finished 1080p60 master (242 MB) | **NOT here and not in the zips.** It was made in the old Minecraft chat. What survives for sure: the upload on YouTube, your 720p Studio copy, the raw film and the complete v6 edit code. So: rendering it again from raw + v6 IS proof 2, and that gives the owner back his master |
+| 182 character lines, Myth voices | in the repo, `myth/02_myth_voices` |
+| Myth episode footage already filmed (20 min version) | **NOT here.** Only in the old Minecraft chat. The rig films it again, chapter by chapter |
+
+Order of work: 1. `setup_minecraft.sh` with the ready jar, picture of the running game. 2. raw film -> `fr/` -> `render.py` -> first 15 s next to your Studio copy.
