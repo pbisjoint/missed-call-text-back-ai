@@ -20,6 +20,9 @@ python RUN.py edit go                       # stops when YOU have to look. Do wh
    - Keep `work/shots.json`, `work/review/shots_index.json` and every old `plan.json`. They are the memory of what you approved.
    - `edit fix --look` measures every shot: is the hero tracked, how much of the height does he fill. Under 45% nobody sees him on a phone, over 88% head and legs are gone (8 of 9 such shots were rejected).
    - It says MORE FOOTAGE: first check that all older versions were learned. Then get more footage. Never fill up with weak shots, never lower a minimum.
+   - `edit fix --pin 0:K05_00327:33.85`: YOUR eyes choose what stands in a place (place : moment : second). Place 0 is the first second: his biggest face or his biggest hit. The tool alone picked his back.
+   - In the calm first half nothing is cut out, so a weak cut-out does not matter there. In the chorus it does.
+   - The engine folder may be moved now (other cloud, his computer): `edit fix` carries all verdicts over. Before 25 December 2026 they were silently lost.
    - The engine calls a picture with little contrast "blank". Grey stone or fog behind a hero you marked and rated 4 or 5 is not blank, `edit fix` knows that (dark pictures and menus stay out).
 5. It is finished when it prints REPAIR DONE (or AUTO DONE at the very first try). Hand over `out/edit_1440.mp4` and `out/UPLOAD.txt`.
 6. Compare the four chorus numbers:

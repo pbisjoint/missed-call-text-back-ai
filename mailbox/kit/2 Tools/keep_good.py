@@ -17,7 +17,7 @@ Verdict: {"<id>": {"code": "...", "ok": false, "subject": "why, 3+ words"}}. Opt
 Two measured rules apply on top of your "ok" (a shot that breaks one is replaced; "keep_because": "at least eight words" overrules it):
   1 the character has a tracked box      (R3: all 10 without one were rejected, 4 by ChatGPT, 6 by Claude. Allowed without: army pictures you rated 4 or 5)
   2 he fills 45 to 88 % of the height    (8 of 9 closer ones were rejected; the last shot may be closer)
-Frames with little contrast count as "blank" in the engine. Grey stone or fog behind a character you tracked and rated 4 or 5 is not blank: such stretches may be used (dark frames and menus never).
+In the calm first half nothing is cut out, so moments with a weak cut-out are welcome there. Frames with little contrast count as "blank" in the engine. Grey stone or fog behind a character you tracked and rated 4 or 5 is not blank: such stretches may be used (dark frames and menus never).
 exit 0 finished video | 3 look at work/review/shots_*.jpg (only the NEW shots are on it) or final_*.jpg | 4 more footage needed"""
 import bisect, copy, json, os, random, subprocess, sys, shutil
 A = sys.argv[1:]
@@ -146,6 +146,11 @@ def fit(s, measure=True):
     if k not in store["fit"]: store["fit"][k] = round(float(spot.shot_fit(s, asp)), 3)
     return store["fit"][k]
 
+def clean(s, measure=True):
+    """is the picture usable? In the calm first half the engine shows the real picture and cuts nothing out (render.py: mode "cine"), so a weak cut-out does not matter there.
+    Only 0.3 counts: that is how the engine says that the box stands beside the player, and then the camera would miss him"""
+    q = fit(s, measure); return q != 0.3 if s["phase"] == "A" else q >= 0.55
+
 def frame(s, m, fill):
     """box, camera and source fields of a new stretch: same calculation as plan.py, never closer than the rule allows"""
     f = foot[s["src"]]; a, b = span(s); keys = m["box"]; s["box"] = keys; s["src_w"], s["src_h"], s["src_fps"], s["path"] = f["width"], f["height"], float(f["fps"]), f["path"]
@@ -216,7 +221,7 @@ def options(i, S, taken, noise):
             n["old"] = k if g["moment"] not in M else None; sc = M.get(g["moment"], {}).get("score", 3)
             out.append((noise() + 100 - 20 * (off > 0) - 120 * refused(n, h, 0.4, 0.12) + 10 * sc - 100 * used.count(g["moment"]) - 15 * sum(x_["src"] == g["src"] for x_ in near) - 8 * sum(x_["hue"] == g["hue"] and x_["mode"] == g["mode"] for x_ in near), n, "approved before"))
     for m in M.values():
-        if not m.get("box") or m.get("iso", 0) < (0.75 if big else 0.5) or m["score"] < (4 if big else 3) or m["id"] in store["ban"] or m.get("blocked") or used.count(m["id"]) >= 2 or any(n["moment"] == m["id"] for n in near): continue
+        if not m.get("box") or m.get("iso", 0) < (0 if s0["phase"] == "A" else 0.75 if big else 0.5) or m["score"] < (4 if big else 3) or m["id"] in store["ban"] or m.get("blocked") or used.count(m["id"]) >= 2 or any(n["moment"] == m["id"] for n in near): continue
         if big and main_ and main_ not in m.get("who", "").lower(): continue
         end = min(m["t1"], foot[m["src"]]["duration"] - 0.05)
         for sp in sorted({min(s0["speed"], 0.65), 0.5, 0.42, 0.36}, reverse=True):
@@ -242,7 +247,7 @@ def solve(p, S, free, rnd):
     order = sorted(free, key=lambda i: (i not in PIN, abs(S[i]["t0"] - p["D"]) > 1e-3, S[i]["kind"] != "end", i != 0, rnd.random() if rnd else i))   # drop, ending and first second choose first
     for i in order:
         for sc, n, how in options(i, S, taken, noise):
-            if fit(n, False) < 0.55: continue
+            if not clean(n, False): continue
             taken[i] = n; say[i] = "%5.2f s  %s  ->  %s from %.2f s, %s" % (S[i]["t0"], S[i]["moment"], n["moment"], n["ss"], how); break
         else: miss.append(i)
     return miss, taken, say
@@ -252,26 +257,36 @@ def broken(shots):
     n = 0
     for s in shots:
         q = fit(s)
-        if q < 0.55: n += 1; store["bad"]["fit" + key(s)] = dict(src=s["src"], a=span(s)[0], b=span(s)[1], h=height(s), why="cut-out broken %.2f" % q)
+        if not clean(s): n += 1; store["bad"]["fit" + key(s)] = dict(src=s["src"], a=span(s)[0], b=span(s)[1], h=height(s), why="box beside the player" if q == 0.3 else "cut-out broken %.2f" % q)
     return n
 
 def usable(S, free):
     """every different moment that could be in this edit at all"""
     kept = {i: S[i] for i in range(len(S)) if i not in free}
-    return {s["moment"] for s in kept.values()} | {o[1]["moment"] for i in free for o in options(i, S, kept, lambda: 0) if fit(o[1], False) >= 0.55}
+    return {s["moment"] for s in kept.values()} | {o[1]["moment"] for i in free for o in options(i, S, kept, lambda: 0) if clean(o[1], False)}
 
 for i, (name, x) in PIN.items():   # a pin that cannot work says why, before anything is searched
     if not options(i, S, {j: S[j] for j in range(len(S)) if j not in free}, lambda: 0):
         L = S[i]["t1"] - S[i]["t0"]; have = [(M[name]["t0"], M[name]["t1"])] if (M.get(name) or {}).get("box") else [span(g) for g in store["good"].values() if g["moment"] == name]
         sys.exit("--pin %d:%s:%.2f does not fit. The place at %.2f s needs %.2f to %.2f s of film. The moment goes from %s. Already in the edit: %s. Nothing was changed" % (i, name, x, S[i]["t0"], L * .36, L * .65,
                  ", ".join("%.2f to %.2f" % q for q in have), ", ".join("place %d %.2f to %.2f" % ((j,) + span(S[j])) for j in range(len(S)) if S[j]["moment"] == name and j != i) or "no"))
-best = found = None; v = 0; pool = usable(S, free)
-while not found and v < (1 if not free else 8 if len(pool) < floors.F["distinct_moments"][0] else 400):   # another order gives other results: all minimums must pass together
-    miss, tk, say = solve(plan, S, free, random.Random(v) if v else None); q = dict(plan, shots=[tk[i] for i in range(len(S)) if i in tk]); ok, lines = (False, []) if miss else gate(q, False)
-    if ok and broken([tk[i] for i in free]): pool = usable(S, free); continue   # same order again, without the broken cut-outs
-    if ok: ok, lines = gate(q)
-    r = (len(miss), sum(l.startswith("FAIL") for l in lines)); best = min(best or (r, miss, lines), (r, miss, lines), key=lambda x: x[0]); v += 1
-    if ok: found = q
+best = found = None; pool = usable(S, free); floor = floors.F["distinct_moments"][0]
+def tries(a, b):
+    """many orders give many results. Those that pass every minimum, the most different moments first (fewer repeats, and a reserve when you reject some), then the most shots you approved before"""
+    global best
+    R = []
+    for v in range(a, b):
+        miss, tk, say = solve(plan, S, free, random.Random(v) if v else None); q = dict(plan, shots=[tk[i] for i in range(len(S)) if i in tk]); ok, lines = (False, []) if miss else gate(q, False)
+        r = (len(miss), sum(l.startswith("FAIL") for l in lines)); best = min(best or (r, miss, lines), (r, miss, lines), key=lambda x: x[0])
+        if ok: R.append((-len({t["moment"] for t in q["shots"]}), v - 1000 * sum("approved" in x for x in say.values()), q, tk, say))
+    return sorted(R, key=lambda x: x[:2])
+for _ in range(60):
+    R = tries(0, 1 if not free else 8 if len(pool) < floor else 60) or (tries(60, 400) if free and len(pool) >= floor else []); again = False
+    for _, _, q, tk, say in R:
+        if broken([tk[i] for i in free]): pool = usable(S, free); again = True; break   # once more without the broken cut-outs
+        ok, lines = gate(q)
+        if ok: found = q; break
+    if not again: break
 jdump(store, W("good_shots.json"))
 if not found:
     _, miss, lines = best; npool = len(pool)
