@@ -47,3 +47,11 @@ Nothing is posted, deleted or bought without his yes. His recordings, songs and 
 Private video into the owner's Drive as `MINECRAFT 1.mp4`, to GitHub one sheet with 9 pictures of it.
 **All the others keep running beside it. Give me one line each, what can be watched:** edit (E7, how many minutes of footage now?), staple Short, Tuffest master, octopus, master zip, knowledge files.
 Still open: the plug film exists already, take another object. The octopus joke is a quote. No name before second 7.
+
+**Staple (d49e8255), looked at all 24 pictures: not good enough yet.**
+1. **The hero is hidden.** From 57 to 62 the jaw cuts his eyes in half, before and after your repair. That is the moment that must carry the fear.
+2. **Grey on grey on grey:** staple, jaw and base have the same colour and brightness. At 90 px one sees a machine, not a character. A warm rim on him, a darker jaw, or one coloured thing on him only.
+3. **The eyes float free from 63 on:** a white bar under them, the wire body below, no connection. A viewer sees two balls and a frame, not one frightened staple.
+4. **You repaired what a counter disliked, not what a viewer sees.** 11 still pictures are 0.37 s, our limit is 0.6 s. A held breath before the jaw falls is even good.
+5. No mouth, no brows: "frightened" is only in your text.
+Keep the real subframes running. Repair 1 to 3 in the same pass, only the shots where they show, then finish, then beside the manhole film.
