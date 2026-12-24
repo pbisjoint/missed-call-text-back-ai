@@ -13,14 +13,17 @@ Channel: @ashenthefox. After YouTube it also goes to Instagram @ashenthefoxy.
 - At 5 views, percentages mean nothing. Never quote "stayed to watch" from under 100 views.
 - Choices for the owner, none taken yet: keep posting originals and wait; hide the re-used clips first; test ONE fox story on ShoeBilly; a new channel he makes himself. The cheapest real test is the one story on ShoeBilly.
 
+## THE BAR: the Gävle goat
+OWNER, 25 December 2026: "That's insane quality! ... that's the bar for ashen shorts." What makes it good, with numbers: guide `2 ASHEN SHORT.md`. Every older rule here that would forbid what the goat does is wrong.
+
 ## The recipe
-1. **Open on the strange thing happening.** Not on the fox looking at the camera.
+1. **Open on the strange thing.** The fox may be in the first picture when the strange thing is behind him and he is part of the joke, as in the goat (marshmallow on a stick, giant goat, "BURNED 30 TIMES?!"). A fox who only looks at the camera is not an opening.
 2. **Three videos in a row never share a first frame.** The last three all had fox, object in mouth, "SOMETHING?!", night sky. That looks like a template. (DATA from the files, risk is GUESS)
 3. **The subject is bigger than the fox.** In the ferret film the fox covered the ferret: not shippable.
 4. **Show the big picture once.** The shoe thief revealed its pile twice. The real twist was the man's missing shoe.
 5. **One machine for the jokes** (see file 05). At least one joke works without English: most viewers are in the Philippines, Mexico and Thailand.
 6. **The last line is a small new thing**, not a summary. "Good luck, buddy."
-7. No name, year or place on screen before second 7. The goat broke this with 1966 and 1976.
+7. A small year or number at the top is fine when the picture works without it (1966, 1976 in the goat). The words themselves stay free of names and dates in the first 7 seconds. (My stricter rule was wrong: the goat broke it and he calls it the bar.)
 
 ## The fox
 - The black "Cartoon Fox" model with painted eyes. Ready-made models only, never build the fox yourself. (OWNER: "it looks creepy")
