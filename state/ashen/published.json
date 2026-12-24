@@ -342,6 +342,19 @@
   "reel_file": "shorts/2026-12-23_gavle-goat-v2.mp4",
   "reel_caption": "Sweden's Christmas goat keeps getting burned 🐐\n\nThe Gävle Goat goes up every Christmas. About 30 have burned.\nOne got hit by a car. One got eaten by birds.\n\n#gavlegoat #christmas #sweden #truestory #animation",
   "length_s": 22.2,
-  "mascot": true
+  "mascot": true,
+  "instagram": "18097883939757013"
+ },
+ {
+  "date": "2026-12-16",
+  "slug": "snowflake-six-sides",
+  "title": "Why Every Snowflake Has Six Sides ❄️",
+  "publish_at": "2026-12-23T23:30:00Z",
+  "video_id": "kkHaWoHBqLM",
+  "series": "sb3d_explainer",
+  "length_s": 15,
+  "note": "Old explainer that published on its old schedule with no state entry (found 12-23). KEPT public under the catalog freeze (compile.md 3f). Counts toward no bet.",
+  "instagram": "skip: December explainer",
+  "tiktok": "skip: December explainer"
  }
 ]

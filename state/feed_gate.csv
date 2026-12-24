@@ -7,3 +7,5 @@ date_utc,channel,video_ids,age_h,shorts_or_total_views,verdict
 2026-12-23T12:40,Ashen,vWrM0dqar1Y + DsVJakiCBBo,13 / 37,1 + 1 (Windsor lifetime total),DEAD
 2026-12-23T22:36,ShoeBilly,x3xsySozTEU (wEbLDxCYfYY 29h: 3),5,1087 (Windsor total; Zernio 849 at 19:57Z),ALIVE
 2026-12-23T22:36,Ashen,vWrM0dqar1Y + DsVJakiCBBo,23 / 47,0 + 0 (Windsor last 7d; may lag),DEAD
+2026-12-24T12:40,ShoeBilly,x3xsySozTEU (wEbLDxCYfYY 43h: not counted),19,"1118 (Zernio + Windsor lifetime; no source row yet)",ALIVE
+2026-12-24T12:40,Ashen,kkHaWoHBqLM (vWrM0dqar1Y 37h: not counted; goat VOpLvKUNq_M under 5h),13,0 (Windsor lifetime total),DEAD
