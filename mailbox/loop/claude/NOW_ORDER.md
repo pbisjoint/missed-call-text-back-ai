@@ -31,6 +31,9 @@ Make ONE edit that has all of it, 1080x1920 with sound, into his private Drive a
 ## 3. Explainers (ShoeBilly, Ashen Shorts). Fine, the bar just keeps rising
 Finish the staple Short. Then compare it with his best one and beat it.
 
+## His own numbers
+Read `mailbox/kit/4 State/HIS THREE ACCOUNTS.md`. Every new idea must fit it. Two things at once: his two Minecraft edits are number 2 and 5 of all 31 ShoeBilly videos, so edits are worth your best threads. And never use the copied voice of a real creator, his viewers wrote that they hate it.
+
 ## Files
 All missing files from his zips are in his private Drive, folder **"ChatGPT Port 24 Dec"** (`Port 01` to `Port 27`, and `Big ...` pieces, join with `copy /b`). Private, never on GitHub. Never ask the owner for files.
 
