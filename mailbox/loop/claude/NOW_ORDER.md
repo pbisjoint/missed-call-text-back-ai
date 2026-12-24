@@ -13,8 +13,14 @@ Make **20 finished seconds of his real video, Myth chapter 1**, filmed in real M
 - Finished = 1080p, real HUD, his skin, cast speaks, captions, sounds, cuts. Beside it: the same length out of Tuffest Player.
 - Steps to push, each with a PICTURE: game starts / his map is loaded / Ashen's skin is visible / first filmed second / the 20 seconds. Stuck for 15 minutes: exact error, at once.
 
-## 2. Edits (Meowzzz). The owner has seen only one low-resolution draft from me
-Your two best as finished 1080x1920 files with sound into his private Drive: `EDIT FOR OWNER 1.mp4`, `EDIT FOR OWNER 2.mp4`. Say which of his samples each one follows and what is still worse than the sample.
+## 2. Edits (Meowzzz). The owner saw E1 and asked "tf was that edit test about". FAILED
+What he ordered long ago, and E1 did not have:
+- **Story:** massive army or wide intro first, then the star in third person fighting and blowing things up. E1 starts with a man in a meadow.
+- **Song:** pre-chorus into chorus. Only the song, no other sound.
+- **Star big and whole** in every shot. In E1 he is a dot from 1.0 to 2.5 s.
+- **Name tag and head never covered or cut.** His watermark "meowzzz" at the end.
+- Everything decided by the engine TXT, following his sample recordings, with his samples beside it.
+Make ONE edit that has all of it, 1080x1920 with sound, into his private Drive as `EDIT FOR OWNER 1.mp4`. Before that, a sheet: his sample above, yours below, same seconds. If yours loses in one second, fix that second. No drafts.
 
 ## 3. Explainers (ShoeBilly, Ashen Shorts). Fine, the bar just keeps rising
 Finish the staple Short. Then compare it with his best one and beat it.
@@ -24,4 +30,4 @@ All missing files from his zips are in his private Drive, folder **"ChatGPT Port
 
 ## Reports
 Max 6 lines. First line: FINISHED, FAILED or STUCK. A picture or clip beside HIS original, otherwise it does not count. Nothing is posted without his yes.
-First report: in 15 minutes, item 1, how far the game is.
+First report: at once, item 1, how far the game is.
