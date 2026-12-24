@@ -7,6 +7,8 @@ and "drop": true forbids the whole moment, also the parts that were good.
     python keep_good.py <engine folder>                      after ANY verdict in work/shots.json. NEVER run auto.py or plan.py after this one
     python keep_good.py <engine folder> --learn old.json ...  older plan.json files: their approved shots come back into the choice
     python keep_good.py <engine folder> --look                only measures every shot of the plan, changes nothing
+    python keep_good.py <engine folder> --pin 0:K05_00327:33.85   YOUR eyes choose: place 0 (the first second) shows this moment from this second on. More than one is possible.
+                                                              Only for this run. The other minimums still count, the pinned shot is shown to you like every new one
 
 What it does: approved shots stay exactly as they are (one exception: a pose standing longer than 1.6 s in the build is cut in two and shown to you again). Only the rejected ones
 are replaced: moments not yet in the edit first, then approved shots of older versions, then unused stretches of clean footage. Every shot whose length, speed or file changed is shown to you again.
@@ -22,7 +24,14 @@ A = sys.argv[1:]
 if not A or A[0] in ("-h", "--help"): sys.exit(__doc__)
 E = os.path.abspath(A[0])
 if not os.path.isfile(os.path.join(E, "scripts", "plan.py")): sys.exit("no engine in " + E)
-LEARN = [os.path.abspath(x) for x in A[A.index("--learn") + 1:] if not x.startswith("--")] if "--learn" in A else []
+def after(flag):
+    """the words behind a flag, up to the next flag"""
+    if flag not in A: return []
+    q = A[A.index(flag) + 1:]; return q[:next((i for i, x in enumerate(q) if x.startswith("--")), len(q))]
+LEARN = [os.path.abspath(x) for x in after("--learn")]; PIN = {}
+for x in after("--pin"):
+    try: a, b, c = x.split(":"); PIN[int(a)] = (b, float(c))
+    except ValueError: sys.exit("--pin needs place:moment:second, for example 0:K05_00327:33.85")
 sys.path.insert(0, os.path.join(E, "scripts")); os.chdir(E); sys.argv = [sys.argv[0]]
 import numpy as np
 from common import *
@@ -35,6 +44,31 @@ plan, moments, foot = jload(W("plan.json")), jload(W("moments.json")), jload(W("
 if not (plan and moments and foot): sys.exit("run auto.py first until it stops for the close-up check of the shots")
 foot = {f["idx"]: f for f in foot}; got = jload(W("shots.json"), {}); idx = jload(os.path.join(review.RDIR, "shots_index.json"), {})
 M = {m["id"]: m for k in ("hero", "action") for m in moments[k]}; store = jload(W("good_shots.json"), {"good": {}, "bad": {}, "ban": [], "fit": {}}); store.setdefault("why", {}); key = review.shot_key
+# the engine's fingerprint of a shot contains the whole path of the film. After a move (other cloud, his computer) all verdicts would be lost without a word: carry them over
+byname = {os.path.basename(f["path"].replace("\\", "/")): f for f in foot.values()}; moved = {}
+def same_film(s, f): return (f["width"], f["height"]) == (s["src_w"], s["src_h"]) and abs(float(f["fps"]) - float(s["src_fps"])) <= 0.5 and f["idx"] == s["src"]
+def move(shots):
+    for s in shots:
+        f = byname.get(os.path.basename(s["path"].replace("\\", "/")))
+        if not f or f["path"] == s["path"] or not same_film(s, f): continue
+        a = key(s); s["path"] = f["path"]; b = key(s); moved[a] = b
+        for d in (got, idx, store["why"]):
+            if a in d and b not in d: d[b] = d[a]
+move(plan["shots"])
+if any(s["path"] != byname[os.path.basename(s["path"].replace("\\", "/"))]["path"] for s in store["good"].values() if os.path.basename(s["path"].replace("\\", "/")) in byname):
+    G = list(store["good"].values()); move(G); store["good"] = {key(s): s for s in G}
+OLD = [(p, jload(p)) for p in LEARN]
+for p, q in OLD:
+    if not q: sys.exit("cannot read " + p)
+    move(q["shots"])
+if plan.get("song", {}).get("file") and not os.path.isfile(plan["song"]["file"]):
+    n = os.path.basename(plan["song"]["file"].replace("\\", "/")); q = [os.path.join(d, x) for d, _, F_ in os.walk(os.path.join(E, "songs")) for x in F_ if x == n]
+    if q: plan["song"]["file"] = q[0]; moved["song"] = q[0]
+if moved and "--look" not in A:
+    for n, o in (("plan.json", plan), ("shots.json", got)):
+        if os.path.isfile(W(n)) and not os.path.isfile(W("before_move_" + n)): shutil.copy2(W(n), W("before_move_" + n))
+        jdump(o, W(n))
+    jdump(idx, os.path.join(review.RDIR, "shots_index.json")); print("the engine folder was moved: %d shots found again, their verdicts are kept" % len([k for k in moved if k != "song"]))
 span = lambda s: (s["ss"], s["ss"] + (s["t1"] - s["t0"]) * s["speed"]); mid = lambda s: sum(span(s)) / 2; main_ = plan.get("main", "")
 
 def height(s):
@@ -70,12 +104,9 @@ if "--look" in A:
     for s in plan["shots"]:
         h = height(s); print("%s %5.2f s %.2f long  %-10s height %-5s %s" % (key(s), s["t0"], s["t1"] - s["t0"], s["moment"], "none" if h is None else "%d%%" % (100 * h), {True: "KEEP", False: "OUT", None: "?"}[verdict(s)[0]] + "  " + verdict(s)[1]))
     sys.exit(0)
-for p in LEARN:
-    q = jload(p)
-    if not q: sys.exit("cannot read " + p)
+for p, q in OLD:
     n = learn(q); print("learned %d approved shots from %s" % (n, p))
 learn(plan)
-byname = {os.path.basename(f["path"].replace("\\", "/")): f for f in foot.values()}
 for s in store["good"].values():   # other working folder or new footage added: same file name, new place, new number
     f = byname.get(os.path.basename(s["path"].replace("\\", "/")))
     if f and ((f["width"], f["height"]) != (s["src_w"], s["src_h"]) or abs(float(f["fps"]) - float(s["src_fps"])) > 0.5 or f["duration"] < span(s)[1]): s["path"] = "same name, other film"; continue
@@ -143,11 +174,30 @@ while i < len(S):
 state = [(False, "new slot") if i in made else verdict(s) for i, s in enumerate(S)]; free = [i for i, (o, _) in enumerate(state) if o is False]
 for s, (o, w) in zip(S, state):
     if o and s["moment"] not in M: s["old"] = key(s)
+for i, (mid_, x) in PIN.items():
+    if not 0 <= i < len(S): sys.exit("--pin: there are places 0 to %d" % (len(S) - 1))
+    if not (M.get(mid_) or {}).get("box") and not any(g["moment"] == mid_ for g in store["good"].values()): sys.exit("--pin: %s is neither a moment with a tracked character in work/moments.json nor an approved shot of an older version" % mid_)
+    if i not in free: free.append(i)
 
 def options(i, S, taken, noise):
     s0 = S[i]; L = s0["t1"] - s0["t0"]; near = [taken[j] for j in (i - 1, i + 1) if j in taken]; big = s0["kind"] == "end" or abs(s0["t0"] - plan["D"]) < 1e-3; out = []
     used = [t["moment"] for t in taken.values()]; busy = [(t["src"],) + span(t) for t in taken.values()]
     clash = lambda src, a, b: any(src == q and min(b, d) - max(a, c) > 0.01 for q, c, d in busy)
+    if i in PIN:
+        name, x = PIN[i]; speeds = sorted({min(s0["speed"], 0.65), 0.5, 0.42, 0.36}, reverse=True); base = {f: copy.deepcopy(v) for f, v in s0.items() if f not in ("keep_because", "old")}
+        for k, g in store["good"].items():       # the part of an approved shot, with the camera you approved
+            a, b = span(g)
+            for sp in speeds:
+                if g["moment"] != name or x < a - 0.03 or x + L * sp > b + 0.03 or clash(g["src"], x, x + L * sp): continue
+                n = copy.deepcopy(base); n.update({f: copy.deepcopy(g[f]) for f in ("moment", "src", "path", "box", "focus", "src_w", "src_h", "src_fps") if f in g}); n.update(ss=round(x, 3), speed=sp); h = height(n)
+                if h is not None and LO <= h <= max(HI, height(g) + 0.03): n["old"] = k if name not in M else None; n["keep_because"] = "pinned to this place by eye, stronger than what the tool found"; out.append((1000 + 10 * sp, n, "pinned by you, out of an approved shot"))
+        m = M.get(name) or {}; end = min(m.get("t1", 0), foot[m["src"]]["duration"] - 0.05) if m.get("box") else 0
+        for sp in speeds:
+            if x < m.get("t0", 1e9) - 0.03 or x + L * sp > end + 0.03 or clash(m["src"], x, x + L * sp): continue
+            for fill in (0.80, 0.74, 0.68, 0.60):
+                n = copy.deepcopy(base); n.update(moment=name, src=m["src"], ss=round(x, 3), speed=sp); frame(n, m, fill); h = height(n)
+                if LO <= h <= HI: n["old"] = None; out.append((990 + 10 * sp + fill, n, "pinned by you"))
+        return sorted(out, key=lambda o: -o[0])
     for k, g in store["good"].items():
         g_span = span(g)[1] - span(g)[0]; sp = min(g["speed"], g_span / L); sp = sp if abs(sp - g["speed"]) > 1e-6 else g["speed"]; rest = g_span - L * sp
         if g["phase"] != s0["phase"] or sp < 0.36 or used.count(g["moment"]) >= 2 or any(n["moment"] == g["moment"] for n in near): continue
@@ -174,7 +224,8 @@ def options(i, S, taken, noise):
                         if n["phase"] != "A":
                             n["hue"] = hue_for(m, n, [q["hue"] for q in near]) if not big else n["hue"]; n["mode"] = "solid" if n["mode"] == "natural" else n["mode"]; n["rush"] = 0.0
                             if n["mode"] == "solid": n["rim"] = n["hue"]
-                        n["old"] = None; out.append((noise() + 10 * m["score"] + 15 * m["iso"] - 100 * used.count(m["id"]) - 15 * sum(q["src"] == m["src"] for q in near) + 20 * (sp - 0.36), n, "new stretch")); hit = True
+                        again = any(b["src"] == n["src"] and min(b["b"], span(n)[1]) - max(b["a"], x) > 0.5 * min(b["b"] - b["a"], L * sp) for b in store["bad"].values())   # nearly what you rejected, only closer or further away: last choice
+                        n["old"] = None; out.append((noise() - 60 * again + 10 * m["score"] + 15 * m["iso"] - 100 * used.count(m["id"]) - 15 * sum(q["src"] == m["src"] for q in near) + 20 * (sp - 0.36), n, "new stretch")); hit = True
                 x += 0.12
             if hit: break
     return sorted(out, key=lambda o: -o[0])
@@ -182,7 +233,7 @@ def options(i, S, taken, noise):
 def solve(p, S, free, rnd):
     """fills the free places -> (missing places, {place: shot}, {place: line for the report})"""
     taken = {i: S[i] for i in range(len(S)) if i not in free}; miss = []; say = {}; noise = (lambda: rnd.uniform(-12, 12)) if rnd else (lambda: 0)
-    order = sorted(free, key=lambda i: (abs(S[i]["t0"] - p["D"]) > 1e-3, S[i]["kind"] != "end", i != 0, rnd.random() if rnd else i))   # drop, ending and first second choose first
+    order = sorted(free, key=lambda i: (i not in PIN, abs(S[i]["t0"] - p["D"]) > 1e-3, S[i]["kind"] != "end", i != 0, rnd.random() if rnd else i))   # drop, ending and first second choose first
     for i in order:
         for sc, n, how in options(i, S, taken, noise):
             if fit(n, False) < 0.55: continue
