@@ -8,22 +8,27 @@ for l in v['libraries']:
     a=l.get('downloads',{}).get('artifact')
     if a:
         if 'natives' in a['path'] and ('arm' in a['path'] or 'macos' in a['path'] or 'windows' in a['path']): continue
-        jobs.append((a['url'],f"{R}/lib/{a['path']}")); cp.append(f"{R}/lib/{a['path']}")
-ld=[x['loader']['version'] for x in json.loads(G('https://meta.fabricmc.net/v2/versions/loader/1.21.11')) if x['loader']['stable']][0]; f=json.loads(G(f'https://meta.fabricmc.net/v2/versions/loader/1.21.11/{ld}/profile/json')); print('loader',ld)
+        jobs.append((a['url'],f"{R}/lib/{a['path']}",a['sha1'])); cp.append(f"{R}/lib/{a['path']}")
+ld='0.20.1'; f=json.loads(G(f'https://meta.fabricmc.net/v2/versions/loader/1.21.11/{ld}/profile/json')); print('loader',ld)
 fcp=[]
 for l in f['libraries']: g,a,ver=l['name'].split(':')[:3]; p=f"{g.replace('.','/')}/{a}/{ver}/{a}-{ver}.jar"; jobs.append((l['url']+p,f'{R}/lib/{p}')); fcp.append(f'{R}/lib/{p}')
 names={os.path.basename(x).rsplit('-',1)[0] for x in fcp}; cp=[c for c in cp if not (os.path.basename(c).startswith('asm-'))]
 ai=json.loads(G(v['assetIndex']['url'])); os.makedirs('assets/indexes',exist_ok=True); json.dump(ai,open(f"assets/indexes/{v['assetIndex']['id']}.json",'w'))
 for k,o in ai['objects'].items():
     if k.endswith('.ogg'): continue
-    h=o['hash']; jobs.append((f'https://resources.download.minecraft.net/{h[:2]}/{h}',f'{R}/assets/objects/{h[:2]}/{h}'))
+    h=o['hash']; jobs.append((f'https://resources.download.minecraft.net/{h[:2]}/{h}',f'{R}/assets/objects/{h[:2]}/{h}',h))
 def dl(j):
-    u,p=j
-    if os.path.exists(p) and os.path.getsize(p): return 0
+    u,p,h=(*j,None)[:3]; good=lambda b: h is None or hashlib.sha1(b).hexdigest()==h
+    if os.path.exists(p) and os.path.getsize(p) and good(open(p,'rb').read()): return 0
     os.makedirs(os.path.dirname(p),exist_ok=True)
     for a in range(3):
-        try: d=G(u); open(p,'wb').write(d); return 0
+        try:
+            d=G(u)
+            if h is None: h=G(u+'.sha1').decode().split()[0]     # Fabric's own server publishes the hash beside the file
+            if not good(d): raise ValueError('wrong hash')
+            open(p,'wb').write(d); return 0
         except Exception as e: err=e; time.sleep(1)
     print('FAIL',u,err); return 1
 with cf.ThreadPoolExecutor(12) as ex: bad=sum(ex.map(dl,jobs))
 json.dump(dict(cp=fcp+cp+['/home/claude/myth/src/client.jar'],main=f['mainClass'],ai=v['assetIndex']['id']),open('run.json','w')); print(len(jobs),'files, failed',bad,round(time.time()-t),'s')
+if bad: sys.exit('some files failed')

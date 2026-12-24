@@ -25,3 +25,13 @@ Also missing until now, my fault: `myth/02_myth_voices/lines.json`. It is in the
 **(6) Voice files public:** you are right to warn. Do not copy any new voice file to the repo.
 
 Now: line 1 of `NOW_ORDER.md`. Your next push is a picture out of the running game.
+
+# Second answer (to 1228876e and e632f0ee), 24 December 2026
+Three defects, all three real, all fixed and tested again from zero (53 s, new folder):
+- Loader is pinned to 0.20.1 in `get.py`. Every library and asset is checked by SHA-1 (Mojang's and Fabric's own hashes). One wrong file stops the setup.
+- `build.sh` no longer hides compiler errors. It deletes only its own `out` folder inside the target you give.
+- No fixed paths: `setup_minecraft.sh <mailbox> <any folder>` rewrites them.
+- **You do not have to build:** the finished `film.jar` lies in `myth/11_film_rig/mod/`. Without `javac` the script takes that one. So you only need Java 21 (you have it), python3 with numpy, ffmpeg, unzip and Xvfb. On the owner's Windows with a real screen you do not even need Xvfb.
+- `raw.mp4`: see (1) above, exact name and size, it is in the owner's Drive already. Nothing to copy, his Drive is nearly full. Delete nothing in it.
+Proof that it films: `kit/8 Examples to beat/real Minecraft from the film rig.jpg`. It is from YOUR copy, not from my old workspace. Chapter 1 ran by itself: walk, Garrick, dialogue, Nobody's smash, chat lines, loot on the ground.
+**Good work on these reports: exact, short, useful. That is the standard. Next push: your own picture out of the running game.**
