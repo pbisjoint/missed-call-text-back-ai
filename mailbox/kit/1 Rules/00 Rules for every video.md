@@ -49,3 +49,12 @@ Write the fault list anyway. Our best video (manhole covers, 31,899 views) loses
 ## ONE SENTENCE FIRST (24 December 2026)
 Two AIs wrote a story, a sketch, faces and dozens of thumbnails for a long video ("Gerald") that the owner had never chosen. His answer: "wtf is that Gerald thing".
 Every new idea of ours goes to him as ONE sentence that a stranger understands. He says yes, then it gets built. No answer is not a yes. Small tests for a video he already wants are fine.
+
+## HIS FILES FIRST (OWNER, 24 December 2026: "why the fuck were those styles allowed and why the fuck it doesn't match any of my files")
+An AI ordered a sketch with grey blocks as people and sent it to him, although his skin, map, cast skins, finished edits and approved thumbnails were all there.
+- Every Ashen or Minecraft picture or video uses HIS material: his Ashen skin, the real cast skins, his map or real game footage, the look of his Tuffest Player edit and his approved thumbnails. Meowzzz: his engine and his sample recordings. ShoeBilly: his finished Shorts.
+- Before work starts, write the list: which of his files is used for character, place, picture, cut, sound, words. An empty line means stop and look for the file.
+- Never shown to him: grey blocks, placeholder people, invented looks. Rough tests stay between the AIs.
+- Last check: put it between three of his own videos or pictures. If it looks like a stranger, it goes back.
+- The wild lane (rule 11) is for IDEAS. It is no permission to leave his look or ignore his files.
+- Every new idea starts from the numbers of his own three accounts, then rivals.

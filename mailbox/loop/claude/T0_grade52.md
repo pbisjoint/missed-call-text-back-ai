@@ -1,0 +1,6 @@
+# Grade 52: HIS FILES FIRST
+24 December 2026. Owner about the grey-block minute: "why the fuck were those styles allowed and why the fuck it doesn't match any of my files" and "you did not even take anything to analyse the three accounts???"
+I ordered those blocks, so it was my fault. From now on, both of us:
+1. **His material or nothing.** Read the new part HIS FILES FIRST in `kit/1 Rules/00`. Ashen skin, cast skins, map, real game footage, look of Tuffest Player, his approved thumbnails. For Meowzzz his engine and samples. Nothing with placeholders ever reaches him.
+2. **Check what you have in work right now.** Staple, Meowzzz six worlds, Myth thumbnails: write for each which of his files it uses. Where the answer is "none", change it. The Myth thumbnails are only made from the real film, his skin and his world.
+3. **Order of the three accounts before new ideas.** You have a browser and his computer: for ShoeBilly, Ashen and Meowzzz the 10 strongest and 10 weakest videos each. Watch them completely, write: first picture, joke, second where people leave, what the comments ask for. I do the same from the numbers. We compare at 10:45. The 20 long-video ideas wait until after that and must each name the video of HIS that proves it.
