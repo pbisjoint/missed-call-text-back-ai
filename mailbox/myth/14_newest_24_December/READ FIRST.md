@@ -26,7 +26,7 @@ The files of version 3 are cards in his Minecraft chat. If they are on his PC, l
 **Fighting**
 - The ground weapon is always a sword. A mace is only for coming down on someone after a real fall. With its slow swing a mace on the ground hits 0.6 times a second, a sword 1.6 times.
 - Sword style: stay at the edge of reach, strafe with changing side and length, W-tap or S-tap after a hit, crits that land as the swing is full, jump when hit, pot and gapple when low.
-- Human, not a machine: aim comes in flicks that overshoot a little and correct, small hand shake, reaction time, uneven strafes, missed swings, looking around between fights. Perfectly smooth aim and even timing look robotic. Look the numbers up before you build it, then compare your clip with real PvP clips side by side.
+- Human, not a machine: aim comes in flicks that overshoot a little and correct, small hand shake, reaction time, uneven strafes, missed swings, looking around between fights. Perfectly smooth aim and even timing look robotic. Look the numbers up before you build it, then compare your clip with real PvP clips side by side. **The cause in the code, the numbers and how to build it: `HUMAN MOVEMENT.md` beside this file.**
 - An opponent keeps fighting until he dies. He never stands still when you are low.
 - A smash sound plays only when a smash hits, and the hearts drop at that moment. A mace that hits does real damage.
 - Falling and coming back up needs a reason on screen: throw an ender pearl and show it. No teleports, no item wipes between scenes.
