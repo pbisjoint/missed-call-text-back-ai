@@ -46,15 +46,12 @@ Why G13 is the most important: in all 8 Shorts we measured, more people left at 
 ## When something is good
 Write the fault list anyway. Our best video (manhole covers, 31,899 views) loses 19% in 1.5 s because its first frame is an empty road.
 
-## ONE SENTENCE FIRST (24 December 2026)
-Two AIs wrote a story, a sketch, faces and dozens of thumbnails for a long video ("Gerald") that the owner had never chosen. His answer: "wtf is that Gerald thing".
-Every new idea of ours goes to him as ONE sentence that a stranger understands. He says yes, then it gets built. No answer is not a yes. Small tests for a video he already wants are fine.
-
-## HIS FILES FIRST (OWNER, 24 December 2026: "why the fuck were those styles allowed and why the fuck it doesn't match any of my files")
-An AI ordered a sketch with grey blocks as people and sent it to him, although his skin, map, cast skins, finished edits and approved thumbnails were all there.
-- Every Ashen or Minecraft picture or video uses HIS material: his Ashen skin, the real cast skins, his map or real game footage, the look of his Tuffest Player edit and his approved thumbnails. Meowzzz: his engine and his sample recordings. ShoeBilly: his finished Shorts.
-- Before work starts, write the list: which of his files is used for character, place, picture, cut, sound, words. An empty line means stop and look for the file.
-- Never shown to him: grey blocks, placeholder people, invented looks. Rough tests stay between the AIs.
-- Last check: put it between three of his own videos or pictures. If it looks like a stranger, it goes back.
-- The wild lane (rule 11) is for IDEAS. It is no permission to leave his look or ignore his files.
-- Every new idea starts from the numbers of his own three accounts, then rivals.
+## HIS WORK IS THE MINIMUM, ABOVE IT EVERYTHING IS OPEN (OWNER, 24 December 2026)
+"why the fuck it doesn't match any of my files", "GET ALL MY FILES AGAIN, PORT OVER, YOUR ONE IS MINIMUM AND IT HAS TO BE AT LEAST EVERYTHING BETTER", "WHY ARE YOU STILL RESTRICTING".
+- **Start from his things:** Ashen skin, cast skins, map, real Minecraft with the filming mod, Tuffest Player edit, approved thumbnails, his engine and samples for Meowzzz, his finished Shorts for ShoeBilly. They are what you build ON, not a fence.
+- **Then go past them.** Any idea, any style, any joke, any camera. The only question: is it better than what he already has, side by side? Same or worse: again, before he sees it.
+- Nobody needs permission to try, build or throw away. He is not asked at every step. He gets finished, strong things.
+- He never gets grey blocks or placeholders. If he sees something, it is the real thing, even if it is only ten seconds long.
+- Do not answer a complaint with a new ban. Make a better one.
+- Know the numbers of his own three accounts when you choose.
+- Unchanged: nothing is posted without his yes.

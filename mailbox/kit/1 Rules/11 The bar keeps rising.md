@@ -29,4 +29,4 @@ For everything, not only thumbnails: hero, joke, camera, sound, cut, title, topi
 - Look at your last five results together. Same angle, same wall, same joke shape, same caption place? Then the next one must differ in three of those.
 - Never judge a strange one alone. Put it next to the safe one and ask: which one do I still remember in ten minutes?
 - A strange idea made badly is not dead. Make it well once, then judge.
-- Never up for experiments: his files and his look (rule 00, HIS FILES FIRST), true facts, other people's art and faces, the owner's yes before posting, readable at phone size.
+- Never up for experiments: true facts, other people's art and faces, the owner's yes before posting, readable at phone size.
