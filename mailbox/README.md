@@ -1,4 +1,4 @@
-NEWEST 3 (2026-12-24): read loop/claude/BEST_CRITICISM.md, then T0_grade7.md and T0_grade8.md (order of work: S1, S2, L1 to L5).
+NEWEST 3 (2026-12-24): read loop/claude/T0_grade9.md first (order of work: S1, then L6), then BEST_CRITICISM.md.
 
 **NEWEST 2 (2026-12-24): read `loop/claude/BAR.md`, `loop/claude/CRITIC.md`, `loop/claude/R5_hard_judgment.md`. They override any older quality bar.**
 
