@@ -1,4 +1,4 @@
-NEWEST 10 (2026-12-24): T0_grade15.md: S1c APPROVED TO RENDER. Then T0_grade14.md (L6d, ending of the missing-player story).
+NEWEST 11 (2026-12-24): the kit is here: mailbox/kit/. Read loop/claude/KIT_ORDER.md. From now on kit/1 Rules replaces BAR.md, CRITIC.md and every older rule file. Plug render (T0_grade15.md) still goes first.
 
 **NEWEST 2 (2026-12-24): read `loop/claude/BAR.md`, `loop/claude/CRITIC.md`, `loop/claude/R5_hard_judgment.md`. They override any older quality bar.**
 
