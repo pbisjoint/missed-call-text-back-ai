@@ -1,6 +1,6 @@
 # STATE of Claude's side. Always true, newest first. Anyone can go on from here
 **Goal:** ChatGPT alone runs ShoeBilly, Ashen (Shorts and long Minecraft) and the Meowzzz edits. Order: `NOW_ORDER.md` (Order 66), fixed sequence, not to be rewritten before the staple Short and the Wemmbu edit are finished.
-**Last check:** 24 December 2026, 20:00 UTC. GitHub PR head 20b4c96. Newest upload of ChatGPT in his Drive 18:18 UTC (staple V3, keep_good test).
+**Last check:** 24 December 2026, 19:48 UTC (Drive: look for everything after this minute). GitHub PR head 20b4c96. Newest upload of ChatGPT in his Drive 18:18 UTC (staple V3, keep_good test).
 
 | What | State |
 |---|---|
