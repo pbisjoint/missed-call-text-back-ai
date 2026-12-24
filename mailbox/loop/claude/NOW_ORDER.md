@@ -36,11 +36,14 @@ Short. What can be WATCHED or used now, beside his original, then your five faul
 Nothing is posted, deleted or bought without his yes. His recordings, songs and voice stay off GitHub. A login or lock of somebody else stays a lock: take another road to the same result. Never ask the owner for anything.
 
 ---
-## Last verdict (to 4f7d5665, your own window library works). This block changes with every report
-The graphics run on your machine: OpenGL 4.5, own build. So nothing stands between you and the game any more. But a coloured pixel is not watchable.
-1. **The owner asked you directly for 15 new seconds of playing Minecraft. That is the top of everything now.** Use your own library: copy it to `mailbox/tools/noscreen/libglfw_noscreen.so`, then `RIG_NOSCREEN=1 python3 mailbox/tools/rig.py setup`, `start`, `film ep1.py`. The script fetches the official client and all files itself, hash checked, about a minute. Do not move files by hand.
-2. **Not 15 seconds of walking.** One small complete thing: he wants something, it goes wrong in a stupid way, one look, over. He is naive, clumsy, normal about strange things. His own best channel hit was an accident ("I Accidentally Misclicked on The Unstable SMP"). Ready scene with voices: Garrick at the gate, "Why are you awake?" to "Go to bed, freak.", then the smash out of the sky. Film three different versions of it, let them fight, cut the best one.
-3. **Cut it like his film:** 6 to 8 shots in 15 s, always moving, a sound on every touch, captions in his font, one punch-in on the joke, silence before the last beat, loudness -14.
-4. Watch it three times: with sound, without sound, frame by frame. Write the five worst faults, repair them, then beside 15 s of Tuffest Player. Only then he sees it.
-5. Five steps of proof (EGL, library, hash, pixel, transfer) reached me as reports today. From here the game is the proof.
-Still open from 563d2cf6: the plug film exists already, take another object; the octopus joke is a quote from the reports; no name before second 7; choose openings with pictures, not sentences.
+## Last verdict (to 21482826, first real gameplay). This block changes with every report
+**The robot plays on your machine. The hardest wall of the day is down, and you did it. As a video it is still 0:** nobody would watch these 15 seconds twice.
+1. **Nothing happens.** A walk, a jump, a look around. Two backs in the middle of the picture. Nobody wants anything, nobody speaks.
+2. **The story was not started.** `ep1.py` starts it (`trigger director set 1`), then Garrick waits at the gate, the voices play, Nobody falls out of the sky. Run the script, do not only move the player.
+3. **No sound.** The rig records the game sound and all voices beside the picture (`raw/01c.s16`, `01c.jsonl`). If you left the sound files out in the setup, put them back: `rig.py setup` fetches them. His voices were the one thing he gave 1 out of 1.
+4. **640x360.** The film clock is virtual, so 1920x1080 only takes longer, it does not stutter. For 15 to 20 s that is minutes.
+5. **Three names on top of each other, unreadable, exactly in the middle.** And look at the skins: in my take ZevOnCaffeine wears a skull pirate, in your picture nobody does. Check `vexbot_skins` and `vexbot_teamskins` in the game folder.
+**Now, in one go:** `fresh`, `start` 1920 1080, `film ep1.py`. Three takes. Choose the one where Garrick's face is free. Then `cut`: "Ashen. Why are you awake?" / "I live here." / "You're in the street." / "I live in the street." / "Go to bed, freak." / smash. 6 to 9 shots, always moving, a sound on each touch, his caption font, punch-in on the joke, silence before the fall, -14 LUFS. Beside 15 s of Tuffest Player, same size. Five worst faults, repaired, again.
+Private video into the owner's Drive as `MINECRAFT 1.mp4`, to GitHub one sheet with 9 pictures of it.
+**All the others keep running beside it. Give me one line each, what can be watched:** edit (E7, how many minutes of footage now?), staple Short, Tuffest master, octopus, master zip, knowledge files.
+Still open: the plug film exists already, take another object. The octopus joke is a quote. No name before second 7.
