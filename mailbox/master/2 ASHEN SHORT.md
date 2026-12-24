@@ -14,7 +14,7 @@ python RUN.py ashen cycle octopus gate       # then: lines, voice, words, plan, 
 ```
 Fox films: `fox_kit/README.md` in the engine, the scene file is chosen with FOX_SCRIPT.
 1. **Story:** true, two sources, one of them an original record. Best next: the octopus out of the open tank lid, no fox in the first picture.
-2. **Script:** 8 words or fewer in the first sentence. 2.9 words per second or more. Second 3 to 7: the subject acts out the answer, no name, date or place. One joke that works without English.
+2. **Script:** 45 to 70 words in all, 8 or fewer in the first sentence. 2.9 words per second or more. Second 3 to 7: the subject acts out the answer, no name, date or place. One joke that works without English.
 3. **Voice before picture.** Then stills, at least three rounds, then the render.
 4. **The subject is bigger than the fox.** Eyes move first, then the head. Light behind the ears.
 5. Three films in a row never share a first picture.
