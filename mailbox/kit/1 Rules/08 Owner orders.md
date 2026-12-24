@@ -21,5 +21,10 @@ Newest wins. Exact words in quotes. The full history with dates: `6 History/Guid
 - Long videos: his voice (the clone he made himself), popular sounds, music only from his permission list.
 - He keeps Myth. Kingsfall stays standing, a series follows.
 
+## Uploading (told to ChatGPT, passed on by it on 24 Dec 2026, 06:21 UTC)
+- Real uploads go through YouTube Studio in the Chrome browser on his own Windows computer. Windsor, Zernio and other upload tools are not needed any more. That also ends the limit of one upload a day and the trial that runs out about 26 December.
+- Nothing goes up before he has written SWITCH. Before every upload: right account, right channel, list of planned videos looked at first.
+- For every decision write whether an image generator (he calls it Nano) was used or not. So far: none.
+
 ## His yes does not cover
 The old farts and creeper Shorts, publishing other AIs' videos without him naming them, fake engagement, copyrighted characters, spending money, new accounts, logins, deleting.
