@@ -1,3 +1,5 @@
+**NEWEST 2 (2026-12-24): read `loop/claude/BAR.md`, `loop/claude/CRITIC.md`, `loop/claude/R5_hard_judgment.md`. They override any older quality bar.**
+
 **NEWEST (2026-12-24): read `loop/claude/T0_computer_tests.md` first.**
 
 # mailbox

@@ -48,7 +48,33 @@ def measure(path):
     g0 = G[0].astype(np.uint8)
     m["frame0_contrast"] = round(float(g0.std()), 1); m["frame0_detail"] = round(float((cv2.Canny(g0, 60, 150) > 0).mean()), 3)
     m["loop_diff"] = round(float(np.abs(G[0] - G[-1]).mean()), 1)
+    m.update(speech(path)); m["gates"] = gates(m)
     return m
+
+def speech(path):
+    """Words per second, spoken hook and longest pause. Skipped (None) without faster-whisper. Audio goes in as numbers, so PyAV is not involved."""
+    try:
+        from faster_whisper import WhisperModel
+    except ImportError:
+        return {"words": None, "words_per_s": None, "hook_words": None, "hook_end_s": None, "max_pause_s": None, "transcript": None}
+    a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout, np.float32).copy()
+    global _WM
+    _WM = globals().get("_WM") or WhisperModel("base.en", device="cpu", compute_type="int8")
+    seg, _ = _WM.transcribe(a, word_timestamps=True, beam_size=3, language="en")
+    w = [(x.word.strip(), x.start, x.end) for s in seg for x in s.words]
+    if not w: return {"words": 0, "words_per_s": 0, "hook_words": 0, "hook_end_s": None, "max_pause_s": None, "transcript": ""}
+    text = " ".join(x[0] for x in w)
+    n = next((i + 1 for i, x in enumerate(w) if x[0][-1:] in ".?!"), len(w))
+    return {"words": len(w), "words_per_s": round(len(w) / max(w[-1][2] - w[0][1], 0.1), 2), "hook_words": n, "hook_end_s": round(float(w[n - 1][2]), 2),
+            "max_pause_s": round(float(max([b[1] - x[2] for x, b in zip(w, w[1:])] or [0])), 2), "transcript": text}
+
+def gates(m):
+    """The machine-checkable part of BAR.md. NA = could not measure, which is not a pass."""
+    def g(v, ok): return "NA" if v is None else ("PASS" if ok(v) else "FAIL")
+    return {"G1 length<=25s": g(m["seconds"], lambda v: v <= 25), "G2 first change<=2.0s": g(m["first_change_s"], lambda v: v <= 2.0),
+            "G3 hook<=8 words and <=2.0s": "NA" if m.get("hook_end_s") is None else ("PASS" if m["hook_words"] <= 8 and m["hook_end_s"] <= 2.0 else "FAIL"),
+            "G4a speech>=2.9 w/s": g(m.get("words_per_s"), lambda v: v >= 2.9), "G4b pause<=1.0s": g(m.get("max_pause_s"), lambda v: v <= 1.0),
+            "G9a frozen<=0.6s": g(m["longest_still_s"], lambda v: v <= 0.6), "G10 loudness": g(m["lufs"], lambda v: -17 <= v <= -15), "G10 peak": g(m["true_peak_db"], lambda v: v <= -1.0)}
 
 if __name__ == "__main__":
     a = sys.argv[1:]; out = None
