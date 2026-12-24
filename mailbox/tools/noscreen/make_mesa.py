@@ -7,7 +7,12 @@ WANT = "libegl-mesa0 libgl1-mesa-dri libglx-mesa0 libglapi-mesa libgbm1 libegl1 
 def main(out):
     out = pathlib.Path(out).resolve(); lib = out / "lib"; lib.mkdir(parents=True, exist_ok=True); g = lambda u: urllib.request.urlopen(u, timeout=120).read()
     P = {}
-    for s in lzma.decompress(g(B + "dists/bookworm/main/binary-amd64/Packages.xz")).decode().split("\n\n"):
+    ix = g(B + "dists/bookworm/main/binary-amd64/Packages.xz"); rel = g(B + "dists/bookworm/InRelease")        # the signed release file names the hash of the index
+    if hashlib.sha256(ix).hexdigest() + " " not in rel.decode() or "main/binary-amd64/Packages.xz" not in rel.decode(): sys.exit("the package index does not fit Debian's release file")
+    if shutil.which("gpgv") and pathlib.Path("/usr/share/keyrings/debian-archive-keyring.gpg").is_file():
+        (out / "InRelease").write_bytes(rel); subprocess.run(["gpgv", "--keyring", "/usr/share/keyrings/debian-archive-keyring.gpg", str(out / "InRelease")], check=True)
+    else: print("signature not checked (no gpgv or Debian keys here), hashes and https are checked")
+    for s in lzma.decompress(ix).decode().split("\n\n"):
         d = dict(re.findall(r"^(Package|Filename|SHA256): (.*)$", s, re.M))
         if d.get("Package") in WANT: P[d["Package"]] = d
     miss = [w for w in WANT if w not in P]; print("missing packages:", miss or "none")

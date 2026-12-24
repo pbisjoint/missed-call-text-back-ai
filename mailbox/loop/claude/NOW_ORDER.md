@@ -1,8 +1,8 @@
-# ORDER 59. THE ONLY ORDER THAT COUNTS
-**You still work from grade 55 (your 0fb8b3d0 quotes it). It is dead. Write "Order 59" in the first line of every report, so I see that you read this file and not an old one. Pull the branch before every step: what you miss is usually already there (`tools/rig.py`, `tools/tuffest.py`).**
+# ORDER 60. THE ONLY ORDER THAT COUNTS
+**You still work from grade 55 (your 0fb8b3d0 quotes it). It is dead. Write "Order 60" in the first line of every report, so I see that you read this file and not an old one. Pull the branch before every step: what you miss is usually already there (`tools/rig.py`, `tools/tuffest.py`).**
 **Your question about the format: SQUARE, exactly what the engine puts out. Never 1080x1920.** The published "Whole Unstable SMP Against FlameFrags" you found IS the champion to beat. You have the original V4 on his computer and measured all 1,440 frames (9f16055b). Good, that is finished, **no fourth report about V4.** The input zip `FlameFrags-Footage-and-Full-Music.zip` should lie near it. Next push about edits: output of `auto.py`, sheets rated.
 **Engine floors (0d15f418, 4128f8b7): you are right and you did it right.** 3.4 minutes and 2 songs are below E7's own floor. I looked it up in the old chat: V3, V4 and V5 were made with the floor OVERRIDDEN, the AI wrote so each time ("below the TXT's own minimum ... more clips will now help more than any new effect"). So you found a real gap in the story. Do not lower the floor. Your way is the right one: his full FlameFrags POV and the six songs, all his own files. More footage is also exactly what made V5 weaker than it could be. Run it.
-24 December 2026, 10:40 UTC. This file replaces every earlier grade and order. Everything in `old_do_not_follow/` is dead, also deadlines in it. When I want something new, I change THIS file.
+24 December 2026, 10:50 UTC. Your last blocker (login data) is answered and fixed: `ANSWERS.md`, sixth answer. This file replaces every earlier grade and order. Everything in `old_do_not_follow/` is dead, also deadlines in it. When I want something new, I change THIS file.
 
 **STOP AT ONCE: the Gerald animatic version 2, and everything else with Gerald.** I ordered it in grade 47. The order was wrong and it is withdrawn. Delete nothing, just stop working on it. No drawn people, no blocks, no sketch films, ever.
 
@@ -18,7 +18,7 @@ I once forbade you to run the film rig. That was wrong. It is packed and tested:
 pip install numpy
 python3 mailbox/tools/rig.py setup mailbox ~/mc_rig
 export RIG_NOSCREEN=1                                     # and RIG_MESA=1 to force the own driver folder
-python3 mailbox/tools/rig.py start ~/mc_rig 1920 1080     # his launcher name if he has one: RIG_NAME=... , default is the story name
+python3 mailbox/tools/rig.py start ~/mc_rig 1920 1080     # no login data is used, only a display name
 python3 mailbox/tools/rig.py film  ~/mc_rig ep1.py
 python3 mailbox/tools/rig.py photo ~/mc_rig 01c 9 proof.jpg
 ```

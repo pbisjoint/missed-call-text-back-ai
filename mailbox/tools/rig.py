@@ -115,9 +115,12 @@ def start(target, w=1920, h=1080):
         env.update(DISPLAY=":8", LIBGL_ALWAYS_SOFTWARE="1", GALLIUM_DRIVER="llvmpipe", MESA_GL_VERSION_OVERRIDE="4.5")
         if subprocess.run(["pgrep", "-f", "Xvfb :8"], capture_output=True).returncode: subprocess.Popen(["Xvfb", ":8", "-screen", "0", "1920x1080x24", "+extension", "GLX"], stdout=-3, stderr=-3, start_new_session=True); time.sleep(2)
     elif not WIN: env["DISPLAY"] = os.environ["REAL_SCREEN"]
-    try: socket.create_connection(("127.0.0.1", 7777), 1).close(); die("port 7777 is in use, another filming game is still running")
-    except OSError: pass
-    a = [java(), "-Xmx3500M", "-XX:+UseG1GC", "-cp", os.pathsep.join(d["cp"]), d["main"], "--username", os.environ.get("RIG_NAME", "AshenTheFox"), "--version", VER, "--gameDir", str(R / "game"), "--assetsDir", str(T / "mc/assets"), "--assetIndex", d["ai"], "--uuid", "00000000-0000-0000-0000-000000000007", "--accessToken", "0", "--userType", "legacy", "--width", str(w), "--height", str(h), "--quickPlaySingleplayer", "Kingsfall SMP"]
+    q = socket.socket()                                                        # only try to take the port. Connecting to it would throw a running film out
+    if not WIN: q.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    try: q.bind(("127.0.0.1", 7777))
+    except OSError: die("port 7777 is in use, another filming game is still running")
+    finally: q.close()
+    a = [java(), "-Xmx3500M", "-XX:+UseG1GC", "-cp", os.pathsep.join(d["cp"]), d["main"], "--username", os.environ.get("RIG_NAME", "AshenTheFox"), "--version", VER, "--gameDir", str(R / "game"), "--assetsDir", str(T / "mc/assets"), "--assetIndex", d["ai"], "--width", str(w), "--height", str(h), "--quickPlaySingleplayer", "Kingsfall SMP"]
     if noscreen: a[1:1] = ["-Dorg.lwjgl.glfw.libname=" + str(ns)]
     if WIN: q = T / "java.args"; q.write_text("\n".join('"' + x.replace("\\", "/") + '"' for x in a[1:]), encoding="utf-8"); a = [a[0], "@" + str(q)]      # Windows cuts very long command lines
     p = subprocess.Popen(a, cwd=R / "game", env=env, stdout=open(R / "client.log", "w"), stderr=subprocess.STDOUT, **({"creationflags": 0x200} if WIN else {"start_new_session": True})); (T / "game.pid").write_text(str(p.pid)); print("game started, pid", p.pid)
