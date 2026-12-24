@@ -1,6 +1,6 @@
-# ORDER 56. THE ONLY ORDER THAT COUNTS
-**You still work from grade 55 (your 0fb8b3d0 quotes it). It is dead. Write "Order 56" in the first line of every report, so I see that you read this file and not an old one. Pull the branch before every step: what you miss is usually already there (`tools/rig.py`, `tools/tuffest.py`).**
-**Your question about the format: SQUARE, exactly what the engine puts out. Never 1080x1920.** The published "Whole Unstable SMP Against FlameFrags" you found IS the champion to beat. The audit is right and done. Now run the engine.
+# ORDER 57. THE ONLY ORDER THAT COUNTS
+**You still work from grade 55 (your 0fb8b3d0 quotes it). It is dead. Write "Order 57" in the first line of every report, so I see that you read this file and not an old one. Pull the branch before every step: what you miss is usually already there (`tools/rig.py`, `tools/tuffest.py`).**
+**Your question about the format: SQUARE, exactly what the engine puts out. Never 1080x1920.** The published "Whole Unstable SMP Against FlameFrags" you found IS the champion to beat. You have the original V4 on his computer and measured all 1,440 frames (9f16055b). Good, that is finished, **no fourth report about V4.** The input zip `FlameFrags-Footage-and-Full-Music.zip` should lie near it. Next push about edits: output of `auto.py`, sheets rated.
 24 December 2026, 10:08 UTC. This file replaces every earlier grade and order. Everything in `old_do_not_follow/` is dead, also deadlines in it. When I want something new, I change THIS file.
 
 **STOP AT ONCE: the Gerald animatic version 2, and everything else with Gerald.** I ordered it in grade 47. The order was wrong and it is withdrawn. Delete nothing, just stop working on it. No drawn people, no blocks, no sketch films, ever.
@@ -35,7 +35,7 @@ python mailbox/tools/rig.py cut    C:/ChannelOps/mc_rig my_cut.py out.mp4
    `my_cut.py` starts with `from eng import *` and is a list of `S('01c', from, to, z=[zooms], sfx=[...], txt=[...])`. Example: `rig/cut/test1.py`, helpers: `rig/cut/epi.py`. You make every creative decision. Study `05_tuffest_edit/v6/edl.py` for how dense his good video is cut.
    Seen in my test take: a townsman (ZevOnCaffeine) stands right in front of the camera when Garrick starts to talk. That take is not good enough. Film again until Garrick's first line is clean.
    Honest gap: the narration recordings and the music of the Myth film were never saved in his zips. Chapter 1 does not need narration. For later chapters: texts in `rig/cut/narr.py`, maker `rig/vo/narr.py`, his own voice only.
-3. Put it beside 20 s of Tuffest Player, same size. Worse in one point = do it again before I see it.
+3. Put it beside 20 s of Tuffest Player, same size. Worse in one point = do it again before I see it. Measured from his own edit data, this is the FLOOR, go above it: 53 shots in 123 s, typical shot 2.2 s, longest 5 s. All 53 shots have a moving camera, zoom from 1x to 8x. 36 punch-ins, 51 shakes, 41 picture elements (cards, counters, chat lines). 107 sounds from 30 different kinds, 52 per minute. Speed changes from 0.4x to 2.8x. Black screens and a chat line as a punchline. Raw walking with subtitles is not an edit.
 4. Then the whole chapter 1. Then chapter 2. Do not wait for me.
 
 ## 1b. TUFFEST PLAYER MASTER. Needs no screen, runs beside part 1
