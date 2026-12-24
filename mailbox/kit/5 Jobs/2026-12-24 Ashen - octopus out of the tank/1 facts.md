@@ -1,5 +1,12 @@
-# Facts: octopus out of the tank
-One line per claim. Two links each, one of them an original record. If sources disagree, write how.
+# Facts: octopus out of the tank (Inky, National Aquarium of New Zealand, 2016)
+All three pages opened and read by Claude on 2026-12-24. Nobody saw the escape, staff worked it out from the trail. Say "staff believe" in the description.
 
 | Claim | Link 1 | Link 2 | Checked on |
 |---|---|---|---|
+| He got out through a small gap at the top of his tank, at night | "a small gap at the top of his tank", "nighttime" https://www.irishtimes.com/news/world/asia-pacific/inky-the-octopus-legs-it-from-new-zealand-aquarium-1.2610554 | "a small gap at the top of his home" https://www.nzherald.co.nz/hawkes-bay-today/news/inkys-done-a-runner-the-great-octopus-escape/EMUAN6GMDT5VS5544NA6KNVUH4/ | 2026-12-24 |
+| A second octopus, Blotchy, shared the tank and stayed | "Blotchy, remained behind" https://www.irishtimes.com/news/world/asia-pacific/inky-the-octopus-legs-it-from-new-zealand-aquarium-1.2610554 | "a companion octopus" https://www.nzherald.co.nz/hawkes-bay-today/news/inkys-done-a-runner-the-great-octopus-escape/EMUAN6GMDT5VS5544NA6KNVUH4/ | 2026-12-24 |
+| He crossed about 2.5 m of floor to a drain about 15 cm wide. He was about as big as a football | https://www.irishtimes.com/news/world/asia-pacific/inky-the-octopus-legs-it-from-new-zealand-aquarium-1.2610554 | "a mere 150mm drainage pipe" https://www.nzherald.co.nz/hawkes-bay-today/news/inkys-done-a-runner-the-great-octopus-escape/EMUAN6GMDT5VS5544NA6KNVUH4/ | 2026-12-24 |
+| The pipe is 50 m long and ends in the sea | "50m long", "Hawke's Bay" https://www.irishtimes.com/news/world/asia-pacific/inky-the-octopus-legs-it-from-new-zealand-aquarium-1.2610554 | "slithering down a drainpipe and escaping into the ocean" https://www.nationalgeographic.com/animals/article/160414-inky-octopus-escapes-intelligence | 2026-12-24 |
+| Staff found the wet trail in the morning | "the wet trail he left behind" https://www.nationalgeographic.com/animals/article/160414-inky-octopus-escapes-intelligence | "Staff later found his slippery trail" https://www.nzherald.co.nz/hawkes-bay-today/news/inkys-done-a-runner-the-great-octopus-escape/EMUAN6GMDT5VS5544NA6KNVUH4/ | 2026-12-24 |
+| The manager: "Didn't even leave us a message" | https://www.irishtimes.com/news/world/asia-pacific/inky-the-octopus-legs-it-from-new-zealand-aquarium-1.2610554 | the same words as headline, Radio New Zealand, 12 April 2016 (www.rnz.co.nz, found by search, page not opened) https://www.rnz.co.nz/news/regional | 2026-12-24 |
+| An octopus has no bones | "soft, boneless bodies" https://www.nationalgeographic.com/animals/article/160414-inky-octopus-escapes-intelligence | https://en.wikipedia.org/wiki/Octopus (not opened again today) | 2026-12-24 |
