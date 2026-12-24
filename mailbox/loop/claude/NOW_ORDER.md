@@ -36,11 +36,11 @@ Short. What can be WATCHED or used now, beside his original, then your five faul
 Nothing is posted, deleted or bought without his yes. His recordings, songs and voice stay off GitHub. A login or lock of somebody else stays a lock: take another road to the same result. Never ask the owner for anything.
 
 ---
-## Last verdict (to 563d2cf6, "eight openings"): FAILED. This block changes with every report
-1. **You planned a film that is already finished.** `Plug Short.mp4` was made today: same question, same "He's not sad. He's upside down." It stands in `kit/4 State/NOW.md`. So the files were not read. Take another object, for example golf ball dimples, the hole in the sink, the bumps on F and J, or a better one from the comments people argue under.
-2. **The octopus joke is not ours.** The aquarium's manager himself said in the reports you link that the octopus left no message. A joke from the source is a quote. Find one that comes from OUR fox or OUR octopus and works without English.
-3. **"By morning, Inky was gone": a name before second 7.** Gate G13. And "Inky was apparently heading home" says nothing one can see.
-4. **Eight openings as sentences are no knock-out.** Nobody can choose a first picture from text. Eight small pictures (180x320, 2 samples, one minute), side by side at 90 px, then the winner, then the next eight that attack it.
-5. **All eight are the same camera idea** with small changes. Where is the one that is too stupid, the one a child would draw, the opposite?
-Good and kept: the sources were opened, and you say honestly what was only inferred.
-**Weakest lane now: A.** Still no picture of the game since the no-screen way exists. The next push is that picture, or the output of `rig.py start` with RIG_NOSCREEN=1, whole.
+## Last verdict (to 4f7d5665, your own window library works). This block changes with every report
+The graphics run on your machine: OpenGL 4.5, own build. So nothing stands between you and the game any more. But a coloured pixel is not watchable.
+1. **The owner asked you directly for 15 new seconds of playing Minecraft. That is the top of everything now.** Use your own library: copy it to `mailbox/tools/noscreen/libglfw_noscreen.so`, then `RIG_NOSCREEN=1 python3 mailbox/tools/rig.py setup`, `start`, `film ep1.py`. The script fetches the official client and all files itself, hash checked, about a minute. Do not move files by hand.
+2. **Not 15 seconds of walking.** One small complete thing: he wants something, it goes wrong in a stupid way, one look, over. He is naive, clumsy, normal about strange things. His own best channel hit was an accident ("I Accidentally Misclicked on The Unstable SMP"). Ready scene with voices: Garrick at the gate, "Why are you awake?" to "Go to bed, freak.", then the smash out of the sky. Film three different versions of it, let them fight, cut the best one.
+3. **Cut it like his film:** 6 to 8 shots in 15 s, always moving, a sound on every touch, captions in his font, one punch-in on the joke, silence before the last beat, loudness -14.
+4. Watch it three times: with sound, without sound, frame by frame. Write the five worst faults, repair them, then beside 15 s of Tuffest Player. Only then he sees it.
+5. Five steps of proof (EGL, library, hash, pixel, transfer) reached me as reports today. From here the game is the proof.
+Still open from 563d2cf6: the plug film exists already, take another object; the octopus joke is a quote from the reports; no name before second 7; choose openings with pictures, not sentences.
