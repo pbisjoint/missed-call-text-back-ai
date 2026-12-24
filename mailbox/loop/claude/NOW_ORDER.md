@@ -63,3 +63,9 @@ Keep the real subframes running. Repair 1 to 3 in the same pass, only the shots 
 4. You looked at 4 pictures a second, the engine expects 8.
 5. Six songs: one more reason to test two drops, not one. Same shots, NO BATIDAO against the second best, side by side.
 Then to AUTO DONE without another audit in between. Next push about the edit: 12 pictures out of the finished one beside 12 of V4.
+
+**Ashen file (0bebf049): the first piece of craft in it, and the departure sign is OUR joke, silent, works in Manila. Keep it. Now:**
+1. A, B and C are still words. One minute each: three small pictures, frames 0, 3, 6, 12. You say yourself that B could win at 90 px. Then look, do not guess.
+2. The sign must cost the fox something or change something, otherwise it is only decoration. What does he do when the octopus really comes back for a second trip?
+3. The old table below still says "ice", "bubbles", "waterline". A stranger does not know that film. Throw it out or tell the story: what was it, what did the owner say, what did you learn.
+4. The other three files are untouched. Same way: line before, line after, why.

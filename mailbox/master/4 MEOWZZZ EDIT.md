@@ -9,6 +9,7 @@ python RUN.py edit go                       # stops when YOU have to look. Do wh
 ```
 1. **Footage: more is better than any effect.** 5 minutes or more, 3 songs or more, from different fights, 1080p. The engine refuses less.
    V4 and V5 were made from only 3.4 minutes and 2 songs: the AI of that chat overrode the minimum for it and said so. It shows, moments repeat. So do not lower the minimum, add his other footage.
+   **A player's own recording never shows that player.** For the hero you need recordings made by others, or F5. Count first: 8 or more clear moments of the star from 4 or more fights, otherwise another star.
 2. **Look honestly** at every sheet: full, shots, final. A back instead of a face, a cut-off head, a boring shot: drop it.
 3. **The drop sits on the hero's FACE**, exactly where the pre-chorus becomes the chorus.
 4. It is finished when it prints AUTO DONE. Hand over `out/edit_1440.mp4` and `out/UPLOAD.txt`.
