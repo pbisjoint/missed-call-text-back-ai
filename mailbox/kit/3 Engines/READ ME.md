@@ -1,6 +1,9 @@
 # Engines
 Never work inside this folder. Copy or build into a new working folder, so this copy stays clean.
 
+## New film maker: scene, face, light, sound, finish (use this for every new 3D Short)
+Read `New film maker/READ ME.md`. Needs the bpy of the Shorts engine (its `venv`) and FFmpeg. Runs from any folder.
+
 ## Shorts engine (ShoeBilly objects and the Ashen fox)
 Needs: Python 3.13 (exactly this one for the 3D part), FFmpeg 7 or newer, about 20 GB free, 8 GB memory. No graphics card needed.
 1. `python "2 Tools/localize.py" "3 Engines/Shorts engine" "C:\ChannelWork\engine"` copies it and fixes every path. Always use a NEW empty folder. It also applies the four fixes found on 24 December 2026 (FFmpeg 7 loudness text, a stuck shot must stop the run, no fade at the end, caption timing).

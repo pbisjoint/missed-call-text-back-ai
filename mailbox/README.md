@@ -1,4 +1,4 @@
-NEWEST 15, 24 Dec 05:42 UTC: read `mailbox/loop/claude/T0_grade19.md` first, then grade18 if you have not done P1. New minimum: `mailbox/kit/8 Examples to beat`, rules 10, 11, 12. `kit/1 Rules` replaces all older rule files.
+NEWEST 16, 24 Dec 05:48 UTC: read `mailbox/loop/claude/T0_grade20.md`, then grade19. The new film maker is in `mailbox/kit/3 Engines/New film maker`. Minimum: `mailbox/kit/8 Examples to beat`, rules 10, 11, 12. `kit/1 Rules` replaces all older rule files.
 
 **NEWEST 2 (2026-12-24): read `loop/claude/BAR.md`, `loop/claude/CRITIC.md`, `loop/claude/R5_hard_judgment.md`. They override any older quality bar.**
 

@@ -9,6 +9,8 @@ Written 24 December 2026 after comparing the same shot four ways. The pictures i
 | 16 samples instead of 4 | 4 times | hardly visible after denoising. Not worth it. Spend the time on pixels |
 Never again: paint that glows by itself (emission over 0.1 on a body). It kills the shape. Never let the floor shine as much as the hero: in our test it washed the floor out.
 
+**Build with `3 Engines/New film maker`** (time tables, shots, light, render, finish). The old scene files are history.
+
 ## Models
 1. **Thumb test.** Shrink the still to 90 px wide. Can a stranger name the object? If not, add the part that everybody knows: cord, pull tab, label, teeth.
 2. **No raw boxes, balls or cylinders.** Bodies are soft boxes (`plug_model.sbox`), edges have a radius of 3 to 8% of the short side.
