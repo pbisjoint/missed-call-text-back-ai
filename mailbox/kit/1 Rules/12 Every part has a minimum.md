@@ -1,4 +1,5 @@
 # Every part has a minimum
+This is the floor for finished work, not a recipe. Experiments may break it (rule 11, the wild lane).
 Nothing is outside the rules. For each part: the lazy version (what an AI does first), what we want, and how you PROVE it. "I checked it" is not proof: a number, a picture or a clip is. A part without proof counts as not done.
 
 ## All 3D Shorts

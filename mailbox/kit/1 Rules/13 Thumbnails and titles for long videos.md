@@ -1,5 +1,28 @@
 # Thumbnails and titles for long Minecraft videos (study of the old Zach chat, 23 Dec 2026, 2,468 videos)
 
+## RULES ARE A FLOOR, NOT A CAGE (OWNER, 24 December 2026)
+"Don't be too restraining or it's gonna become way too generic keep experimenting and inspiration from the strongest thumbnails on yt and against the weakest (below 1k view) on Minecraft channels!"
+Everything below is one style that he likes, not the only one. If your nine look like brothers, the round is lost, even if each one keeps every rule.
+
+**Half of every round breaks the rules on purpose.** Of 8 new ones: 2 in his cursed style, 4 from worlds that are not in this file yet, 1 that steals an idea from outside Minecraft, 1 that is nearly empty. A rule breaker that wins changes the rule.
+**Only three things never move:** you get it in half a second at 160 px, it really happens in the video, nobody else's art or face is copied. Take the idea, never the picture.
+
+### 60 strongest against 60 weakest (looked at by eye, 24 December, list with IDs in `4 State/thumb_study.json`)
+Strong = over 300,000 views and at least 2.5 times that channel's usual. Weak = under 1,000 views, older than two weeks. Weak channels are also smaller, so this shows ideas, it proves nothing.
+What the strong ones do, each a different world:
+- **One wrong thing in a normal place.** A door in the side of a huge mob. A pit that is a spiral of doors. A giant sun with a face over a village.
+- **The game's own screens as a joke.** One item in the hotbar with nothing else. An inventory full of one thing with an absurd item name. A single server entry on a dirt background.
+- **Nothing at all.** Grey noise and the title "my brother died": 8 million, 13 times his usual. Fifteen computer mice and a foot in a sock.
+- **The viewer knows more than the person in the picture.** Someone in a wardrobe looks at the owner of the house, one word: "clueless". A player crouched between villagers.
+- **A ladder you must finish.** Small to monstrous with hearts above each. $0 and $1B. 2024, 2025, 2027.
+- **Looks like a mistake or a friend's screenshot.** Bad crop, ordinary game view, one stupid sentence.
+What the weak ones do:
+- Shiny poster with glowing letters, sword, fire, "VS" in the middle. Four things of the same size.
+- A player from behind, looking at a landscape. A player standing there. Dark on dark.
+- The words explain ("setup tour", "official trailer", "my first video", "10000 BEES" with an arrow).
+- Black bars, blurred, stream screenshot with small text.
+**The most important find: the same layout is in both piles.** The ladder of monsters has 1.4 million in one and 160 in the other. The hotbar item has 1.7 million and 829. So copying a layout gives nothing. The question the picture puts in your head is what counts. Write that question down for each one, in the words of a twelve-year-old. No question, no thumbnail.
+
 ## HIS TASTE FIRST (OWNER). Open `8 Examples to beat/Thumbnails he approved` before you draw one line
 On 24 December 2026 two AIs made nine polite "person stands next to a thing" pictures for him. His answer: "Bro the fuk is that thumbnail". Neither had opened the thumbnails he had approved the day before. What his have, all of them:
 - **Cursed.** One huge, disgusting, funny face that fills half the picture and looks at you. Real skin, wet, wrong. Not cute, not pretty, not clean 3D.

@@ -22,3 +22,11 @@ One try is never the work. The work is this round, again and again, for every pa
 5. Two rounds in a row without a new winner = this part is ready for now. Go to the next part. Come back tomorrow with fresh eyes.
 Never less than 5 rounds for: first picture, hero, seconds 3 to 7, joke, ending, title, thumbnail. That is 40 tries and more, and nobody sees 39 of them. Push only: best of this round, best of the last one, the number of the round, one sentence.
 While pictures render, the next eight are written. The round only stops when the owner stops it.
+
+## The wild lane (OWNER, 24 December 2026: "Don't be too restraining or it's gonna become way too generic keep experimenting")
+For everything, not only thumbnails: hero, joke, camera, sound, cut, title, topic.
+- In every round half of the new ones break at least one rule of this kit on purpose. Write which. The limits in `frame_check.py` do not apply to them.
+- Look at your last five results together. Same angle, same wall, same joke shape, same caption place? Then the next one must differ in three of those.
+- Never judge a strange one alone. Put it next to the safe one and ask: which one do I still remember in ten minutes?
+- A strange idea made badly is not dead. Make it well once, then judge.
+- Never up for experiments: true facts, other people's art and faces, the owner's yes before posting, readable at phone size.
