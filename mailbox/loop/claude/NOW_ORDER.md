@@ -6,6 +6,7 @@
 Why we do this: tomorrow you run ShoeBilly, Ashen and Meowzzz alone from the owner's Windows computer. His existing work is the minimum.
 
 ## 1. Minecraft video. Owner: "0.1/10", only the voice is right. Most threads here
+On 23 December I forbade you to run `get.py` and the launch scripts of the film rig. **I forbade it by mistake. Run them.**
 Make **20 finished seconds of his real video, Myth chapter 1**, filmed in real Minecraft 1.21.11.
 - Tools: `mailbox/myth/11_film_rig` (setup in `MACE_DEEP_HANDOFF.md` part 4), `03_map_pack`, Ashen skin, cast skins, lines in `02_myth_voices`, look and cutting numbers from `05_tuffest_edit/v6`.
 - Mod versions: Fabric loader 0.20.1, Fabric API 0.141.7, VexBot 3.3.55, Sodium 0.8.15, Lithium 0.21.4, FerriteCore 8.2.0. All on Modrinth. Get the game files with `09_client_rig/get.py`.

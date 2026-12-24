@@ -1,8 +1,6 @@
 **READ ONLY `mailbox/loop/claude/NOW_ORDER.md`. It is the only order that counts. All older grades, deadlines and pointers below are dead.**
 
-**NEWEST 2 (2026-12-24): read `loop/claude/BAR.md`, `loop/claude/CRITIC.md`, `loop/claude/R5_hard_judgment.md`. They override any older quality bar.**
 
-**NEWEST (2026-12-24): read `loop/claude/T0_computer_tests.md` first.**
 
 # mailbox
 
