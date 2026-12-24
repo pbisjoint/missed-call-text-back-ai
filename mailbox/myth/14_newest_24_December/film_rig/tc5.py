@@ -1,0 +1,10 @@
+from ep5 import *
+g=Ashen()
+g.fast(); g.cmd('tp AshenTheFox -582.5 -5 -48.5 180 5'); g.step(20)
+V=g.blocks("vault",-586,-6,-55,-579,-3,-50); print("vaults",V); x,y,z=-583,-5,-52; g.cmd("execute as AshenTheFox run trigger director set 110"); g.until(lambda: g.sc("st")==10,80); g.step(60); g.cmd("gamerule spawn_mobs false"); g.cmd("time set 6000"); belt(g); g.cmd("kill @e[type=#myth:hostile]")
+print(g.cmd("give AshenTheFox trial_key")); g.step(15)
+tobar(g,'trial_key',7); g.step(5); g.cmd('tp AshenTheFox -582.5 -5 -48.5 180 5'); g.step(25)
+print('key slot',g.hot('trial_key'))
+g.fast(False); g.step(15)
+g.rec('tc5'); g.lookat(x+.5,y+.6,z+.5); g.go(-582.5,-5,-49.6,sprint=False,stop=.4,look=lambda:(x+.5,y+.6,z+.5)); g.step(10,slot=g.hot('trial_key')); g.step(6); g.step(2,tap='use'); g.lookat(x+.5,y+1.0,z+1,om=5); g.step(120); g.take(4,skip=()); g.cut()
+g.fast(); print('AFTER',g.me['inv'])

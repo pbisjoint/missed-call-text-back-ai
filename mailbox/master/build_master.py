@@ -3,7 +3,7 @@
   python build_master.py <out folder> --kit <Channel Kit> --repo <mailbox folder> --port <folder> [<folder> ...] [--chats <folder>] [--private <folder>]
 Same content is stored once. What was left out because it is already there is listed in "Port/ALREADY THERE.csv". Never deletes a source."""
 import argparse, csv, hashlib, pathlib, shutil, sys
-a = argparse.ArgumentParser(); a.add_argument("out"); a.add_argument("--kit", required=True); a.add_argument("--repo", required=True); a.add_argument("--port", nargs="*", default=[]); a.add_argument("--chats"); a.add_argument("--private"); a = a.parse_args()
+a = argparse.ArgumentParser(); a.add_argument("out"); a.add_argument("--kit", required=True); a.add_argument("--repo", required=True); a.add_argument("--port", nargs="*", default=[]); a.add_argument("--chats"); a.add_argument("--films"); a.add_argument("--private"); a = a.parse_args()
 O = pathlib.Path(a.out).resolve() / "MASTER"; O.exists() and sys.exit(f"{O} exists already. Take a new folder")
 SKIP = {"__pycache__", "Backups", ".git"}; seen = {}; dup = []
 if len({pathlib.Path(p).name for p in a.port}) != len(a.port): sys.exit("two --port folders have the same name, one would write over the other. Rename one")
@@ -26,6 +26,7 @@ for f in (R / "master").rglob("*"):
     if f.is_file() and "__pycache__" not in f.parts: q = O / f.relative_to(R / "master"); q.parent.mkdir(exist_ok=True); shutil.copy2(f, q)
 put(a.kit, O / "Kit"); put(R / "myth", O / "mailbox/myth"); put(R / "tools", O / "mailbox/tools")
 for p in a.port: put(p, O / "Port" / pathlib.Path(p).name, True)
+if a.films: put(a.films, O / "Films")
 if a.chats: put(a.chats, O / "Chats")
 if a.private: put(a.private, O / "Private")
 (O / "Port").mkdir(exist_ok=True)

@@ -38,9 +38,11 @@ If you cannot run programs, say so in one sentence and tell him which AI can: on
 | `mailbox/myth` | the Minecraft side: world, cast, voices, film robot, his edit code |
 | `mailbox/tools` | `rig.py` (plays and films Minecraft), `tuffest.py` (rebuilds his best film), `judge.py` |
 | `Port` | all heavy files of the old chats: sounds, voices, pictures, skins |
+| `Port/Newest 24 December` | the last day before the move. Every file the two GitHub branches and the other AI had, his words from every chat, the notes of the old account, the text of all old jobs |
+| `Films` | every Short that was finished |
 | `Chats` | what was said in the old chats, as far as it could be saved |
 | `Private` | only on his computer: raw recordings, songs, finished videos |
 | `MASTER_LIST.csv` | every file with size and SHA-256 |
 
 ## If two files disagree
-His newest words win. Then this file. Then the five guides. Then `Kit/1 Rules`. Then everything else. Old grades and orders in `Kit/6 History` are history, never orders.
+His newest words win (`Port/Newest 24 December/His words`). Then this file. Then the five guides. Then `Kit/1 Rules`. Then everything else. Old grades and orders in `Kit/6 History` are history, never orders.

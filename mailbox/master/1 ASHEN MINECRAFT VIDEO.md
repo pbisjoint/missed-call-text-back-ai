@@ -1,6 +1,7 @@
 # Ashen Minecraft video
 Real Minecraft, played and filmed by a robot. The other players are bots with their own voices. He does not have to play or speak.
-**To beat:** "I Became Minecraft's Tuffest Player" (127 s). His verdicts so far: Tuffest good, a grey-block story film 0.1 out of 10 (voice 1 out of 1), Myth episode "BUT I'm really happy :3".
+**First read `mailbox/myth/14_newest_24_December/READ FIRST.md`.** It holds his newest words about fights, armor, health, potions, allies, human movement and the watcher. It beats everything older, this page too.
+**To beat:** "I Became Minecraft's Tuffest Player" (127 s) and Myth version 3 of 24 December (20:11, real armor, 20 HP). His verdicts so far: Tuffest good, a grey-block story film 0.1 out of 10 (voice 1 out of 1), Myth version 1 "BUT I'm really happy :3", then a list of faults after each version. All of them are in that file.
 
 ## Do it, step by step
 ```
@@ -14,7 +15,7 @@ python RUN.py minecraft fresh                 # new copy of the world, before ev
 1. **Idea.** Read `Kit/4 State/HIS THREE ACCOUNTS.md` and `Kit/4 State/topic_queue.md`. What works on his channel: a clumsy, naive accident in a world people know ("I Accidentally Misclicked on The Unstable SMP", 4,429 views). Not lore. Write ten, keep one. Decide the ending first.
 2. **Script.** Goal, obstacle, action, result in every scene. What is at stake by second 15, first real joke by second 60. He says odd things as if they were normal: "It's a very healthy server." "That shield is named Keith."
 3. **World and cast.** Ready: map pack, 182 spoken lines, skins, bots (VexBot). New story: change the datapack in the world and the lines in `mailbox/myth/02_myth_voices/lines.json`. Voices are made by `vo_make.py` in `Port/mace/04_my_voice`.
-4. **Film.** `ep1.py` to `ep5.py` are the five parts of Myth. `act.py` has the words the robot understands: `go`, `lookat`, `listen`, `shot`, `fly`, `rec`, `cut`, `watch`. Copy `ep1.py` and write your own scene. The film clock is virtual, so a slow computer still gives smooth pictures.
+4. **Film.** `full.py` films all 13 chapters of Myth and keeps a copy of the world before each one. `ep1.py` to `ep5.py` are its five parts, `test_pvp.py` is a short sword fight to try the fighting. `act.py` has the words the robot understands: `go`, `lookat`, `listen`, `shot`, `fly`, `rec`, `cut`, `watch`. Copy `ep1.py` and write your own scene. The film clock is virtual, so a slow computer still gives smooth pictures.
 5. **Look at every take.** Is someone standing in front of the face that talks? Does a name tag cover the action? Film again. Real faults we saw: a townsman blocks Garrick's first line, too dark at night, empty walking.
 6. **Cut.** `S('01c', from, to, z=[zooms], sfx=[...], txt=[...])`. Study `mailbox/myth/05_tuffest_edit/v6/edl.py` first: that is his best cut as data.
 7. **Side by side** with Tuffest, 20 seconds, same size, then the whole film.
@@ -24,7 +25,7 @@ python RUN.py minecraft fresh                 # new copy of the world, before ev
 Walking with subtitles is not an edit.
 
 ## Fight rules people will check
-On the ground a sword or an axe. The mace only for a falling hit, swapped in the air. A smash needs more than 1.5 blocks of fall. Axe breaks the shield, mace follows. Full netherite with Protection IV survives a 20 block smash without a crit. Totems must be in the hand. All tables: `Kit/6 History/ChatGPT reports/L1_report.md`.
+Everybody has 20 HP and visible armor. Enemies wear red-trim iron with red names, friends have green names. On the ground a sword or an axe. The mace only for a falling hit, swapped in the air. A smash needs more than 1.5 blocks of fall. Axe breaks the shield, mace follows. Full netherite with Protection IV survives a 20 block smash without a crit. Totems must be in the hand. All tables: `Kit/6 History/ChatGPT reports/L1_report.md`.
 
 ## Rebuild his best film (to learn, and because the original was lost)
 `python RUN.py tuffest setup "<raw recording>"`, then `python RUN.py tuffest part 0 15`, then `python RUN.py tuffest render`. The raw recording is `Minecraft_ 1.21.11 - Singleplayer 2026-12-22 17-31-33.mp4`, 157,352,644 bytes, SHA-256 starts 6acfe333.
@@ -33,4 +34,4 @@ On the ground a sword or an axe. The mace only for a falling hit, swapped in the
 `Kit/1 Rules/13 Thumbnails and titles for long videos.md` and `Kit/4 State/MC_THUMBNAIL_PLAYBOOK.md`. His own approved ones are in `Kit/8 Examples to beat/Thumbnails he approved`. Cursed is good. Look at the strongest ones on YouTube and at the ones below 1,000 views, and know why.
 
 ## Known holes
-The narration recordings and the music of Myth were never saved. Texts: `mailbox/myth/11_film_rig/cut/narr.py`. Make them again with his voice. The finished 20 minute Myth footage is only in the old chat; the robot films it again.
+The narration recordings and the music of Myth were never saved. Texts, all 63 lines: `mailbox/myth/14_newest_24_December/film_rig/vo/narr.py`. Make them again with his voice. The finished Myth versions and the raw footage were sent to him in the old Minecraft chat; look for `Myth episode upload.mp4` in his Downloads. The robot can film all of it again. The human-looking aim, the ender pearl, Pip's slow death and the watcher were still being built when this was saved: they are described, not programmed.

@@ -42,6 +42,11 @@ def java():
             if 'version "21' in t: return j
     die("no Java 21 found. Start Minecraft 1.21.11 once in his launcher, that installs it, or set RIG_JAVA to java.exe")
 def clean(): return {k: v for k, v in os.environ.items() if k not in ("JAVA_TOOL_OPTIONS", "_JAVA_OPTIONS")}
+NEW = "myth/14_newest_24_December"   # newest programs and armor of his Minecraft chat, put on top of the older rig and world
+def newpack(T, w):
+    """real visible armor, 20 HP for everybody, enemies in red-trim iron, name tags green and red"""
+    z = T / "myth_datapack.zip"; d = w / "datapacks/myth"
+    if z.is_file(): shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True); zipfile.ZipFile(z).extractall(d); print("    newest armor and story pack is in the world")
 def setup(mail, target):
     M = pathlib.Path(mail).resolve(); T = pathlib.Path(target).resolve(); R, C, Y = T / "rig", T / "mc", T / "myth"
     if not (M / "myth/11_film_rig").is_dir(): die(f"{M} is not the folder 'mailbox' of the repo")
@@ -49,6 +54,7 @@ def setup(mail, target):
     print("java:", java()); print("1/4 copy")
     cp = lambda a, b: shutil.copytree(a, b, dirs_exist_ok=True)
     cp(M / "myth/11_film_rig", R); cp(M / "myth/02_myth_voices/ogg", Y / "vo/ogg"); cp(M / "myth/01_myth_source/vo", Y / "vo"); shutil.copy2(M / "myth/02_myth_voices/lines.json", Y / "vo/lines.json")
+    if (M / NEW).is_dir(): cp(M / NEW / "film_rig", R); shutil.copy2(M / NEW / "myth_datapack.zip", T / "myth_datapack.zip")
     for f in (M / "myth/01_myth_source/src").glob("*.py"): (Y / "src").mkdir(parents=True, exist_ok=True); shutil.copy2(f, Y / "src" / f.name)
     for f in R.rglob("*.py"):
         s = f.read_text(encoding="utf-8"); n = s.replace("/home/claude/film", R.as_posix()).replace("/home/claude/mc", C.as_posix()).replace("/home/claude/myth", Y.as_posix())
@@ -85,6 +91,7 @@ def setup(mail, target):
     w = R / "game/saves/Kingsfall SMP"
     if w.exists(): print("    world is there already, kept")
     else: shutil.copytree(next(q for q in z.rglob("Kingsfall SMP") if q.is_dir()), w)
+    newpack(T, w)
     for d in ("vexbot_skins", "vexbot_teamskins"):
         for q in z.rglob(d):
             if q.is_dir(): cp(q, R / "game" / d); break
@@ -95,7 +102,7 @@ def setup(mail, target):
 def fresh(target):
     """the story starts from zero: a new copy of his world. Do this before every new take of chapter 1"""
     T = pathlib.Path(target).resolve(); stop(T); w = T / "rig/game/saves/Kingsfall SMP"; shutil.rmtree(w, ignore_errors=True)
-    shutil.copytree(next(q for q in (T / "unpack").rglob("Kingsfall SMP") if q.is_dir()), w); n = T / "player.txt"
+    shutil.copytree(next(q for q in (T / "unpack").rglob("Kingsfall SMP") if q.is_dir()), w); newpack(T, w); n = T / "player.txt"
     print("world is new.", "Say your player name again: rig.py own" if n.is_file() else "")
 def stop(T):
     p = pathlib.Path(T) / "game.pid"

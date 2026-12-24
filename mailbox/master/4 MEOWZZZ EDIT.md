@@ -2,13 +2,15 @@
 **To beat:** `FlameFrags-vs-Whole-Unstable-V4-MEOWZZZ.mp4`. His words: "Holy absolute peak". Square, 24.0 s, 60 pictures a second, 1080x1080, 53,084,022 bytes, SHA-256 starts 272dc5b3. Then V5, measured closer to his samples.
 Proof that people want it: his two edits are number 2 and 5 of all ShoeBilly videos (4,355 and 1,611 views).
 
+**How his samples were measured, every number and every mistake:** `Port/Newest 24 December/Edits analysis` (two files). Read them before you change anything in the engine.
+
 ## Do it. The engine makes the edit, you are its eyes
 ```
 python RUN.py edit setup "<folder with footage>" "<folder with songs>"
 python RUN.py edit go                       # stops when YOU have to look. Do what work/RESULT.md says, run it again
 ```
 1. **Footage: more is better than any effect.** 5 minutes or more, 3 songs or more, from different fights, 1080p. The engine refuses less.
-   V4 and V5 were made from only 3.4 minutes and 2 songs: the AI of that chat overrode the minimum for it and said so. It shows, moments repeat. So do not lower the minimum, add his other footage.
+   V4 and V5 were made from only 3.4 minutes and 2 songs: the AI of that chat overrode the minimum (`--owner-accepts-below-floor`) and said so. It shows, moments repeat. So do not lower the minimum, add his other footage.
    **A player's own recording never shows that player.** For the hero you need recordings made by others, or F5. Count first: 8 or more clear moments of the star from 4 or more fights, otherwise another star.
 2. **Look honestly** at every sheet: full, shots, final. A back instead of a face, a cut-off head, a boring shot: drop it.
 3. **The drop sits on the hero's FACE**, exactly where the pre-chorus becomes the chorus.
