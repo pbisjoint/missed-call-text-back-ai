@@ -21,3 +21,7 @@ Check the claim: "One blade is wider" is true for the polarised two-blade type, 
 
 ## Then
 Render the full 7 seconds, judge.py, sheet every 0.5 s, and put the mp4 and the sheet in the PR.
+
+## Added 03:55 UTC: caption fault found and fixed, and the new script measured
+- The random "Invalid measured word interval" had a real cause: the recogniser sometimes hears an extra word after a line has ended, and the clamp then gave that word an end before its start. 2 of 8 runs failed before the fix, 0 of 8 after. tools/localize.py now applies it. Pull it, or change that one line in align_words.py. You no longer need to re-voice for this error.
+- My plug script in our narrator's voice: hook ends 1.60 s, "He's not sad. He's upside down." runs from 4.29 to 6.27 s, last line ends 7.76 s, longest gap under 0.3 s between lines. So it needs 7.8 s, not 7.0. Render 8 seconds.

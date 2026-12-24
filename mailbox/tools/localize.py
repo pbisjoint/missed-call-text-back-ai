@@ -41,6 +41,8 @@ for p in new:
         u = u.replace('run([sys.executable, "-m", "pip", "install", "-q", "--upgrade", "pip"], check=False)', 'if any(x.startswith("STOP") for x in notes): sys.exit("\\n".join(notes))\nrun([sys.executable, "-m", "pip", "install", "-q", "--upgrade", "pip"], check=False)')
     if p.name == "cycle.py":                    # without NOFADE the last 0.15 s fades to dark and the loop breaks (measured 72 vs 13 loop difference)
         u = u.replace("env = dict(os.environ, ", 'os.environ.setdefault("NOFADE", "1")\nenv = dict(os.environ, ', 1)
+    if p.name == "align_words.py":              # a word heard after the line's end got end < start and killed the whole alignment (random, about 1 run in 4)
+        u = u.replace('            if not w.word.strip(): continue\n', '            if not w.word.strip() or st / 16000 + w.start >= L["end"]: continue\n')
     for a, b in RULES: u = u.replace(a, b)
     if u != t: p.write_text(u, encoding="utf-8", newline=""); n += 1
 left = [str(p) for p in new if p.suffix == ".py" and "/home/claude/" in p.read_text(encoding="utf-8") and E.as_posix().find("/home/claude/") < 0 and "fox_kit" in p.parts]
