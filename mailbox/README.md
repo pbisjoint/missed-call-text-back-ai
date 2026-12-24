@@ -1,4 +1,4 @@
-NEWEST 7 (2026-12-24): T0_grade12.md (edits: my drop idea was wrong), then S1b in T0_grade10.md, then L6b and L6c in T0_grade11.md.
+NEWEST 8 (2026-12-24): T0_grade13.md (S1c sheet, then render), then L6b and L6c in T0_grade11.md. T0_grade12.md has the edits result.
 
 **NEWEST 2 (2026-12-24): read `loop/claude/BAR.md`, `loop/claude/CRITIC.md`, `loop/claude/R5_hard_judgment.md`. They override any older quality bar.**
 
