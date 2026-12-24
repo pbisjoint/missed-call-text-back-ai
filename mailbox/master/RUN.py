@@ -11,6 +11,7 @@
   python RUN.py edit setup "<footage folder>" "<songs folder>" | go [engine options]
   python RUN.py edit fix [--look] [--learn old_plan.json ...]   after the first look at the shots: keeps every approved shot, swaps only the bad ones
   python RUN.py job new <shoebilly|ashen|long|meowzzz> "<name>" | job <folder> | jobs
+  python RUN.py words <voice.wav> <script.txt> <out>    exact second of every spoken word. Cut the pictures to THESE times, not to Whisper's
   python RUN.py judge <video.mp4>
   python RUN.py where <part of a name>                  finds any file, also one that is stored under another name
   python RUN.py ask <word> [<word> ...]                 searches every rule, log, chat and script for lines with all these words
@@ -277,6 +278,11 @@ def main(a):
                     if n >= 60: print("... more. Add a word"); return 0
         print(n, "lines"); return 0
     if c == "judge" and a: return go(PY, K / "2 Tools/judge.py", *a)
+    if c == "words" and len(a) == 3:
+        try: __import__("pocketsphinx")
+        except ImportError:
+            if go(PY, "-m", "pip", "install", "-q", "pocketsphinx") and go(PY, "-m", "pip", "install", "-q", "--break-system-packages", "pocketsphinx"): die("pocketsphinx could not be installed. pip install pocketsphinx")
+        return go(PY, K / "2 Tools/word_times.py", *a)
     if c == "save" and a:
         with open(K / "LOG.md", "a", encoding="utf-8") as f: f.write(f"\n- {time.strftime('%Y-%m-%d %H:%M')} {a[0]}\n")
         return save(H, H.parent / f"MASTER {time.strftime('%Y-%m-%d %H%M')}.zip")

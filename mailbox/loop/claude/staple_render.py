@@ -1,4 +1,4 @@
-"""Renders the staple film, resumable, any part of it. python staple_render.py <source.py> <out folder> W H SPP base|half <threads> <part> <parts> [ids file]
+"""Renders the staple film, resumable. python staple_render.py <source.py> <out folder> W H SPP base|half <threads> <part> <parts> [ids file]
 base picture i = f_%04d (i+1), half picture i = h_%04d at (i-.5)/30. Finished pictures are skipped, a picture appears only when it is complete."""
 import sys,os,time,json
 from pathlib import Path
@@ -9,9 +9,9 @@ sys.argv=[str(src),'x',str(G),W,H,spp];ns={'__file__':str(src),'__name__':'film'
 exec(compile(text[:cut].replace("s.render.threads=8",f"s.render.threads={thr}"),str(src),'exec'),ns)
 import bpy
 ns['mask_for']=lambda *a,**k:None
-frame=ns['frame'];s=ns['s'];CUT={69,108,141,166,264,288,306,348,403}
-R=[*range(1,13),*range(57,69),*range(112,140),*range(207,225),*range(290,306),*range(307,343),*range(349,364),*range(371,375),*range(391,397)]
-todo=[float(x) for x in ids] if ids else (list(range(405)) if kind=='base' else R);assert kind=='base' or len(R)==147
+frame=ns['frame'];s=ns['s'];CUT={69,108,141,166,264,288,306,366,403}
+R=[*range(1,13),*range(57,69),*range(112,140),*range(207,225),*range(290,306),*range(307,366),*range(367,403)]
+todo=[float(x) for x in ids] if ids else (list(range(405)) if kind=='base' else R);assert kind=='base' or not CUT&set(R)
 import builtins;P=builtins.print;ns['print']=lambda *a,**k:None if a and a[0]=='GEOMETRY' else P(*a,**k)
 todo=todo[part::parts];t0=time.time();n=0
 for i in todo:
