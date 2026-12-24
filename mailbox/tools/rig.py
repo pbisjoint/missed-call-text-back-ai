@@ -4,8 +4,10 @@
   python rig.py start  <target folder> [width height]     starts the game and waits until it is inside his world
   python rig.py film   <target folder> ep1.py             films chapter 1 into rig/raw (any script of the rig works)
   python rig.py photo  <target folder> 01c 9 out.jpg      one picture out of a clip, at second 9
+  python rig.py sounds <target folder> <folder with the unpacked "Port" zips>   puts every sound of the edit engine in place
+  python rig.py cut    <target folder> my_cut.py out.mp4  runs an edit script, adds the sound, loudness -14, one finished mp4
   python rig.py stop   <target folder>                    stops only the game that this file started
-Needs: Python 3.10+ with numpy, ffmpeg in the PATH, Java 21 (the one inside his Minecraft launcher is found by itself).
+Needs: Python 3.10+ with numpy (for cut also: pillow opencv-python soundfile scipy), ffmpeg in the PATH, Java 21 (the one inside his Minecraft launcher is found by itself).
 It uses its own game folder. His own Minecraft, worlds and settings are never touched. Linux without a screen: Xvfb is started."""
 import concurrent.futures as cf, glob, hashlib, json, os, pathlib, platform, shutil, socket, subprocess, sys, time, urllib.request, zipfile
 WIN = platform.system() == "Windows"; OS = "windows" if WIN else "linux"; VER = "1.21.11"; LOADER = "0.20.1"
@@ -106,12 +108,41 @@ def start(target, w=1920, h=1080):
     r = subprocess.run([sys.executable, "enter.py"], cwd=R, timeout=400).returncode
     if r or p.poll() is not None: print("\n".join((R / "client.log").read_text(errors="replace").splitlines()[-15:])); die("the game did not get into the world, see rig/client.log")
     print("IN THE WORLD")
+def sounds(target, port):
+    """meme sounds and effects come from his private Port zips, Minecraft sounds straight out of the game files"""
+    import re
+    T = pathlib.Path(target).resolve(); R = T / "rig"; m = R / "cut/mix.py"; s = m.read_text(encoding="utf-8")
+    s = re.sub(r"A='[^']*'; X='[^']*'; K='[^']*'", "A='../sfx/'; X='../sfx/'; K='../sfx/'", s); m.write_text(s, encoding="utf-8")
+    (R / "sfx").mkdir(exist_ok=True); (R / "music").mkdir(exist_ok=True); have = {}
+    for f in pathlib.Path(port).rglob("*"):
+        if f.is_file(): have.setdefault(f.name, f)
+    d = json.loads((T / "run.json").read_text(encoding="utf-8")); ob = json.loads((T / "mc/assets/indexes" / (d["ai"] + ".json")).read_text())["objects"]
+    game = {"item_mace_smash_ground_heavy.ogg": "item/mace/smash_ground_heavy", "entity_wind_charge_wind_burst1.ogg": "entity/wind_charge/wind_burst1", "block_bell_bell_use01.ogg": "block/bell/bell_use01", "item_totem_use_totem.ogg": "item/totem/use_totem"}
+    miss = []
+    for n in re.findall(r"=[AXK]\+'([^']+)'", s):
+        o = ob.get("minecraft/sounds/" + game.get(n, "-") + ".ogg"); q = have.get(n) or (T / "mc/assets/objects" / o["hash"][:2] / o["hash"] if o else None)
+        if q and q.is_file(): shutil.copy2(q, R / "sfx" / n)
+        else: miss.append(n)
+    print("sounds in place:", len(list((R / "sfx").iterdir())), " missing:", miss or "none")
+    if miss: die("unpack the Port zips that hold these, MANIFEST_ALL.csv names the zip")
+CUT = """import sys,os,subprocess; os.chdir(sys.argv[1]); sys.path.insert(0,sys.argv[1])
+import eng; ns={'__name__':'cut'}; exec(compile(open(sys.argv[2],encoding='utf-8').read(),sys.argv[2],'exec'),ns)
+eng.render('_v.mp4'); import mix; mix.mix('_m.wav')
+f=lambda a: subprocess.run(['ffmpeg','-hide_banner','-y',*a],capture_output=True,text=True)
+import json; j=f(['-i','_m.wav','-af','loudnorm=I=-14:TP=-1.2:LRA=14:print_format=json','-f','null','-']).stderr; j=json.loads(j[j.rindex('{'):])
+r=f(['-i','_v.mp4','-i','_m.wav','-af','volume=%sdB,alimiter=limit=0.86:attack=4:release=80:level=false'%(-14-float(j['input_i'])),'-c:v','copy','-c:a','aac','-b:a','256k','-ar','48000','-shortest','-movflags','+faststart',sys.argv[3]])
+sys.exit(r.stderr[-800:] if r.returncode else 0)"""
+def cut(target, script, out):
+    c = pathlib.Path(target).resolve() / "rig/cut"; q = c / "_run.py"; q.write_text(CUT, encoding="utf-8"); out = str(pathlib.Path(out).resolve())
+    sys.exit(subprocess.run([sys.executable, "-u", str(q), str(c), str(pathlib.Path(script).resolve()), out]).returncode or print("FINISHED", out))
 def photo(target, clip, sec, out): subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(sec), "-i", str(pathlib.Path(target) / "rig/raw" / (clip + ".mkv")), "-frames:v", "1", "-q:v", "2", out], check=True); print("wrote", out)
 if __name__ == "__main__":
     a = sys.argv[1:]
     if len(a) == 3 and a[0] == "setup": setup(a[1], a[2])
     elif len(a) >= 2 and a[0] == "start": start(a[1], *a[2:4])
     elif len(a) >= 3 and a[0] == "film": sys.exit(subprocess.run([sys.executable, "-u", *a[2:]], cwd=pathlib.Path(a[1]) / "rig").returncode)
+    elif len(a) == 3 and a[0] == "sounds": sounds(a[1], a[2])
+    elif len(a) == 4 and a[0] == "cut": cut(a[1], a[2], a[3])
     elif len(a) == 5 and a[0] == "photo": photo(*a[1:])
     elif len(a) == 2 and a[0] == "stop": stop(a[1])
     else: print(__doc__)

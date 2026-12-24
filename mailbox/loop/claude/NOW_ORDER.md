@@ -20,7 +20,15 @@ python mailbox/tools/rig.py stop  C:/ChannelOps/mc_rig
 ```
 It needs Python 3, ffmpeg in the PATH and Java 21 (it finds the one inside his launcher). It uses its own folder, his own Minecraft and worlds are not touched. Tested by me today from zero on Linux: 4,577 files with the right hash in 29 s, in the world after 25 s, chapter 1 filmed whole. **The Windows branch is written but I have no Windows, so you are its first test.** If it fails, repair `rig.py` yourself and push the repaired file. Do not report a small error, fix it.
 1. Push `proof.jpg`. That is the next push. No hash lists, no library lists, no review.
-2. Cut 20 finished seconds: "Ashen. Why are you awake?" / "I live here." / "You're in the street." / "I live in the street." / "Go to bed, freak." Edit engine: `11_film_rig/cut/eng.py` and `mix.py`. Look, captions, zooms, sounds: `05_tuffest_edit/v6`. Voices: `02_myth_voices`.
+2. Cut 20 finished seconds: "Ashen. Why are you awake?" / "I live here." / "You're in the street." / "I live in the street." / "Go to bed, freak." Voices and captions come by themselves out of the film log. The cutting works now too, tested today (picture, captions, zoom, effects, loudness in one command):
+```
+python -m pip install --user pillow opencv-python soundfile scipy
+python mailbox/tools/rig.py sounds C:/ChannelOps/mc_rig <folder with his unpacked Port zips>
+python mailbox/tools/rig.py cut    C:/ChannelOps/mc_rig my_cut.py out.mp4
+```
+   `my_cut.py` starts with `from eng import *` and is a list of `S('01c', from, to, z=[zooms], sfx=[...], txt=[...])`. Example: `rig/cut/test1.py`, helpers: `rig/cut/epi.py`. You make every creative decision. Study `05_tuffest_edit/v6/edl.py` for how dense his good video is cut.
+   Seen in my test take: a townsman (ZevOnCaffeine) stands right in front of the camera when Garrick starts to talk. That take is not good enough. Film again until Garrick's first line is clean.
+   Honest gap: the narration recordings and the music of the Myth film were never saved in his zips. Chapter 1 does not need narration. For later chapters: texts in `rig/cut/narr.py`, maker `rig/vo/narr.py`, his own voice only.
 3. Put it beside 20 s of Tuffest Player, same size. Worse in one point = do it again before I see it.
 4. Then the whole chapter 1. Then chapter 2. Do not wait for me.
 
