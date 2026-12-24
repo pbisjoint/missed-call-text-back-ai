@@ -49,7 +49,7 @@ def draw_chunk(W, H, chunk, active, scale=1.0):
     words = [c["t"] for c in chunk]; size = int(W * 0.13 * scale); f = font(size); sp = f.getlength(" "); ws = [f.getlength(t) for t in words]; tot = sum(ws) + sp * (len(words) - 1)
     while tot > W * 0.86 and size > 12:   # auto-shrink so long words never clip
         size = int(size * 0.92); f = font(size); sp = f.getlength(' '); ws = [f.getlength(t) for t in words]; tot = sum(ws) + sp * (len(words) - 1)
-    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = (W - tot) / 2; y = int(H * 0.64); sw_ = max(3, int(size * 0.16))
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = (W - tot) / 2; y = int(H * float(os.environ.get("CAP_Y", "0.64"))); sw_ = max(3, int(size * 0.16))
     for i, t in enumerate(words):
         col = YELLOW if i == active else WHITE
         d.text((x + 2, y + 4), t, font=f, fill=(0, 0, 0, 150), stroke_width=sw_, stroke_fill=(0, 0, 0, 150))       # soft drop shadow
@@ -63,6 +63,20 @@ if __name__ == "__main__":
         if i + 1 < len(ch) and ch[i + 1][0]["s"] - c[-1]["e"] < 0.55: c1 = ch[i + 1][0]["s"] - 0.01      # hold through short pauses: never a blank gap
         for x in c: x["_w"] = (c0, c1)
         c.append({"_chunk": (c0, c1)}) if False else None
+    fp = os.environ.get("CAP_FACES")                          # faces.json from "<film>.py faces". ChatGPT's idea, 24 Dec 2026: the same fault came back four times
+    if fp:
+        J = json.load(open(fp)); bad = {}; box = {}
+        for fi in range(int(D * J["fps"])):
+            t = fi / J["fps"]; c = next((c for c in ch if c[0]["_w"][0] <= t < c[0]["_w"][1]), None)
+            if not c or fi >= len(J["faces"]): continue
+            k = id(c); box[k] = box.get(k) or draw_chunk(W, H, c, 0).getchannel("A").getbbox(); x0, y0, x1, y1 = [v * 1080 / W for v in box[k]]
+            for a0, b0, a1, b1 in J["faces"][fi]:
+                ov = max(0, min(x1, a1) - max(x0, a0)) * max(0, min(y1, b1) - max(y0, b0)); fa = (a1 - a0) * (b1 - b0)
+                if ov > .02 * fa and (a1 - a0) > 120: bad.setdefault(" ".join(q["t"] for q in c), []).append((round(t, 2), round(ov / fa, 2)))
+        bad = {w_: L_ for w_, L_ in bad.items() if L_[-1][0] - L_[0][0] > .25 or max(q[1] for q in L_) > .5}          # a face that only passes by while the camera moves may cross a word
+        for w_, L_ in bad.items(): print(f"WORDS OVER A FACE: '{w_}' from {L_[0][0]} to {L_[-1][0]} s, up to {max(q[1] for q in L_):.0%} of the face")
+        if bad and os.environ.get("CAP_FORCE") != "1": sys.exit("Nothing written. Move the camera, or the words (CAP_Y=0.10), or say why with CAP_FORCE=1")
+        if not bad: print("no word touches a face")
     for fi in range(n):
         t = fi / FPS; state = None
         for c in ch:

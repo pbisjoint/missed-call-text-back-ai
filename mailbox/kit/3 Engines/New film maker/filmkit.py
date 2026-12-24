@@ -101,9 +101,22 @@ def aim(pos, tgt, lens, focus, fstop=6., roll=0.): pos, tgt = Vector(pos), Vecto
 def on_screen(p):
     """where a point of the world is in the picture, in pixels of 1080 x 1920. Keep faces above y 1230"""
     from bpy_extras.object_utils import world_to_camera_view as w; bpy.context.view_layer.update(); q = w(S.s, S.camo, Vector(p)); return round(q.x * 1080), round((1 - q.y) * 1920)
+def face_box(parts, lo=(-.40, -.36), hi=(.40, .42)):
+    """box of a face in pixels of 1080 x 1920 now, [x0, y0, x1, y1], or None when he is not in the picture. parts = [(object the face sits on, its centre (x, y, z) there, size), ...]"""
+    from bpy_extras.object_utils import world_to_camera_view as w; bpy.context.view_layer.update(); out = []
+    for o, c, k in parts:
+        P = [w(S.s, S.camo, o.matrix_world @ Vector((c[0] + a * k, c[1], c[2] + b * k))) for a in (lo[0], hi[0]) for b in (lo[1], hi[1])]
+        if min(p.z for p in P) <= 0: continue
+        b = [min(p.x for p in P) * 1080, (1 - max(p.y for p in P)) * 1920, max(p.x for p in P) * 1080, (1 - min(p.y for p in P)) * 1920]
+        if b[2] > 0 and b[0] < 1080 and b[3] > 0 and b[1] < 1920: out.append([round(v) for v in b])
+    return out
 # ---- render
-def run(frame):
+def run(frame, faces=None):
     os.makedirs(S.out, exist_ok=True); s = S.s; go = lambda fn: (setattr(s.render, "filepath", os.path.join(os.path.abspath(S.out), fn)), bpy.ops.render.render(write_still=True))
+    if S.mode == "faces":                                                        # <film>.py faces <folder> 270 480 1  -> faces.json, no pictures, seconds only
+        import json; J = []
+        for i in range(S.N): frame(i); J.append(faces() if faces else [])
+        json.dump({"fps": FPS, "reference_size": [1080, 1920], "faces": J}, open(os.path.join(S.out, "faces.json"), "w")); print("FACES", S.N, flush=True); return
     if S.mode == "stills":
         for t in sys.argv[6:]: frame(int(round(float(t) * FPS))); go(f"s_{float(t):06.2f}.png"); print("STILL", t, flush=True)
     else:

@@ -16,6 +16,8 @@ Watermark: meowzzz.
 
 **First star version (24 Dec 2026): star visible 75% after the drop, and still not enough.** Four dead seconds at the start (fog, a chest plate without a face), six places after the drop, no end. So the rule has two halves: the star is there, AND it is one fight in which every shot changes who is winning. Frame 0 is his best face. The hotbar is completely in or completely out. Hearts are a clock: under 3 hearts just before the drop.
 
+**The skeleton that works (E1, 24 Dec 2026):** 0.0 his best face, close | 1.0 the arena, he is alone | 3.0 somebody nearly dies | 5.5 they stand face to face | 6.917 drop: one fight, 1.6 s without a cut | to 12 hit, answer, hit in the same place | 13 he burns and stands | 14 the face again, runs into 0.0. Then the craft on top: strongest 12 beats within 1 frame of a hit, slow before and fast through the swing, 2 to 3 frames of stop on contact, small push and shake, game sounds under the song. A story without craft is a let's play with music. Craft without a story was our old edits.
+
 ## Rules for the next edit
 1. The first three shots after the drop show the SAME star as the hook, face or name tag readable, 0.45 s or longer each, one continuing action: he swings, it lands, someone falls. (GUESS, this is the running test)
 2. The first big hit lands exactly on the drop.
