@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Puts the MASTER together from the file list, by content, and says DONE only when not one file is missing.
   python complete.py MASTER_LIST.csv <out folder> <source> [<source> ...]
-Sources: any folders. Zips inside them are opened too. Files cut in pieces ("Big name.001", "Big name.002") are joined by themselves.
+Sources: any folders. Zips inside them are opened too. Files cut in pieces ("Big name.001", "Big name.002", "name.part01") are joined by themselves.
 Every file is recognised by its SHA-256, so names, folders and zip numbers do not matter. Sources are only read. Can be started again: what is there and right stays.
 Result: COMPLETE <n> of <n> and exit code 0, or the list of what is missing (MISSING.csv) and exit code 1."""
 import collections, csv, hashlib, pathlib, re, sys, zipfile
@@ -38,7 +38,7 @@ for s in sys.argv[3:]:
     if not s.exists(): print("  source not found:", s); continue
     for p in sorted(s.rglob("*") if s.is_dir() else [s]):
         if not p.is_file() or ".git" in p.parts or p.resolve().is_relative_to(O): continue
-        m = re.fullmatch(r"(?:Big )?(.+)\.(\d{3})", p.name)
+        m = re.fullmatch(r"(?:Big )?(.+)\.(?:part)?(\d{2,3})", p.name)
         if m: big[(p.parent, m[1])][int(m[2])] = p
         if p.stat().st_size in size:
             h = shaf(p)
