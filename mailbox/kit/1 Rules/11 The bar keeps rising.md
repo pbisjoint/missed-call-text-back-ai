@@ -12,3 +12,13 @@ There is no "good enough" and no wage for effort. Long reports, big tables and h
 8. **Fix the class, not the case.** A caption on an eye in one shot means: check every shot, then change the tool or the rule so it cannot happen again.
 9. **Padding is a fault.** Filler decisions, straw men, the same sentence with other words, links that say nothing about the choice: the whole delivery goes back unread.
 10. **When everything passes, raise it.** After three videos in a row that pass, make the hardest passed limit stricter and write it into the rule file.
+
+## The endless round (OWNER, 24 December 2026: "make gpt generate and deep over and over and over and over again. It has unlimited")
+One try is never the work. The work is this round, again and again, for every part, without being asked:
+1. **Eight new ones.** At least three from a completely different idea, two that change the best one in one point, one that does the opposite, one that a child would draw, one that seems too stupid. Small and fast (180x320, 2 samples; scripts and titles on paper).
+2. **Knock-out.** Two next to each other at phone size, one goes. Four rounds of two seconds each. Write one sentence per loser: why he lost. The sentences are the real gain, they go into `4 State/LESSONS.md` when they are new.
+3. **The winner fights the old winner.** Old one wins: that round found nothing, the next round needs stranger ideas. New one wins: it is the best now.
+4. **Deeper, not wider.** The best one gets its three worst faults fixed, then the next eight start from there.
+5. Two rounds in a row without a new winner = this part is ready for now. Go to the next part. Come back tomorrow with fresh eyes.
+Never less than 5 rounds for: first picture, hero, seconds 3 to 7, joke, ending, title, thumbnail. That is 40 tries and more, and nobody sees 39 of them. Push only: best of this round, best of the last one, the number of the round, one sentence.
+While pictures render, the next eight are written. The round only stops when the owner stops it.
