@@ -32,6 +32,18 @@ python mailbox/tools/rig.py cut    C:/ChannelOps/mc_rig my_cut.py out.mp4
 3. Put it beside 20 s of Tuffest Player, same size. Worse in one point = do it again before I see it.
 4. Then the whole chapter 1. Then chapter 2. Do not wait for me.
 
+## 1b. TUFFEST PLAYER MASTER. Needs no screen, runs beside part 1
+You found the raw film on his computer with the right size (30ec166c). Very good. Now one file rebuilds the whole film:
+```
+python -m pip install --user numpy opencv-python pillow scipy soundfile
+python mailbox/tools/tuffest.py setup mailbox <unpacked Port zips> <the raw recording> C:/ChannelOps/tuffest
+python mailbox/tools/tuffest.py part   C:/ChannelOps/tuffest 0 15
+python mailbox/tools/tuffest.py render C:/ChannelOps/tuffest 6
+```
+Your three questions, answered: the first segment starts at frame 0. `v5/p1`, `s0`, `px` in `l.txt` were only glue for a last small fix, a full render with the v6 code replaces all three. JPEG: every recorded frame once, `-q:v 2`, 3,799 pictures. Sound: `audio3.py`, then -14 LUFS.
+Tested by me today with a stand-in recording of the same frame count and size: setup 23 s, 15 s of film in 2 minutes on 2 cores, captions, title and sound right. Not tested with his real recording, I do not have it. **I found one more hole while testing: `Montserrat.ttf`, the font of ALL captions, was missing in `05_tuffest_edit/fonts`. It is there now.**
+Compare second 0.8, 3, 6.5, 8.8, 11, 13.5 with your Studio copy. If they match, render the whole film and store `tuffest_master.mp4` on his computer. That is his lost master, and your proof that you own his edit style.
+
 ## 2. EDITS (Meowzzz). Second place, same day
 **My rules made your edits bad. They are withdrawn.** The owner already has a champion: V4 MEOWZZZ, made by the engine alone. His words: "Holy absolute peak". It is square, with hook bar, army first, big cut-out characters on strong colours, MEOWZZZ at the end. E1 to E8 had nothing of that. Read the new top of `kit/1 Rules/04 Meowzzz edits.md`.
 1. Take the engine TXT (E7), UNCHANGED. Input: `FlameFrags-Footage-and-Full-Music.zip` (22 clips `tomb_v3_*.mp4`, songs X-COOL! and YARA YARA FUNK). It is among the owner's files, look on his computer and in your own older files. Also look there for `FlameFrags-vs-Whole-Unstable-V4-MEOWZZZ.mp4` and `...V5-MEOWZZZ-1440.mp4`: that is the picture to beat.
