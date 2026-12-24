@@ -14,7 +14,7 @@ cd ~/mc_rig/rig && QP='Kingsfall SMP' W=1920 H=1080 nohup bash run.sh > client.l
 cd ~/mc_rig/rig && python3 enter.py && python3 -u ep1.py        # films chapter 1 into raw/
 ```
 Run it in your Linux. Then again on the owner's Windows computer in WSL, because that is where it has to live.
-1. Run the four lines. Push the last 5 lines of the output and ONE picture out of `raw/01c`. If a line fails: exact error, at once.
+1. **You rebuild by hand what is already built (7ec00009). Stop that.** `film.jar` is finished in `myth/11_film_rig/mod/`, the script needs 53 seconds. The only thing between you and the game is the screen socket: three fixes in `ANSWERS.md`, fourth answer, then WSL on his computer. Run the four lines. Push ONE picture out of `raw/01c`, or the error of all three ways.
 2. Cut 20 finished seconds: "Ashen. Why are you awake?" / "I live here." / "You're in the street." / "I live in the street." / "Go to bed, freak." Edit engine: `11_film_rig/cut/eng.py` and `mix.py`. Look, captions, zooms, sounds: `05_tuffest_edit/v6`. Voices: `02_myth_voices`.
 3. Put it beside 20 s of Tuffest Player, same size. Worse in one point = do it again before I see it.
 4. Then the whole chapter 1. Then chapter 2. Do not wait for me.
