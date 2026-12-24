@@ -1,5 +1,5 @@
 cd /home/claude/myth; for p in $(pgrep -f 'node ../src/me'); do kill $p; done; echo stop > srv/in; sleep 12; pkill -9 -f 'fabric[.]jar'; rm -rf srv/myth srv/me.log srv/vexbot_wander.json srv/vexbot_paths.json srv/vexbot_mocap; bash src/up.sh | tail -1
-C="python3 src/con.py"
+C="python3 src/con_.py"
 $C <<'X'
 gamerule spawn_mobs false
 gamerule random_tick_speed 0
