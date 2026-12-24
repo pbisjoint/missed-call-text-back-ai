@@ -15,21 +15,24 @@ if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", 
 KIT = Path(__file__).resolve().parent.parent
 MAN = KIT / "2 Tools" / "MANIFEST.json"
 SKIP_TOP = {"Backups"}
+NO_ZIP = {".mp4"}   # finished films in "7 Videos" are not listed or zipped: get_videos.py checks them and brings them back
 SKIP_NAME = {"__pycache__", ".git", ".DS_Store", "Thumbs.db", "desktop.ini", "venv", "venv_tts", "node_modules"}
 MUST = ["START HERE.txt", "AI START HERE.md", "LOG.md", "1 Rules/00 Rules for every video.md", "1 Rules/01 ShoeBilly Shorts.md", "1 Rules/02 Ashen Shorts.md",
         "1 Rules/03 Ashen long Minecraft videos.md", "1 Rules/04 Meowzzz edits.md", "1 Rules/05 Voice words and humor.md", "1 Rules/06 Pixels sound and export.md",
         "1 Rules/07 What we know and how sure.md", "1 Rules/08 Owner orders.md", "1 Rules/09 Never do this.md", "2 Tools/kit.py", "2 Tools/judge.py",
-        "2 Tools/localize.py", "2 Tools/check_ledger.py", "3 Engines/READ ME.md", "4 State/NOW.md", "4 State/RESULTS.csv", "4 State/LESSONS.md"]
+        "2 Tools/localize.py", "2 Tools/check_ledger.py", "2 Tools/get_videos.py", "3 Engines/READ ME.md", "4 State/NOW.md", "4 State/RESULTS.csv", "4 State/LESSONS.md"]
 SECRET = re.compile(r"(ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|(?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{30,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|-----BEGIN [A-Z ]*PRIVATE KEY-----)")
 BANNED = [r"^\s*(well|you see)\b", r"\bthat('s| is) why\b.*$", r"\b(honestly|crazy|insane|you won't believe|nobody knows)\b", r"\bsubscribe\b"]
 
 def files():
+    films = read(KIT / "7 Videos" / "films on github.csv")
     for root, dirs, names in os.walk(KIT):
         rel = Path(root).relative_to(KIT)
         dirs[:] = sorted(d for d in dirs if d not in SKIP_NAME and not (rel == Path(".") and d in SKIP_TOP))
         for n in sorted(names):
             if n in SKIP_NAME or n.endswith(".pyc"): continue
             p = Path(root) / n
+            if p.suffix.lower() in NO_ZIP and rel == Path("7 Videos") and n in films: continue
             if p != MAN: yield p
 def key(p): return p.relative_to(KIT).as_posix()
 def sha(p):

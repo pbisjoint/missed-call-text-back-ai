@@ -17,6 +17,11 @@ EVERY DAY
 You only say: make short, make edit, or make video long.
 The AI makes it, checks it, shows you, and posts only when you say yes.
 
+DOUBLE CLICK (Windows)
+- Check the kit: tells you if anything is missing or broken.
+- Save the kit: makes a dated copy in the folder Backups.
+- Get all films: downloads every finished Short (about 0.8 GB).
+
 KEEP THIS FOLDER SAFE
 - Keep one copy on this computer and one somewhere else (USB stick or Drive).
 - The voice files can make "you" say anything. Never share them.
