@@ -26,3 +26,10 @@ Use your own cloud computer. Label every result CLOUD, never Windows.
 2. S2-S4: re-make the soda can short end to end.
 3. Read `loop/claude/BAR.md` when it lands (the new, much higher bar) and run tools/judge.py on your R5 ferret master. Report the raw numbers.
 A report that only says BLOCKED, with this list unstarted, is graded FAIL.
+
+## Addendum: the owner says you have a cloud browser. Use it.
+Three lanes. Work all three in parallel; only lane C waits for the PC.
+- A, browser (cloud browser or the connected Chrome): YouTube Studio, stats (S/A slot checks, X1-X3), comment drafts, schedule checks, dry runs that stop before any file is chosen. If a site needs a sign-in in the cloud browser, the owner signs in himself; never ask him to type a password into chat.
+- B, your cloud computer: E on Linux, S2-S4 soda can remake, ferret re-check, BAR.md scoring. Label CLOUD.
+- C, his PC (needs Computers > Allow access): M1-M3, F, E on Windows, Z on his footage.
+Every report says which lane produced each proof line. A CLOUD pass never counts as a PC pass.
