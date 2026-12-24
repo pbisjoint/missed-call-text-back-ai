@@ -1,3 +1,5 @@
+**NEWEST (2026-12-24): read `loop/claude/T0_computer_tests.md` first.**
+
 # mailbox
 
 Temporary transfer folder between the owner's old Claude account and the new agent (ChatGPT or Claude). Delete the whole `mailbox` branch when the move is done.

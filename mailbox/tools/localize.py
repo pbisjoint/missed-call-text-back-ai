@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Build a working copy of the video engine on ANY computer (Windows, macOS, Linux).
+usage: python localize.py <channel-videos checkout> <engine folder> [--bpy-python PATH]
+Copies export_v2 into <engine folder> and swaps the old machine's /home/claude/... paths for yours.
+Only copies files that are not there yet, so running it again never overwrites your edits. Deletes nothing."""
+import os, sys, pathlib, shutil
+if len(sys.argv) < 3: sys.exit(__doc__)
+repo, E = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve()
+X = repo / "export_v2"
+if not (X / "fox_kit").is_dir(): sys.exit(f"no export_v2/fox_kit under {repo}")
+py = sys.argv[sys.argv.index("--bpy-python") + 1] if "--bpy-python" in sys.argv else str(E / "shorts_export" / "venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
+RULES = [("/home/claude/work/venv/bin/python", pathlib.Path(py).absolute().as_posix()),
+         ("/home/claude/export_v2/shorts_export", (E / "shorts_export").as_posix()),
+         ("/home/claude/fox_kit", (E / "fox_kit").as_posix()), ("/home/claude/shoe", (E / "shoe").as_posix())]
+new = []
+def put(src, dst):
+    if src.is_dir():
+        for c in sorted(src.iterdir()):
+            if c.name != "__pycache__": put(c, dst / c.name)
+    elif not dst.exists():
+        dst.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(src, dst); new.append(dst)
+put(X / "shorts_export", E / "shorts_export")
+put(X / "fox_kit", E / "fox_kit")
+for f in sorted((X / "fox_kit" / "example").iterdir()):
+    if f.is_file(): put(f, E / "fox_kit" / f.name)
+put(X / "rerender" / "shoe", E / "shoe")
+for d in ("gen4", "dl"): put(X / "fox_kit" / d, E / "shoe" / d)
+for v in sorted((X / "rerender").glob("*_vo")): put(v, E / "shorts_export" / v.name)
+n = 0
+for p in new:
+    if p.suffix != ".py": continue
+    t = p.read_text(encoding="utf-8"); u = t
+    if p.name == "run_all.py": u = u.replace('"/home/claude/fox_kit/shoefox.py"', 'os.environ.get("FOX_SCRIPT", "/home/claude/fox_kit/shoefox.py")')
+    for a, b in RULES: u = u.replace(a, b)
+    if u != t: p.write_text(u, encoding="utf-8", newline=""); n += 1
+left = [str(p) for p in new if p.suffix == ".py" and "/home/claude/" in p.read_text(encoding="utf-8") and E.as_posix().find("/home/claude/") < 0 and "fox_kit" in p.parts]
+print(f"copied {len(new)} files, rewrote paths in {n}. engine={E}\nbpy python: {py}")
+if left: print("still mentions old paths (check before use):", *left, sep="\n  ")
