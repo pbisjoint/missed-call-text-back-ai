@@ -25,3 +25,5 @@ Fox stories published on ShoeBilly (state/shoebilly_published.json, lane fox-sto
 9) REPORT: write reports/YYYY-MM-DD_compile_<AM|PM>.md (sources tagged, UNKNOWN where unknown), append the learning_log line, push to branch channel-videos, and message the owner 5 mobile-short lines (no questions).
 10) CHAIN RULE: RETIRED 2026-12-20; leftover one-shots turned off 2026-12-22. The compile now runs as the recurring cloud task trig_01MWeRfM8MS4dvxDYgxBz13z (daily 07:37 ET, created on the owner's request). Do NOT create send_later slots. If in-chat one-shot slots still fire, run normally; they end on their own.
 11) If list_triggers shows trig_01MWeRfM8MS4dvxDYgxBz13z disabled or missing, write it in the report; do not recreate it by another route.
+
+ANALYTICS FALLBACK (2026-12-24): if Windsor refuses (quota, trial over, plan limit), do not call the feed dead on "no data". Ashen: Zapier youtube_get_report (recipe in reports/2026-12-24_deadfeed_research.md). ShoeBilly: Zernio.
