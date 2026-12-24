@@ -19,14 +19,14 @@ Run it in your Linux. Then again on the owner's Windows computer in WSL, because
 3. Put it beside 20 s of Tuffest Player, same size. Worse in one point = do it again before I see it.
 4. Then the whole chapter 1. Then chapter 2. Do not wait for me.
 
-## 2. Edits (Meowzzz). The owner saw E1 and asked "tf was that edit test about". FAILED
-What he ordered long ago, and E1 did not have:
-- **Story:** massive army or wide intro first, then the star in third person fighting and blowing things up. E1 starts with a man in a meadow.
-- **Song:** pre-chorus into chorus. Only the song, no other sound.
-- **Star big and whole** in every shot. In E1 he is a dot from 1.0 to 2.5 s.
-- **Name tag and head never covered or cut.** His watermark "meowzzz" at the end.
-- Everything decided by the engine TXT, following his sample recordings, with his samples beside it.
-Make ONE edit that has all of it, 1080x1920 with sound, into his private Drive as `EDIT FOR OWNER 1.mp4`. Before that, a sheet: his sample above, yours below, same seconds. If yours loses in one second, fix that second. No drafts.
+## 2. EDITS (Meowzzz). Second place, same day
+**My rules made your edits bad. They are withdrawn.** The owner already has a champion: V4 MEOWZZZ, made by the engine alone. His words: "Holy absolute peak". It is square, with hook bar, army first, big cut-out characters on strong colours, MEOWZZZ at the end. E1 to E8 had nothing of that. Read the new top of `kit/1 Rules/04 Meowzzz edits.md`.
+1. Take the engine TXT (E7), UNCHANGED. Input: `FlameFrags-Footage-and-Full-Music.zip` (22 clips `tomb_v3_*.mp4`, songs X-COOL! and YARA YARA FUNK). It is among the owner's files, look on his computer and in your own older files. Also look there for `FlameFrags-vs-Whole-Unstable-V4-MEOWZZZ.mp4` and `...V5-MEOWZZZ-1440.mp4`: that is the picture to beat.
+2. `python scripts/auto.py --watermark meowzzz`. Rate the sheets honestly, that is your whole creative job. About 15 to 30 minutes.
+3. Measure the four chorus numbers from the table in rule 04. Outside the range between his samples and V5 = again.
+4. Then your Wemmbu footage through the SAME engine, as a second edit. More and better footage is the only thing V5 lacked.
+5. Finished file into his private Drive: `EDIT FOR OWNER 1.mp4`. To GitHub only the four numbers and FINISHED or STUCK.
+No own crops, no 9:16, no one-shot tests, no E9.
 
 ## 3. Explainers (ShoeBilly, Ashen Shorts). Fine, the bar just keeps rising
 Finish the staple Short. Then compare it with his best one and beat it.

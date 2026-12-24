@@ -1,4 +1,19 @@
 # Meowzzz edits (Unstable SMP)
+## THE CHAMPION. His words about it on 22 December 2026: "Holy absolute peak"
+`FlameFrags-vs-Whole-Unstable-V4-MEOWZZZ.mp4`, then V5 (`...-V5-MEOWZZZ-1440.mp4`), both made by the engine TXT, untouched, from `FlameFrags-Footage-and-Full-Music.zip` (22 clips, 3.4 minutes, 2 songs).
+What it looks like: **square 1:1**, about 24 s | white **hook bar** at the top, black heavy capitals ("WHOLE UNSTABLE SMP AGAINST FLAMEFRAGS") | build: real colours, dark, calm, **army and wide shots first, then the hero alone** | static in the last 0.4 s, **drop on the hero's face, exactly where the pre-chorus becomes the chorus** | chorus: **one character big and cut out cleanly on strong solid colours**, 1 in 5 pale fog, runs of 4 to 6 fast cuts, then one medium, then an army shot | end: red letters MEOWZZZ fly in, flash on the last cut, loop | sound: only the song.
+| Measured in the chorus | His samples | V4 | V5 |
+|---|---|---|---|
+| Brightness | 99 | 83 | 97 |
+| Shot length, middle | 0.53 s | 0.38 s | 0.45 s |
+| Blurred frames | 40% | 27% | 42% |
+| Colour strength | 134 | 172 | 155 |
+**How to make one: the engine, unchanged.** `python scripts/auto.py --watermark meowzzz` with footage and songs in `input/`. The AI only rates the sheets. It does not invent its own cut, its own format or its own rules.
+What V5 still lacked: more footage (it repeats moments) and sometimes the drop lands on the hero's back. That is where "better" starts, nowhere else.
+**Everything below this line is OLD.** On 24 December two AIs wrote their own rules here (upright format, one single fight, no hook bar, own crops) and made E1 to E8. The owner: "tf was that edit test about". Do not use them against the engine.
+
+---
+## OLD NOTES
 Made only with the engine file `3 Engines/Meowzzz engine/UNSTABLE_SMP_EDIT_ENGINE_ALL_IN_ONE.txt`. Follow its own instructions. Settings go in `config/user.json`, never in protected files.
 Watermark: meowzzz.
 
