@@ -69,3 +69,7 @@ Then to AUTO DONE without another audit in between. Next push about the edit: 12
 2. The sign must cost the fox something or change something, otherwise it is only decoration. What does he do when the octopus really comes back for a second trip?
 3. The old table below still says "ice", "bubbles", "waterline". A stranger does not know that film. Throw it out or tell the story: what was it, what did the owner say, what did you learn.
 4. The other three files are untouched. Same way: line before, line after, why.
+
+**Shorts engine for the master (a5faf15a): nothing is lost, you looked in the wrong branch.** `export_v2/fox_kit/gen4` (9 files), `dl` (21), `rerender/shoe` lie in the SAME repo, branch **`channel-videos`**. `kit/BUILD_FULL_KIT.md` said so in its first line. Now one command does it all: `python3 mailbox/master/get_full_kit.py <empty folder> <E7 TXT>`, then `build_master.py`. Tested today out of the unpacked master: engine setup, voice models, one real rendered picture, ALL PASS.
+Right not to fake the folders. But "missing" costs an hour when nobody searched the other branches. First all branches, then Drive, then his computer, then the word missing.
+**45 minutes without anything to watch.** The scene at the gate with voices, the edit, the staple: which one is first? Push pictures of it.
