@@ -28,7 +28,7 @@ Yellow = hook and counters, white = a fact, light blue = a plan. "?!" only on th
 ## Sound
 - Shorts: effects made in code, no music, no downloads. At most three hits per sentence. Effects drop up to 45% under the voice.
 - First sound before 0.1 s. Silence before a punchline 0.35 to 0.45 s.
-- Shorts -16 LUFS (plus or minus 1), long videos -14. True peak -1.5 dB. If only the peak is wrong, change the gain only and copy the picture stream.
+- Shorts -16 LUFS (plus or minus 1), long videos -14. True peak: aim for -1.5 dB, -1.0 dB is the limit that fails. If only the peak is wrong, change the gain only and copy the picture stream.
 
 ## Export
 | | ShoeBilly | Fox | Long | Meowzzz |

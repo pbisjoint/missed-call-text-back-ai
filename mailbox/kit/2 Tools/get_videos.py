@@ -4,7 +4,7 @@ With a word it takes only films whose name contains it. Only Python is needed. I
 import csv, hashlib, sys, urllib.parse, urllib.request
 from pathlib import Path
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-D = Path(__file__).resolve().parent.parent / "7 Videos"; BASE = "https://raw.githubusercontent.com/pbisjoint/missed-call-text-back-ai/channel-videos/"
+D = Path(__file__).resolve().parent.parent / "7 Videos"; BASE = "https://raw.githubusercontent.com/pbisjoint/missed-call-text-back-ai/17d0dfd5fe88151f126b9af9af665f3782de9883/"   # one fixed version, so nobody can swap a file
 def good(p, size, sha):
     if not p.is_file() or p.stat().st_size != size: return False
     h = hashlib.sha1(f"blob {size}\0".encode())

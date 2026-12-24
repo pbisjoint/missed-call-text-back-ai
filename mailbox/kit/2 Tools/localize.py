@@ -2,8 +2,23 @@
 """Build a working copy of the video engine on ANY computer (Windows, macOS, Linux).
 usage: python localize.py <channel-videos checkout> <engine folder> [--bpy-python PATH]
 Copies export_v2 into <engine folder> and swaps the old machine's /home/claude/... paths for yours.
-Only copies files that are not there yet, so running it again never overwrites your edits. Deletes nothing."""
+Use a NEW empty folder. It never overwrites a file, so running it on an old engine does NOT repair that engine.
+       python localize.py --check <engine folder>     says which known fixes an engine has. Deletes nothing."""
 import re, os, sys, pathlib, shutil
+FIXES = [("FFmpeg 7 loudness text", "finish.py", 'r.rindex("}") + 1'), ("a stuck shot stops the run", "run_all.py", "BAD.append(n)"), ("wrong Python stops setup", "setup.py", 'x.startswith("STOP")'),
+         ("no fade, the loop works", "cycle.py", 'setdefault("NOFADE", "1")'), ("caption timing", "align_words.py", 'w.start >= L["end"]')]
+def verify(E):
+    ok = True
+    for what, name, mark in FIXES:
+        L = [p for p in pathlib.Path(E).rglob(name) if not {"venv", "venv_tts"} & set(p.parts)]
+        if name == "finish.py": L = [p for p in L if "loudnorm" in p.read_text(encoding="utf-8", errors="replace") and "json.loads(r[" in p.read_text(encoding="utf-8", errors="replace")]
+        if name == "setup.py": L = [p for p in L if p.parent.name == "shorts_export"]
+        bad = [p for p in L if mark not in p.read_text(encoding="utf-8", errors="replace")]
+        good = bool(L) and not bad; ok &= good
+        print(("  ok      " if good else "  MISSING ") + what + ("" if good else ": " + (", ".join(p.relative_to(E).as_posix() for p in bad) or f"no {name} found")))
+    return ok
+if len(sys.argv) == 3 and sys.argv[1] == "--check":
+    good = verify(pathlib.Path(sys.argv[2]).resolve()); print("ENGINE HAS ALL FIXES" if good else "OLD ENGINE. Build a new one in an empty folder and bring only your scene files over."); sys.exit(0 if good else 1)
 if len(sys.argv) < 3: sys.exit(__doc__)
 repo, E = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve()
 X = repo / "export_v2"
@@ -48,3 +63,5 @@ for p in new:
 left = [str(p) for p in new if p.suffix == ".py" and "/home/claude/" in p.read_text(encoding="utf-8") and E.as_posix().find("/home/claude/") < 0 and "fox_kit" in p.parts]
 print(f"copied {len(new)} files, rewrote paths in {n}. engine={E}\nbpy python: {py}")
 if left: print("still mentions old paths (check before use):", *left, sep="\n  ")
+if not new: print("Nothing was copied: this folder already has an engine, and it was NOT changed.")
+good = verify(E); print("ENGINE HAS ALL FIXES" if good else "SOME FIXES ARE MISSING. Use a new empty folder."); sys.exit(0 if good else 1)

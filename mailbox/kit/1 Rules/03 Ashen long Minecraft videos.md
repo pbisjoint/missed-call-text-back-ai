@@ -24,7 +24,7 @@ Earlier: one continuous walk, items are earned, nothing appears or vanishes, no 
 | 10 big SMP videos (1.6 to 13 million views): what is at stake is clear by second 32 in all, by second 15 in nine | DATA |
 | First minute: 204 to 230 words, a new chapter about every 2 minutes | DATA |
 | 5 weaker videos by the same creators do all of that too. It is the entry ticket, not the reason to win | DATA |
-| The big ones go quiet more often: 16% of the time almost no speech, against 7%. Longest quiet part 35 s against 10 s | DATA, weaker ones are older |
+| The big ones have more time with few captions: 16% of the time against 7%. Longest such part 35 s against 10 s. Low captions, NOT measured silence | DATA, weaker ones are older |
 | Three earlier Ashen videos lost more than half their viewers by second 30 | DATA, small numbers |
 So: stakes by second 15, first real joke by second 60, dense talk in the setup, then **quiet for 20 to 40 s when the fight or reveal comes** and let the game sound carry it. (GUESS, test it)
 - Vary the cuts: some of 1 s, one held for 6 s, one silence. Equal lengths feel like a metronome.

@@ -31,7 +31,7 @@ Tags: **OWNER** = his order. **DATA** = measured on our own videos. **HOUSE** = 
 | G10 Sound | -16 LUFS plus or minus 1, true peak -1.0 dB or lower (aim for -1.5) | HOUSE |
 | G11 Phone | see the safe zone in file 06; smallest capital letter 64 px high | HOUSE |
 | G12 Facts | two sources each, with links and dates | HOUSE |
-| G13 Second 3 to 7 | the hero ACTS OUT the answer. No name, date, place, chemical or backstory before second 7, spoken or written | OWNER and DATA |
+| G13 Second 3 to 7 | the hero ACTS OUT the answer. No personal name, brand, date, place name, chemical word or backstory before second 7 (the everyday word for the object itself, "plug", "octopus", is fine), spoken or written | OWNER and DATA |
 | G14 First frame | the hero whole, large, already moving, the problem already happening | DATA (one video) |
 | G15 Tail | the video ends 0.4 s or less after the last word, unless the picture still pays off a joke | DATA (8 videos) |
 

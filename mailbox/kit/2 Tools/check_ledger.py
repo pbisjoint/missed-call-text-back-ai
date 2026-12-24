@@ -34,5 +34,5 @@ for lvl, k in MIN.items():
     have = sum(r["level"] == lvl for r in rows)
     if have < k: bad.append(f"only {have} {lvl} decisions, need {k}")
 if len(urls) < 8: bad.append(f"only {len(urls)} different sources, need 8")
-print("\n".join(bad[:60])); print(f"{'FAIL' if bad else 'FORM PASS'}: {len(rows)} decisions, {len(urls)} sources, {len(bad)} problems")
+print("\n".join(bad[:60])); print(f"{'FAIL' if bad else 'FORM ONLY, substance not checked'}: {len(rows)} decisions, {len(urls)} sources, {len(bad)} problems")
 sys.exit(1 if bad else 0)

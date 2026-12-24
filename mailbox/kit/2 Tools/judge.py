@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Measure a Short the same way every time.  usage: python judge.py video.mp4 [more.mp4 ...] [--json out.json]
-Needs: ffmpeg + ffprobe on PATH, numpy, opencv-python. Prints numbers only; the limits are in loop/claude/BAR.md."""
-import json, re, subprocess, sys
+Needs: ffmpeg + ffprobe on PATH, numpy, opencv-python. The limits are in "1 Rules/00 Rules for every video.md".
+This is a MACHINE check of part of the gates. All PASS does not mean a video is ready: G5 to G8 and G11 to G14 need eyes."""
+import hashlib, json, re, subprocess, sys
 import numpy as np, cv2
 
 def sh(c): return subprocess.run(c, capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -14,7 +15,7 @@ def measure(path):
     info = json.loads(sh(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=width,height,r_frame_rate,codec_type", "-of", "json", path]).stdout)
     v = next(s for s in info["streams"] if s["codec_type"] == "video"); dur = float(info["format"]["duration"])
     num, den = v["r_frame_rate"].split("/")
-    m = {"file": path.replace("\\", "/").split("/")[-1], "seconds": round(dur, 2), "width": v["width"], "height": v["height"], "fps": round(int(num) / int(den), 2)}
+    m = {"video_sha256": hashlib.sha256(open(path, "rb").read()).hexdigest(), "file": path.replace("\\", "/").split("/")[-1], "seconds": round(dur, 2), "width": v["width"], "height": v["height"], "fps": round(int(num) / int(den), 2)}
     a = sh(["ffmpeg", "-nostats", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"]).stderr
     tail = a[a.rfind("Summary:"):]
     g = lambda pat: (float(re.search(pat, tail).group(1)) if re.search(pat, tail) else None)
@@ -47,8 +48,9 @@ def measure(path):
     m["saturation"] = round(float(hsv[..., 1].mean()) / 255, 3); m["brightness"] = round(float(hsv[..., 2].mean()) / 255, 3)
     g0 = G[0].astype(np.uint8)
     m["frame0_contrast"] = round(float(g0.std()), 1); m["frame0_detail"] = round(float((cv2.Canny(g0, 60, 150) > 0).mean()), 3)
+    m["black_share"] = round(float((G.mean(axis=(1, 2)) < 12).mean()), 3)
     m["loop_diff"] = round(float(np.abs(G[0] - G[-1]).mean()), 1)
-    m.update(speech(path)); m["gates"] = gates(m)
+    m.update(speech(path)); m["tail_s"] = None if m.get("last_word_s") is None else round(dur - m["last_word_s"], 2); m["gates"] = gates(m)
     return m
 
 def speech(path):
@@ -56,25 +58,26 @@ def speech(path):
     try:
         from faster_whisper import WhisperModel
     except ImportError:
-        return {"words": None, "words_per_s": None, "hook_words": None, "hook_end_s": None, "max_pause_s": None, "transcript": None}
+        return {"words": None, "words_per_s": None, "hook_words": None, "hook_end_s": None, "max_pause_s": None, "last_word_s": None, "transcript": None}
     a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout, np.float32).copy()
     global _WM
     _WM = globals().get("_WM") or WhisperModel("base.en", device="cpu", compute_type="int8")
     seg, _ = _WM.transcribe(a, word_timestamps=True, beam_size=3, language="en")
     w = [(x.word.strip(), x.start, x.end) for s in seg for x in s.words]
-    if not w: return {"words": 0, "words_per_s": 0, "hook_words": 0, "hook_end_s": None, "max_pause_s": None, "transcript": ""}
+    if not w: return {"words": 0, "words_per_s": 0, "hook_words": 0, "hook_end_s": None, "max_pause_s": None, "last_word_s": None, "transcript": ""}
     text = " ".join(x[0] for x in w)
     n = next((i + 1 for i, x in enumerate(w) if x[0][-1:] in ".?!"), len(w))
     return {"words": len(w), "words_per_s": round(len(w) / max(w[-1][2] - w[0][1], 0.1), 2), "hook_words": n, "hook_end_s": round(float(w[n - 1][2]), 2),
-            "max_pause_s": round(float(max([b[1] - x[2] for x, b in zip(w, w[1:])] or [0])), 2), "transcript": text}
+            "max_pause_s": round(float(max([b[1] - x[2] for x, b in zip(w, w[1:])] or [0])), 2), "last_word_s": round(float(w[-1][2]), 2), "transcript": text}
 
 def gates(m):
-    """The machine-checkable part of BAR.md. NA = could not measure, which is not a pass."""
+    """NA = could not measure, which is not a pass. LOOK = only eyes can decide."""
     def g(v, ok): return "NA" if v is None else ("PASS" if ok(v) else "FAIL")
-    return {"G1 length<=25s": g(m["seconds"], lambda v: v <= 25), "G2 first change<=2.0s": g(m["first_change_s"], lambda v: v <= 2.0),
+    return {"G0 format 9:16, 540x960+, 60 fps": "PASS" if m["width"] >= 540 and abs(m["height"] / m["width"] - 16 / 9) < 0.02 and 59 <= m["fps"] <= 61 else "FAIL", "G1 length<=25s": g(m["seconds"], lambda v: v <= 25), "G2 first change<=2.0s": g(m["first_change_s"], lambda v: v <= 2.0),
             "G3 hook<=8 words and <=2.0s": "NA" if m.get("hook_end_s") is None else ("PASS" if m["hook_words"] <= 8 and m["hook_end_s"] <= 2.0 else "FAIL"),
             "G4a speech>=2.9 w/s": g(m.get("words_per_s"), lambda v: v >= 2.9), "G4b pause<=1.0s": g(m.get("max_pause_s"), lambda v: v <= 1.0),
-            "G9a frozen<=0.6s": g(m["longest_still_s"], lambda v: v <= 0.6), "G10 loudness": g(m["lufs"], lambda v: -17 <= v <= -15), "G10 peak": g(m["true_peak_db"], lambda v: v <= -1.0)}
+            "G9a frozen<=0.6s": g(m["longest_still_s"], lambda v: v <= 0.6), "G9b no black picture": g(m["black_share"], lambda v: v <= 0.01), "G10 loudness": g(m["lufs"], lambda v: -17 <= v <= -15), "G10 peak": g(m["true_peak_db"], lambda v: v <= -1.0),
+            "G15 tail<=0.4s": "NA" if m.get("tail_s") is None else ("PASS" if m["tail_s"] <= 0.4 else "LOOK")}
 
 if __name__ == "__main__":
     a = sys.argv[1:]; out = None
@@ -83,4 +86,5 @@ if __name__ == "__main__":
     if not a: sys.exit(__doc__)
     R = [measure(p) for p in a]
     for r in R: print(json.dumps(r))
+    print("MACHINE PART ONLY. Still to judge by eye: G5 promise paid, G6 said = seen, G7 continuity, G8 subject is king, G11 phone, G12 facts, G13 second 3 to 7, G14 first frame.", file=sys.stderr)
     if out: json.dump(R, open(out, "w"), indent=1)

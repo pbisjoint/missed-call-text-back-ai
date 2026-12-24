@@ -15,6 +15,7 @@ If "make short" does not say which channel, ask that one question.
 3. The rule file of the lane you work on
 4. `1 Rules/05 Voice words and humor.md` and `06 Pixels sound and export.md`
 5. `1 Rules/07 What we know and how sure.md`
+5b. `1 Rules/10`, `11` and `12`: how good every part must be, and why the minimum keeps rising. Then open the pictures in `8 Examples to beat` and keep them open while you work.
 6. `4 State/NOW.md` (what is live, what is waiting)
 7. The newest five entries of `LOG.md`
 Only open "6 History" when you need to know why.
@@ -26,6 +27,9 @@ Only open "6 History" when you need to know why.
 4. Set up the engine in a NEW folder (see `3 Engines/READ ME.md`). Never work inside the kit's copy.
 5. Make one test video that is NOT posted. Show it to the owner.
 6. Wait for the word SWITCH.
+
+## Tools that say no
+`kit.py` (order of work, locks), `judge.py` (finished video), `frame_check.py` (one picture), `test_kit.py` (38 ways to cheat, all must be stopped), `models/` (faces, plug, light). A tool never says "good". It only says what is broken.
 
 ## Every video, always the same way
 `python "2 Tools/kit.py" new shoebilly "stapler plate"` makes a job folder with a checklist.
@@ -66,11 +70,11 @@ If you skip step 4, the next AI starts blind. That is the one failure this kit e
 2. cTzL6UvfnK0 (the creepy fox, never publish) and dXON4bNTdmc (his finished Tuffest Player video, never touch).
 3. An approved still sheet and a measured voice file.
 4. It is the normal test batch from the Shorts feed, a floor and not a success. The goal is a breakout.
-5. Fell in October 2026, before the new videos. Best explanation: YouTube's 1 October change against re-used clips, 61 of 113 public videos are Spizee remixes. Likely, not proven. Ruled out: violations, too many uploads, the new videos.
+5. Fell in October 2026, before the new videos. Best explanation: YouTube's 1 October change against re-used clips, 61 of 113 public videos are Spizee remixes. Likely, not proven. Not the cause as far as we can see: too many uploads, the new videos. No violation notice was seen; the exact strike history is unknown.
 6. About 1 to 2.5 s after the drop, when 3 to 6 new places flash by and the star disappears. Wrong idea: that the drop itself, or its position, was the problem.
 7. "Well," or "You see," as second sentence, "and that is why..." as the last, "honestly / crazy / insane".
-8. Only for the moment of the hit (attribute swap) or just before he jumps. Otherwise sword.
-9. Get the newest `localize.py` fix, run it again. Never render on the fallback captions.
+8. Only for the moment of the smash: he jumps or falls first, swaps to the mace in the air just before he lands the hit. Otherwise sword or axe.
+9. Get the newest `localize.py`, build a NEW engine folder with it (it never repairs an old folder; `--check` tells you what is missing), run it again. Never render on the fallback captions.
 10. Look at the channel's private list. An error does not prove the upload failed. Never upload twice.
 11. Everything marked GUESS or HOUSE in the rule files.
 12. Measure it, write the fault list, save the kit.

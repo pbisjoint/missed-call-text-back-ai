@@ -29,7 +29,7 @@ A Short without a joke goes back to writing. Never: laugh tracks, "wait for it",
 - One number per sentence, three per film at most, each next to something you can picture.
 - One tense. No "they" when two things could be meant.
 - Words a 12 year old in Manila knows.
-- **Banned:** "Well," or "You see," as second sentence. "And that is why..." as the last. Honestly, crazy, insane, secret, nobody knows, you won't believe. "Not X. Y." as a dramatic trick. Questions to the viewer. "Subscribe" or "next time" in a Short.
+- **Banned:** "Well," or "You see," as second sentence. "And that is why..." as the last. Honestly, crazy, insane, secret, nobody knows, you won't believe. "Not X. Y." as an empty dramatic trick (allowed only when the picture turns it around at that moment: "He's not sad. He's upside down."). Any question after the first sentence. "Subscribe" or "next time" in a Short.
 - Do the word cut: every word that can go, goes. If your table cuts nothing, you did not do it.
 
 ## The narrator of all Shorts
