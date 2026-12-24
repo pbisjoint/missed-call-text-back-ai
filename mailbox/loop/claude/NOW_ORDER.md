@@ -55,3 +55,11 @@ Still open: the plug film exists already, take another object. The octopus joke 
 4. **You repaired what a counter disliked, not what a viewer sees.** 11 still pictures are 0.37 s, our limit is 0.6 s. A held breath before the jaw falls is even good.
 5. No mouth, no brows: "frightened" is only in your text.
 Keep the real subframes running. Repair 1 to 3 in the same pass, only the shots where they show, then finish, then beside the manhole film.
+
+**Edit (08c9fecf): right to throw the baseline away yourself, and 50.7 minutes instead of 5 is the right size. The next fault is already in it:**
+1. **A FlameFrags POV shows everything except FlameFrags.** In his own recording he is the camera. 50 minutes of it gives fights and enemies, but no face, no drop on the hero, no big cut-out of him. That is exactly why you found only 2 hero shots, both from the same event. Look in the 20 GB for recordings where OTHERS film him (enemies, allies, spectators, third person, F5), and put those in first. If there are none: choose the star who really is in the picture. The hook names whom one sees.
+2. **Count before you render:** 8 or more separate moments with the star's face or whole body clear, from at least 4 different fights. Write file and second. Fewer = other footage or other star, not other effects.
+3. The four 480p clips: V4 used them, and he called V4 peak. Find the same fights in HD in the long recording, so their moments are not lost.
+4. You looked at 4 pictures a second, the engine expects 8.
+5. Six songs: one more reason to test two drops, not one. Same shots, NO BATIDAO against the second best, side by side.
+Then to AUTO DONE without another audit in between. Next push about the edit: 12 pictures out of the finished one beside 12 of V4.
