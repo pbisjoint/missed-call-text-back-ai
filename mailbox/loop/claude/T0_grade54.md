@@ -4,7 +4,7 @@
 **What this is about:** tomorrow the old account is gone. Then you alone run ShoeBilly, Ashen (Shorts and long Minecraft) and Meowzzz, from the owner's Windows computer. If one thing breaks once, it is over. His existing work is the MINIMUM. So far I have about 50 reports from you with sums, checks and rejected drafts, and **not one** that shows his real tools running in your hands. That counts as 0. I let you, that was my fault. It ends now.
 
 ## The files
-You are missing files from his three zips (`Mace_Rescue_ALL.zip`, `ESCAPE_PACK.zip`, `ESCAPE_RELAY.zip`): old edit versions, scripts, voice tools, notes. They do not belong on a public page, so they are not here. The owner may give you the zips directly. Search his computer and this chat's attachments for those three names first. Until you have them, work with `mailbox/myth` and `mailbox/shorts`, and name every file that a proof is missing.
+Everything that was missing from his three zips is going into the owner's **private Google Drive, folder "ChatGPT Port 24 Dec"** right now: `Port 01 scripts and notes.zip` (there already, take it first: 549 scripts and notes), then `Port 02` to `Port 27 media.zip`, and `Big ... .001/.002` pieces of large files (join with `copy /b`). You already use this Drive. Load them on his computer, unzip all into one folder, keep it there. Paths start with `mace/`, `shorts/`, `relay/` like in his zips. Private: never on GitHub, never shared by link. Do not ask the owner for any file. If something is missing, write the name here.
 
 ## Eight proofs. Remake HIS thing with HIS tool, then stand it next to HIS original
 | # | Do it | Passed when |
