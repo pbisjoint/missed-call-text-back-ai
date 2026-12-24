@@ -1,5 +1,17 @@
 # Thumbnails and titles for long Minecraft videos (study of the old Zach chat, 23 Dec 2026, 2,468 videos)
 
+## HIS TASTE FIRST (OWNER). Open `8 Examples to beat/Thumbnails he approved` before you draw one line
+On 24 December 2026 two AIs made nine polite "person stands next to a thing" pictures for him. His answer: "Bro the fuk is that thumbnail". Neither had opened the thumbnails he had approved the day before. What his have, all of them:
+- **Cursed.** One huge, disgusting, funny face that fills half the picture and looks at you. Real skin, wet, wrong. Not cute, not pretty, not clean 3D.
+- **Ashen as a selfie**, his real skin, white outline, arm cut by the edge. He does not understand how bad the situation is.
+- **Something in the background that should not be happening**, many small ones of it.
+- **The Snapchat bar**: grey, across the whole width, Liberation Sans, lower case, one deadpan sentence that makes it worse, 1 to 3 emojis (😭✌🥀).
+- **A Minecraft name tag** over the monster, his real world in daylight behind.
+- He likes unstable, not wholesome. "kinda like a lil bit mentally unstable funny personality lol"
+**Test:** put it between his nine and six real rivals at 160 px. Would he send it to a friend without a word? If you need to explain the joke, it is dead.
+The champion is `8 Examples to beat/long video thumbnail Gerald.jpg`, tools in `3 Engines/Thumbnail maker`.
+
+
 Own study, 2026-12-23. 2,468 long Minecraft videos up to 400 days old, 181 channels.
 Every video is compared with ITS OWN channel's median views (x), so big channels don't skew it.
 557 hits (3x or more), 368 flops (0.5x or less).

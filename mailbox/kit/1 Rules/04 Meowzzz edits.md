@@ -14,6 +14,8 @@ Watermark: meowzzz.
 **The star is almost never there (ChatGPT looked through all 900 pictures of the 15 s FlameFrags edit, 24 Dec 2026).** 21 parts, FlameFrags clearly visible in 2 of them. After the drop he is there 17% of the time, once, and that is the opening picture again. The title promises him, the edit shows his enemies. This fits the loss at 7.5 to 9.4 s (DATA for one edit, reason LIKELY).
 **New minimum:** the person in the title is recognisable in at least 70% of the time after the drop, and in every part that is longer than 0.6 s. A name on the picture of somebody else does not count. The same portrait twice does not count twice. Before cutting: make a list "file, second, star recognisable yes or no". Fewer than 8 good star moments in the footage = other star or other story, not other effects.
 
+**First star version (24 Dec 2026): star visible 75% after the drop, and still not enough.** Four dead seconds at the start (fog, a chest plate without a face), six places after the drop, no end. So the rule has two halves: the star is there, AND it is one fight in which every shot changes who is winning. Frame 0 is his best face. The hotbar is completely in or completely out. Hearts are a clock: under 3 hearts just before the drop.
+
 ## Rules for the next edit
 1. The first three shots after the drop show the SAME star as the hook, face or name tag readable, 0.45 s or longer each, one continuing action: he swings, it lands, someone falls. (GUESS, this is the running test)
 2. The first big hit lands exactly on the drop.
