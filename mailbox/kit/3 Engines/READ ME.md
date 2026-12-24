@@ -19,5 +19,4 @@ One text file that unpacks itself. The first lines of the file say how. SHA-256 
 It needs his footage in `input/` (5 minutes or more) and 3 or more songs in `songs/`.
 
 ## Minecraft film rig
-Not inside the small kit because of its size and because it contains his voice. Put `Mace_Rescue_ALL.zip` (292 MB, he has it) into this folder. Inside it: read `00_READ_FIRST.md`, then `MACE_DEEP_HANDOFF.md`.
-The raw Myth footage is in three more zips that the chat "Minecraft mace video plan" sent him. Keep them next to it.
+In the MASTER: `python RUN.py minecraft setup`, then `start`, `film ep1.py`, `cut`. One file does everything: `mailbox/tools/rig.py`, Windows and Linux, with or without a screen. Windows part not yet tested on his computer.

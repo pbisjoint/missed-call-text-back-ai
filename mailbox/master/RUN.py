@@ -11,6 +11,7 @@
   python RUN.py job new <shoebilly|ashen|long|meowzzz> "<name>" | job <folder> | jobs
   python RUN.py judge <video.mp4>
   python RUN.py where <part of a name>                  finds any file, also one that is stored under another name
+  python RUN.py ask <word> [<word> ...]                 searches every rule, log, chat and script for lines with all these words
   python RUN.py save "<what changed>"                   new MASTER zip next to this folder
 Work happens in the folder ChannelWork in your home folder (other place: set CHANNEL_WORK). This folder stays clean."""
 import csv, hashlib, json, os, pathlib, platform, shutil, subprocess, sys, time, zipfile
@@ -25,9 +26,10 @@ def sha(p):
 GUIDE = {"minecraft": "1 ASHEN MINECRAFT VIDEO.md", "ashen": "2 ASHEN SHORT.md", "shoebilly": "3 SHOEBILLY SHORT.md", "edit": "4 MEOWZZZ EDIT.md"}
 R = "Kit/1 Rules/"; S = "Kit/4 State/"
 ALL = ["AI START HERE.md", "5 BETTER THAN US.md", R + "00 Rules for every video.md", R + "05 Voice words and humor.md", R + "06 Pixels sound and export.md", R + "07 What we know and how sure.md", R + "08 Owner orders.md", R + "09 Never do this.md", R + "11 The bar keeps rising.md", R + "12 Every part has a minimum.md", S + "HIS THREE ACCOUNTS.md", S + "LESSONS.md", S + "NOW.md", S + "RESULTS.csv", "Kit/LOG.md", "Chats/HIS WORDS.md"]
+Z = "Kit/6 History/Zach chat relay 24 Dec/"; E5 = "Port/esc/"
 LANE = {"minecraft": [GUIDE["minecraft"], "What ChatGPT learned/ashen_minecraft.md", R + "03 Ashen long Minecraft videos.md", R + "13 Thumbnails and titles for long videos.md", S + "MC_THUMBNAIL_PLAYBOOK.md", "mailbox/myth/MACE_DEEP_HANDOFF.md", "mailbox/myth/05_tuffest_edit/v6/edl.py", "mailbox/myth/05_tuffest_edit/v6/script.py", "mailbox/myth/11_film_rig/act.py", "mailbox/myth/11_film_rig/ep1.py", "mailbox/myth/11_film_rig/cut/eng.py"],
-        "ashen": [GUIDE["ashen"], "What ChatGPT learned/ashen_short.md", R + "02 Ashen Shorts.md", R + "10 Models faces light and picture.md", S + "topic_queue.md", S + "word_sheets.md", S + "script_packs.md", S + "OPENINGS THAT WORK.md", "Kit/3 Engines/READ ME.md"],
-        "shoebilly": [GUIDE["shoebilly"], "What ChatGPT learned/shoebilly_short.md", R + "01 ShoeBilly Shorts.md", R + "10 Models faces light and picture.md", S + "topic_queue.md", S + "OPENINGS THAT WORK.md", "Kit/3 Engines/READ ME.md", "Kit/3 Engines/New film maker/READ ME.md"],
+        "ashen": [GUIDE["ashen"], "What ChatGPT learned/ashen_short.md", R + "02 Ashen Shorts.md", R + "10 Models faces light and picture.md", S + "topic_queue.md", S + "word_sheets.md", S + "script_packs.md", S + "OPENINGS THAT WORK.md", "Kit/3 Engines/READ ME.md", Z + "20_DECISIONS_AND_REASONS.md", Z + "21_GOING_FURTHER.md"],
+        "shoebilly": [GUIDE["shoebilly"], "What ChatGPT learned/shoebilly_short.md", R + "01 ShoeBilly Shorts.md", R + "10 Models faces light and picture.md", S + "topic_queue.md", S + "OPENINGS THAT WORK.md", "Kit/3 Engines/READ ME.md", "Kit/3 Engines/New film maker/READ ME.md", Z + "20_DECISIONS_AND_REASONS.md", Z + "21_GOING_FURTHER.md"],
         "edit": [GUIDE["edit"], "What ChatGPT learned/meowzzz_edit.md", R + "04 Meowzzz edits.md"]}
 def rlog(): p = W / "read_log.json"; return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
 def open_files(l):
@@ -107,6 +109,15 @@ def main(a):
         q = " ".join(a).lower(); D = H / "Port/ALREADY THERE.csv"; [print(p.relative_to(H).as_posix()) for p in sorted(H.rglob("*")) if p.is_file() and q in p.name.lower()]
         if D.is_file(): [print(x["left out"], " is the same as ", x["is here"]) for x in csv.DictReader(open(D, encoding="utf-8")) if q in x["left out"].lower()]
         return 0
+    if c == "ask" and a:
+        w = [x.lower() for x in a]; n = 0
+        for p in sorted(H.rglob("*")):
+            if p.suffix.lower() not in (".md", ".txt", ".csv", ".json", ".py") or not p.is_file() or p.name == "MASTER_LIST.csv": continue
+            for i, l in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                if all(x in l.lower() for x in w):
+                    k = l.lower().find(w[0]); print(f"{p.relative_to(H).as_posix()}:{i}: {l[max(0, k - 120):k + 240].strip()}"); n += 1
+                    if n >= 60: print("... more. Add a word"); return 0
+        print(n, "lines"); return 0
     if c == "judge" and a: return go(PY, K / "2 Tools/judge.py", *a)
     if c == "save" and a:
         with open(K / "LOG.md", "a", encoding="utf-8") as f: f.write(f"\n- {time.strftime('%Y-%m-%d %H:%M')} {a[0]}\n")
