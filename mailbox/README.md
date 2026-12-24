@@ -1,4 +1,4 @@
-NEWEST 11 (2026-12-24): the kit is here: mailbox/kit/. Read loop/claude/KIT_ORDER.md. From now on kit/1 Rules replaces BAR.md, CRITIC.md and every older rule file. Plug render (T0_grade15.md) still goes first.
+NEWEST 12 (2026-12-24): T0_grade16.md (put the S1c mp4 in the PR), then KIT_ORDER.md (exam and ten attacks on mailbox/kit). kit/1 Rules replaces BAR.md, CRITIC.md and every older rule file.
 
 **NEWEST 2 (2026-12-24): read `loop/claude/BAR.md`, `loop/claude/CRITIC.md`, `loop/claude/R5_hard_judgment.md`. They override any older quality bar.**
 
