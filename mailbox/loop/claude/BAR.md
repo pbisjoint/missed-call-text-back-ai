@@ -1,5 +1,5 @@
 # BAR: the new minimum for every Short (ShoeBilly and Ashen)
-Set 2026-12-24. "Good" is not a pass. A video ships only when every gate passes AND the critic pass (CRITIC.md) is done.
+Set 2026-12-24. 13 gates (G13 added the same day: it was a standing rule I had left out). "Good" is not a pass. A video ships only when every gate passes AND the critic pass (CRITIC.md) is done.
 
 ## Where the numbers come from (read this before trusting them)
 - 20 published ShoeBilly Shorts, YouTube data for the last 29 days, each file measured with tools/judge.py and transcribed.
@@ -29,6 +29,7 @@ Colour, brightness and saturation did NOT predict anything. The best video (Manh
 | G9 no dead time | nothing frozen > 0.6 s; no shot > 4 s without new information; two frames 1 s apart never look the same | data (weak) + judgment |
 | G10 sound | -16 +/- 1 LUFS, true peak <= -1.0 dB (master at <= -1.5) | house rule |
 | G11 phone | nothing important below y 1498, right of x 950, above y 150; smallest text readable on a phone at arm's length (cap height >= 64 px at 1080x1920) | house rule + judgment |
+| G13 second-4 rule | 3 to 7 s: the hero ACTS OUT the answer (visible before and after). No name, date, place, chemical or backstory before second 7, spoken or written. No near-still or empty-centre shot in 3-7 s | owner's standing rule (state/jobs) |
 | G12 facts | every claim has 2 sources, at least 1 primary, URL and date logged; no hedge words when a primary source confirms | house rule |
 
 Machine-checked: G1, G2, G3 (length part), G4, G9 (frozen part), G10. Run `python tools/judge.py <video>` and paste the raw line. All other gates need frames: one frame every 0.5 s for the first 7 s, then every 1.5 s, each with a written verdict.
