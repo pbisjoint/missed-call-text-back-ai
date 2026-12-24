@@ -1,4 +1,4 @@
-NEWEST 3 (2026-12-24): read loop/claude/BEST_CRITICISM.md (measured leaks in the best videos, work W1 to W6) and T0_grade6.md.
+NEWEST 3 (2026-12-24): read loop/claude/BEST_CRITICISM.md, then T0_grade7.md and T0_grade8.md (order of work: S1, S2, L1 to L5).
 
 **NEWEST 2 (2026-12-24): read `loop/claude/BAR.md`, `loop/claude/CRITIC.md`, `loop/claude/R5_hard_judgment.md`. They override any older quality bar.**
 

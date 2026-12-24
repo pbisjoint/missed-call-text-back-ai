@@ -53,7 +53,8 @@ Small samples (29 to 120 engaged views in the window), direction only:
 | 1:01 "Misclicked" (4,429 lifetime) | 63% | 44% | end | - |
 | 0:55 "PREGNANT" | 70% | 47% | end | - |
 All three have lost more than half by second 30. Myth is planned at 24 to 27 minutes, so its first 30 seconds matter more than everything after chapter 3.
-Faults in Myth's narration (48 lines, 466 words, good voice, do not flatten it):
+OUTDATED, see T0_grade8.md: the episode is finished at 20:25 and its script has changed. The faults below are about the old 48-line copy; check them against the current one.
+Faults in the old narration (48 lines, 466 words, good voice, do not flatten it):
 - 12 of 48 lines start with "So". Keep 3.
 - The same fact is told four times: h2, h3, g4, i1 (this mace cannot exist). Keep the hook and one reveal.
 - a1 to a3 are three rules in a row. Each rule must be spoken over a picture of it being broken or obeyed.
@@ -66,5 +67,5 @@ Never touch the already finished video dXON4bNTdmc.
 - W2 Next ShoeBilly object: 12 pitches, each with its frame 0 and its second-4 demo in one sentence. Kill 9, with the reason.
 - W3 Meowzzz: open both published edits in Studio (owner's own videos) and log every cut from 6 to 12 s. If playback is blocked, write BLOCKED.
 - W4 Ashen: re-storyboard the shoe thief so the pile is hidden until the payoff. Three different frame 0 ideas for the next three stories.
-- W5 Myth: a shot list for 0:00 to 1:00, an event at least every 5 s, using the existing footage names 01a to 02c, plus five alternative cold opens (first 8 s). Then a one-page case for and against 24 minutes versus 10.
+- W5 (DONE, replaced by L1 to L5 in T0_grade8.md) Myth: a shot list for 0:00 to 1:00, an event at least every 5 s, using the existing footage names 01a to 02c, plus five alternative cold opens (first 8 s). Then a one-page case for and against 24 minutes versus 10.
 - W6 For each of W1 to W5: name the weakest decision you made yourself, and say what would replace it.
