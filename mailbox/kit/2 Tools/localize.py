@@ -35,6 +35,8 @@ def put(src, dst):
     elif not dst.exists():
         dst.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(src, dst); new.append(dst)
 put(X / "shorts_export", E / "shorts_export")
+WT = pathlib.Path(__file__).resolve().parent / "word_times.py"
+if WT.is_file(): put(WT, E / "shorts_export" / "tools" / "word_times.py")
 put(X / "fox_kit", E / "fox_kit")
 for f in sorted((X / "fox_kit" / "example").iterdir()):
     if f.is_file(): put(f, E / "fox_kit" / f.name)
@@ -56,6 +58,8 @@ for p in new:
         u = u.replace('run([sys.executable, "-m", "pip", "install", "-q", "--upgrade", "pip"], check=False)', 'if any(x.startswith("STOP") for x in notes): sys.exit("\\n".join(notes))\nrun([sys.executable, "-m", "pip", "install", "-q", "--upgrade", "pip"], check=False)')
     if p.name == "cycle.py":                    # without NOFADE the last 0.15 s fades to dark and the loop breaks (measured 72 vs 13 loop difference)
         u = u.replace("env = dict(os.environ, ", 'os.environ.setdefault("NOFADE", "1")\nenv = dict(os.environ, ', 1)
+    if p.name == "cycle.py" and WT.is_file():   # Whisper hears WHICH words, not exactly WHEN (up to 0.3 s off). This pass measures the sound and changes only the times
+        u = u.replace('    run([PY, "mc/align_robust.py", VO])', '    run([PY, "mc/align_robust.py", VO]); subprocess.run([PY, "tools/word_times.py", "--fix", VO], env=env)\n    #', 1)
     if p.name == "align_words.py":              # a word heard after the line's end got end < start and killed the whole alignment (random, about 1 run in 4)
         u = u.replace('            if not w.word.strip(): continue\n', '            if not w.word.strip() or st / 16000 + w.start >= L["end"]: continue\n')
     for a, b in RULES: u = u.replace(a, b)

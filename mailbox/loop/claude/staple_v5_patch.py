@@ -1,4 +1,4 @@
-"""Staple Short: V4 -> V5. Three repairs, nothing else. Pictures 0 to 305 change only by 1 and 2, pictures 306 to 402 by 3. Written and tested by Claude, 24 December 2026.
+"""Staple Short: V4 -> V5. Four repairs, nothing else. Pictures 6 to 68 change by 4, pictures 306 to 402 by 3, single pictures elsewhere by 1 and 2. Written and tested by Claude, 24 December 2026.
   python staple_v4_patch.py <V3 source> <V4 source>      first
   python staple_v5_patch.py <V4 source> <V5 source>
 Stops if the V4 file is not exactly the known one or if one place is not found once."""
@@ -32,4 +32,10 @@ rep("gaze_deg=mix(-25,25,ease((t-12.10)/.50))", "gaze_deg=mix(-25,25,ease((t-12.
 rep("(t-12.34)/.12", "(t-12.72)/.12")
 rep("eyes='wide' if 12.10<=t<12.80 else 'happy'", "eyes='wide' if 12.36<=t<13.00 else 'happy'")
 rep("look=(.35,.02) if t<12.10 else (0,-.23)", "look=(.35,.02) if t<12.40 else (0,-.23)")
+# 4. 0.37-1.87 s, the hook: one and a half seconds of nearly the same picture, and his feet were bent long before the voice says it. Now the press comes in stages: hit at 0.20 s, he pushes back, further on 'bend' (1.09 s), and on 'outward' (1.72 s) the feet snap out, he stares at them. In between he trembles
+rep("mix(.21,.72,ease((t-.20)/.10)) if t<.30 else mix(.72,.91,ease((t-.30)/1.60))", "mix(.21,.52,ease((t-.20)/.10))-.13*ease((t-.36)/.30)+.03*ease((t-.70)/.35)+.15*ease((t-1.07)/.13)+.05*ease((t-1.20)/.50)+.29*ease((t-1.70)/.11)-.05*math.sin(math.pi*max(0,min(1,(t-1.81)/.14)))")
+rep("'strain' if t<1.06 else 'angry';mouth='oh' if t<.20", "'strain' if t<1.09 else 'angry' if t<1.70 else 'wide';mouth='oh' if t<.20")
+rep("look=(.10,.88) if t<.20 or loop else (.10,-.25)", "look=(.10,.88) if t<.20 or loop else (.10,-.25) if t<1.09 else (.45,-.10) if t<1.70 else (.05,-.70)")
+rep("*(1-.5*ease((t-1.06)/.8))-.11*release", "*(1-.5*ease((t-1.06)/.8))-.11*release+(.05*math.exp(-9*(t-1.81))*math.sin(2*math.pi*6*(t-1.81)) if 1.81<t<2.3 else 0)+.010*math.sin(2*math.pi*7.5*t)*ease((t-.32)/.2)*(1-ease((t-1.60)/.1))*(0 if loop else 1)")
+rep("look=(mix(.10,.65,release),mix(-.25,.75,release))", "look=(mix(.05,.65,release),mix(-.70,.75,release))")
 open(dst, "w", encoding="utf-8", newline="\n").write(s); print("V5 written", hashlib.sha256(s.encode()).hexdigest())

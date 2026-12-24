@@ -1,4 +1,5 @@
 """word_times.py <voice.wav or film.mp4> <script.txt | timings.json | words.json> <out folder>     exact word times. Runs offline, needs: pip install pocketsphinx
+word_times.py --fix <voice folder of the Shorts engine>     the same for an engine folder, only the times in words.json change
 Whisper is good at WHICH words are spoken and weak at WHEN: in the staple Short (24 Dec 2026) it put 'slides' 0.23 s too early, the whole last scene was cut to that wrong time,
 and the picture was already gone when the voice said it. This tool knows the script and only looks for WHEN (forced alignment). Writes words.json [{w,s,e}] and timings.json for captions.py.
 Tested on 24 Dec 2026 with 36 clean lines of 11 voices joined in ten different orders at known times: 356 of 360 line starts within 50 ms, middle error 5 ms, the worst 0.54 s.
@@ -59,7 +60,26 @@ def align(audio, lines):
         last = k + 1
         if glued and q["e"] - q["s"] > .1: before["e"] = p["e"]; p["s"] = q["s"]; p["e"] = q["s"] = round(p["s"] + max(.04, min(.12, .35 * (q["e"] - q["s"]))), 3)
     return W, a, list(dict.fromkeys(new))
+def fix(vo):
+    """engine folder with vo.wav, words.json, lines.json, timings.json: only the times in words.json change. Any doubt: nothing changes, and the reason is printed. Never stops the engine"""
+    f = os.path.join(vo, "words.json"); J = json.load(open(f, encoding="utf-8"))
+    try:
+        try: import pocketsphinx
+        except ImportError: subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pocketsphinx"], check=True)
+        W, a, new = align(os.path.join(vo, "vo.wav"), [" ".join(x["w"] for x in J)])
+        if [x["w"] for x in W] != [x["w"] for x in J]: raise ValueError("the words do not fit together")
+        T = json.load(open(os.path.join(vo, "timings.json"), encoding="utf-8")); L = [(t["start"] - .15, t["end"] + .15) for t in T]
+        n = 0; far = []; out = [dict(x) for x in J]
+        for o, w in zip(out, W):
+            home = next((l for l in L if l[0] <= (o["s"] + o["e"]) / 2 <= l[1]), None)
+            if home and home[0] <= w["s"] and w["e"] <= home[1]: far.append(abs(w["s"] - o["s"])); o["s"], o["e"] = w["s"], w["e"]; o.update({k: o[v] for k, v in (("start", "s"), ("end", "e")) if k in o})
+            else: n += 1
+        if n > len(J) * .2 or any(b["s"] < a_["s"] for a_, b in zip(out, out[1:])): raise ValueError(f"{n} words fall out of their line")
+    except Exception as e: print("word times stay as Whisper heard them:", e); return
+    json.dump(J, open(os.path.join(vo, "words_whisper.json"), "w", encoding="utf-8"), indent=1); json.dump(out, open(f, "w", encoding="utf-8"), indent=1)
+    print(f"exact word times: {len(far)} of {len(J)} words measured in the sound, moved by {1000 * float(np.median(far)):.0f} ms in the middle, {1000 * max(far):.0f} ms at most")
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--fix": fix(sys.argv[2]); sys.exit(0)
     if len(sys.argv) < 4: sys.exit(__doc__)
     lines = load_text(sys.argv[2]); lines = [s for l in lines for s in re.split(r"(?<=[.!?])\s+", l) if s]; W, a, new = align(sys.argv[1], lines); out = sys.argv[3]; os.makedirs(out, exist_ok=True)
     bad = [x["w"] for x in W if x["e"] - x["s"] < .025]; pace = len(W) / (len(a) / 16000)
