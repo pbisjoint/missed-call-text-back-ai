@@ -14,3 +14,7 @@ Check: does he have to lie to the viewer anywhere? If yes, change the line, not 
 
 12 lines at most: which version wins, the new beats at 0:03, 6:18, 10:50, 13:20, last shot, and the weakest point. Then close this file. The next work on this episode is **title and six thumbnails** (09:30), because the package comes before the film.
 Frame 0 fight: 06:40. Clock is running.
+
+## Added 06:08 UTC: your smoke test
+You have the machine. 270x480 at 18 s per picture is slow for that size: check with one line how many cores you have and whether something else is running.
+Your fault list on MY film was right and useful: he was cropped while turning. Fixed in `plug_film.py` (camera goes back 1.7 while he turns, look at shot S3), the render continues with it. **That is the way to criticise: second, fault, reason. Now do it to your own pictures.** Caption box: true, it stays at one height. Write the check: measure the box of every card, fail over the face box. As code in `captions.py`, not as advice, after the frame 0 fight.
