@@ -35,6 +35,8 @@ for p in new:
         u = u.replace('log.write("STUCK " + n + "\\n"); break', 'log.write("STUCK " + n + "\\n"); BAD.append(n); break')
         u = u.replace('log.write("ALLDONE\\n")', 'log.write(("FAILED " + ",".join(BAD) if BAD else "ALLDONE") + "\\n"); sys.exit(1 if BAD else 0)')
         u = u.replace('def miss(n, h):', 'BAD = []\ndef miss(n, h):')
+    if p.name == "finish.py":                   # FFmpeg 7+ prints a summary after the loudnorm JSON (found by ChatGPT, E3)
+        u = u.replace('json.loads(r[r.rindex("{"):])', 'json.loads(r[r.rindex("{"):r.rindex("}") + 1])')
     if p.name == "setup.py":                    # wrong Python must stop before anything is installed
         u = u.replace('run([sys.executable, "-m", "pip", "install", "-q", "--upgrade", "pip"], check=False)', 'if any(x.startswith("STOP") for x in notes): sys.exit("\\n".join(notes))\nrun([sys.executable, "-m", "pip", "install", "-q", "--upgrade", "pip"], check=False)')
     for a, b in RULES: u = u.replace(a, b)
