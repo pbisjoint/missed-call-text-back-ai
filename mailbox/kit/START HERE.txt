@@ -1,0 +1,23 @@
+CHANNEL KIT
+Everything needed to make and run ShoeBilly, Ashen and Meowzzz.
+Any AI can take over with this folder. No AI is special.
+
+MOVING TO A NEW AI (or if the old one stops working)
+1. Give the new AI this whole folder, or the newest zip from "Backups".
+2. Paste this:
+
+   Read "AI START HERE.md" in this folder and follow it.
+   Do the exam first. Change nothing and post nothing until I say SWITCH.
+
+3. Read its exam answers. The right answers are at the end of "AI START HERE.md".
+4. Turn the old AI's scheduled jobs OFF. Then say SWITCH to the new one.
+   Never let two AIs run the posting jobs at the same time.
+
+EVERY DAY
+You only say: make short, make edit, or make video long.
+The AI makes it, checks it, shows you, and posts only when you say yes.
+
+KEEP THIS FOLDER SAFE
+- Keep one copy on this computer and one somewhere else (USB stick or Drive).
+- The voice files can make "you" say anything. Never share them.
+- No passwords belong in here.

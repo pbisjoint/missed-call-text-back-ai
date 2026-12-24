@@ -1,0 +1,25 @@
+# Meowzzz edits (Unstable SMP)
+Made only with the engine file `3 Engines/Meowzzz engine/UNSTABLE_SMP_EDIT_ENGINE_ALL_IN_ONE.txt`. Follow its own instructions. Settings go in `config/user.json`, never in protected files.
+Watermark: meowzzz.
+
+## Before the first edit on a new computer
+`python scripts/doctor.py`, then `python tests/selftest.py`. Both must say PASS. The self-test takes about 30 minutes on a weak machine. A PASS means the machine works, not that an edit is good. If an AI is not allowed to run the self-test (it makes test music), the owner runs it himself.
+
+## What we measured on two published edits (4,355 and 1,611 views, 15.0 s each)
+- The first 7 seconds hold people as well as our best Shorts.
+- The song drop is at 6.9 and 6.6 s. People stay through it.
+- They leave at 7.5 to 9.4 s, 12 to 18% per second. There the edits show 3 to 6 new places at 0.27 s each and the star of the edit is gone.
+- **Wrong idea, do not repeat it:** "the drop is too late". Changing `drop_frac` is not the fix.
+
+## Rules for the next edit
+1. The first three shots after the drop show the SAME star as the hook, face or name tag readable, 0.45 s or longer each, one continuing action: he swings, it lands, someone falls. (GUESS, this is the running test)
+2. The first big hit lands exactly on the drop.
+3. New places only from the fourth shot after the drop.
+4. No shot from before the drop comes back after it.
+5. The last 1.5 s shows something new.
+6. The hook names one person and one threat.
+How we know if it works: loss between 0.5 and 2.5 s after the drop. Old edits 12 to 18% per second. Good is under 8%.
+
+## Where to post
+Not on ShoeBilly and not on Ashen. They are built on other creators' footage, and that is the likeliest reason Ashen lost its reach. Credit the footage and the song in the description. Claims are possible: check the song's permission first.
+His reference style: ten edits by one creator, measured in the engine's `config/reference_fingerprint.json` (15.7 to 33.2 s long, drop at 41 to 84% of the length).
