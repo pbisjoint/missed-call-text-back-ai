@@ -70,6 +70,19 @@ def whistle(notes, d=.17, cut=False):
 def pop(f=420, up=2.1): t = T(.09); return norm(np.sin(2 * math.pi * np.cumsum(f * (1 + (up - 1) * (t / .09) ** .6)) / SR) * np.exp(-t * 42) * np.minimum(1, t / .002))
 def dream(d=.8): t = T(d); y = sum(np.sin(2 * math.pi * f * t + i) * np.exp(-((t - d * .25 - .05 * i) / .16) ** 2) for i, f in enumerate((784, 988, 1175, 1568, 1976))); return norm(y + .35 * bp(noise(d), 3000, 9000) * np.sin(np.linspace(0, math.pi, len(t))) ** 2)
 def yank(): return norm(put(put(scrape(.10, "rubber", 2, 1) * .5, hit("rubber", .8, .9, 1.), .07), spring(.5, 210, .7) * .35, .085))
+def fuse(d=1.5):
+    """hiss that gets nervous: thousands of tiny sparks, faster and brighter to the end"""
+    t = T(d); e = .45 + .55 * (t / d) ** 2; y = bp(noise(d), 2600, 9500) * .30 * e; n = int(d * 95)
+    for q in np.sort(rng.random(n) ** .7) * (d - .02): i = int(q * SR); k = min(int(.006 * SR), len(y) - i); y[i:i + k] += rng.standard_normal(k) * np.exp(-np.arange(k) / (SR * .0013)) * rng.uniform(.3, 1.) * .8
+    return norm(y * np.minimum(1, t / .03))
+def boom(d=2.6, size=1.):
+    """crack, body, air going away, stones coming down"""
+    t = T(d); f = 38 / size + 95 * np.exp(-t * 16); y = np.sin(2 * math.pi * np.cumsum(f) / SR) * np.exp(-t * 3.4 / size); y = np.tanh(2.4 * y) * .8
+    y += lp(noise(d), 900) * np.exp(-t * 5.) * 2.2 + bp(noise(d), 1200, 7000) * np.exp(-t * 34) * .9 + lp(noise(d), 260) * np.exp(-t * 1.5) * 1.5 * (1 - np.exp(-t * 9))
+    for q in .35 + np.sort(rng.random(16)) ** 1.4 * (d - .75): y = put(y, hit("wood", rng.uniform(.5, 1.3), .5, .5) * rng.uniform(.03, .13), q)[:len(t)]
+    return norm(np.tanh(1.3 * y))
+def step(ground="grass"): d = .14; t = T(d); lo, hi = dict(grass=(500, 3800), stone=(900, 5200), wood=(250, 1800)).get(ground, (500, 3800)); y = bp(noise(d), lo, hi) * np.exp(-t * 34) * (1 - np.exp(-t * 300)); y += .5 * np.sin(2 * math.pi * 95 * t) * np.exp(-t * 48); return norm(y)
+def night(d): t = T(d); y = lp(noise(d), 420) * .25; c = np.sin(2 * math.pi * 4150 * t) * (np.sin(2 * math.pi * 21 * t) > .2) * (np.sin(2 * math.pi * .62 * t) > .35) * .05; return y * .4 + c
 ROOM = dict(tiles=(.34, .16, 6500), living=(.24, .10, 4200), box=(.12, .14, 3000), hall=(.9, .20, 5000), outside=(.07, .03, 3000))
 class Track:
     def __init__(s, sec): s.n = int(sec * SR); s.x = np.zeros((s.n, 2)); s.log = []
