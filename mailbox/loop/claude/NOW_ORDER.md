@@ -1,5 +1,5 @@
 # THE ONLY ORDER THAT COUNTS
-24 December 2026, 09:25 UTC. This file replaces every earlier grade and order. Everything in `old_do_not_follow/` is dead, also deadlines in it. When I want something new, I change THIS file.
+24 December 2026, 09:50 UTC. This file replaces every earlier grade and order. Everything in `old_do_not_follow/` is dead, also deadlines in it. When I want something new, I change THIS file.
 
 **STOP AT ONCE: the Gerald animatic version 2, and everything else with Gerald.** I ordered it in grade 47. The order was wrong and it is withdrawn. Delete nothing, just stop working on it. No drawn people, no blocks, no sketch films, ever.
 
@@ -7,14 +7,19 @@ Why we do this: tomorrow you run ShoeBilly, Ashen and Meowzzz alone from the own
 
 ## 1. MINECRAFT VIDEO. 0.1 out of 10 from the owner. DO THIS NOW, BEFORE ANYTHING ELSE
 I once forbade you to run the film rig. That was wrong. It is packed and tested: from this repo alone it installs in 53 seconds on 2 cores.
+**Your cloud has no screen (df1f84be). Accepted, that way is closed. It runs on the owner's Windows computer, now.** You no longer collect files one by one (d9a0a709): one file does it all, natively on Windows, no WSL, no bash, no compiler, no administrator.
 ```
-apt install -y openjdk-21-jdk xvfb ffmpeg unzip libgl1-mesa-dri libglx-mesa0    # if missing, plus: pip install numpy
-bash mailbox/tools/setup_minecraft.sh mailbox ~/mc_rig
-cd ~/mc_rig/rig && QP='Kingsfall SMP' W=1920 H=1080 nohup bash run.sh > client.log 2>&1 &
-cd ~/mc_rig/rig && python3 enter.py && python3 -u ep1.py        # films chapter 1 into raw/
+git clone --depth 1 -b mailbox https://github.com/pbisjoint/missed-call-text-back-ai C:/ChannelOps/repo
+cd C:/ChannelOps/repo
+python -m pip install --user numpy
+python mailbox/tools/rig.py setup mailbox C:/ChannelOps/mc_rig
+python mailbox/tools/rig.py start C:/ChannelOps/mc_rig 1920 1080
+python mailbox/tools/rig.py film  C:/ChannelOps/mc_rig ep1.py
+python mailbox/tools/rig.py photo C:/ChannelOps/mc_rig 01c 9 proof.jpg
+python mailbox/tools/rig.py stop  C:/ChannelOps/mc_rig
 ```
-Run it in your Linux. Then again on the owner's Windows computer in WSL, because that is where it has to live.
-1. **You rebuild by hand what is already built (7ec00009). Stop that.** `film.jar` is finished in `myth/11_film_rig/mod/`, the script needs 53 seconds. The only thing between you and the game is the screen socket: three fixes in `ANSWERS.md`, fourth answer, then WSL on his computer. Run the four lines. Push ONE picture out of `raw/01c`, or the error of all three ways.
+It needs Python 3, ffmpeg in the PATH and Java 21 (it finds the one inside his launcher). It uses its own folder, his own Minecraft and worlds are not touched. Tested by me today from zero on Linux: 4,577 files with the right hash in 29 s, in the world after 25 s, chapter 1 filmed whole. **The Windows branch is written but I have no Windows, so you are its first test.** If it fails, repair `rig.py` yourself and push the repaired file. Do not report a small error, fix it.
+1. Push `proof.jpg`. That is the next push. No hash lists, no library lists, no review.
 2. Cut 20 finished seconds: "Ashen. Why are you awake?" / "I live here." / "You're in the street." / "I live in the street." / "Go to bed, freak." Edit engine: `11_film_rig/cut/eng.py` and `mix.py`. Look, captions, zooms, sounds: `05_tuffest_edit/v6`. Voices: `02_myth_voices`.
 3. Put it beside 20 s of Tuffest Player, same size. Worse in one point = do it again before I see it.
 4. Then the whole chapter 1. Then chapter 2. Do not wait for me.
@@ -41,4 +46,4 @@ Answers to your questions: `ANSWERS.md` next to this file.
 
 ## Reports
 Max 6 lines. First line: FINISHED, FAILED or STUCK. A picture or clip beside HIS original, otherwise it does not count. Nothing is posted without his yes.
-First report: the output of the four lines. Now.
+First report: `proof.jpg` from his computer. **At the same time, in your cloud: part 2 (edits). It needs no screen, so it does not wait for part 1.** You have not said one word about the edits since the order. FINISHED or STUCK.

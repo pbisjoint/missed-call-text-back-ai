@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""The owner's real Minecraft filming setup for WINDOWS and Linux, in one file. No bash, no compiler, no administrator rights.
+  python rig.py setup  <folder "mailbox" of the repo>  <target folder, for example C:/ChannelOps/mc_rig>
+  python rig.py start  <target folder> [width height]     starts the game and waits until it is inside his world
+  python rig.py film   <target folder> ep1.py             films chapter 1 into rig/raw (any script of the rig works)
+  python rig.py photo  <target folder> 01c 9 out.jpg      one picture out of a clip, at second 9
+  python rig.py stop   <target folder>                    stops only the game that this file started
+Needs: Python 3.10+ with numpy, ffmpeg in the PATH, Java 21 (the one inside his Minecraft launcher is found by itself).
+It uses its own game folder. His own Minecraft, worlds and settings are never touched. Linux without a screen: Xvfb is started."""
+import concurrent.futures as cf, glob, hashlib, json, os, pathlib, platform, shutil, socket, subprocess, sys, time, urllib.request, zipfile
+WIN = platform.system() == "Windows"; OS = "windows" if WIN else "linux"; VER = "1.21.11"; LOADER = "0.20.1"
+MODS = {"vexbot": "3.3.55", "fabric-api": "0.141.7", "sodium": "0.8.15", "lithium": "0.21.4", "ferrite-core": "8.2.0"}
+def G(u): return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "pbis-rig/1.1"}), timeout=90).read()
+def J(u): return json.loads(G(u))
+def sha1(b): return hashlib.sha1(b).hexdigest()
+def die(t): sys.exit("STOP: " + t)
+def fetch(job):
+    u, p, h = job; p = pathlib.Path(p)
+    for a in range(4):
+        try:
+            if h is None: h = G(u + ".sha1").decode().split()[0]
+            if p.is_file() and sha1(p.read_bytes()) == h: return None
+            b = G(u)
+            if sha1(b) != h: raise ValueError("wrong hash")
+            p.parent.mkdir(parents=True, exist_ok=True); q = p.with_name(p.name + ".part"); q.write_bytes(b); q.replace(p); return None
+        except Exception as e: err = e; time.sleep(1 + a)
+    return f"{u}: {err}"
+def java():
+    L = [os.environ.get("RIG_JAVA", ""), shutil.which("java") or ""]
+    if WIN:
+        for base in (os.environ.get("LOCALAPPDATA", ""), os.environ.get("APPDATA", ""), os.environ.get("ProgramFiles", ""), os.environ.get("ProgramFiles(x86)", "")):
+            if base: L += glob.glob(base + "/Packages/Microsoft.4297127D64EC6*/LocalCache/Local/runtime/java-runtime-delta/**/bin/java.exe", recursive=True) + glob.glob(base + "/.minecraft/runtime/java-runtime-delta/**/bin/java.exe", recursive=True) + glob.glob(base + "/Minecraft Launcher/runtime/java-runtime-delta/**/bin/java.exe", recursive=True) + glob.glob(base + "/Eclipse Adoptium/jdk-21*/bin/java.exe") + glob.glob(base + "/Java/jdk-21*/bin/java.exe")
+    for j in L:
+        if j and os.path.exists(j):
+            r = subprocess.run([j, "-version"], capture_output=True, text=True, env=clean()); t = r.stderr + r.stdout
+            if 'version "21' in t: return j
+    die("no Java 21 found. Start Minecraft 1.21.11 once in his launcher, that installs it, or set RIG_JAVA to java.exe")
+def clean(): return {k: v for k, v in os.environ.items() if k not in ("JAVA_TOOL_OPTIONS", "_JAVA_OPTIONS")}
+def setup(mail, target):
+    M = pathlib.Path(mail).resolve(); T = pathlib.Path(target).resolve(); R, C, Y = T / "rig", T / "mc", T / "myth"
+    if not (M / "myth/11_film_rig").is_dir(): die(f"{M} is not the folder 'mailbox' of the repo")
+    if not shutil.which("ffmpeg"): die("ffmpeg is not in the PATH")
+    print("java:", java()); print("1/4 copy")
+    cp = lambda a, b: shutil.copytree(a, b, dirs_exist_ok=True)
+    cp(M / "myth/11_film_rig", R); cp(M / "myth/02_myth_voices/ogg", Y / "vo/ogg"); cp(M / "myth/01_myth_source/vo", Y / "vo"); shutil.copy2(M / "myth/02_myth_voices/lines.json", Y / "vo/lines.json")
+    for f in (M / "myth/01_myth_source/src").glob("*.py"): (Y / "src").mkdir(parents=True, exist_ok=True); shutil.copy2(f, Y / "src" / f.name)
+    for f in R.rglob("*.py"):
+        s = f.read_text(encoding="utf-8"); n = s.replace("/home/claude/film", R.as_posix()).replace("/home/claude/mc", C.as_posix()).replace("/home/claude/myth", Y.as_posix())
+        if n != s: f.write_text(n, encoding="utf-8")
+    print("2/4 game files"); v = J(next(x["url"] for x in J("https://piston-meta.mojang.com/mc/game/version_manifest_v2.json")["versions"] if x["id"] == VER)); jobs = []; cps = []
+    def allowed(l):
+        ok = not l.get("rules")
+        for r in l.get("rules", []):
+            o = r.get("os", {})
+            if o.get("name") in (None, OS): ok = r["action"] == "allow"
+        return ok
+    for l in v["libraries"]:
+        a = l.get("downloads", {}).get("artifact")
+        if not a or not allowed(l) or ("natives" in a["path"] and any(q in a["path"] for q in ("arm64", "aarch", "-x86.jar"))) or os.path.basename(a["path"]).startswith("asm-"): continue
+        jobs.append((a["url"], C / "lib" / a["path"], a["sha1"])); cps.append(str(C / "lib" / a["path"]))
+    f = J(f"https://meta.fabricmc.net/v2/versions/loader/{VER}/{LOADER}/profile/json"); fc = []
+    for l in f["libraries"]:
+        g, a, w = l["name"].split(":")[:3]; p = f"{g.replace('.', '/')}/{a}/{w}/{a}-{w}.jar"; jobs.append((l["url"] + p, C / "lib" / p, None)); fc.append(str(C / "lib" / p))
+    jobs.append((v["downloads"]["client"]["url"], C / "client.jar", v["downloads"]["client"]["sha1"]))
+    ai = G(v["assetIndex"]["url"]); (C / "assets/indexes").mkdir(parents=True, exist_ok=True); (C / "assets/indexes" / (v["assetIndex"]["id"] + ".json")).write_bytes(ai)
+    for k, o in json.loads(ai)["objects"].items():
+        if any(q in k for q in ("/music/", "/records/")): continue
+        jobs.append((f"https://resources.download.minecraft.net/{o['hash'][:2]}/{o['hash']}", C / "assets/objects" / o["hash"][:2] / o["hash"], o["hash"]))
+    with cf.ThreadPoolExecutor(16) as ex: bad = [x for x in ex.map(fetch, jobs) if x]
+    if bad: [print("  ", x) for x in bad[:10]]; die(f"{len(bad)} files failed, run setup again, finished ones are kept")
+    print("   ", len(jobs), "files, every hash right")
+    print("3/4 mods"); D = R / "game/mods"; D.mkdir(parents=True, exist_ok=True)
+    for p, w in MODS.items():
+        x = next((x for x in J(f"https://api.modrinth.com/v2/project/{p}/version?game_versions=%5B%22{VER}%22%5D&loaders=%5B%22fabric%22%5D") if w in x["version_number"]), None) or die(f"{p} {w} is gone")
+        k = next((k for k in x["files"] if k["primary"]), x["files"][0]); e = fetch((k["url"], D / k["filename"], k["hashes"]["sha1"])); print("   ", p, x["version_number"], e or "ok")
+        if e: die("mod failed")
+    shutil.copy2(M / "myth/11_film_rig/mod/film.jar", D / "film.jar")
+    print("4/4 his map, skins, options"); z = T / "unpack"; zipfile.ZipFile(M / "myth/03_map_pack/MYTH Map Pack v3.zip").extractall(z)
+    w = R / "game/saves/Kingsfall SMP"
+    if w.exists(): print("    world is there already, kept")
+    else: shutil.copytree(next(q for q in z.rglob("Kingsfall SMP") if q.is_dir()), w)
+    for d in ("vexbot_skins", "vexbot_teamskins"):
+        for q in z.rglob(d):
+            if q.is_dir(): cp(q, R / "game" / d); break
+    (R / "game/resourcepacks").mkdir(exist_ok=True); shutil.copy2(R / "ashen_skin_pack.zip", R / "game/resourcepacks"); shutil.copy2(R / "keep/options.txt", R / "game/options.txt")
+    for d in ("raw", "snap"): (R / d).mkdir(exist_ok=True)
+    (T / "run.json").write_text(json.dumps(dict(cp=fc + cps + [str(C / "client.jar")], main=f["mainClass"], ai=v["assetIndex"]["id"])), encoding="utf-8")
+    print("SETUP DONE:", T)
+def stop(T):
+    p = pathlib.Path(T) / "game.pid"
+    if not p.is_file(): return
+    n = p.read_text().strip(); subprocess.run(["taskkill", "/PID", n, "/T", "/F"] if WIN else ["kill", n], capture_output=True); p.unlink(); time.sleep(3); print("stopped", n)
+def start(target, w=1920, h=1080):
+    T = pathlib.Path(target).resolve(); R = T / "rig"; d = json.loads((T / "run.json").read_text(encoding="utf-8")); stop(T); env = clean()
+    if not WIN and not os.environ.get("REAL_SCREEN"):
+        try: os.makedirs("/tmp/.X11-unix", mode=0o1777, exist_ok=True)
+        except OSError: pass
+        env.update(DISPLAY=":8", LIBGL_ALWAYS_SOFTWARE="1", GALLIUM_DRIVER="llvmpipe", MESA_GL_VERSION_OVERRIDE="4.5")
+        if subprocess.run(["pgrep", "-f", "Xvfb :8"], capture_output=True).returncode: subprocess.Popen(["Xvfb", ":8", "-screen", "0", "1920x1080x24", "+extension", "GLX"], stdout=-3, stderr=-3, start_new_session=True); time.sleep(2)
+    elif not WIN: env["DISPLAY"] = os.environ["REAL_SCREEN"]
+    try: socket.create_connection(("127.0.0.1", 7777), 1).close(); die("port 7777 is in use, another filming game is still running")
+    except OSError: pass
+    a = [java(), "-Xmx3500M", "-XX:+UseG1GC", "-cp", os.pathsep.join(d["cp"]), d["main"], "--username", "AshenTheFox", "--version", VER, "--gameDir", str(R / "game"), "--assetsDir", str(T / "mc/assets"), "--assetIndex", d["ai"], "--uuid", "00000000-0000-0000-0000-000000000007", "--accessToken", "0", "--userType", "legacy", "--width", str(w), "--height", str(h), "--quickPlaySingleplayer", "Kingsfall SMP"]
+    if WIN: q = T / "java.args"; q.write_text("\n".join('"' + x.replace("\\", "/") + '"' for x in a[1:]), encoding="utf-8"); a = [a[0], "@" + str(q)]      # Windows cuts very long command lines
+    p = subprocess.Popen(a, cwd=R / "game", env=env, stdout=open(R / "client.log", "w"), stderr=subprocess.STDOUT, **({"creationflags": 0x200} if WIN else {"start_new_session": True})); (T / "game.pid").write_text(str(p.pid)); print("game started, pid", p.pid)
+    r = subprocess.run([sys.executable, "enter.py"], cwd=R, timeout=400).returncode
+    if r or p.poll() is not None: print("\n".join((R / "client.log").read_text(errors="replace").splitlines()[-15:])); die("the game did not get into the world, see rig/client.log")
+    print("IN THE WORLD")
+def photo(target, clip, sec, out): subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(sec), "-i", str(pathlib.Path(target) / "rig/raw" / (clip + ".mkv")), "-frames:v", "1", "-q:v", "2", out], check=True); print("wrote", out)
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if len(a) == 3 and a[0] == "setup": setup(a[1], a[2])
+    elif len(a) >= 2 and a[0] == "start": start(a[1], *a[2:4])
+    elif len(a) >= 3 and a[0] == "film": sys.exit(subprocess.run([sys.executable, "-u", *a[2:]], cwd=pathlib.Path(a[1]) / "rig").returncode)
+    elif len(a) == 5 and a[0] == "photo": photo(*a[1:])
+    elif len(a) == 2 and a[0] == "stop": stop(a[1])
+    else: print(__doc__)
