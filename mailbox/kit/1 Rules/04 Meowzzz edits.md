@@ -8,7 +8,7 @@ What it looks like: **square 1:1**, about 24 s | white **hook bar** at the top, 
 | Shot length, middle | 0.53 s | 0.38 s | 0.45 s |
 | Blurred frames | 40% | 27% | 42% |
 | Colour strength | 134 | 172 | 155 |
-**How to make one: the engine, unchanged.** `python scripts/auto.py --watermark meowzzz` with footage and songs in `input/`. The AI only rates the sheets. It does not invent its own cut, its own format or its own rules.
+**How to make one: the engine, unchanged.** `python scripts/auto.py --watermark meowzzz` with footage and songs in `input/`. The AI only rates the sheets. After the first look only `python RUN.py edit fix`: it keeps the approved shots (see guide 4). It does not invent its own cut, its own format or its own rules.
 What V5 still lacked: more footage (it repeats moments) and sometimes the drop lands on the hero's back. That is where "better" starts, nowhere else.
 **Everything below this line is OLD.** On 24 December two AIs wrote their own rules here (upright format, one single fight, no hook bar, own crops) and made E1 to E8. The owner: "tf was that edit test about". Do not use them against the engine.
 

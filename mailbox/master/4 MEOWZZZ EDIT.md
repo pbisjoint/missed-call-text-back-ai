@@ -14,8 +14,13 @@ python RUN.py edit go                       # stops when YOU have to look. Do wh
    **A player's own recording never shows that player.** For the hero you need recordings made by others, or F5. Count first: 8 or more clear moments of the star from 4 or more fights, otherwise another star.
 2. **Look honestly** at every sheet: full, shots, final. A back instead of a face, a cut-off head, a boring shot: drop it.
 3. **The drop sits on the hero's FACE**, exactly where the pre-chorus becomes the chorus.
-4. It is finished when it prints AUTO DONE. Hand over `out/edit_1440.mp4` and `out/UPLOAD.txt`.
-5. Compare the four chorus numbers:
+4. **From the second look on: `python RUN.py edit fix`, never `edit go` again.** `edit go` plans all shots new after every rejected one: on 24 December 19 of 25 shots were approved and 1 of 25 was still there one version later. And `"drop": true` forbids the whole moment, also its good half. `edit fix` keeps approved shots exactly as they are and swaps only the bad ones.
+   - Bad shot: `"ok": false` and why. No `"drop"`.
+   - Good shots of an older version: `edit fix --learn <old plan.json>` brings them back.
+   - `edit fix --look` measures every shot: is the hero tracked, how much of the height does he fill. Under 45% nobody sees him on a phone, over 88% head and legs are gone (8 of 9 such shots were rejected).
+   - It says MORE FOOTAGE: then get more footage. Never fill up with weak shots.
+5. It is finished when it prints REPAIR DONE (or AUTO DONE at the very first try). Hand over `out/edit_1440.mp4` and `out/UPLOAD.txt`.
+6. Compare the four chorus numbers:
 
 | | His samples | V4 | V5 |
 |---|---|---|---|

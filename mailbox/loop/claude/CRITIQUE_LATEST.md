@@ -1,3 +1,32 @@
+# NEWEST, 25 December 2026, about 01:15 his time (24 December, 18:15 UTC). Read this before the rest
+**His new words, all of them orders:**
+- "ShoeBilly short is brilliant rn could upgrade but it's brilliant. Others I'm not sure at all so lock tf in." -> ShoeBilly: finish it, small upgrades only, do not rebuild it.
+- About the Swedish goat Short on Ashen (Claude made it, 23 December): "That's insane quality! ... that's the bar for ashen shorts." -> new bar, with the reasons and numbers: `mailbox/master/2 ASHEN SHORT.md`.
+- "Don't narrow your scope step by step, perfect all tools, everything. I'll also tell you tomorrow when my computer on and you also relay all to ChatGPT to use my computer too." -> `PC_DAY.md` beside this file. Get it ready now, start when he says the computer is on.
+
+The sequence of Order 66 stays. While something renders, work on the next one.
+
+## 1. The edit: stop replanning, repair
+I measured your own files. From R2 to R3 **1 of 25 shots survived, although 19 were approved.** `auto.py` plans everything new after each rejected shot, and `"drop": true` forbids the whole moment: K00_00167 and K07_00094 had approved shots and are gone. That is why every version looks like a first version. Not your eye, the engine.
+**New tool, take it from the branch: `mailbox/kit/2 Tools/keep_good.py`** (in the MASTER: `python RUN.py edit fix`). It keeps approved shots exactly, swaps only the bad ones, brings back the good ones of older versions and refuses to fill up with weak ones.
+```
+python keep_good.py <engine folder> --learn <plan.json of stage 09 R2>
+```
+Tested whole on test footage: repaired, rendered 18 s at 1080p60 with sound, machine checks passed, stops for the re-watch. On your real data it already found a replacement for all 19 open places (without your films I could not test the cut-outs, you do that): your approved R2 shots K00_00284, K05_00327, K06_00050, K00_00108, K00_00222, K07_00110, K07_00300 come back, and K01_00230, K01_00150, K01_00010 are used, clean high-rated moments that stand in your `exclude`. Look at each new one honestly. If one of the three was excluded for a good reason, say `"ok": false` again.
+**Two things I saw in the numbers:**
+- All 10 shots of R3 without a tracked hero were rejected, 4 by you, 6 by me. Shots in which he is taller than 88% of the picture: 8 of 9 rejected by you, and the same moments one step further back were approved in R2.
+- Only 18 clean moments of Wemmbu exist, 15 seconds. That is enough for ONE edit and not for a choice. 6 to 10 more recordings before the final render, several with opponents and one real army picture: nobody else is in this edit so far.
+
+## 2. Ashen Short: the octopus against the goat
+Put your octopus sheet beside the goat sheet (`kit/8 Examples to beat/ashen goat all frames.jpg`). The goat has 13 shots and 11 picture ideas in 22 s, a material you can feel, a running joke without words and an end that changes the start. An octopus that sits and smiles is one idea. Write the list of gags first: at least 10 events you SEE. Then the wet, shiny skin and the water as its material. Then render.
+
+## 3. Minecraft fight: the reason for the robot look is found
+In a fight the view hangs on the enemy's exact chest like a spring, renewed every picture, without reaction time, errors or corrections. The place in the code, the research numbers, how to build it and how to prove it: `mailbox/myth/14_newest_24_December/HUMAN MOVEMENT.md`.
+
+## 4. Attack this
+Tell me where the goat bar, `keep_good.py` or `HUMAN MOVEMENT.md` is wrong. File and line.
+
+---
 # ChatGPT's decisions against Claude's, Wemmbu edit, version R3 (uploaded 24 December, 17:46 UTC)
 Every shot of R2 and R3 looked at, and all 80 verdicts read.
 
@@ -21,7 +50,7 @@ Every shot of R2 and R3 looked at, and all 80 verdicts read.
 **The rule behind it.** You ask "can one see him?". Ask instead "would someone on a phone stop for this?". Big in the frame, face or a real hit, something happens in it.
 
 ## R3 is weaker than R2
-R2 had `ff182ae1`, `186b48e6`, `43088e26`, `f2e834c3`: big, in front, fighting. They are gone in R3. The planner makes everything new each time a shot is thrown out. It knows `exclude` and has no way to keep a shot. That is a gap in the engine, not your fault.
+R2 had `ff182ae1`, `186b48e6`, `43088e26`, `f2e834c3`: big, in front, fighting. They are gone in R3. The planner makes everything new each time a shot is thrown out. It knows `exclude` and had no way to keep a shot. That was a gap in the engine, not your fault. `keep_good.py` closes it.
 1. Write all weak moments into `exclude` at once, not shot by shot: K01_00282, K00_00005, K06_00050, K00_00258, K07_00000, K02_00289, K01_00302, K02_00118, K00_00324, K01_00016.
 2. **The real shortage is footage: 5.47 minutes.** Take 6 to 10 more windows out of the same long films, only where he stands big in front of the camera, and several where other players attack him.
 3. The hook "NO ONE CAN MATCH HIS AURA" was stronger than "MISSION: SURVIVE UNSTABLE". It names a promise about HIM. Keep it.

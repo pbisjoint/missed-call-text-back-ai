@@ -9,6 +9,7 @@
   python RUN.py ashen setup | cycle <name> <step>       Ashen Shorts
   python RUN.py shoebilly setup | cycle <name> <step>   ShoeBilly Shorts (same engine)
   python RUN.py edit setup "<footage folder>" "<songs folder>" | go [engine options]
+  python RUN.py edit fix [--look] [--learn old_plan.json ...]   after the first look at the shots: keeps every approved shot, swaps only the bad ones
   python RUN.py job new <shoebilly|ashen|long|meowzzz> "<name>" | job <folder> | jobs
   python RUN.py judge <video.mp4>
   python RUN.py where <part of a name>                  finds any file, also one that is stored under another name
@@ -29,7 +30,7 @@ R = "Kit/1 Rules/"; S = "Kit/4 State/"
 NEWEST = "Port/Newest 24 December/"
 ALL = ["AI START HERE.md", "5 BETTER THAN US.md", R + "00 Rules for every video.md", R + "05 Voice words and humor.md", R + "06 Pixels sound and export.md", R + "07 What we know and how sure.md", R + "08 Owner orders.md", R + "09 Never do this.md", R + "11 The bar keeps rising.md", R + "12 Every part has a minimum.md", S + "HIS THREE ACCOUNTS.md", S + "LESSONS.md", S + "NOW.md", S + "RESULTS.csv", "Kit/LOG.md", "Chats/HIS WORDS.md", NEWEST + "His words/HIS WORDS IN EVERY CHAT.md", NEWEST + "Notes/CLAUDE NOTES not in the first memory file.md", NEWEST + "Notes/THE OLD JOBS.md"]
 Z = next((z for z in ("Kit/6 History/Zach chat relay 24 Dec/", "Port/relay/") if (H / z / "20_DECISIONS_AND_REASONS.md").is_file()), "Port/relay/")
-LANE = {"minecraft": [GUIDE["minecraft"], "mailbox/myth/14_newest_24_December/READ FIRST.md", "mailbox/myth/14_newest_24_December/HOW BIG MINECRAFT CHANNELS REACH VIEWERS.md", R + "03 Ashen long Minecraft videos.md", R + "13 Thumbnails and titles for long videos.md", S + "MC_THUMBNAIL_PLAYBOOK.md", "mailbox/myth/MACE_DEEP_HANDOFF.md", "mailbox/myth/05_tuffest_edit/v6/edl.py", "mailbox/myth/05_tuffest_edit/v6/script.py", "mailbox/myth/14_newest_24_December/film_rig/act.py", "mailbox/myth/11_film_rig/ep1.py", "mailbox/myth/14_newest_24_December/film_rig/cut/eng.py"],
+LANE = {"minecraft": [GUIDE["minecraft"], "mailbox/myth/14_newest_24_December/READ FIRST.md", "mailbox/myth/14_newest_24_December/HUMAN MOVEMENT.md", "mailbox/myth/14_newest_24_December/HOW BIG MINECRAFT CHANNELS REACH VIEWERS.md", R + "03 Ashen long Minecraft videos.md", R + "13 Thumbnails and titles for long videos.md", S + "MC_THUMBNAIL_PLAYBOOK.md", "mailbox/myth/MACE_DEEP_HANDOFF.md", "mailbox/myth/05_tuffest_edit/v6/edl.py", "mailbox/myth/05_tuffest_edit/v6/script.py", "mailbox/myth/14_newest_24_December/film_rig/act.py", "mailbox/myth/11_film_rig/ep1.py", "mailbox/myth/14_newest_24_December/film_rig/cut/eng.py"],
         "ashen": [GUIDE["ashen"], R + "02 Ashen Shorts.md", R + "10 Models faces light and picture.md", S + "topic_queue.md", S + "word_sheets.md", S + "script_packs.md", S + "OPENINGS THAT WORK.md", "Kit/3 Engines/READ ME.md", Z + "20_DECISIONS_AND_REASONS.md", Z + "21_GOING_FURTHER.md"],
         "shoebilly": [GUIDE["shoebilly"], R + "01 ShoeBilly Shorts.md", R + "10 Models faces light and picture.md", S + "topic_queue.md", S + "OPENINGS THAT WORK.md", "Kit/3 Engines/READ ME.md", "Kit/3 Engines/New film maker/READ ME.md", Z + "20_DECISIONS_AND_REASONS.md", Z + "21_GOING_FURTHER.md"],
         "edit": [GUIDE["edit"], R + "04 Meowzzz edits.md", NEWEST + "Edits analysis/SHORTS ANALYSIS COMPLETE METHOD.txt", NEWEST + "Edits analysis/FEED RECORDING ANALYSIS TITLES TAGS PLOTS.txt"]}
@@ -256,7 +257,11 @@ def main(a):
             return go(PY, "scripts/doctor.py", cwd=E)
         if a[0] == "go":
             input_receipt(E)
-            return go(PY, "scripts/auto.py", *(a[1:] or ["--watermark", "meowzzz"]), cwd=E)
+            if (E / "work/good_shots.json").is_file() and "--new-plan" not in a: die("this edit is already being repaired: use  edit fix . (edit go would throw the approved shots away. A completely new plan: edit go --new-plan)")
+            return go(PY, "scripts/auto.py", *([x for x in a[1:] if x != "--new-plan"] or ["--watermark", "meowzzz"]), cwd=E)
+        if a[0] == "fix":
+            input_receipt(E)
+            return go(PY, K / "2 Tools/keep_good.py", E, *a[1:], cwd=E)
     if c in ("job", "jobs"): return go(PY, K / "2 Tools/kit.py", *((["new"] + a[1:]) if a[:1] == ["new"] else [c] + a))
     if c == "where" and a:
         q = " ".join(a).lower(); D = H / "Port/ALREADY THERE.csv"; [print(p.relative_to(H).as_posix()) for p in sorted(H.rglob("*")) if p.is_file() and q in p.name.lower()]
