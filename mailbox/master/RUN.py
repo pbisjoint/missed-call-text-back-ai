@@ -5,10 +5,12 @@
   python RUN.py read done "<file>" "<what you learned>" tick one off, in your own words
   python RUN.py minecraft setup | start | enter | film <script.py> | photo <clip> <second> <out.jpg> | cut <script.py> <out.mp4> | fresh | stop
   python RUN.py tuffest setup "<raw recording>" | part <from> <to> | render [workers] | stills <second> ...
-  python RUN.py short setup | cycle <name> <step>       ShoeBilly and Ashen Shorts
+  python RUN.py ashen setup | cycle <name> <step>       Ashen Shorts
+  python RUN.py shoebilly setup | cycle <name> <step>   ShoeBilly Shorts (same engine)
   python RUN.py edit setup "<footage folder>" "<songs folder>" | go [engine options]
   python RUN.py job new <shoebilly|ashen|long|meowzzz> "<name>" | job <folder> | jobs
   python RUN.py judge <video.mp4>
+  python RUN.py where <part of a name>                  finds any file, also one that is stored under another name
   python RUN.py save "<what changed>"                   new MASTER zip next to this folder
 Work happens in the folder ChannelWork in your home folder (other place: set CHANNEL_WORK). This folder stays clean."""
 import csv, hashlib, json, os, pathlib, platform, shutil, subprocess, sys, time, zipfile
@@ -28,7 +30,10 @@ LANE = {"minecraft": [GUIDE["minecraft"], R + "03 Ashen long Minecraft videos.md
         "shoebilly": [GUIDE["shoebilly"], R + "01 ShoeBilly Shorts.md", R + "10 Models faces light and picture.md", S + "topic_queue.md", S + "OPENINGS THAT WORK.md", "Kit/3 Engines/READ ME.md", "Kit/3 Engines/New film maker/READ ME.md"],
         "edit": [GUIDE["edit"], R + "04 Meowzzz edits.md"]}
 def rlog(): p = W / "read_log.json"; return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
-def open_files(l): d = rlog(); return [f for f in ALL + LANE[l] if (H / f).is_file() and d.get(f, {}).get("sha") != sha(H / f)]
+def open_files(l):
+    d = rlog(); gone = [f for f in ALL + LANE[l] if not (H / f).is_file()]
+    if gone: die("this MASTER is not complete, these files must be read and are missing: " + ", ".join(gone))
+    return [f for f in ALL + LANE[l] if d.get(f, {}).get("sha") != sha(H / f)]
 def read(a):
     W.mkdir(parents=True, exist_ok=True)
     if a[:1] == ["done"]:
@@ -39,18 +44,19 @@ def read(a):
         if l not in LANE: die("minecraft, ashen, shoebilly or edit")
         o = open_files(l); print(f"\n{l}: {len(o)} still to read"); [print("   ", f) for f in o]
     print("\nA file that was changed since you read it is open again. Open each one completely, then tick it off.")
-def gate(*lanes):
-    o = min((open_files(l) for l in lanes), key=len)
-    if o and os.environ.get("ALREADY_READ") != "1": die(f"read first, {len(o)} files are open. python RUN.py read {lanes[0]}")
+def gate(lane):
+    if os.environ.get("TOOL_TEST") == "1": print("TOOL TEST: reading was skipped. What comes out may never be shown to the owner"); return
+    o = open_files(lane)
+    if o: die(f"read first, {len(o)} files are open. python RUN.py read {lane}")
 def check():
-    bad = n = 0; L = H / "MASTER_LIST.csv"
+    bad = n = ch = 0; L = H / "MASTER_LIST.csv"
     if L.is_file():
         for r in csv.DictReader(open(L, encoding="utf-8")):
             p = H / r["file"]; n += 1
             if not p.is_file(): bad += 1; print("  MISSING", r["file"])
-            elif p.stat().st_size != int(r["bytes"]) or sha(p) != r["sha256"]: print("  changed", r["file"])
-        print(f"{n} files in the list, {bad} missing")
-    else: print("no MASTER_LIST.csv, cannot check the files")
+            elif p.stat().st_size != int(r["bytes"]) or sha(p) != r["sha256"]: ch += 1; print("  CHANGED", r["file"])
+        print(f"{n} files in the list, {bad} missing, {ch} changed", "" if not ch else "(your own work since the last save is normal, anything else is damage)")
+    else: bad = 1; print("NOT OK: MASTER_LIST.csv is missing, nothing can be checked")
     v = lambda c: (subprocess.run(c, capture_output=True, text=True, shell=False).stdout or "").splitlines()[:1] if shutil.which(c[0]) else None
     print("\nTHIS COMPUTER:", platform.system(), platform.release(), "|", os.cpu_count(), "cores | Python", platform.python_version()); f = shutil.disk_usage(pathlib.Path.home()).free / 2**30; print(f"  free space {f:.0f} GB", "" if f > 20 else "  (Shorts need about 20)")
     for c, why in ((["ffmpeg", "-version"], "needed for everything"), (["java", "-version"], "Minecraft. His launcher's own Java 21 is found by rig.py on Windows"), (["git", "--version"], "only to fetch news from GitHub")): print("  " + c[0].ljust(8), "ok" if shutil.which(c[0]) else "NOT FOUND", " ", why)
@@ -59,7 +65,7 @@ def check():
         except Exception: s = "NOT FOUND"
         print("  " + m.ljust(8), s, " ", why)
     if platform.system() == "Linux" and not os.environ.get("DISPLAY") and not shutil.which("Xvfb"): print("  no screen: Minecraft runs without one here (RIG_NOSCREEN is set by itself)")
-    return bad
+    print("\nRESULT:", "OK" if not bad and not ch else "NOT OK"); return 1 if bad or ch else 0
 def noscreen(): return {"RIG_NOSCREEN": "1"} if platform.system() == "Linux" and "RIG_NOSCREEN" not in os.environ and not os.environ.get("REAL_SCREEN") else {}
 def main(a):
     if not a: print(__doc__); return 0
@@ -75,8 +81,8 @@ def main(a):
         gate("minecraft"); t = T / "tuffest.py"
         if a[0] == "setup" and len(a) == 2: return go(PY, t, "setup", H / "mailbox", H, a[1], tf)
         if a[0] in ("part", "render", "stills"): return go(PY, t, a[0], tf, *a[1:])
-    if c == "short" and a:
-        gate("shoebilly", "ashen"); X = sh / "shorts_export"
+    if c in ("ashen", "shoebilly") and a:
+        gate(c); X = sh / "shorts_export"
         if a[0] == "setup":
             if not X.is_dir() and go(PY, K / "2 Tools/localize.py", K / "3 Engines/Shorts engine", sh): return 1
             return go(PY, "setup.py", cwd=X) or go(PY, "tools/doctor.py", cwd=X)
@@ -96,6 +102,10 @@ def main(a):
             return go(PY, "scripts/doctor.py", cwd=E)
         if a[0] == "go": return go(PY, "scripts/auto.py", *(a[1:] or ["--watermark", "meowzzz"]), cwd=E)
     if c in ("job", "jobs"): return go(PY, K / "2 Tools/kit.py", *((["new"] + a[1:]) if a[:1] == ["new"] else [c] + a))
+    if c == "where" and a:
+        q = " ".join(a).lower(); D = H / "Port/ALREADY THERE.csv"; [print(p.relative_to(H).as_posix()) for p in sorted(H.rglob("*")) if p.is_file() and q in p.name.lower()]
+        if D.is_file(): [print(x["left out"], " is the same as ", x["is here"]) for x in csv.DictReader(open(D, encoding="utf-8")) if q in x["left out"].lower()]
+        return 0
     if c == "judge" and a: return go(PY, K / "2 Tools/judge.py", *a)
     if c == "save" and a:
         with open(K / "LOG.md", "a", encoding="utf-8") as f: f.write(f"\n- {time.strftime('%Y-%m-%d %H:%M')} {a[0]}\n")

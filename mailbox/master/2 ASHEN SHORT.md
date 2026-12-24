@@ -8,9 +8,9 @@ Same quality gets about 1,245 views on ShoeBilly and about 5 on Ashen since the 
 
 ## Do it
 ```
-python RUN.py short setup                    # builds a clean engine from this folder. 10 to 20 minutes the first time
+python RUN.py ashen setup                    # builds a clean engine from this folder. 10 to 20 minutes the first time
 python RUN.py job new ashen "octopus"        # job folder with checklist
-python RUN.py short cycle octopus gate       # then: lines, voice, words, plan, stills, render, status, finish
+python RUN.py ashen cycle octopus gate       # then: lines, voice, words, plan, stills, render, status, finish
 ```
 Fox films: `fox_kit/README.md` in the engine, the scene file is chosen with FOX_SCRIPT.
 1. **Story:** true, two sources, one of them an original record. Best next: the octopus out of the open tank lid, no fox in the first picture.

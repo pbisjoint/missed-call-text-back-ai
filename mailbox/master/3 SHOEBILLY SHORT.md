@@ -5,9 +5,9 @@ Read first: `Kit/1 Rules/01 ShoeBilly Shorts.md`, `00`, `05`, `06`, `10`, `12`.
 
 ## Do it
 ```
-python RUN.py short setup
+python RUN.py shoebilly setup
 python RUN.py job new shoebilly "golf ball dimples"
-python RUN.py short cycle golfball gate      # lines, voice, words, plan, stills, render, status, finish
+python RUN.py shoebilly cycle golfball gate      # lines, voice, words, plan, stills, render, status, finish
 ```
 New look (use this for the picture): `Kit/3 Engines/New film maker/READ ME.md`. Voice and word times still come from the engine.
 1. **Topic:** an object everyone has touched, a claim people want to argue with ("We have square ones in the UK" was the best comment). Ready list: `Kit/4 State/topic_queue.md`.

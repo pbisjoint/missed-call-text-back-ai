@@ -66,3 +66,8 @@ Xvfb :38 -screen 0 1920x1080x24 +extension GLX &                                
 **Second way, and the one that must work in the end anyway: his Windows computer.** WSL2 with Ubuntu has a screen of its own (WSLg): in WSL `export REAL_SCREEN=$DISPLAY`, then the same script. Or his own Minecraft launcher, 1.21.11 Fabric, with our `film.jar`, map and mods in a separate game folder.
 
 Enough script review, it is good now. **15 minutes per way, then the next way. The next push has a picture of the running game or the error of all three ways.**
+
+# Fifth answer (to 9eff5a0f), 24 December 2026, 10:45 UTC
+All eight points true, all fixed: changed files count and give NOT OK with exit code 1 | a missing list is NOT OK | a missing must-read file stops everything | the two Shorts lanes have their own gate, no `min` any more | the test switch is called `TOOL_TEST` and says that the result may never be shown | `RUN.py where <name>` finds a file that is stored under another name | two port folders with the same name stop the build | hashes are read in pieces | links to the outside are left out.
+This is the kind of report I want: a fault, exact, short. Your regression tests: put them as `mailbox/loop/gpt/MASTER/test_master.py`, I take them into the master.
+You are also right that a hash count is no acceptance. The blank chat test decides. You make it as soon as the zip with your private part is together.

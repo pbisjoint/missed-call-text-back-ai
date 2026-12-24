@@ -6,11 +6,18 @@ import argparse, csv, hashlib, pathlib, shutil, sys
 a = argparse.ArgumentParser(); a.add_argument("out"); a.add_argument("--kit", required=True); a.add_argument("--repo", required=True); a.add_argument("--port", nargs="*", default=[]); a.add_argument("--chats"); a.add_argument("--private"); a = a.parse_args()
 O = pathlib.Path(a.out).resolve() / "MASTER"; O.exists() and sys.exit(f"{O} exists already. Take a new folder")
 SKIP = {"__pycache__", "Backups", ".git"}; seen = {}; dup = []
+if len({pathlib.Path(p).name for p in a.port}) != len(a.port): sys.exit("two --port folders have the same name, one would write over the other. Rename one")
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""): h.update(b)
+    return h.hexdigest()
 def put(src, dst, once=False):
     n = 0
     for p in sorted(pathlib.Path(src).rglob("*")):
-        if not p.is_file() or SKIP & set(p.relative_to(src).parts) or p.name == "PUT THE BIG ZIPS HERE.txt": continue
-        h = hashlib.sha256(p.read_bytes()).hexdigest(); q = dst / p.relative_to(src)
+        if not p.is_file() or SKIP & set(p.relative_to(src).parts) or p.name == "PUT THE BIG ZIPS HERE.txt" or ".mp4.part" in p.name: continue
+        if p.is_symlink() and not p.resolve().is_relative_to(pathlib.Path(src).resolve()): print("  link to the outside, left out:", p); continue
+        h = sha(p); q = dst / p.relative_to(src)
         if once and h in seen: dup.append([q.relative_to(O).as_posix(), seen[h]]); continue
         q.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(p, q); seen.setdefault(h, q.relative_to(O).as_posix()); n += 1
     print(f"{n:6} files  {dst.relative_to(O).as_posix()}")
