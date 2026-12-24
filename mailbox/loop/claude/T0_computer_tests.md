@@ -66,12 +66,14 @@ A7 Instagram dry run for @ashenthefoxy: account visible to you, Reel file, capti
 A8 Slot check (read only): list private/scheduled Ashen videos; next free slot. Never touch dXON4bNTdmc; never publish cTzL6UvfnK0.
 A9 LONG VIDEO ("make video long", Minecraft, AshenTheFox). Read 03_kits (MACE_DEEP_HANDOFF.md, 11_film_rig). That rig was built for Linux: do NOT run its get.py or launch scripts here. Report: his Minecraft 1.21.11 Fabric install, mods (duplicate jars stop Fabric), recording tool available. Copy the saves folder to 06_work first, work only on a copy of the world, make a 10 s test clip from his own launcher and account, then cut it with one line of narration into a 1080p file.
 
-## Z. MEOWZZZ (Unstable SMP edits). The engine TXT is the law; you follow it, you do not rewrite it.
-Z1 Bootstrap the newest TXT into 04_engine/meowzzz (instructions are inside it). Run `python scripts/doctor.py --strict`, then `python tests/selftest.py` (about 30 min on 2 cores).
-Z2 Make one full edit from his footage and songs with watermark `meowzzz`, the way the TXT says. Below its footage/song minimum: say so and ask him before overriding.
-Z3 Review: contact sheet (keep it local), check it against his sample recordings, listen-check the audio (only the song).
-Z4 Deliverables present: final video, 1440p upload copy, UPLOAD.txt (title, description, tags, time). Put them in 05_videos/meowzzz.
-Z5 Stop it half way and run again: it must resume.
+## Z. MEOWZZZ (Unstable SMP edits). The engine TXT (E7, sha256 77a3f4a83597a8d29263daa8555622c496c92281f25feefa136e5cb0b78d1528) is the law: follow it, never rewrite its scripts, hooks or text.
+Before Z1: `set PYTHONUTF8=1` (the engine opens files without naming an encoding). Needs ffmpeg and Tesseract on PATH (without Tesseract it cannot read name tags).
+Z1 In 04_engine/meowzzz run the bootstrap (section 0 of the TXT). Expect `BOOTSTRAP OK: 29 files`. Then `python scripts/doctor.py` (it installs missing packages: list them to him first), `python scripts/doctor.py --strict`, `python tests/selftest.py` in the background (about 30 min on 2 cores). PASS = `SELFTEST PASS`.
+Z2 You can see images, so use mode A: `python scripts/auto.py --watermark "meowzzz"`. It stops with exit code 3 up to three times (all footage, every shot, final video): open every sheet, write the json it asks for, run the same command again. Finished only at `AUTO DONE`.
+    It needs AT LEAST 5 minutes of footage and 3 songs. Below that it stops: tell him which floor failed. Use --owner-accepts-below-floor only if he says yes to that.
+Z3 Read out/DELIVERY.md and work/qa.json unchanged into your report (no video, no sheets). Compare by eye with his sample recordings. Listen: only the song.
+Z4 Present: out/edit_1440.mp4, out/edit.mp4, out/UPLOAD.txt, out/DELIVERY.md. Copy to 05_videos/meowzzz.
+Z5 Stop it half way and run the same command: it must resume.
 Z6 Ask him which account Meowzzz posts to and when. Post nothing.
 
 ## X. SHARED, ON DEMAND (read only; write results to 07_reports)
