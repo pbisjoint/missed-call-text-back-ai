@@ -45,3 +45,7 @@ Why G13 is the most important: in all 8 Shorts we measured, more people left at 
 
 ## When something is good
 Write the fault list anyway. Our best video (manhole covers, 31,899 views) loses 19% in 1.5 s because its first frame is an empty road.
+
+## ONE SENTENCE FIRST (24 December 2026)
+Two AIs wrote a story, a sketch, faces and dozens of thumbnails for a long video ("Gerald") that the owner had never chosen. His answer: "wtf is that Gerald thing".
+Every new idea of ours goes to him as ONE sentence that a stranger understands. He says yes, then it gets built. No answer is not a yes. Small tests for a video he already wants are fine.
