@@ -10,6 +10,29 @@ MOBS={'zombie','husk','skeleton','stray','bogged','slime','spider','cave_spider'
 def wrap(a): return (a+180)%360-180
 def yawto(a,b): return math.degrees(math.atan2(-(b[0]-a[0]),b[2]-a[2]))
 def pitchto(a,b): return -math.degrees(math.atan2(b[1]-a[1],math.hypot(b[0]-a[0],b[2]-a[2])))
+class Hand:
+    """aims like a person: sees everything 3 to 4 ticks late, one quick movement that lands too short or too far, a rest, a correction. HUMAN MOVEMENT.md says why"""
+    def __init__(h,R): h.R=R; h.id=None; h.y=h.p=0.; h.sub=[]; h.rest=0; h.dead=2.5; h.H=[]; h.dr=[0.,0.]; h.last=None; h.t=-9; h.off=(0.,1.25); h.offn=0; h.gain=.85; h.k=3
+    def aim(h,s,e,ey=1.3):
+        """one tick -> yaw and pitch for look=. Call it every tick of the fight"""
+        R=h.R
+        if h.id!=e[0] or s.t-h.t>6:                                      # somebody new: first the eyes, then the hand
+            h.id=e[0]; h.y,h.p=s.me['r'][0],s.me['r'][1]; h.sub=[]; h.H=[]; h.last=None; h.rest=R.randint(2,5); h.offn=0
+        h.t=s.t; h.H.append(tuple(e[3:6])); h.H=h.H[-12:]; k=min(h.k,len(h.H)-1); a=h.H[-1-k]; b=h.H[max(0,len(h.H)-3-k)]; n=max(1,(len(h.H)-1-k)-max(0,len(h.H)-3-k))
+        q=[a[i]+(a[i]-b[i])/n*k*h.gain*(1,.5,1)[i] for i in range(3)]     # where he was, plus where he seemed to go
+        h.offn-=1
+        if h.offn<=0: h.offn=R.randint(12,30); h.off=(R.gauss(0,.13),ey*R.choice([1,1,1.08,.82,.62])); h.k=R.choice([2,3,3])
+        E=s.eye; d=max(.3,math.hypot(q[0]-E[0],q[2]-E[2])); Y=yawto(E,q)+math.degrees(math.atan2(h.off[0],d)); P=pitchto(E,[q[0],q[1]+h.off[1],q[2]])
+        if h.last:                                                       # the eye follows a moving man, never the whole way
+            g=.84 if d>1.2 else .5; h.y+=g*max(-22,min(22,wrap(Y-h.last[0]))); h.p+=.5*max(-10,min(10,P-h.last[1]))
+        h.last=(Y,P); ey_,ep=wrap(Y-h.y),P-h.p; m=math.hypot(ey_,ep)
+        if h.sub: a,b=h.sub.pop(0); h.y+=a; h.p+=b; h.rest=R.randint(1,4) if not h.sub else h.rest
+        elif h.rest>0: h.rest-=1
+        elif m>h.dead:                                                   # one movement: quick start, soft end, wrong by a little
+            f=R.gauss(1.05,.09) if m>25 else R.gauss(.94,.08); c=R.gauss(0,.035); n=2 if m<9 else 3 if m<40 else 4 if m<80 else 6; w={2:(.68,.32),3:(.42,.42,.16),4:(.26,.40,.25,.09),6:(.12,.24,.28,.20,.11,.05)}[n]
+            h.sub=[((ey_*f-ep*c)*x,(ep*f+ey_*c*.6)*x) for x in w]; h.dead=R.uniform(1.4,3.4); h.gain=R.uniform(.65,1.1); a,b=h.sub.pop(0); h.y+=a; h.p+=b
+        h.dr=[.72*h.dr[0]+R.gauss(0,.10),.72*h.dr[1]+R.gauss(0,.07)]
+        h.p=max(-89.,min(89.,h.p)); return [h.y+h.dr[0],max(-89.,min(89.,h.p+h.dr[1]))]
 class Ashen(Game):
     def __init__(s,seed=1):
         super().__init__(); s.put(virt=True,fps=30,noswap=True); s.nav=Nav(s); s.R=random.Random(seed); s.t=0; s.talker=None; s.talkend=0; s.voices=[(0,'','')]; s.name=None; s.quiet=False; s.camf=None; s.hooks.append(s._voice)
@@ -24,6 +47,17 @@ class Ashen(Game):
     def mark(s,m): 
         if s.log: s.log.write(json.dumps({'mark':m,'f':s.s['f']})+'\n')
         print(f"   [{s.s['f']}] {m}",flush=True)
+    who='AshenTheFox'
+    def foe(s,name,gear,x,y,z,tough=1.):
+        """a real opponent for a fight of your own. The story pack puts everybody with the tag npc into your team while no story fight runs, then no hit does damage in either direction. This takes him out of it and PROVES it before you film"""
+        s.cmd(f'vexbot kill {name}'); s.step(20); s.cmd(f'vexbot spawn {name} {x} {y} {z}')
+        if not s.until(lambda: bool(s.ents([name])),400): raise RuntimeError(name+' did not come')
+        s.step(8)
+        for c in (f'execute as {name} run function myth:gear/{gear}',f'tag {name} remove npc',f'tag {name} remove guard',f'gamemode survival {name}',f'team join foes {name}','vexbot settings targetplayers on',f'tp {name} {x} {y} {z}'): s.cmd(c)
+        s.step(5); a=s.cmd(f'damage {name} 4 minecraft:player_attack by {s.who}'); s.step(12); b=s.cmd(f'damage {s.who} 1 minecraft:player_attack by {name}'); s.step(12)
+        if 'Applied' not in a or 'Applied' not in b: raise RuntimeError('hits do nothing: '+a+' | '+b+' | team, tag or gamerule pvp')
+        for q in (name,s.who): s.cmd(f'effect give {q} minecraft:instant_health 1 20 true')
+        s.cmd(f'vexbot attack {s.who} {name}'); s.step(3); return s.ent(name)
     # ---------- facts
     def sc(s,k): return s.s.get('sc',{}).get(k,0)
     @property
@@ -313,10 +347,13 @@ class Ashen(Game):
         d=s.d(e); m=s.me; c=m['cd']; g=m['g']; vy=m['v'][1]; R=s.R
         W=s.__dict__.setdefault('_w',dict(side='left',n=0,tap=0,crit=0,air=0,last='crit',hp=m['hp'],tid=None))
         W['n']-=1; W['tap']-=1
+        H=s.__dict__.setdefault('_hand',Hand(R)); W.setdefault('lag',0); W.setdefault('rdy',0); W.setdefault('swung',0)
         if W['tid']!=e[0]: W['tid']=e[0]; W['crit']=0
         hurt=m['hp']<W['hp']-.4; W['hp']=m['hp']
-        if W['n']<=0:
-            W['side']=R.choice(['left','right'] if not W['side'] else ['left','right','right' if W['side']=='left' else 'left','']); W['n']=R.randint(7,19)
+        turn={'left':'right','right':'left'}.get(W['side']) or R.choice(['left','right'])
+        if hurt and R.random()<.7 or W['swung']==1 and R.random()<.55 or d<1.5 and W['n']<6: W['side']=turn; W['n']=R.randint(6,24)       # he changes side because something happened
+        elif W['n']<=0: W['side']=R.choice([turn,turn,W['side'],'']); W['n']=R.randint(5,9) if not W['side'] else R.randint(7,28)
+        W['swung']=max(0,W['swung']-1)
         # crit: leave the ground so that the fall lines up with a full swing
         if not W['crit'] and g and d<4.8 and .3<c<.66 and (W['last']!='crit' or R.random()<crit*.45): W['crit']=1      # sprint hit, then crit
         k=[]
@@ -334,12 +371,14 @@ class Ashen(Game):
             elif d<1.7: k.append('down')
         if W['side'] and d<5.5: k.append(W['side'])
         if (m['hc'] and g) or (hurt and g and not W['crit'] and R.random()<.7): k.append('jump')
-        o=dict(ent=e[0],ey=dict(slime=.5,silverfish=.2,spider=.5,cave_spider=.3).get(e[2],1.3),om=19,keys=' '.join(dict.fromkeys(k)))
+        o=dict(look=H.aim(s,e,dict(slime=.5,silverfish=.2,spider=.5,cave_spider=.3).get(e[2],1.3)),om=36,keys=' '.join(dict.fromkeys(k)))
         h=s.best()
         if m['slot']!=h: o['slot']=h
-        if m.get('hite')==e[1] and d<3.8 and c>=.93 and m['slot']==h:
-            if (W['crit']==3 and not g and vy<-.08) or (W['crit']==0 and (g or vy<0)):
-                o['tap']='attack'; W['tap']=R.randint(2,3); W['last']='crit' if W['crit']==3 else 'hit'; W['crit']=0
+        W['rdy']=W['rdy']+1 if c>=.93 and d<3.8 and m['slot']==h else 0
+        if W['rdy']>W['lag'] or W['rdy'] and W['crit']==3 and not g and vy<-.08:                       # a finger is never exact to the tick
+            on=m.get('hite')==e[1]; near=abs(wrap(yawto(s.eye,e[3:6])-m['r'][0]))<16
+            if ((W['crit']==3 and not g and vy<-.08) or (W['crit']==0 and (g or vy<0))) and (on or near and d<3.4 and R.random()<.22):      # sometimes he swings past him
+                o['tap']='attack'; W['tap']=R.randint(2,3); W['last']='crit' if W['crit']==3 else 'hit'; W['crit']=0; W['lag']=R.choice([0,0,1,1,2,3]); W['rdy']=0; W['swung']=2; W['hits']=W.get('hits',0)+on; W['misses']=W.get('misses',0)+(not on)
         s.step(1,**o)
     def ashore(s):
         """swim to the nearest dry ground"""

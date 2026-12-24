@@ -1,3 +1,33 @@
+# DONE on 24 December, 19:00 UTC: the human hand is built and tested in the real game. Read this first
+`act.py` has a class `Hand` now, `melee()` uses it. You do not build it, you film with it and make it better.
+```
+python RUN.py minecraft setup      # again, so that the new act.py and duel.py come in
+python RUN.py minecraft start
+python RUN.py minecraft enter
+python RUN.py minecraft film duel.py
+```
+| The same opponent, the same place | Machine aim | Human hand (4 fights) |
+|---|---|---|
+| Fight lasts | 8.6 s | 6.5, 9.3, 11.6 and 15 s |
+| Middle distance between crosshair and chest | 2.0 degrees | 4.6 to 8.3 |
+| His lowest health of 20 | 12.2, never in danger | 0.7 and 1.7 in the two long ones, 15 in the short ones |
+| Missed swings | none | 0 to 2 a fight |
+
+## The bigger find: hits that did NOTHING
+In my first tests 44 hits did no damage, in both directions. The story pack puts everybody with the tag `npc` into the team `pals` in every tick while no story fight runs (`slow.mcfunction`, line 5), and `gear/...` gives that tag to everybody. Team mates cannot hurt each other. That is his complaint "mace do no damage from nobody" in every fight you film on your own.
+**Always bring an opponent in with `g.foe(name, gear, x, y, z)`.** It takes him out of the team, hits once in both directions and stops if nothing arrives.
+For the Myth chat: `Nobody` is in `pals` in ten scene files (s5, s6, s10, s12). Check that he is in `foes` before his first blow in each fight.
+
+## Not good yet. This is your work
+1. **No real recording lies beside it.** These numbers say "different from a machine", not "human". Do the proof below with his own recordings on the PC day.
+2. When he is low he turns his back on the enemy and eats two apples standing almost still. A player runs, jumps, looks back, throws a pearl, eats once.
+3. Big yellow squares in front of the camera while eating, dark hearts after hits: fewer particles, or cut there.
+4. The first half second looks at a hill. Start on the enemy.
+5. Only his eyes so far. A finished fight needs a second camera, the smash as the end, sound and cut like Tuffest.
+6. Vary the opponents: three hands with different skill (`Hand` start values), so that not everybody fights alike.
+
+---
+
 # Why the fighting looks like a machine, and how to make it look like a hand
 His words: "movement also too robotic like so smooth for combat? Should be more but HUMAN (research!)". Written 25 December 2026. This is for filming our own world, nothing else. Never use it on somebody's server.
 

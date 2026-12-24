@@ -8,7 +8,7 @@ and "drop": true forbids the whole moment, also the parts that were good.
     python keep_good.py <engine folder> --learn old.json ...  older plan.json files: their approved shots come back into the choice
     python keep_good.py <engine folder> --look                only measures every shot of the plan, changes nothing
 
-What it does: approved shots stay exactly as they are. Only the rejected ones are replaced: first by approved shots of older versions, then by unused stretches of clean
+What it does: approved shots stay exactly as they are (one exception: a picture that stands longer than 1.6 s before the drop is cut in two, look at both halves again). Only the rejected ones are replaced: first by approved shots of older versions, then by unused stretches of clean
 footage. If there is nothing good left it says how many shots are missing and STOPS. It never fills up with weak footage.
 Verdict: {"<id>": {"code": "...", "ok": false, "subject": "why, 3+ words"}}. Optional "ban": true = never this moment again.
 Two measured rules apply on top of your "ok" (a shot that breaks one is replaced; "keep_because": "at least eight words" overrules it):
@@ -164,10 +164,14 @@ if pend:
     write_result("keep_good", False, ["%d shots kept, %d replaced or new" % (len(plan["shots"]) - len(pend), len(pend))] + ["%s at %.2f s: %s" % (key(s), s["t0"], verdict(s)[1]) for s in pend],
                  "AI ACTION: open EVERY work/review/shots_*.jpg, add these ids to work/shots.json (keep the old entries), then run keep_good.py again. Not auto.py"); sys.exit(3)
 py = lambda *a: subprocess.run([sys.executable] + list(a), cwd=E).returncode
+known = [dict(id=s["moment"], src=s["src"], t0=span(s)[0], t1=span(s)[1], score=3.0, box=s["box"], iso=fit(s), who="", role="third") for s in plan["shots"] if s["moment"] not in M]   # approved in an older version, the moment is no longer on the list
+ok_, lines, _ = P.score(plan, dict(hero=moments["hero"] + known, action=moments["action"])); plan["floor_lines"] = lines
+if not ok_:   # every shot is approved, but the edit as a whole is still too thin: no render
+    write_result("keep_good", False, lines, "every shot is approved, but the edit is still below a floor. Get more footage for it, then keep_good.py --learn <a copy of this plan.json>. Do not lower the floor"); sys.exit(4)
 sig = sha256(W("plan.json")); done = jload(W("done.json"), {}); out = os.path.join(OUT, "edit.mp4")
 if done.get("render") != sig or not os.path.exists(out):
     if py("scripts/render.py", "--preview") or py("scripts/render.py", "--name", "edit"): sys.exit("render failed, see above")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-vf", "scale=1440:-2:flags=lanczos", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", os.path.join(OUT, "edit_1440.mp4")]); done["render"] = sig; jdump(done, W("done.json"))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-vf", "scale=1440:-2:flags=lanczos", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", os.path.join(OUT, "edit_1440.mp4")], check=True); done["render"] = sig; jdump(done, W("done.json"))
 if py("scripts/qa.py", "out/edit.mp4"): sys.exit(1)
 if not review.check_final(cfg): sys.exit(3)
 print("REPAIR DONE: out/edit.mp4 with sound. Put it beside his best edit and write down where that one is still better")
