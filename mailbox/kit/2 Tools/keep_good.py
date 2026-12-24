@@ -179,6 +179,12 @@ for i, (mid_, x) in PIN.items():
     if not (M.get(mid_) or {}).get("box") and not any(g["moment"] == mid_ for g in store["good"].values()): sys.exit("--pin: %s is neither a moment with a tracked character in work/moments.json nor an approved shot of an older version" % mid_)
     if i not in free: free.append(i)
 
+def refused(n, h, share=0.85, size=0.05):
+    """the same picture as one you rejected: same film, nearly the same stretch, same size. The newest verdict counts, also against an older approval"""
+    if (got.get(key(n)) or {}).get("ok") is False: return True
+    a, b = span(n)
+    return any((got.get(k) or {}).get("ok") is False and q["src"] == n["src"] and q["h"] is not None and h is not None and abs(q["h"] - h) < size and min(q["b"], b) - max(q["a"], a) > share * max(q["b"] - q["a"], b - a) for k, q in store["bad"].items())
+
 def options(i, S, taken, noise):
     s0 = S[i]; L = s0["t1"] - s0["t0"]; near = [taken[j] for j in (i - 1, i + 1) if j in taken]; big = s0["kind"] == "end" or abs(s0["t0"] - plan["D"]) < 1e-3; out = []
     used = [t["moment"] for t in taken.values()]; busy = [(t["src"],) + span(t) for t in taken.values()]
@@ -206,9 +212,9 @@ def options(i, S, taken, noise):
             if clash(g["src"], x, x + L * sp): continue
             n = {f: copy.deepcopy(v) for f, v in s0.items() if f not in ("keep_because", "old")}; n.update({f: copy.deepcopy(g[f]) for f in ("moment", "src", "path", "box", "focus", "mode", "hue", "ramp", "src_w", "src_h", "src_fps", "rush", "glow", "rim", "particles", "keep_because") if f in g}); n["ss"] = x; n["speed"] = sp
             h = height(n)   # another length shows another part of the moment: measure again
-            if h is None or h < LO or (h > (max(HI, height(g) + 0.03) if g.get("keep_because") else HI) and s0["kind"] != "end"): continue
+            if h is None or h < LO or (h > (max(HI, height(g) + 0.03) if g.get("keep_because") else HI) and s0["kind"] != "end") or refused(n, h): continue
             n["old"] = k if g["moment"] not in M else None; sc = M.get(g["moment"], {}).get("score", 3)
-            out.append((noise() + 100 - 20 * (off > 0) + 10 * sc - 100 * used.count(g["moment"]) - 15 * sum(x_["src"] == g["src"] for x_ in near) - 8 * sum(x_["hue"] == g["hue"] and x_["mode"] == g["mode"] for x_ in near), n, "approved before"))
+            out.append((noise() + 100 - 20 * (off > 0) - 120 * refused(n, h, 0.4, 0.12) + 10 * sc - 100 * used.count(g["moment"]) - 15 * sum(x_["src"] == g["src"] for x_ in near) - 8 * sum(x_["hue"] == g["hue"] and x_["mode"] == g["mode"] for x_ in near), n, "approved before"))
     for m in M.values():
         if not m.get("box") or m.get("iso", 0) < (0.75 if big else 0.5) or m["score"] < (4 if big else 3) or m["id"] in store["ban"] or m.get("blocked") or used.count(m["id"]) >= 2 or any(n["moment"] == m["id"] for n in near): continue
         if big and main_ and main_ not in m.get("who", "").lower(): continue
@@ -219,7 +225,7 @@ def options(i, S, taken, noise):
                 if not clash(m["src"], x, x + L * sp) and P.bad_share(m["src"], x, x + L * sp) <= 0.05:
                     for fill in ((0.86, 0.74) if s0["kind"] == "end" else (0.78, 0.70) if big else (0.66, 0.56) if s0["phase"] == "A" else (0.74, 0.62)):
                         n = {f: copy.deepcopy(v) for f, v in s0.items() if f not in ("keep_because", "old")}; n.update(moment=m["id"], src=m["src"], ss=round(x, 3), speed=sp); frame(n, m, fill); h = height(n)
-                        if not LO <= h <= HI: continue
+                        if not LO <= h <= HI or refused(n, h): continue
                         if any(b["src"] == n["src"] and min(b["b"], span(n)[1]) - max(b["a"], x) > 0.5 * min(b["b"] - b["a"], L * sp) and b["h"] is not None and abs(b["h"] - h) < 0.12 for b in store["bad"].values()): continue
                         if n["phase"] != "A":
                             n["hue"] = hue_for(m, n, [q["hue"] for q in near]) if not big else n["hue"]; n["mode"] = "solid" if n["mode"] == "natural" else n["mode"]; n["rush"] = 0.0
@@ -275,6 +281,8 @@ if free or made:
     shutil.copy2(W("plan.json"), W("plan_before_repair.json"))
     for i in sorted(say): print("%s, cut-out %.2f" % (say[i], fit(tk[i])))
     plan = dict(found, floor_lines=lines); jdump(plan, W("plan.json")); print("\n".join(l for l in lines if not l.startswith("OK")))
+out_ = [s for s in plan["shots"] if verdict(s)[0] is False]   # must never happen, but a rejected shot is never rendered
+if out_: write_result("keep_good", False, ["%s at %.2f s is rejected and still in the plan: %s" % (key(s), s["t0"], verdict(s)[1]) for s in out_], "run keep_good.py again. If it stays: --pin another moment into this place"); sys.exit(4)
 pend = [s for s in plan["shots"] if verdict(s)[0] is None]
 if pend:
     if any(key(s) not in idx for s in pend) or not any(f.startswith("shots_") and f.endswith(".jpg") for f in os.listdir(review.RDIR)): review.build_shots(cfg)
