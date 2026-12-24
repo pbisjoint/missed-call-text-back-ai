@@ -1,0 +1,48 @@
+diff --git a/src/null_window.c b/src/null_window.c
+index 0a42d43..44f2d31 100644
+--- a/src/null_window.c
++++ b/src/null_window.c
+@@ -121,15 +121,14 @@ GLFWbool _glfwCreateWindowNull(_GLFWwindow* window,
+ 
+     if (ctxconfig->client != GLFW_NO_API)
+     {
+-        if (ctxconfig->source == GLFW_NATIVE_CONTEXT_API ||
+-            ctxconfig->source == GLFW_OSMESA_CONTEXT_API)
++        if (ctxconfig->source == GLFW_OSMESA_CONTEXT_API)
+         {
+             if (!_glfwInitOSMesa())
+                 return GLFW_FALSE;
+             if (!_glfwCreateContextOSMesa(window, ctxconfig, fbconfig))
+                 return GLFW_FALSE;
+         }
+-        else if (ctxconfig->source == GLFW_EGL_CONTEXT_API)
++        else  /* native means EGL without a screen here */
+         {
+             if (!_glfwInitEGL())
+                 return GLFW_FALSE;
+@@ -269,10 +268,7 @@ void _glfwSetWindowSizeLimitsNull(_GLFWwindow* window,
+                                   int minwidth, int minheight,
+                                   int maxwidth, int maxheight)
+ {
+-    int width = window->null.width;
+-    int height = window->null.height;
+-    applySizeLimits(window, &width, &height);
+-    _glfwSetWindowSizeNull(window, width, height);
++    /* no screen: the size stays what the program asked for. Otherwise limits and size callback call each other for ever */
+ }
+ 
+ void _glfwSetWindowAspectRatioNull(_GLFWwindow* window, int n, int d)
+diff --git a/src/platform.c b/src/platform.c
+index 9055c33..749f4fd 100644
+--- a/src/platform.c
++++ b/src/platform.c
+@@ -79,8 +79,7 @@ GLFWbool _glfwSelectPlatform(int desiredID, _GLFWplatform* platform)
+         return _glfwConnectNull(desiredID, platform);
+     else if (count == 0)
+     {
+-        _glfwInputError(GLFW_PLATFORM_UNAVAILABLE, "This binary only supports the Null platform");
+-        return GLFW_FALSE;
++        return _glfwConnectNull(GLFW_PLATFORM_NULL, platform);
+     }
+ 
+ #if defined(_GLFW_WAYLAND) && defined(_GLFW_X11)

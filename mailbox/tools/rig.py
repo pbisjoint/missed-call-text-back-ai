@@ -4,13 +4,15 @@
   python rig.py start  <target folder> [width height]     starts the game and waits until it is inside his world
   python rig.py own    <target folder> <his Minecraft name>   for a start with his own licensed launcher instead of "start"
   python rig.py enter  <target folder>                    waits until the game (started by the launcher) is inside the world
+  python rig.py fresh  <target folder>                    new copy of his world, before every new take of chapter 1
   python rig.py film   <target folder> ep1.py             films chapter 1 into rig/raw (any script of the rig works)
   python rig.py photo  <target folder> 01c 9 out.jpg      one picture out of a clip, at second 9
   python rig.py sounds <target folder> <folder with the unpacked "Port" zips>   puts every sound of the edit engine in place
   python rig.py cut    <target folder> my_cut.py out.mp4  runs an edit script, adds the sound, loudness -14, one finished mp4
   python rig.py stop   <target folder>                    stops only the game that this file started
 Needs: Python 3.10+ with numpy (for cut also: pillow opencv-python soundfile scipy), ffmpeg in the PATH, Java 21 (the one inside his Minecraft launcher is found by itself).
-It uses its own game folder. His own Minecraft, worlds and settings are never touched. Linux without a screen: Xvfb is started."""
+It uses its own game folder. His own Minecraft, worlds and settings are never touched. Linux: Xvfb is started. NO SCREEN AT ALL (cloud, no Xvfb, no X socket allowed): set RIG_NOSCREEN=1 before "start".
+Then the game draws straight into memory, tested 24 Dec 2026. If no graphics driver is installed, one is fetched into the target folder."""
 import concurrent.futures as cf, glob, hashlib, json, os, pathlib, platform, shutil, socket, subprocess, sys, time, urllib.request, zipfile
 WIN = platform.system() == "Windows"; OS = "windows" if WIN else "linux"; VER = "1.21.11"; LOADER = "0.20.1"
 MODS = {"vexbot": "3.3.55", "fabric-api": "0.141.7", "sodium": "0.8.15", "lithium": "0.21.4", "ferrite-core": "8.2.0"}
@@ -90,13 +92,24 @@ def setup(mail, target):
     for d in ("raw", "snap"): (R / d).mkdir(exist_ok=True)
     (T / "run.json").write_text(json.dumps(dict(cp=fc + cps + [str(C / "client.jar")], main=f["mainClass"], ai=v["assetIndex"]["id"])), encoding="utf-8")
     print("SETUP DONE:", T)
+def fresh(target):
+    """the story starts from zero: a new copy of his world. Do this before every new take of chapter 1"""
+    T = pathlib.Path(target).resolve(); stop(T); w = T / "rig/game/saves/Kingsfall SMP"; shutil.rmtree(w, ignore_errors=True)
+    shutil.copytree(next(q for q in (T / "unpack").rglob("Kingsfall SMP") if q.is_dir()), w); n = T / "player.txt"
+    print("world is new.", "Say your player name again: rig.py own" if n.is_file() else "")
 def stop(T):
     p = pathlib.Path(T) / "game.pid"
     if not p.is_file(): return
     n = p.read_text().strip(); subprocess.run(["taskkill", "/PID", n, "/T", "/F"] if WIN else ["kill", n], capture_output=True); p.unlink(); time.sleep(3); print("stopped", n)
 def start(target, w=1920, h=1080):
     T = pathlib.Path(target).resolve(); R = T / "rig"; d = json.loads((T / "run.json").read_text(encoding="utf-8")); stop(T); env = clean()
-    if not WIN and not os.environ.get("REAL_SCREEN"):
+    ns = pathlib.Path(__file__).resolve().parent / "noscreen/libglfw_noscreen.so"; noscreen = not WIN and os.environ.get("RIG_NOSCREEN") == "1"
+    if noscreen: env.pop("DISPLAY", None); env.pop("WAYLAND_DISPLAY", None); env.update(LIBGL_ALWAYS_SOFTWARE="1", GALLIUM_DRIVER="llvmpipe", MESA_GL_VERSION_OVERRIDE="4.5")
+    if noscreen:                                                                                       # own Mesa folder, for computers where no driver is installed
+        m = T / "mesa"
+        if not (m / "50_mesa.json").is_file() and (os.environ.get("RIG_MESA") == "1" or "libEGL_mesa" not in subprocess.run("ldconfig -p || /sbin/ldconfig -p", shell=True, capture_output=True, text=True).stdout): subprocess.run([sys.executable, str(ns.parent / "make_mesa.py"), str(m)], check=True)
+        if (m / "50_mesa.json").is_file(): env.update(LD_LIBRARY_PATH=str(m / "lib"), LIBGL_DRIVERS_PATH=str(m / "dri"), __EGL_VENDOR_LIBRARY_FILENAMES=str(m / "50_mesa.json")); print("using own Mesa folder")
+    elif not WIN and not os.environ.get("REAL_SCREEN"):
         try: os.makedirs("/tmp/.X11-unix", mode=0o1777, exist_ok=True)
         except OSError: pass
         env.update(DISPLAY=":8", LIBGL_ALWAYS_SOFTWARE="1", GALLIUM_DRIVER="llvmpipe", MESA_GL_VERSION_OVERRIDE="4.5")
@@ -105,6 +118,7 @@ def start(target, w=1920, h=1080):
     try: socket.create_connection(("127.0.0.1", 7777), 1).close(); die("port 7777 is in use, another filming game is still running")
     except OSError: pass
     a = [java(), "-Xmx3500M", "-XX:+UseG1GC", "-cp", os.pathsep.join(d["cp"]), d["main"], "--username", os.environ.get("RIG_NAME", "AshenTheFox"), "--version", VER, "--gameDir", str(R / "game"), "--assetsDir", str(T / "mc/assets"), "--assetIndex", d["ai"], "--uuid", "00000000-0000-0000-0000-000000000007", "--accessToken", "0", "--userType", "legacy", "--width", str(w), "--height", str(h), "--quickPlaySingleplayer", "Kingsfall SMP"]
+    if noscreen: a[1:1] = ["-Dorg.lwjgl.glfw.libname=" + str(ns)]
     if WIN: q = T / "java.args"; q.write_text("\n".join('"' + x.replace("\\", "/") + '"' for x in a[1:]), encoding="utf-8"); a = [a[0], "@" + str(q)]      # Windows cuts very long command lines
     p = subprocess.Popen(a, cwd=R / "game", env=env, stdout=open(R / "client.log", "w"), stderr=subprocess.STDOUT, **({"creationflags": 0x200} if WIN else {"start_new_session": True})); (T / "game.pid").write_text(str(p.pid)); print("game started, pid", p.pid)
     r = subprocess.run([sys.executable, "enter.py"], cwd=R, timeout=400).returncode
@@ -155,6 +169,7 @@ if __name__ == "__main__":
     elif len(a) >= 2 and a[0] == "start": start(a[1], *a[2:4])
     elif len(a) >= 3 and a[0] == "film": sys.exit(subprocess.run([sys.executable, "-u", *a[2:]], cwd=pathlib.Path(a[1]) / "rig").returncode)
     elif len(a) == 3 and a[0] == "own": own(a[1], a[2])
+    elif len(a) == 2 and a[0] == "fresh": fresh(a[1])
     elif len(a) == 2 and a[0] == "enter": enter(a[1])
     elif len(a) == 3 and a[0] == "sounds": sounds(a[1], a[2])
     elif len(a) == 4 and a[0] == "cut": cut(a[1], a[2], a[3])
