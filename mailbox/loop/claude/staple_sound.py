@@ -1,5 +1,6 @@
 """Staple Short, sound of V5 = the G48 mix, word for word and cue for cue, plus two recorded sounds: he slides out (11.56-12.00 s) and pops free (12.00 s, in the silence of the 't' of 'out'). The leg curls with the spring at 3.58 instead of 4.00 s, on 'curl in'. In the hook the feet give way on 'bend' (small creak, 1.15 s) and snap out on 'outward' (1.80 s). The tick of the blinking spectator goes from 12.40 to 12.78 s, into the pause before 'just visiting'.
-  python staple_sound.py <folder with A_trim.wav press.mp3 spring.mp3 paper.mp3 tick.mp3 release.mp3> <out.wav> [old|new]
+The last two words are a new take of the same narrator (Chatterbox, seed 7, the usual settings): in the old one two listening models heard 'just listening' instead of 'just visiting'.
+  python staple_sound.py <folder with A_trim_V5.wav press.mp3 spring.mp3 paper.mp3 tick.mp3 release.mp3> <out.wav> [old|new]
 All sounds are the five CC0 recordings of G48 (sources.json there). Nothing is synthesised."""
 import subprocess as sp,json,re,sys
 from pathlib import Path
@@ -7,7 +8,7 @@ import numpy as np
 from scipy.signal import butter,sosfiltfilt
 D=Path(sys.argv[1]);out=Path(sys.argv[2]);new=(sys.argv[3:] or ['new'])[0]=='new';S=48000
 dec=lambda p:np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',str(p),'-ar',str(S),'-ac','1','-f','f32le','-']),np.float32).astype(np.float64)
-m=dec(D/'A_trim.wav').copy();assert len(m)==648000
+m=dec(D/('A_trim_V5.wav' if new else 'A_trim.wav')).copy();assert len(m)==648000
 def fades(x,a,b):
     a,b=round(a*S),round(b*S);x=x.copy();x[:a]*=np.linspace(0,1,a);x[-b:]*=np.linspace(1,0,b);return x
 def put(x,start):
