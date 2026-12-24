@@ -23,3 +23,4 @@ New look (use this for the picture): `Kit/3 Engines/New film maker/READ ME.md`. 
 
 ## Title
 The question people type, 28 to 48 characters, one emoji of the object. No series label.
+**Look it up, do not guess:** `python RUN.py typed "stapler"` asks Google and YouTube what people really type. The staple Short was called "Why Does This Stapler Bend Staples Outward?", nobody types that. The first suggestion was "why do staplers have two settings". Ready ones for the next topics: `Kit/4 State/topic_queue.md`.

@@ -12,6 +12,18 @@
 8. SPORT (added 2026-12-23 compile; YouTube autocomplete exact 'why do golf balls have dimples'; both pages opened 2026-12-23): Why do golf balls have dimples? DEMO by second 5: the same hit, the smooth ball drops at about half the distance, the dimpled one sails on. Sources: https://www.scientificamerican.com/article/how-do-dimples-in-golf-ba/ (dimpled ball has about half the drag; smooth ball goes about half as far; 300-500 dimples) ; https://www.psu.edu/news/research/story/probing-question-how-do-dimples-make-golf-balls-travel-farther (nearly twice as far; early golfers saw scuffed balls fly farther).
 9. DESK (added 2026-12-23 compile; YouTube autocomplete offers 'why f and j keys have bumps'; both pages opened 2026-12-23): Why do F and J keys have bumps? DEMO by second 5: eyes shut, two cartoon fingers feel the bumps and land on the home row, then type a clean word. Sources: https://www.mentalfloss.com/technology/computers/reason-for-bumps-on-computer-keys ; https://www.slashgear.com/1801045/f-j-keyboard-bumps-reason/ (both: tactile markers to find the home row without looking). Do NOT name an inventor: neither page gives one.
 
+## TITLES PEOPLE REALLY TYPE (measured 2026-12-24 with `python RUN.py typed "<object>"`, Google and YouTube, US)
+His one breakout, "Why Are Manhole Covers Round?" (31,899 views), is a typed question. Check every new topic the same way before the script.
+| Object | Title that people type | Stands in |
+|---|---|---|
+| Stapler (being finished) | Why Do Staplers Have Two Settings? | Google, first place |
+| Golf ball | Why Do Golf Balls Have Dimples? | both, first place. Second film: Why Do Golf Balls Have Numbers? (both) |
+| Sink | Why Do Sinks Have Holes? | both, first place |
+| Keyboard | Why Do F And J Have Bumps? | both, first place |
+| QR code | Why Do QR Codes Have Three Squares? | Google. Also typed: "3 squares instead of 4", "a dinosaur in the middle" |
+| CD | Why Are CDs Rainbow? | both, but only a few beginnings lead there: last |
+| New idea, stapler again | Why Does My Stapler Say 444? (also 747) | Google. Hero is ready, question is odd and short. Sources still open |
+
 ## ASHEN QUEUE (bet A-1): packs L1 camels, L4 headless chicken, L2 cats, L3 emus, L5 Eiffel Tower seller in state/script_packs.md, in that order. Mark USED here when made.
 USED (2026-12-20, A-1 n=1): L1 camels (Ashen make job 13:03Z; marked before making).
 USED (2026-12-21, A-1 n=2): L4 headless chicken (Ashen make job 13:03Z; marked before making).

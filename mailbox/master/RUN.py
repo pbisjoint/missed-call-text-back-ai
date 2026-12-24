@@ -13,6 +13,7 @@
   python RUN.py job new <shoebilly|ashen|long|meowzzz> "<name>" | job <folder> | jobs
   python RUN.py words <voice.wav> <script.txt> <out>    exact second of every spoken word. Cut the pictures to THESE times, not to Whisper's
   python RUN.py words --fix <voice folder>             the same for a voice folder of the Shorts engine. New engines do it by themselves in the step "words"
+  python RUN.py typed "<object>" [...]                 what people really type about it, from Google and YouTube. Before every title and every topic
   python RUN.py judge <video.mp4>
   python RUN.py where <part of a name>                  finds any file, also one that is stored under another name
   python RUN.py ask <word> [<word> ...]                 searches every rule, log, chat and script for lines with all these words
@@ -279,6 +280,7 @@ def main(a):
                     if n >= 60: print("... more. Add a word"); return 0
         print(n, "lines"); return 0
     if c == "judge" and a: return go(PY, K / "2 Tools/judge.py", *a)
+    if c == "typed" and a: return go(PY, K / "2 Tools/what_people_type.py", *a)
     if c == "words" and (len(a) == 3 or len(a) == 2 and a[0] == "--fix"):
         try: __import__("pocketsphinx")
         except ImportError:
