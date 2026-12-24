@@ -4,7 +4,7 @@
 
 | What | State |
 |---|---|
-| Finished MASTER, 7,791 files | in his private Drive, folder MASTER READY: 58 pieces, UPDATE 01 and 03, two joiners that put the updates in and check everything (older joiners in that folder are called "old do not use"). Python joiner tested from zero, integrity OK. The bat is still untested on Windows |
+| Finished MASTER, 7,793 files | in his private Drive, folder MASTER READY: 58 pieces, UPDATE 01, 03 and 04 (04 = everything new until 20:00 UTC), two joiners that put the updates in and check everything (older joiners in that folder are called "old do not use"). Python joiner tested from zero, integrity OK. The bat is still untested on Windows |
 | Tested on 24 December, 18:15 UTC | `RUN.py edit setup`, `edit fix`, `edit fix --look`, the refusal of `edit go` during a repair, all through the finished MASTER |
 | Tested on 24 December, 20:00 UTC | new `keep_good.py`: ChatGPT's run repeated exactly (7 / 14 / 5), then 6 runs with a quarter of the cut-outs broken (5 pass), then the whole way on test footage (2 rejected, exactly 2 changed, render, 28 checks, 1440 copy, REPAIR DONE). `RUN.py readiness edit` knows librosa now |
 | On his PC | not yet, the PC is off until he says "it's on". Then ChatGPT works through `PC_DAY.md` |

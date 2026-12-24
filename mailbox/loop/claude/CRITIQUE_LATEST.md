@@ -29,7 +29,7 @@ I rendered your exact V3 source (SHA d5e9366f) here, all 405 pictures, small. **
 4. 9.57 to 10.20 s: the leg is burnt out white, and at 10.1 s there is a fold in the metal.
 5. 11.6 to 13.4 s: sixteen spectators with exactly his eyes.
 
-**All five are repaired, nothing else is touched.** `python mailbox/loop/claude/staple_v4_patch.py <V3 source> <V4 source>`, it stops if the source is not exactly V3. I rendered it here: he trembles with narrow eyes under the press, he pulls his legs straight, slides out of the paper and pops free, the feet spring open, and only he has blue eyes. No freeze over 0.3 s.
+**All five are repaired, nothing else is touched.** `python mailbox/loop/claude/staple_v4_patch.py <V3 source> <V4 source>`, it stops if the source is not exactly V3. I rendered it here: he trembles with narrow eyes under the press, he pulls his legs straight, slides out of the paper and pops free, the feet spring open, and only he has blue eyes. No freeze over 0.3 s. How it must look: "STAPLE V3 above and V4 below" in the Drive folder "ChatGPT Port 24 Dec".
 - Render again: base pictures i = 6 to 31, 90 to 140, 282 to 402 (198 of 405), and of your 147 in-between pictures those whose moment (i - 0.5) lies in these ranges: 111. All others come from V3, check them by SHA.
 - **Two new sounds:** a thin metal slide 10.92 to 11.36 s, a small dry pop at 11.36 s, both clearly under the voice. Without them the best joke is silent.
 - Then look at EVERY second, not at 12 pictures: a sheet with one picture every 0.17 s. This is the rule for every film from now on.
