@@ -740,5 +740,22 @@
    "peak_dbfs": -1.9,
    "dup_ratio": 0.0
   }
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "cat-drop",
+  "title": "Why 23 Cats Were Parachuted Into Borneo 🪂",
+  "topic": "Operation Cat Drop: RAF parachuted 23 cats into Borneo in 1960 because rats were eating crops",
+  "video_id": "zernio:6b2d2cd48a21c34257e24539",
+  "slot": "2026-12-26 18:30 America/New_York",
+  "status": "scheduled",
+  "gate": "PASS (GATE_V9=1, GATE_DUR_MIN=20; 20.1 s, -15.6 LUFS, -2.2 dBFS)",
+  "note": "FOX-TRIAL n=1 of 2; fox story L2 cats; excluded from SB medians",
+  "lane": "fox-story",
+  "file": "shorts/2026-12-24_cat-drop.mp4",
+  "zernio_post_id": "6b2d2cd48a21c34257e24539",
+  "search_phrase": "parachuting cats into borneo",
+  "script_words": 58,
+  "hook_words": 11
  }
 ]
