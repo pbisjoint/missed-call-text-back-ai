@@ -33,7 +33,7 @@ The only two published edits with real data are on ShoeBilly (4,355 and 1,611 vi
 | FlameFrags | 1 to 5% | 12% | 17% | 9% | 26% |
 | Beyond the Nether | 1 to 9% | 18% | 13% | 13% | 18% |
 The first 8 seconds are the best holding footage either channel has. Then both fall off a cliff at 8 to 10 s. The engine's default puts the song drop at 57% of the length, which is 8.6 s in a 15 s edit. I have not seen the timeline of these two files, so whether the drop itself, a dip before it, or the shots after it is the cause is UNKNOWN. Find out.
-Candidate test, inside the owner's own reference style (his 10 references have drops from 41% to 84%): drop_frac 0.42 in config/user.json, never in engine.json. Same clips, same song, one change.
+CANCELLED (see T0_grade12.md: the drop was at 6.6 to 6.9 s, not 8.6 s). Old idea: candidate test, inside the owner's own reference style (his 10 references have drops from 41% to 84%): drop_frac 0.42 in config/user.json, never in engine.json. Same clips, same song, one change.
 Every edit now needs: the best single shot ON the drop, a new target or location within 1 s after it, no repeat of a pre-drop shot, and the last 1.5 s must show something not seen before.
 
 ## 3. Ashen Shorts: pretty, and still faulty

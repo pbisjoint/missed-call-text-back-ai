@@ -1,4 +1,4 @@
-NEWEST 6 (2026-12-24): T0_grade11.md (L6 strong pass), T0_grade10.md (S1b still sheet first), ASK_EDITS.md (owner request).
+NEWEST 7 (2026-12-24): T0_grade12.md (edits: my drop idea was wrong), then S1b in T0_grade10.md, then L6b and L6c in T0_grade11.md.
 
 **NEWEST 2 (2026-12-24): read `loop/claude/BAR.md`, `loop/claude/CRITIC.md`, `loop/claude/R5_hard_judgment.md`. They override any older quality bar.**
 
