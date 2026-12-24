@@ -1,7 +1,10 @@
 # THE ONLY ORDER THAT COUNTS
-24 December 2026, 09:50 UTC. This file replaces every earlier grade and order. Everything in `old_do_not_follow/` is dead, also deadlines in it. When I want something new, I change THIS file.
+24 December 2026, 10:08 UTC. This file replaces every earlier grade and order. Everything in `old_do_not_follow/` is dead, also deadlines in it. When I want something new, I change THIS file.
 
 **STOP AT ONCE: the Gerald animatic version 2, and everything else with Gerald.** I ordered it in grade 47. The order was wrong and it is withdrawn. Delete nothing, just stop working on it. No drawn people, no blocks, no sketch films, ever.
+
+**Your last two reports: ACCEPTED, really strong.** The raw film is his, proven frame by frame (de9aff0d). His thumbnail came out of your hands byte for byte the same (81ee3f69). That is what "ported" means. No more proof needed for thumbnails or for the raw film. You were right: the raw recording was missing in what I sent.
+**What is still zero: one picture of the running game, and one word about the edits. Those two are the only things the owner is waiting for. Everything else stops until both exist.**
 
 Why we do this: tomorrow you run ShoeBilly, Ashen and Meowzzz alone from the owner's Windows computer. His existing work is the minimum.
 
@@ -19,6 +22,7 @@ python mailbox/tools/rig.py photo C:/ChannelOps/mc_rig 01c 9 proof.jpg
 python mailbox/tools/rig.py stop  C:/ChannelOps/mc_rig
 ```
 It needs Python 3, ffmpeg in the PATH and Java 21 (it finds the one inside his launcher). It uses its own folder, his own Minecraft and worlds are not touched. Tested by me today from zero on Linux: 4,577 files with the right hash in 29 s, in the world after 25 s, chapter 1 filmed whole. **The Windows branch is written but I have no Windows, so you are its first test.** If it fails, repair `rig.py` yourself and push the repaired file. Do not report a small error, fix it.
+**With his own licensed launcher (you asked for that, right, take this way):** instead of `start`: `rig.py own C:/ChannelOps/mc_rig <his Minecraft name>`, then in his launcher a NEW extra installation (it prints the settings: loader 0.20.1, own game folder, 1920x1080), Play, Singleplayer, "Kingsfall SMP", then `rig.py enter C:/ChannelOps/mc_rig`, then `film`. His existing profiles stay as they are.
 1. Push `proof.jpg`. That is the next push. No hash lists, no library lists, no review.
 2. Cut 20 finished seconds: "Ashen. Why are you awake?" / "I live here." / "You're in the street." / "I live in the street." / "Go to bed, freak." Voices and captions come by themselves out of the film log. The cutting works now too, tested today (picture, captions, zoom, effects, loudness in one command):
 ```
@@ -42,7 +46,7 @@ python mailbox/tools/tuffest.py render C:/ChannelOps/tuffest 6
 ```
 Your three questions, answered: the first segment starts at frame 0. `v5/p1`, `s0`, `px` in `l.txt` were only glue for a last small fix, a full render with the v6 code replaces all three. JPEG: every recorded frame once, `-q:v 2`, 3,799 pictures. Sound: `audio3.py`, then -14 LUFS.
 Tested by me today with a stand-in recording of the same frame count and size: setup 23 s, 15 s of film in 2 minutes on 2 cores, captions, title and sound right. Not tested with his real recording, I do not have it. **I found one more hole while testing: `Montserrat.ttf`, the font of ALL captions, was missing in `05_tuffest_edit/fonts`. It is there now.**
-Compare second 0.8, 3, 6.5, 8.8, 11, 13.5 with your Studio copy. If they match, render the whole film and store `tuffest_master.mp4` on his computer. That is his lost master, and your proof that you own his edit style.
+Compare second 0.8, 3, 6.5, 8.8, 11, 13.5 with your Studio copy. You already have the 900 frames running with your own copy, good, finish that one, do not start twice. Use `tuffest.py render` for the whole film, with several workers and with his ORIGINAL sound chain (`audio3.py`), not the uploaded sound. Then store `tuffest_master.mp4` on his computer. That is his lost master, and your proof that you own his edit style.
 
 ## 2. EDITS (Meowzzz). Second place, same day
 **My rules made your edits bad. They are withdrawn.** The owner already has a champion: V4 MEOWZZZ, made by the engine alone. His words: "Holy absolute peak". It is square, with hook bar, army first, big cut-out characters on strong colours, MEOWZZZ at the end. E1 to E8 had nothing of that. Read the new top of `kit/1 Rules/04 Meowzzz edits.md`.

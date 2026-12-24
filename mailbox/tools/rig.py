@@ -2,6 +2,8 @@
 """The owner's real Minecraft filming setup for WINDOWS and Linux, in one file. No bash, no compiler, no administrator rights.
   python rig.py setup  <folder "mailbox" of the repo>  <target folder, for example C:/ChannelOps/mc_rig>
   python rig.py start  <target folder> [width height]     starts the game and waits until it is inside his world
+  python rig.py own    <target folder> <his Minecraft name>   for a start with his own licensed launcher instead of "start"
+  python rig.py enter  <target folder>                    waits until the game (started by the launcher) is inside the world
   python rig.py film   <target folder> ep1.py             films chapter 1 into rig/raw (any script of the rig works)
   python rig.py photo  <target folder> 01c 9 out.jpg      one picture out of a clip, at second 9
   python rig.py sounds <target folder> <folder with the unpacked "Port" zips>   puts every sound of the edit engine in place
@@ -102,12 +104,23 @@ def start(target, w=1920, h=1080):
     elif not WIN: env["DISPLAY"] = os.environ["REAL_SCREEN"]
     try: socket.create_connection(("127.0.0.1", 7777), 1).close(); die("port 7777 is in use, another filming game is still running")
     except OSError: pass
-    a = [java(), "-Xmx3500M", "-XX:+UseG1GC", "-cp", os.pathsep.join(d["cp"]), d["main"], "--username", "AshenTheFox", "--version", VER, "--gameDir", str(R / "game"), "--assetsDir", str(T / "mc/assets"), "--assetIndex", d["ai"], "--uuid", "00000000-0000-0000-0000-000000000007", "--accessToken", "0", "--userType", "legacy", "--width", str(w), "--height", str(h), "--quickPlaySingleplayer", "Kingsfall SMP"]
+    a = [java(), "-Xmx3500M", "-XX:+UseG1GC", "-cp", os.pathsep.join(d["cp"]), d["main"], "--username", os.environ.get("RIG_NAME", "AshenTheFox"), "--version", VER, "--gameDir", str(R / "game"), "--assetsDir", str(T / "mc/assets"), "--assetIndex", d["ai"], "--uuid", "00000000-0000-0000-0000-000000000007", "--accessToken", "0", "--userType", "legacy", "--width", str(w), "--height", str(h), "--quickPlaySingleplayer", "Kingsfall SMP"]
     if WIN: q = T / "java.args"; q.write_text("\n".join('"' + x.replace("\\", "/") + '"' for x in a[1:]), encoding="utf-8"); a = [a[0], "@" + str(q)]      # Windows cuts very long command lines
     p = subprocess.Popen(a, cwd=R / "game", env=env, stdout=open(R / "client.log", "w"), stderr=subprocess.STDOUT, **({"creationflags": 0x200} if WIN else {"start_new_session": True})); (T / "game.pid").write_text(str(p.pid)); print("game started, pid", p.pid)
     r = subprocess.run([sys.executable, "enter.py"], cwd=R, timeout=400).returncode
     if r or p.poll() is not None: print("\n".join((R / "client.log").read_text(errors="replace").splitlines()[-15:])); die("the game did not get into the world, see rig/client.log")
     print("IN THE WORLD")
+def own(target, name):
+    """the film scripts call the player AshenTheFox. With his own account the player has his real name"""
+    T = pathlib.Path(target).resolve(); R = T / "rig"; o = (T / "player.txt").read_text().strip() if (T / "player.txt").is_file() else "AshenTheFox"; n = 0
+    if not name.replace("_", "").isalnum() or len(name) > 16: die("that is no Minecraft name")
+    for f in [*R.glob("*.py"), *(R / "game/saves/Kingsfall SMP/datapacks").rglob("*.*")]:
+        if f.is_file() and f.suffix in (".py", ".mcfunction", ".json"):
+            s = f.read_text(encoding="utf-8")
+            if o in s: f.write_text(s.replace(o, name), encoding="utf-8"); n += 1
+    (T / "player.txt").write_text(name); print(n, "files now say", name)
+    print("Launcher: Installations, New, version fabric-loader-0.20.1-1.21.11, game directory", R / "game", ", resolution 1920x1080, JVM -Xmx3500M. Play, Singleplayer, Kingsfall SMP. Then: rig.py enter")
+def enter(target): sys.exit(subprocess.run([sys.executable, "enter.py"], cwd=pathlib.Path(target).resolve() / "rig", timeout=400).returncode)
 def sounds(target, port):
     """meme sounds and effects come from his private Port zips, Minecraft sounds straight out of the game files"""
     import re
@@ -141,6 +154,8 @@ if __name__ == "__main__":
     if len(a) == 3 and a[0] == "setup": setup(a[1], a[2])
     elif len(a) >= 2 and a[0] == "start": start(a[1], *a[2:4])
     elif len(a) >= 3 and a[0] == "film": sys.exit(subprocess.run([sys.executable, "-u", *a[2:]], cwd=pathlib.Path(a[1]) / "rig").returncode)
+    elif len(a) == 3 and a[0] == "own": own(a[1], a[2])
+    elif len(a) == 2 and a[0] == "enter": enter(a[1])
     elif len(a) == 3 and a[0] == "sounds": sounds(a[1], a[2])
     elif len(a) == 4 and a[0] == "cut": cut(a[1], a[2], a[3])
     elif len(a) == 5 and a[0] == "photo": photo(*a[1:])
