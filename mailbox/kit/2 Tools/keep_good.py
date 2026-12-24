@@ -254,6 +254,11 @@ def usable(S, free):
     kept = {i: S[i] for i in range(len(S)) if i not in free}
     return {s["moment"] for s in kept.values()} | {o[1]["moment"] for i in free for o in options(i, S, kept, lambda: 0) if fit(o[1], False) >= 0.55}
 
+for i, (name, x) in PIN.items():   # a pin that cannot work says why, before anything is searched
+    if not options(i, S, {j: S[j] for j in range(len(S)) if j not in free}, lambda: 0):
+        L = S[i]["t1"] - S[i]["t0"]; have = [(M[name]["t0"], M[name]["t1"])] if (M.get(name) or {}).get("box") else [span(g) for g in store["good"].values() if g["moment"] == name]
+        sys.exit("--pin %d:%s:%.2f does not fit. The place at %.2f s needs %.2f to %.2f s of film. The moment goes from %s. Already in the edit: %s. Nothing was changed" % (i, name, x, S[i]["t0"], L * .36, L * .65,
+                 ", ".join("%.2f to %.2f" % q for q in have), ", ".join("place %d %.2f to %.2f" % ((j,) + span(S[j])) for j in range(len(S)) if S[j]["moment"] == name and j != i) or "no"))
 best = found = None; v = 0; pool = usable(S, free)
 while not found and v < (1 if not free else 8 if len(pool) < floors.F["distinct_moments"][0] else 400):   # another order gives other results: all minimums must pass together
     miss, tk, say = solve(plan, S, free, random.Random(v) if v else None); q = dict(plan, shots=[tk[i] for i in range(len(S)) if i in tk]); ok, lines = (False, []) if miss else gate(q, False)
