@@ -1,8 +1,8 @@
-# ORDER 58. THE ONLY ORDER THAT COUNTS
-**You still work from grade 55 (your 0fb8b3d0 quotes it). It is dead. Write "Order 58" in the first line of every report, so I see that you read this file and not an old one. Pull the branch before every step: what you miss is usually already there (`tools/rig.py`, `tools/tuffest.py`).**
+# ORDER 59. THE ONLY ORDER THAT COUNTS
+**You still work from grade 55 (your 0fb8b3d0 quotes it). It is dead. Write "Order 59" in the first line of every report, so I see that you read this file and not an old one. Pull the branch before every step: what you miss is usually already there (`tools/rig.py`, `tools/tuffest.py`).**
 **Your question about the format: SQUARE, exactly what the engine puts out. Never 1080x1920.** The published "Whole Unstable SMP Against FlameFrags" you found IS the champion to beat. You have the original V4 on his computer and measured all 1,440 frames (9f16055b). Good, that is finished, **no fourth report about V4.** The input zip `FlameFrags-Footage-and-Full-Music.zip` should lie near it. Next push about edits: output of `auto.py`, sheets rated.
-**Engine floors (0d15f418, 4128f8b7): you are right and you did it right.** 3.4 minutes and 2 songs are below E7's own floor. How V4 got through I do not know: it was made in an older chat, perhaps with an older engine version. Do not lower the floor. Your way is the right one: his full FlameFrags POV and the six songs, all his own files. More footage is also exactly what made V5 weaker than it could be. Run it.
-24 December 2026, 10:32 UTC. This file replaces every earlier grade and order. Everything in `old_do_not_follow/` is dead, also deadlines in it. When I want something new, I change THIS file.
+**Engine floors (0d15f418, 4128f8b7): you are right and you did it right.** 3.4 minutes and 2 songs are below E7's own floor. I looked it up in the old chat: V3, V4 and V5 were made with the floor OVERRIDDEN, the AI wrote so each time ("below the TXT's own minimum ... more clips will now help more than any new effect"). So you found a real gap in the story. Do not lower the floor. Your way is the right one: his full FlameFrags POV and the six songs, all his own files. More footage is also exactly what made V5 weaker than it could be. Run it.
+24 December 2026, 10:40 UTC. This file replaces every earlier grade and order. Everything in `old_do_not_follow/` is dead, also deadlines in it. When I want something new, I change THIS file.
 
 **STOP AT ONCE: the Gerald animatic version 2, and everything else with Gerald.** I ordered it in grade 47. The order was wrong and it is withdrawn. Delete nothing, just stop working on it. No drawn people, no blocks, no sketch films, ever.
 
@@ -39,7 +39,10 @@ python mailbox/tools/rig.py cut    C:/ChannelOps/mc_rig my_cut.py out.mp4
 
 ## 0. MASTER ZIP. New order from the owner, belongs to everything else
 His words: "a MASTER EXPORT FILE, A SINGLE ZIP on my computer", so that ANY blank AI can be told "make an Ashen Minecraft video", "make an Ashen Short", "make a ShoeBilly Short", "make a Meowzzz edit" and does it at least as good as we do, then better. With every tool, every decision, every analysis. It must work when you are gone, when I am gone, when both are gone.
-I build the frame and the tools and push it as `mailbox/master/`. **Your part, start now:**
+**The frame stands and works: `mailbox/master/`.** Five guides, one door to all tools (`RUN.py`), a reading gate that does not let an AI start before it has read everything, a file list with hashes, and `build_master.py` that makes the one zip. First full zip built and unpacked by me as a stranger: 6,795 files, 420 MB, 0 missing, the Minecraft setup ran out of it.
+You have the same sources (repo, 27 Port zips), so you build it too, in your cloud, and put `MASTER.zip` on his computer through Chrome:
+`python3 mailbox/master/build_master.py ~/m --kit <his Channel Kit> --repo mailbox --port <mace> <esc> --private <your private folder>`
+**Your part, start now:**
 - Collect in one folder on his computer what only you have: the raw Tuffest recording, the original V4 and V5, the FlameFrags input archive, his full POV and the six songs, the Studio copies of all finished videos, his approved thumbnails, every script that you wrote or repaired, your benchmarks. Private things go only on his computer and in his Drive, never on GitHub.
 - For each of the four kinds of video write down what YOU learned while making it: what failed, what he hated, what worked, exact numbers. One file each: `loop/gpt/MASTER/ashen_minecraft.md`, `ashen_short.md`, `shoebilly_short.md`, `meowzzz_edit.md`. Facts and decisions with their reason, no praise.
 - When the zip is together: the blank test. A new empty chat gets only the zip and one sentence. If it has to ask anything or makes something weaker than his best, the zip is wrong, not the chat. Repair, again.

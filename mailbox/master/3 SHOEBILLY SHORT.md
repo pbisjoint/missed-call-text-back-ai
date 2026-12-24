@@ -1,0 +1,24 @@
+# ShoeBilly Short
+20 to 25 s, 3D. A question about an everyday object, answered by something you can see. The object has a face and an opinion.
+**To beat:** "Why Are Manhole Covers Round?" 31,899 views. The normal level is 1,060 to 1,400: that is only the test batch, a floor and no success. Newest finished one: `Kit/7 Videos/Plug Short.mp4`.
+Read first: `Kit/1 Rules/01 ShoeBilly Shorts.md`, `00`, `05`, `06`, `10`, `12`.
+
+## Do it
+```
+python RUN.py short setup
+python RUN.py job new shoebilly "golf ball dimples"
+python RUN.py short cycle golfball gate      # lines, voice, words, plan, stills, render, status, finish
+```
+New look (use this for the picture): `Kit/3 Engines/New film maker/READ ME.md`. Voice and word times still come from the engine.
+1. **Topic:** an object everyone has touched, a claim people want to argue with ("We have square ones in the UK" was the best comment). Ready list: `Kit/4 State/topic_queue.md`.
+2. **First picture:** the failure is already happening, the hero whole and large. No empty road, no slow start.
+3. **Second 3 to 7: one physical proof** with a clear yes or no, filmed from the side where you can see it. Cover the captions: can you still tell?
+4. One hero, one opponent. One joke. A new background colour in every shot. Still camera: viewers complained about shaking.
+5. The end returns to the first picture with a small new meaning.
+6. `python RUN.py judge film.mp4`, then the red team: ten reasons to swipe away, fix the top three.
+
+## Gates (one FAIL = not finished)
+25 s or less | first change by 2.0 s | 8 words or fewer first | no pause over 1.0 s | nothing frozen over 0.6 s | -16 LUFS, peak -1.0 dB or lower | smallest capital letter 64 px at 1080 wide | ends 0.4 s or less after the last word | two sources per fact.
+
+## Title
+The question people type, 28 to 48 characters, one emoji of the object. No series label.

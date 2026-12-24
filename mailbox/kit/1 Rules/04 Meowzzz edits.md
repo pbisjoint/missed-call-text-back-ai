@@ -1,6 +1,6 @@
 # Meowzzz edits (Unstable SMP)
 ## THE CHAMPION. His words about it on 22 December 2026: "Holy absolute peak"
-`FlameFrags-vs-Whole-Unstable-V4-MEOWZZZ.mp4`, then V5 (`...-V5-MEOWZZZ-1440.mp4`), both made by the engine TXT, untouched, from `FlameFrags-Footage-and-Full-Music.zip` (22 clips, 3.4 minutes, 2 songs).
+`FlameFrags-vs-Whole-Unstable-V4-MEOWZZZ.mp4`, then V5 (`...-V5-MEOWZZZ-1440.mp4`), both made by the engine TXT from `FlameFrags-Footage-and-Full-Music.zip` (19 clips, 3.4 minutes, 2 songs). That is below the engine's own minimum (5 minutes, 3 songs). The AI of that chat overrode the minimum for it and said: more clips would help more than any new effect. So: engine as it is, but with more of his footage.
 What it looks like: **square 1:1**, about 24 s | white **hook bar** at the top, black heavy capitals ("WHOLE UNSTABLE SMP AGAINST FLAMEFRAGS") | build: real colours, dark, calm, **army and wide shots first, then the hero alone** | static in the last 0.4 s, **drop on the hero's face, exactly where the pre-chorus becomes the chorus** | chorus: **one character big and cut out cleanly on strong solid colours**, 1 in 5 pale fog, runs of 4 to 6 fast cuts, then one medium, then an army shot | end: red letters MEOWZZZ fly in, flash on the last cut, loop | sound: only the song.
 | Measured in the chorus | His samples | V4 | V5 |
 |---|---|---|---|
