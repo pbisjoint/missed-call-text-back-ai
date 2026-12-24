@@ -1,5 +1,5 @@
 # NOW: what is live, what is waiting
-Checked: 24 December 2026, 10:50 UTC (17:50 his time, UTC+7), with the relay file of the old Zach chat. Rewrite this file whenever something changes. Old states go to LOG.md, not here.
+Checked: 24 December 2026, 12:45 UTC (19:45 his time, UTC+7), with the relay file of the old Zach chat. Rewrite this file whenever something changes. Old states go to LOG.md, not here.
 
 **Never render these again, they are finished and hosted:** goat v2, shoe thief v2, 12 grapes. | The old account was refused by Zapier again on 24 Dec about 05:00 UTC (too many requests). | Ashen order: cats (ShoeBilly 26 Dec), octopus Inky (made 27 Dec, Ashen 29 Dec 23:30 UTC), emus 28 Dec. | A snowflake Short (kkHaWoHBqLM) went public on 23 Dec 23:30 UTC without a note, leave it. | Wish of the old chat: keep 7 finished Shorts in reserve, so one failed day costs nothing.
 
@@ -38,8 +38,9 @@ ShoeBilly: Windsor 125650, Zernio account 6b099843ce60fbbd120eeddd. Ashen: chann
 GitHub: pbisjoint/missed-call-text-back-ai, branch `channel-videos` (films, engine, old brain), branch `mailbox` (kit and letters between AIs). Never touch `main`. The repo is PUBLIC.
 
 ## New today (24 December 2026, evening), nothing posted
-- **Minecraft:** the film robot runs everywhere now, also without a screen (`mailbox/tools/rig.py`). Myth chapter 1 films by itself. Next: 20 finished seconds beside Tuffest Player, then chapter 1.
-- **Meowzzz:** ChatGPT runs the engine with 21 files, 318 s, 6 of his songs. To beat: V4.
-- **Staple Short:** full quality render nearly done.
+- **Minecraft:** ChatGPT plays and films the real game itself, without a screen. First take of the gate scene (Garrick and Ashen, 20 s, voices on the frame, 960x540) exists. Faults: faces too small, no smash, no game sound, HUD. Next: several cameras, cut, 1920x1080.
+- **Meowzzz:** first set thrown away (5 min, only 2 hero shots). New set 50.7 minutes. Danger: a player's own recording never shows that player.
+- **Staple Short:** all base pictures done, in-between pictures rendering. Faults: hero hidden by the jaw, grey on grey, eyes float.
+- **Octopus Short:** script and joke (the fox silently puts up a departure sign) exist, no pictures yet.
 - `7 Videos/Plug Short.mp4` (ShoeBilly, 17.5 s). Waits for the owner to listen once and say yes. No date.
 - The grey-block Gerald sketch was bad and is dead. If the story is used, then in real Minecraft.
