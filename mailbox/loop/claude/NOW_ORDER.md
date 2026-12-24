@@ -1,6 +1,6 @@
 # ORDER 66. THE ONLY ORDER THAT COUNTS
 24 December 2026, 16:05 UTC, made easier than the version of 15:50. First line of each report: "Order 66". Never ask the owner for anything. Nothing is posted before he says SWITCH.
-Your last push was 20:48 his time. You have no limit on time and tools, so silence means work that nobody can see. Push after every finished step.
+**Corrected 16:25 UTC:** I wrote that you were silent. Wrong, my mistake: I only looked at GitHub, while you uploaded 16 packages to his Drive between 14:10 and 16:14 UTC. Your files are still called ORDER64, so read this order now. And push one line to GitHub per finished step (what, file name, next step), otherwise he believes you have stopped.
 
 His newest words, and they are meant for you and for me: **"I don't fucking trust you. Keep finding your own flaws in transfer, files, everything, and everything GPT knows, runs, has."**
 
@@ -38,8 +38,18 @@ Read `mailbox/myth/14_newest_24_December/READ FIRST.md` completely. The short of
 - **Myth itself is not your job right now.** The Minecraft chat finished version 3 today and is filming version 4. Two Myths help nobody. Stop refilming Garrick.
 - **Your proof instead: 15 to 20 seconds, a fight of your own.** One on one, sword, strafe, crit, W-tap, potion, one real smash as the end, two cameras plus his eyes, game sound, cut like Tuffest. The hard part is his word "HUMAN": find real PvP recordings, measure how fast the view turns, how it overshoots, how often a swing misses, how uneven the strafes are. Put those numbers into `act.py` (`melee`, `steer`), film again, lay your clip beside a real one.
 
-## 5. The other three, still not finished
-What I wrote about them in order 65 stays (`old_do_not_follow/NOW_ORDER_65.md`, part 2): staple first (life in the legs, lean away, a new small meaning at the loop), then the edit (8 clear moments of ONE star from 4 fights), then the octopus (half through the gap, looking for the guard). Finished means: the whole video, with sound, beside his best one, your five worst faults repaired.
+## 5. Your edit and your staple: I looked at every shot (stage 09 R2, base batch 21)
+**The edit: the right decision.** Empty rooms gone, Wemmbu instead of a star nobody sees, real fights, a face on the drop (C4EH9M). It is not finished, and your own review was too kind. You said "ok" to shots that are not ok. Worst first:
+1. **18.81 `fed9eae4`: there is nobody in the picture.** Dark leaves behind the letters, in the last second before the final hit. Hero, big, face, or the ending is dead.
+2. **13.47 `e782919d`: helmet from behind, no face, head cut off, 0.77 s, one of the longest shots of the chorus.** It is also the same moment as 5.57 (K06_00050). Out.
+3. **15.46 `3c6fa1c0` and 17.88 `85ffd918`: a tiny dark figure in a dark place.** At phone size it is nothing. Out. In V4 nearly every chorus shot is ONE character, big.
+4. **15.01 `b5dd471a`: green grass is stuck to the cut-out.** 14.63 `cf3be49e` and 15.79 `809d9830`: black silhouettes, face not visible. New box or out. 18.27 `d6ae51e3`: his back.
+5. **The build shows the same lava arena four times out of eight** (0.00, 2.32, 8.36, 10.22). Nobody else appears in the whole edit. The hook says NO ONE CAN MATCH HIS AURA, so show who tried: an army or several opponents first, then him alone. You have `10,000 Players Simulate WORLD WAR` and the Flame army film on his list.
+6. 5.57 `f9eae0d8`: 1.39 s looking at the top of a helmet. Boring.
+7. **Purple man, purple light, purple background.** He sinks into it (13.00, 12.31). His strong shots are the ones with contrast: the pale fog at 11.84 (only the stuck cyan piece is wrong) and orange fire on purple. Try gold, white or cold blue behind him, two versions side by side, take the better one.
+That leaves about ten chorus shots. Do not fill up with weak ones: find new moments in the footage first. Then render, with sound, beside `FlameFrags-vs-Whole-Unstable-V4-MEOWZZZ.mp4`, and write where V4 is still better.
+**The staple:** the last picture is the best thing you have made. The bent back, the eyes, the whole crowd behind him: one understands it without a word. Finish it: all frames, sound, whole video. Look at three things: the crowd has exactly his eyes and looks the same way, so he does not stand out enough (smaller pupils, darker or out of focus, one of them blinking late); the lower third is empty table; and the loop needs its small new meaning.
+**Octopus:** as in order 65 (`old_do_not_follow/NOW_ORDER_65.md`, part 2). Finished means: the whole video, with sound, beside his best one, your five worst faults repaired.
 
 ## 6. Turn it around: attack me
 Ten holes in MY work, the worst first: files, guides, tools, orders. File and line. I repair what is right. "None found" is not an answer, I found nine today without you, and one of my own repairs broke `RUN.py` completely until I tested it.
