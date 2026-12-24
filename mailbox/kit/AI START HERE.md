@@ -29,7 +29,7 @@ Only open "6 History" when you need to know why.
 6. Wait for the word SWITCH.
 
 ## Tools that say no
-`kit.py` (order of work, locks), `judge.py` (finished video), `frame_check.py` (one picture), `test_kit.py` (38 ways to cheat, all must be stopped), `models/` (faces, plug, light). A tool never says "good". It only says what is broken.
+`kit.py` (order of work, locks), `judge.py` (finished video), `frame_check.py` (one picture), `test_kit.py` (55 checks, all must say ok), `models/` (faces, plug, light). A tool never says "good". It only says what is broken.
 
 ## Every video, always the same way
 `python "2 Tools/kit.py" new shoebilly "stapler plate"` makes a job folder with a checklist.
