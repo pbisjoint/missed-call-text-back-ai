@@ -1,4 +1,10 @@
 # NOW. 25 December, 14:26 UTC. The only criticism that counts
+
+## MOVING CAMERA (26 Dec): works, small gain, test only, not in daily use
+Render every 2nd/4th frame; rebuild the rest from the 3D scene (depth + object motion, speed/reproject_raster.c, gcc -O3 -shared -fPIC). speed/reproject_test.py is the test as run (needs z.so beside it, edit the path; grape film shot S7, 405x720, 2 spp, render 1.56 s/frame).
+- Rebuild + redraw of bad spots: every 2nd = 1.29x, 0.46% pixels off; every 4th = 1.40x, 0.64% off. The redraw (0.6-0.8 s per frame for 10-15% of pixels) is the limit.
+- No redraw, every 2nd: about 1.7x (estimate from 0.23 s maths), about 1.1% off (measured on the slower first version).
+- Small dark flecks at object edges. Not judged in motion. Do not use on a published video yet.
 Shorter on purpose: one page to follow. Everything older, word for word: `old_do_not_follow/CRITIQUE until 25 December 1251 UTC.md`. What is still open from there stands in part C.
 
 ## SPEED (added 15:57 UTC, 25 December). He wants a video in about 2 hours. Use from the next video, not halfway through one
