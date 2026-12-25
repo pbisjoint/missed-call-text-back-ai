@@ -8,3 +8,5 @@
 | Pupils | mirror the lamp (V4), smaller lamp, no mirror | no mirror, only the white dot | a little less glossy | none, seen by eye |
 | Grin over the paper | through the paper (V4), flat mouth, .08 higher | .08 higher: he bites the sheets | a real staple lies flat | none, seen by eye |
 | Word times | Whisper, Whisper per line, measured in the sound | measured (`word_times.py`) | one tool more | a word more than 0.05 s beside its sound |
+| First cut | 2.30 s (V4), 1.92 s after the question, 1.70 s on "outward" | 1.70 s: close-up, one big eye looks at its own foot snapping out | the hook gets a cut before the question is finished | more than 25% leave in the first 2 s |
+| "just visiting" | the old take, louder, a new take | new take of the same narrator: two listening models heard "listening" in the old one | the voice is 0.05 s later than planned | none, both models hear it right now |
