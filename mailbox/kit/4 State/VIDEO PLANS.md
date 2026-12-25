@@ -24,6 +24,7 @@ Octopus, then: ferret that cleaned a particle accelerator, the man who sold the 
 ### His own list (photo of his note, 25 December, 06:06 UTC). This is the master list, titles exactly as he wrote them
 1. I Became The Tuffest Minecraft Player (done, 26 Dec)
 2. Myth: The Minecraft Mace That Shouldn't Exist (9 Jan)
+3. **I Mastered The Minecraft Mace** (added by him on 25 December: a real video, his title). **IsraelMe trains him, default Steve skin.** Grub's wall film grows into this one. No date yet (next free Saturday: 23 Jan). Not uploaded without his yes.
 
 **To plan later** (his words: no dates, nothing gets produced from these until he says so; the next free Saturday is 23 Jan):
 - Searching for a Player That Doesn't Exist
@@ -42,9 +43,6 @@ Octopus, then: ferret that cleaned a particle accelerator, the man who sold the 
 - Minecraft Hacker vs 10,000 Players
 
 Mentioned by him before, not on this note: redstone.
-
-### Not on his list
-- **I Kept Losing, So I Mastered the Mace** (Grub's wall of swords, 2 minutes). The title and script came from Claude, not from him. It is a test film: it gets no date and is not uploaded unless he says it is a real video.
 
 ## Meowzzz edits
 Wemmbu edit D is finished, square and 9:16 with black bars. Waits for his yes. No others planned.

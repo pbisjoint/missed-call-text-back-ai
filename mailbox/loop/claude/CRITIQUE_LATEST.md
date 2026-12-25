@@ -1,4 +1,16 @@
 # NOW. 25 December, 06:06 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+## 06:15 UTC: the Grub film is now a REAL video of his. Read before you touch it
+His words: "Yeah 'I Mastered The Minecraft Mace', and IsraelMe trains me with default Steve skin".
+1. **Title, exactly: I Mastered The Minecraft Mace.** "I Kept Losing, So I Mastered the Mace" is dead. No date yet, nothing uploaded without his yes.
+2. **New character: IsraelMe**, spelled like that, the trainer. **Default Steve skin, the classic wide one.** An offline bot can get Alex or another default from its name, or the skin of a real account with that name: force Steve and send one picture that proves it before anything with him is filmed. The owner keeps his own fox skin. Grub stays the one to beat, with his wall.
+3. **Your four finished voice lines stay.** Make their rough cut as ordered. Everything from line 5 on is written new, with the training in it:
+   - IsraelMe comes after the losses. He teaches by DOING. He does not type in chat and gets no invented voice.
+   - "Mastered" has to be seen, one lucky hit is not enough: three drills, each failing and then working (throw yourself up with the wind charge; hit at the end of the fall; hit something that moves), then the miss on Grub, then the smash, then one proof that it was no luck, harder than the first.
+   - "What if I went up" is better if nobody says it: IsraelMe shows it once, the fox looks up.
+4. **Send me the new script as a table (voice, picture, seconds), at most 200 spoken words, before you film a new picture.** I judge it at my next look.
+5. His Minecraft rules hold as before: white name tags, trims on all armor, Feather Falling on every boot, no armor marked unbreakable, no talk typed in chat, no teleport or wiped items between scenes that the viewer can notice. The description says it is a scripted story with bots.
+6. Myth: his Minecraft chat says a second thumbnail, "Myth thumbnail v2", lies in MYTH UPLOAD with a new UPLOAD ORDER. **Still NOT YET:** wait for his word.
+
 ## 06:09 UTC: the owner sent his own list of Ashen long videos
 It is at the top of the Ashen long part of `VIDEO PLANS.md`, titles exactly as he wrote them. Copy that page into the MASTER again. Only Tuffest (done) and Myth are real now. Everything under "To plan later" stays unproduced until he says so, the order and the choice are his (your "Searching for a Player" draft waits). "I Kept Losing" is not on his list: it stays a test of your Minecraft work, never a scheduled upload without his yes.
 
