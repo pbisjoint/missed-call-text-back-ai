@@ -10,6 +10,8 @@ and "drop": true forbids the whole moment, also the parts that were good.
     python keep_good.py <engine folder> --pin 0:K05_00327:33.85   YOUR eyes choose: place 0 (the first second) shows this moment from this second on. More than one is possible.
                                                               Only for this run. The other minimums still count, the pinned shot is shown to you like every new one
 
+    python keep_good.py <engine folder> --colours             a repair that is already running: gives every chorus shot you have NOT approved yet a new colour behind him (see colours() below). Approved ones stay
+
 What it does: approved shots stay exactly as they are (one exception: a pose standing longer than 1.6 s in the build is cut in two and shown to you again). Only the rejected ones
 are replaced: moments not yet in the edit first, then approved shots of older versions, then unused stretches of clean footage. Every shot whose length, speed or file changed is shown to you again.
 All minimums of the engine are tested BEFORE plan.json is written and again before the render. If one fails it says which and STOPS. It never fills up with weak footage.
@@ -264,6 +266,28 @@ def options(i, S, taken, noise):
             if hit: break
     return sorted(out, key=lambda o: -o[0])
 
+def colours(T, places, say):
+    """the colour behind him, for shots nobody approved yet. The engine mixes colours when it plans, a repair took the colour of the old place: after the Wemmbu repair 9 of 17 chorus shots were purple
+    behind a purple man, none blue, none in pale fog, and the best face of all versions (pink against cold blue) stood on pink. In his samples about 1 chorus shot in 5 is pale fog, "which makes the dark ones hit harder"."""
+    ang = lambda a, b: min(abs(a - b), 360 - abs(a - b)); base = style.HUE_DEG.get(plan["theme"], 266); LOOK = ("mode", "hue", "rush", "glow", "rim", "particles"); ch = [i for i, s in enumerate(T) if s["phase"] != "A"]; mine = []
+    for i in ch:
+        s = T[i]
+        if i not in places or verdict(s)[0] is True: continue
+        g = [g for g in store["good"].values() if g["moment"] == s["moment"] and g["phase"] == s["phase"] and len(str(g.get("keep_because", "")).split()) >= 8 and span(g)[0] - 0.05 <= span(s)[0] and span(s)[1] <= span(g)[1] + 0.05]
+        if g: s.update({f: copy.deepcopy(g[0][f]) for f in LOOK if f in g[0]})   # the one you called the strongest keeps the look you saw
+        else: mine.append(i)
+    soft = {i for i in mine if "approved" in say.get(i, "")}; fog = [i for i in ch if T[i]["mode"] == "haze"]; want = int(round(len(ch) / 5.0))
+    for i in sorted(mine, key=lambda i: (i in soft, -fit(T[i], False), i)):
+        s = T[i]
+        if len(fog) < want and s.get("box") and s["kind"] != "end" and abs(s["t0"] - plan["D"]) > 1e-3 and s["trans"]["type"] != "drop" and s["t1"] - s["t0"] >= 0.3 and fit(s, False) >= 0.8 and all(abs(i - j) > 2 for j in fog):
+            s.update(mode="haze", hue="magenta" if plan["theme"] == "magenta" else "purple", rim="white", glow=1.0); fog.append(i)
+    W_ = style.THEMES[plan["theme"]]; share = {h: 0.5 * w + 0.5 / len(W_) for h, w in W_}; solid = [i for i in ch if T[i]["mode"] == "solid"]; todo = [i for i in mine if i in solid]; n = {h: sum(T[i]["hue"] == h for i in solid if i not in todo) for h in share}
+    for i in sorted(todo, key=lambda i: (i not in soft, i)):   # shots that were approved with their colour keep it as long as there is not too much of it
+        s = T[i]; near = [T[j]["hue"] for j in (i - 1, i + 1) if 0 <= j < len(T) and T[j]["mode"] == "solid" and (j not in todo or j in soft or j < i)]; his = M.get(s["moment"], {}).get("shue"); his = base if his is None else his
+        if not (i in soft and s["hue"] in share and n[s["hue"]] < share[s["hue"]] * len(solid) and s["hue"] not in near):
+            s["hue"] = max(share, key=lambda h: min(ang(his, style.HUE_DEG[h]), 90) / 90.0 - 1.2 * n[h] / (share[h] * len(solid)) - 1.5 * (h in near)); s["rim"] = s["hue"]
+        if s["hue"] in n: n[s["hue"]] += 1
+
 def solve(p, S, free, rnd):
     """fills the free places -> (missing places, {place: shot}, {place: line for the report})"""
     taken = {i: S[i] for i in range(len(S)) if i not in free}; miss = []; say = {}; noise = (lambda: rnd.uniform(-12, 12)) if rnd else (lambda: 0)
@@ -288,6 +312,10 @@ def usable(S, free):
     kept = {i: S[i] for i in range(len(S)) if i not in free}
     return {s["moment"] for s in kept.values()} | {o[1]["moment"] for i in free for o in options(i, S, kept, lambda: 0) if clean(o[1], False)}
 
+recolour = [i for i, (o, _) in enumerate(state) if o is None and S[i]["phase"] != "A"] if "--colours" in A else []
+if recolour:
+    before = [(s["mode"], s["hue"]) for s in S]; colours(S, recolour, {}); made |= {i for i in recolour if (S[i]["mode"], S[i]["hue"]) != before[i]}
+    print("new colour behind him:", ", ".join("%.2f s %s %s" % (S[i]["t0"], S[i]["mode"], S[i]["hue"]) for i in sorted(made)) or "nothing to change")
 for i, (name, x) in PIN.items():   # a pin that cannot work says why, before anything is searched
     if not options(i, S, {j: S[j] for j in range(len(S)) if j not in free}, lambda: 0):
         L = S[i]["t1"] - S[i]["t0"]; have = [(M[name]["t0"], M[name]["t1"])] if (M.get(name) or {}).get("box") else [span(g) for g in store["good"].values() if g["moment"] == name]
@@ -299,7 +327,9 @@ def tries(a, b):
     global best
     R = []
     for v in range(a, b):
-        miss, tk, say = solve(plan, S, free, random.Random(v) if v else None); q = dict(plan, shots=[tk[i] for i in range(len(S)) if i in tk]); ok, lines = (False, []) if miss else gate(q, False)
+        miss, tk, say = solve(plan, S, free, random.Random(v) if v else None); q = dict(plan, shots=[tk[i] for i in range(len(S)) if i in tk])
+        if not miss and free: colours(q["shots"], free, say)
+        ok, lines = (False, []) if miss else gate(q, False)
         r = (len(miss), sum(l.startswith("FAIL") for l in lines)); best = min(best or (r, miss, lines), (r, miss, lines), key=lambda x: x[0])
         if ok: R.append((-len({t["moment"] for t in q["shots"]}), v - 1000 * sum("approved" in x for x in say.values()), q, tk, say))
     return sorted(R, key=lambda x: x[:2])
@@ -307,6 +337,7 @@ for _ in range(60):
     R = tries(0, 1 if not free else 8 if len(pool) < floor else 60) or (tries(60, 400) if free and len(pool) >= floor else []); again = False
     for _, _, q, tk, say in R:
         if broken([tk[i] for i in free]): pool = usable(S, free); again = True; break   # once more without the broken cut-outs
+        if any(tk[i]["mode"] == "haze" and fit(tk[i]) < 0.8 and i in free and verdict(tk[i])[0] is None and "approved" not in say.get(i, "") for i in free): again = True; break   # pale fog shows every torn edge: now that it is measured, another shot gets the fog
         ok, lines = gate(q)
         if ok: found = q; break
     if not again: break
@@ -317,7 +348,7 @@ if not found:
                  ("" if len(LEARN) > 1 else "FIRST: --learn the plan.json of EVERY older version, their approved shots come back. ONLY AFTER THAT ") + "MORE FOOTAGE: at least %d new moments of 0.6 s or longer in which the character stands big in front of the camera, face or a real hit visible, in input/. First copy work/plan.json to another name. Mark the new moments in work/review.json with a tight box, run auto.py once (RUN.py edit go --new-plan) until it stops for the close-up check, then keep_good.py --learn <the copy>: the approved shots come back. Do not fill up with weak ones" % (max(2, 2 * len(miss), 2 * (floors.F["distinct_moments"][0] - npool)))); sys.exit(4)
 if free or made:
     shutil.copy2(W("plan.json"), W("plan_before_repair.json"))
-    for i in sorted(say): print("%s, cut-out %.2f" % (say[i], fit(tk[i])))
+    for i in sorted(say): print("%s, cut-out %.2f%s" % (say[i], fit(tk[i]), "" if tk[i]["phase"] == "A" else ", behind him: %s" % ("pale fog" if tk[i]["mode"] == "haze" else tk[i]["hue"])))
     plan = dict(found, floor_lines=lines); jdump(plan, W("plan.json")); print("\n".join(l for l in lines if not l.startswith("OK")))
 out_ = [s for s in plan["shots"] if verdict(s)[0] is False]   # must never happen, but a rejected shot is never rendered
 if out_: write_result("keep_good", False, ["%s at %.2f s is rejected and still in the plan: %s" % (key(s), s["t0"], verdict(s)[1]) for s in out_], "run keep_good.py again. If it stays: --pin another moment into this place"); sys.exit(4)
