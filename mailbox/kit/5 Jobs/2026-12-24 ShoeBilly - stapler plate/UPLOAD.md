@@ -2,18 +2,18 @@
 | | |
 |---|---|
 | Channel | ShoeBilly |
-| File to upload | `STAPLER V6 FINAL 1080p60.mp4`, 24,706,718 bytes, SHA-256 `77f14ce3f924eb5aec30e5ee3a08d83cb7267a6e1d650309f4d747138e5314ee`. It lies in his private Drive, folder "ChatGPT Port 24 Dec", in four pieces (.001 to .004), put them together with the line below |
-| File for him to watch | `STAPLER V6 1080p60 one piece to watch.mp4` (6.7 MB, same film, the difference cannot be seen). Good enough to upload too when the pieces make trouble |
+| File to upload | `STAPLER V7 FINAL 1080p60.mp4`, 30,864,696 bytes, SHA-256 `9927f46906a1f0d63a238c5e31dbeedc2762032a0717acb7e378280cbd366409`. It lies in his private Drive, folder "ChatGPT Port 24 Dec", in five pieces (.001 to .005), put them together with the line below |
+| File for him to watch | `STAPLER V7 1080p60 one piece to watch.mp4` (6.9 MB, same film, the difference cannot be seen). Good enough to upload too when the pieces make trouble |
 | Title | **Why Do Staplers Have Two Settings? 📎** |
-| Cover picture | `STAPLER V6 COVER.jpg` beside the film: he sags in front of the staring crowd |
+| Cover picture | `STAPLER V7 COVER.jpg` beside the film: he sags in front of the staring crowd |
 | Category, audience | 24 Entertainment, not made for kids, language English |
 | Tags | why do staplers have two settings, stapler two settings, stapler hidden features, stapler pinning, how do staples work, stapler anvil, office supplies explained |
 | Time | 12:30 New York, a day without another ShoeBilly Short |
 
 ```
-python -c "import glob,hashlib;b=b''.join(open(p,'rb').read() for p in sorted(glob.glob('STAPLER V6 FINAL 1080p60.mp4.00?')));open('STAPLER V6 FINAL 1080p60.mp4','wb').write(b);print(len(b),hashlib.sha256(b).hexdigest())"
+python -c "import glob,hashlib;b=b''.join(open(p,'rb').read() for p in sorted(glob.glob('STAPLER V7 FINAL 1080p60.mp4.00?')));open('STAPLER V7 FINAL 1080p60.mp4','wb').write(b);print(len(b),hashlib.sha256(b).hexdigest())"
 ```
-It must print `24706718 77f14ce3f924eb5a...`. Anything else: a piece is missing or broken, do not upload. Copy the film as `final.mp4` into this job folder, the voice (`voice.mp3`) comes with UPDATE 08. Then `python kit.py job "stapler plate"` ticks everything except two points: the reviewer (ChatGPT, line `APPROVED 1f3beb172a` in `REVIEW stills.md`, only if it is really good) and his yes. Tested.
+It must print `30864696 9927f46906a1f0d6...`. Anything else: a piece is missing or broken, do not upload. Copy the film as `final.mp4` into this job folder, the voice (`voice.mp3`) comes with UPDATE 08. Then `python kit.py job "stapler plate"` ticks everything except two points: the reviewer (ChatGPT, line `APPROVED 1f3beb172a` in `REVIEW stills.md`, only if it is really good) and his yes. Tested.
 
 ## Description, copy as it is
 ```
