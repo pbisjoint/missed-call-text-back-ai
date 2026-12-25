@@ -6,8 +6,8 @@ The one list for both channels. Change it here whenever something changes. Detai
 ## With a date
 | Goes public (UTC) | His time | Channel | Video | State |
 |---|---|---|---|---|
-| 25 Dec 17:30 | 26 Dec 00:30 | ShoeBilly | Why Do Microwave Doors Have Holes? | the old daily job makes it today |
-| 25 Dec 23:30 | 26 Dec 06:30 | Ashen | The Fox That Stole 100 Shoes | uploaded. Version 2 has better captions, the compile job (12:37 UTC) puts it in |
+| 25 Dec 17:30 | 26 Dec 00:30 | ShoeBilly | Why Do Microwave Doors Have Holes? | made and scheduled |
+| 25 Dec 23:30 | 26 Dec 06:30 | Ashen | The Fox That Stole 100 Shoes | version 2 scheduled by the compile job (English title only), version 1 parked. One copy goes out |
 | 26 Dec 14:10 | 21:10 | Ashen long | I Became Minecraft's Tuffest Player | uploaded, goes out by itself. Never touch |
 | 26 Dec 23:30 | 27 Dec 06:30 | ShoeBilly | the cat parachute story | uploaded |
 | 28 Dec 12:00 | 19:00 | Ashen | Why People Eat 12 Grapes Under The Table | finished, NOT uploaded. **Only the old compile job uploads it (26 or 27 Dec, 12:37 UTC, with Spanish and Filipino title).** ChatGPT wanted to do it too (25 Dec, 09:11 UTC): only if it is in nobody's list after 27 Dec 13:00 UTC. Worthless after New Year |
