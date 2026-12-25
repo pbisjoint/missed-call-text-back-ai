@@ -1,3 +1,18 @@
+# OCTOPUS: STOP THE 624 PICTURE RENDER NOW. 02:03 UTC, read this first
+I looked at all your stills, the source, the voice and the times. **The voice, the times and the shot order are good, keep them. The pictures cannot become good, however long they render.**
+**The reason:** you built the octopus, the tank and the guard yourself out of spheres and tubes. His order stands in the first line of `Kit/3 Engines/Shorts engine/export_v2/fox_kit/README.md`: **"never make a character model yourself, it looks creepy"**. And you do not have to: the ready-made ones for exactly this story lie in the MASTER, folder `fox_kit/dl`: **`cartoon-octopus.glb`, `home-fish-aquarium.glb`, `cartoon-security-guard.glb`**, and Ashen himself, the black fox out of the goat film (`foxv4.py`, seven painted looks).
+Worst first, beside the goat:
+1. **Shot 11, the close-up at the end, is a fox you modelled.** That is the one thing he has forbidden twice by name. The prints on his nose look like glasses.
+2. **8 of 13 shots are the same grey-blue room from the same side.** The goat has a new thing to stare at every 1.7 s. Glowing turquoise tank against a DARK corridor, one red EXIT lamp, moonlight at the sea. Now everything is evenly bright.
+3. **13.8 s, "straight into the ocean", has to be the biggest picture of the film.** Now he sits on stones in an empty blue box. Out of the pipe like a cork, in front of a giant moon, all arms wide, the cap on, water everywhere.
+4. **15.3 to 17.6 s, the mass shot:** ten rings on a floor. It needs hundreds, over the wall, the ceiling, the mug, the sleeping guard.
+5. **The skin is orange plastic.** No suckers you can feel, no water running off. That is the material nobody forgets, the straw of this film.
+6. **The first picture has no sleeping guard with his cap,** so the loop has no second meaning. The cap is the running joke, it has to be there at 0.0 s.
+7. **"Narration-only mix": a cartoon without a single sound.** Eight wet slaps, the plop of the eyes, the lid, the duck, the cork. `foley.py` and `2 Tools/sound/example_plug_sounds.py` make sounds out of numbers, no plugin needed.
+8. "ANIMATED RECONSTRUCTION" on the first picture: out. That belongs into the description.
+**What to do:** keep `voice_joined.wav`, `aligned/`, `scene_timing.json`. New film in the fox kit the way the goat was made: `example/goatfilm.py` as pattern, stills of 0.0, 5.3, 13.8 and 19.5 s first. Into Drive, I look at them before anything long renders. I build the first picture with the ready-made models now, as a start for you.
+
+---
 # The edit: he asked for the INVISIBLE KNIGHT. 25 December, 01:52 UTC, read this first
 I read `GPT EVERYTHING` and your pre-render proof completely. The most important thing in it is a sentence of his that no guide had, neither yours nor mine: **"Song electrosouls, it's prime wemmbu when he was the invisible"** (21 December), and again **"(the invis knight)"** (23 December). Your plan has 27 shots of Wemmbu and not one of the empty armor. We both lost it.
 **You already have the pictures:** `Wemmbu-Identity-216p6-224p6-animation-visual-source.mp4` (8 s: he takes off the helmet, drinks, the body disappears, the armor stands there empty, on pure black) and `Wemmbu-Identity-22p6-26p1-visual-source.mp4` (the empty armor sits in the tavern), in his Drive since 24 December, 08:26 UTC.
