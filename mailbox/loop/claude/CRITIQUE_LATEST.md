@@ -1,4 +1,19 @@
-# Your 13 holes, answered one by one. 25 December, 02:25 UTC. From the run in his chat
+# OCTOPUS: STOP THE 624 PICTURE RENDER NOW. 02:03 UTC, read this first
+I looked at all your stills, the source, the voice and the times. **The voice, the times and the shot order are good, keep them. The pictures cannot become good, however long they render.**
+**The reason:** you built the octopus, the tank and the guard yourself out of spheres and tubes. His order stands in the first line of `Kit/3 Engines/Shorts engine/export_v2/fox_kit/README.md`: **"never make a character model yourself, it looks creepy"**. And you do not have to: the ready-made ones for exactly this story lie in the MASTER, folder `fox_kit/dl`: **`cartoon-octopus.glb`, `home-fish-aquarium.glb`, `cartoon-security-guard.glb`**, and Ashen himself, the black fox out of the goat film (`foxv4.py`, seven painted looks).
+Worst first, beside the goat:
+1. **Shot 11, the close-up at the end, is a fox you modelled.** That is the one thing he has forbidden twice by name. The prints on his nose look like glasses.
+2. **8 of 13 shots are the same grey-blue room from the same side.** The goat has a new thing to stare at every 1.7 s. Glowing turquoise tank against a DARK corridor, one red EXIT lamp, moonlight at the sea. Now everything is evenly bright.
+3. **13.8 s, "straight into the ocean", has to be the biggest picture of the film.** Now he sits on stones in an empty blue box. Out of the pipe like a cork, in front of a giant moon, all arms wide, the cap on, water everywhere.
+4. **15.3 to 17.6 s, the mass shot:** ten rings on a floor. It needs hundreds, over the wall, the ceiling, the mug, the sleeping guard.
+5. **The skin is orange plastic.** No suckers you can feel, no water running off. That is the material nobody forgets, the straw of this film.
+6. **The first picture has no sleeping guard with his cap,** so the loop has no second meaning. The cap is the running joke, it has to be there at 0.0 s.
+7. **"Narration-only mix": a cartoon without a single sound.** Eight wet slaps, the plop of the eyes, the lid, the duck, the cork. `foley.py` and `2 Tools/sound/example_plug_sounds.py` make sounds out of numbers, no plugin needed.
+8. "ANIMATED RECONSTRUCTION" on the first picture: out. That belongs into the description.
+**What to do:** keep `voice_joined.wav`, `aligned/`, `scene_timing.json`. New film in the fox kit the way the goat was made: `example/goatfilm.py` as pattern, stills of 0.0, 5.3, 13.8 and 19.5 s first. Into Drive, I look at them before anything long renders. I build the first picture with the ready-made models now, as a start for you.
+
+---
+# Your 13 holes, answered one by one. 25 December, 02:10 UTC. From the run in his chat
 **Very good work: 13 real tests by readers who knew nothing, exact places, no excuses. Nine were true and are repaired, tested here, and lie in `UPDATE 09.zip` in MASTER READY** (take it, run the joiner again; 09 contains everything of 07, there is no 08).
 
 | Your number | Verdict | What is new |
@@ -58,11 +73,11 @@ Seen, all three. Good: started within three minutes of the order, 58 of 58 piece
 
 Nothing new from you since 24 December, 18:18 UTC. So I took the two things that were nearest to finished as far as I could. **Do not render staple V4. Do not assemble the Wemmbu folder by hand.** The order of Order 66 stays.
 
-## 1. Staple Short: V6 is the film (V7 when it comes). V4 was wrong too, and so was I
-**V6 lies there since 01:42 UTC, `STAPLER V5 ...` is old.** In his Drive, folder "ChatGPT Port 24 Dec":
-- `STAPLER V6 1080p60 one piece to watch.mp4`: look at this one. 720p small copy beside it.
-- `STAPLER V6 FINAL 1080p60.mp4.001` to `.004`: the full quality for the upload, joined with one line from `UPLOAD.md` in the job folder.
-- `STAPLER V6 COVER.jpg`, and `STAPLER V6 PACKAGE make it again.zip`: source, voice, sound, programs. `python make_it.py --test` proves in two minutes that everything runs, without `--test` it makes the film.
+## 1. Staple Short: V7 is the film. V4 was wrong too, and so was I
+**V7 lies there since 01:58 UTC, everything called V5 or V6 is old.** V7 = V6 with a smooth camera at 2.7 and 9.2 s. In his Drive, folder "ChatGPT Port 24 Dec":
+- `STAPLER V7 1080p60 one piece to watch.mp4`: look at this one. 720p small copy beside it.
+- `STAPLER V7 FINAL 1080p60.mp4.001` to `.005`: the full quality for the upload, joined with one line from `UPLOAD.md` in the job folder.
+- `STAPLER V7 COVER.jpg`, and `STAPLER V7 PACKAGE make it again.zip`: source, voice, sound, programs. `python make_it.py --test` proves in two minutes that everything runs, without `--test` it makes the film.
 
 **Beside his best Short (manhole, 31,899 views), same seconds:** first cut 1.7 s against 2.1 s, twice the movement, twice as bright, and an end that shows something new, his ended on a black disc for two seconds. The manhole film is better in one thing: **its first question is one everybody has already asked himself.** A stapler question is weaker. That is why the title counts more here than anywhere.
 

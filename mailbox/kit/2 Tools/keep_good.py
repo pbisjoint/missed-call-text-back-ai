@@ -127,9 +127,15 @@ def cam(s, nxt, lt, L):
 style.cam_state = cam; review.Renderer = lambda p, c, fast=False: RR.Renderer(dict(p, hook=plan.get("hook")), c, fast)
 if RENDER: sys.argv = [sys.argv[0]] + (["--preview"] if "--preview" in A else ["--name", "edit"]); RR.main(); sys.exit(0)
 
+HUD = 0.893   # below this line of a recorded game picture lie the hearts, the food and the hotbar of the person who filmed, in the middle
+def hotbar(s):
+    """are the hearts and the hotbar of the person who filmed in the picture? Four of the shots ChatGPT rejected had them. Under the hook bar the picture slides down and they leave it at the bottom"""
+    if s["t0"] < BAR_END: return False
+    x, y, w, h = style.crop_rect(s["focus"], asp, s["src_w"], s["src_h"], mid(s)); return y + h > HUD + 0.01 and x < 0.62 and x + w > 0.38
+
 if "--look" in A:
     for s in plan["shots"]:
-        h = height(s); print("%s %5.2f s %.2f long  %-10s height %-5s %s" % (key(s), s["t0"], s["t1"] - s["t0"], s["moment"], "none" if h is None else "%d%%" % (100 * h), {True: "KEEP", False: "OUT", None: "?"}[verdict(s)[0]] + "  " + verdict(s)[1] + ("  [head was behind the hook bar, picture moved down %d %%]" % (100 * room(s).max()) if s["t0"] < BAR_END and room(s).max() > 0.02 else "")))
+        h = height(s); print("%s %5.2f s %.2f long  %-10s height %-5s %s" % (key(s), s["t0"], s["t1"] - s["t0"], s["moment"], "none" if h is None else "%d%%" % (100 * h), {True: "KEEP", False: "OUT", None: "?"}[verdict(s)[0]] + "  " + verdict(s)[1] + ("  [HOTBAR in the picture]" if hotbar(s) else "") + ("  [head was behind the hook bar, picture moved down %d %%]" % (100 * room(s).max()) if s["t0"] < BAR_END and room(s).max() > 0.02 else "")))
     sys.exit(0)
 for p, q in OLD:
     n = learn(q); print("learned %d approved shots from %s" % (n, p))
@@ -175,16 +181,18 @@ def fit(s, measure=True):
 
 def clean(s, measure=True):
     """is the picture usable? In the calm first half the engine shows the real picture and cuts nothing out (render.py: mode "cine"), so a weak cut-out does not matter there.
-    Only 0.3 counts: that is how the engine says that the box stands beside the player, and then the camera would miss him"""
-    q = fit(s, measure); return q != 0.3 if s["phase"] == "A" else q >= 0.55
+    0.3 is how the engine says that the box stands beside the player, and then the camera would miss him. Under 0.15 something stands in front of him: ChatGPT found an obsidian pillar with 0.02 and
+    0.00 in the first second, 25 December 2026"""
+    q = fit(s, measure); return (q != 0.3 and q >= 0.15) if s["phase"] == "A" else q >= 0.55
 
 def frame(s, m, fill):
     """box, camera and source fields of a new stretch: same calculation as plan.py, never closer than the rule allows"""
     f = foot[s["src"]]; a, b = span(s); keys = m["box"]; s["box"] = keys; s["src_w"], s["src_h"], s["src_fps"], s["path"] = f["width"], f["height"], float(f["fps"]), f["path"]
-    bh = max([style.interp(keys, t, 4) - style.interp(keys, t, 2) for t in (a, (a + b) / 2, b)] + [0.03]); z = style.fit_zoom(bh, fill, f["width"], f["height"], asp)
+    bh = max([style.interp(keys, t, 4) - style.interp(keys, t, 2) for t in (a, (a + b) / 2, b)] + [0.03]); z = style.fit_zoom(bh, fill, f["width"], f["height"], asp); z = 1.12 if asp == 1 and z < 1.12 and bh * 1.12 <= HI else z   # this close the hotbar can stay out of the picture
     kk = [[t] + [float(np.mean([style.interp(keys, t + o, c) for o in (-0.12, -0.06, 0, 0.06, 0.12)])) for c in (1, 2, 3, 4)] for t in np.round(np.arange(a, b + 0.13, 0.12), 3).tolist()]
     up = 0.12 if s["t0"] < min(cfg["hook_seconds"], plan["D"]) else 0.075
-    s["focus"] = [[k[0], round((k[1] + k[3]) / 2, 4), round((k[2] + k[4]) / 2 - up / z, 4), round(z, 3)] for k in kk]
+    low = HUD - 0.5 / z if asp == 1 and z >= 1.119 else 9   # his feet may leave the picture, the foreign hearts have to
+    s["focus"] = [[k[0], round((k[1] + k[3]) / 2, 4), round(min((k[2] + k[4]) / 2 - up / z, low), 4), round(z, 3)] for k in kk]
 
 def hue_for(m, s, near):
     """a colour that is neither his own nor the one of the neighbours: he must stand out"""
@@ -246,7 +254,7 @@ def options(i, S, taken, noise):
             h = height(n)   # another length shows another part of the moment: measure again
             if h is None or h < LO or (h > (max(HI, height(g) + 0.03) if g.get("keep_because") else HI) and s0["kind"] != "end") or refused(n, h): continue
             n["old"] = k if g["moment"] not in M else None; sc = M.get(g["moment"], {}).get("score", 3)
-            out.append((noise() + 100 - 20 * (off > 0) - 120 * refused(n, h, 0.4, 0.12) + 10 * sc - 100 * used.count(g["moment"]) - 15 * sum(x_["src"] == g["src"] for x_ in near) - 8 * sum(x_["hue"] == g["hue"] and x_["mode"] == g["mode"] for x_ in near), n, "approved before"))
+            out.append((noise() + 100 - 25 * hotbar(n) - 20 * (off > 0) - 120 * refused(n, h, 0.4, 0.12) + 10 * sc - 100 * used.count(g["moment"]) - 15 * sum(x_["src"] == g["src"] for x_ in near) - 8 * sum(x_["hue"] == g["hue"] and x_["mode"] == g["mode"] for x_ in near), n, "approved before"))
     for m in M.values():
         if not m.get("box") or m.get("iso", 0) < (0 if s0["phase"] == "A" else 0.75 if big else 0.5) or m["score"] < (4 if big else 3) or m["id"] in store["ban"] or m.get("blocked") or used.count(m["id"]) >= 2 or any(n["moment"] == m["id"] for n in near): continue
         if big and main_ and main_ not in m.get("who", "").lower(): continue
@@ -263,18 +271,24 @@ def options(i, S, taken, noise):
                             n["hue"] = hue_for(m, n, [q["hue"] for q in near]) if not big else n["hue"]; n["mode"] = "solid" if n["mode"] == "natural" else n["mode"]; n["rush"] = 0.0
                             if n["mode"] == "solid": n["rim"] = n["hue"]
                         again = any(b["src"] == n["src"] and min(b["b"], span(n)[1]) - max(b["a"], x) > 0.5 * min(b["b"] - b["a"], L * sp) for b in store["bad"].values())   # nearly what you rejected, only closer or further away: last choice
-                        n["old"] = None; out.append((noise() - 60 * again + 10 * m["score"] + 15 * m["iso"] - 100 * used.count(m["id"]) - 15 * sum(q["src"] == m["src"] for q in near) + 20 * (sp - 0.36), n, "new stretch")); hit = True
+                        n["old"] = None; out.append((noise() - 60 * again - 25 * hotbar(n) + 10 * m["score"] + 15 * m["iso"] - 100 * used.count(m["id"]) - 15 * sum(q["src"] == m["src"] for q in near) + 20 * (sp - 0.36), n, "new stretch")); hit = True
                 x += 0.12
             if hit: break
     return sorted(out, key=lambda o: -o[0])
+
+EYE = {}
+def paint(T):
+    """the colours your eyes chose (--colours place:colour), also for a shot that was pinned into this place in the same call"""
+    for i, c in EYE.items(): T[i].update(mode="haze" if c == "fog" else "solid", hue="purple" if c == "fog" else c, rim="white" if c == "fog" else c)
 
 def colours(T, places, say, again=False):
     """the colour behind him, for shots nobody approved yet. The engine mixes colours when it plans, a repair took the colour of the old place: after the Wemmbu repair 9 of 17 chorus shots were purple
     behind a purple man, none blue, none in pale fog, and the best face of all versions (pink against cold blue) stood on pink. In his samples about 1 chorus shot in 5 is pale fog, "which makes the dark ones hit harder"."""
     ang = lambda a, b: min(abs(a - b), 360 - abs(a - b)); base = style.HUE_DEG.get(plan["theme"], 266); LOOK = ("mode", "hue", "rush", "glow", "rim", "particles"); ch = [i for i, s in enumerate(T) if s["phase"] != "A"]; mine = []
+    paint(T)
     for i in ch:
         s = T[i]
-        if i not in places or (verdict(s)[0] is True and not again): continue
+        if i in EYE or i not in places or (verdict(s)[0] is True and not again): continue
         g = [g for g in store["good"].values() if g["moment"] == s["moment"] and g["phase"] == s["phase"] and len(str(g.get("keep_because", "")).split()) >= 8 and span(g)[0] - 0.05 <= span(s)[0] and span(s)[1] <= span(g)[1] + 0.05]
         if g: s.update({f: copy.deepcopy(g[0][f]) for f in LOOK if f in g[0]})   # the one you called the strongest keeps the look you saw
         else: mine.append(i)
@@ -314,7 +328,7 @@ def usable(S, free):
     kept = {i: S[i] for i in range(len(S)) if i not in free}
     return {s["moment"] for s in kept.values()} | {o[1]["moment"] for i in free for o in options(i, S, kept, lambda: 0) if clean(o[1], False)}
 
-ALL = "--colours" in A and "all" in after("--colours"); EYE = {}
+ALL = "--colours" in A and "all" in after("--colours")
 for x in after("--colours"):
     if x == "all": continue
     a, _, c = x.partition(":")
@@ -326,7 +340,7 @@ recolour = [i for i, (o, _) in enumerate(state) if i not in EYE and ((o is None 
 if recolour or EYE:
     if ALL or EYE: shutil.copy2(W("plan.json"), W("plan_before_colours.json"))
     before = [(s["mode"], s["hue"]) for s in S]
-    for i, c in EYE.items(): S[i].update(mode="haze" if c == "fog" else "solid", hue="purple" if c == "fog" else c, rim="white" if c == "fog" else c)
+    paint(S)
     colours(S, recolour, {i: "approved" for i in recolour if state[i][0] is True}, ALL); made |= {i for i in recolour + list(EYE) if (S[i]["mode"], S[i]["hue"]) != before[i]}
     print("new colour behind him:", ", ".join("%.2f s %s" % (S[i]["t0"], "pale fog" if S[i]["mode"] == "haze" else S[i]["hue"]) for i in sorted(made)) or "nothing to change")
 elif "--colours" in A: print("--colours: every chorus shot is approved, so nothing was changed. If the colours are still poor: --colours all")

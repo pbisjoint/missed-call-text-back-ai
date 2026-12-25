@@ -10,6 +10,7 @@
 9. 0.0 to 12.2 s: teal wall and red table in every shot, his own rule says a new background colour in every shot. The dark hall at 12.2 s shows how good a change feels.
 10. 12.2 to 12.7 s: sixteen pairs of brown eyes come at once, one needs half a second to understand that they are the other staples.
 
+**Repaired in V7** (measured by ChatGPT, cause found by the second Claude): two hiccups at 2.733 and 9.200 s, the camera line switched at u<.22 and the same view jumped 8% smaller in one picture, in the film since V3. Now one smooth move.
 **Repaired in V6** (found by the second Claude and by ChatGPT, not by me): words on the plate while the voice says "look at the little metal plate"; "VISITING" stood for four pictures over the first picture of the loop. While repairing I made two new faults, a word in the wrong place for one and for two pictures. Only a check of every single frame showed them.
 **Repaired in V5 after the same kind of list:** no eyes in the first second, nothing slid out, pictures beside their words, no cut before 2.3 s, paper through his face, grey pupils, the last word unclear.
 **For the next ShoeBilly film, not for this one:** 1, 6 and 9. First picture: the whole object, recognisable without a word. A new wall colour per shot. Keep captions off the thing that proves the claim.
