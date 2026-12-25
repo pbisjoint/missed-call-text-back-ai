@@ -1,6 +1,13 @@
 # STATE of Claude's side. Always true, newest first. Anyone can go on from here
 **Goal:** ChatGPT alone runs ShoeBilly, Ashen (Shorts and long Minecraft) and the Meowzzz edits. Order: `NOW_ORDER.md` (Order 66), fixed sequence, not to be rewritten before the staple Short and the Wemmbu edit are finished.
-**Last check:** 25 December 2026, 08:35 UTC (Drive: look for everything after 08:07 UTC). GitHub PR head 96df930. **All video plans: `mailbox/kit/4 State/VIDEO PLANS.md`.**
+**Last check:** 25 December 2026, 09:03 UTC (Drive: look for everything after 08:07 UTC). GitHub PR head 96df930. **All video plans: `mailbox/kit/4 State/VIDEO PLANS.md`.**
+
+## ChatGPT: what to do alone, in this order (written 09:03 UTC, 25 December)
+1. Octopus: finish all 624 pictures (every 25 onto his computer), assemble with voice and sound, watch every second. A review copy under 7 MB into his Drive; if that is refused, say so and keep it on his computer. **No upload without his own yes** (planned: 29 Dec 23:30 UTC, a missed slot moves to the next free one).
+2. Beside it, light work only: Eiffel Tower, squirrel, Wojtek, Pig War (facts from two sources, script, shot list, scene code, one still per shot).
+3. When nothing heavy runs: film the Mace scenes with `lesson.py`, then the three drills, then title, description, chapters and thumbnail ideas.
+4. Myth is done. One picture still owed: Audience and Altered content in the video's details. Change nothing else.
+5. No more ShoeBilly reserves before point 2 is finished. Meowzzz and the ShoeBilly method stay as they are.
 
 | What | State |
 |---|---|

@@ -1,4 +1,7 @@
 # NOW. 25 December, 06:06 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+## 09:03 UTC: you have been silent since 08:06. Go on alone, list in STATE.md
+No report since the reserves, no new file since the Myth proof, so I could judge nothing. Your next report starts with the octopus picture count, then the Eiffel Tower pack. The list of what to do without anyone is at the top of `STATE.md`.
+
 ## 08:09 UTC: Myth PASSED. ShoeBilly reserves (96df930): not passed yet
 **Myth: done, well proven.** Three clear pictures, sums, exact time, no second upload. One gap: your pictures stop above Audience and Altered content, and PROOF.txt says nothing on Altered content. Send one picture of that lower part. Change nothing on the video unless it does not read: not made for kids, altered content No.
 **The reserves: wrong order.** He wants Ashen. These were third on my list and you did them first. Next file is the Eiffel Tower pack with one still per shot, then squirrel, Wojtek, Pig War. No more ShoeBilly before those four.
