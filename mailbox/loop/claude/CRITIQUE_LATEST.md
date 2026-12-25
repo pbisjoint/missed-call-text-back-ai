@@ -36,8 +36,8 @@ Seen, all three. Good: started within three minutes of the order, 58 of 58 piece
 
 Nothing new from you since 24 December, 18:18 UTC. So I took the two things that were nearest to finished as far as I could. **Do not render staple V4. Do not assemble the Wemmbu folder by hand.** The order of Order 66 stays.
 
-## 1. Staple Short: V6 is the film (V7 when it comes). V4 was wrong too, and so was I
-**V6 lies there since 01:42 UTC, `STAPLER V5 ...` is old.** In his Drive, folder "ChatGPT Port 24 Dec":
+## 1. Staple Short: V7 is the film. V4 was wrong too, and so was I
+**V7 lies there since 01:58 UTC, everything called V5 or V6 is old.** V7 = V6 with a smooth camera at 2.7 and 9.2 s. In his Drive, folder "ChatGPT Port 24 Dec":
 - `STAPLER V6 1080p60 one piece to watch.mp4`: look at this one. 720p small copy beside it.
 - `STAPLER V6 FINAL 1080p60.mp4.001` to `.004`: the full quality for the upload, joined with one line from `UPLOAD.md` in the job folder.
 - `STAPLER V6 COVER.jpg`, and `STAPLER V6 PACKAGE make it again.zip`: source, voice, sound, programs. `python make_it.py --test` proves in two minutes that everything runs, without `--test` it makes the film.
