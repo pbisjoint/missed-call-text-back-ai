@@ -12,7 +12,8 @@ def yawto(a,b): return math.degrees(math.atan2(-(b[0]-a[0]),b[2]-a[2]))
 def pitchto(a,b): return -math.degrees(math.atan2(b[1]-a[1],math.hypot(b[0]-a[0],b[2]-a[2])))
 class Ashen(Game):
     def __init__(s,seed=1):
-        super().__init__(); s.put(virt=True,fps=30,noswap=True); s.nav=Nav(s); s.R=random.Random(seed); s.t=0; s.talker=None; s.talkend=0; s.voices=[(0,'','')]; s.name=None; s.quiet=False; s.camf=None; s.hooks.append(s._voice)
+        super().__init__(); s.put(virt=True,fps=30,noswap=True,rd=12); s.nav=Nav(s); s.R=random.Random(seed); s.t=0; s.talker=None; s.talkend=0; s.voices=[(0,'','')]; s.name=None; s.quiet=False; s.camf=None; s.hooks.append(s._voice)
+        # rd=12: measured from the forge. 5 = no castle at all, 9 = half of it, 12 = all of it, for the same speed and 5 MB more
         s.step(2,shake=.35,om=8,hum=True); s._kc=''; s._kw=None; s._kwait=0; s._kheld=99; s._swing=.95
     # ---------- film
     def rec(s,name):
@@ -35,6 +36,7 @@ class Ashen(Game):
         print('  ',r['out'],flush=True)
     def real_rules(s,x,y,z,r=14):
         """for a fight of your own: who dies loses his things, they lie on the floor (the story pack keeps them, that was his complaint 'loot drops'). Open lava near the place gets an iron grate: beside the forge it is 9 blocks away, it killed the fox and burned the loot"""
+        s.cmd('scoreboard players set #day myth 3000'); s.cmd('time set 3000')      # the story pack turns its own clock to night, 16 times too fast: after 30 s of fighting it was dark
         if 'false' not in s.cmd('gamerule keep_inventory false'): raise RuntimeError('keep_inventory did not change')
         L=[q.split()[1:4] for q in s.blocks('lava',int(x-r),int(y-3),int(z-r),int(x+r),int(y+4),int(z+r))]
         for a,b,c in L: s.cmd(f'execute if block {a} {int(b)+1} {c} air run setblock {a} {int(b)+1} {c} iron_trapdoor[half=bottom]')
@@ -71,12 +73,12 @@ class Ashen(Game):
         s.cmd(f'vexbot kill {name}'); s.step(20); s.cmd(f'vexbot spawn {name} {x} {y} {z}')
         if not s.until(lambda: bool(s.ents([name])),400): raise RuntimeError(name+' did not come')
         s.step(8)
-        for c in (f'execute as {name} run function myth:gear/{gear}',f'tag {name} remove npc',f'tag {name} remove guard',f'gamemode survival {name}',f'team join foes {name}','team modify foes color reset','team modify pals color reset','vexbot settings targetplayers on',f'tp {name} {x} {y} {z}'): s.cmd(c)
+        for c in (f'execute as {name} run function myth:gear/{gear}',f'tag {name} remove npc',f'tag {name} remove guard',f'gamemode survival {name}',f'team join foes {name}','team modify foes color reset','team modify pals color reset','vexbot settings targetplayers off',f'tp {name} {x} {y} {z}'): s.cmd(c)
         s.step(5); a=s.cmd(f'damage {name} 4 minecraft:player_attack by {s.who}'); s.step(12); b=s.cmd(f'damage {s.who} 1 minecraft:player_attack by {name}'); s.step(12)
         if 'Applied' not in a or 'Applied' not in b: raise RuntimeError('hits do nothing: '+a+' | '+b+' | team, tag or gamerule pvp')
         for q in (name,s.who): s.cmd(f'effect give {q} minecraft:instant_health 1 20 true')
         for i,it in enumerate(bag): s.cmd(f'item replace entity {name} inventory.{10+i} with minecraft:{it}')      # what falls out when he dies, for example the sword he took from you
-        s.cmd(f'vexbot attack {s.who} {name}'); s.step(3); return s.ent(name)
+        s.cmd(f'vexbot attack {s.who} {name}'); s.step(3); return s.ent(name)      # only this one. With targetplayers on (until 25 December) the whole town came after 20 s and hit him too
     # ---------- facts
     def sc(s,k): return s.s.get('sc',{}).get(k,0)
     @property
@@ -541,4 +543,6 @@ class Ashen(Game):
             if vy<-.35 and peak-s.p[1]>1.7 and s.d(e)<4.6 and s.me.get('hite')==e[1] and s.me['cd']>.3 and math.dist(s.eye,[e[3],e[4]+1,e[5]])<3.6: o['tap']='attack'; hits+=1; peak=s.p[1]; tgt=None
             s.step(1,**o)
             if hits>=chain: break
-        print(f'   smash hits {hits}',flush=True); s.step(1,keys='',slot=s.best(),hum=True,om=8); return True
+        print(f'   smash hits {hits}',flush=True)
+        if hits: s.step(7,keys='')      # the arm needs 6 ticks to come down. Before 25 December the sword was back in the hand at once, and nobody ever saw the mace strike
+        s.step(1,keys='',slot=s.best(),hum=True,om=8); return True
