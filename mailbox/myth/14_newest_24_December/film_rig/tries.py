@@ -6,7 +6,7 @@
   RUN.py minecraft film tries.py          all of them, and at the end raw/four_words.mp4: the finished cut with the game's own sound, about 4.5 s
   RUN.py minecraft film tries.py cut      only the cut, from the clips that are there. Needs no new film
 What is real: every hit, every death, Grub's chase and his pearl (the bot mod throws it by itself when we are far away). What you do not see: before the camera runs, Grub beats him down to one or two hearts, really, otherwise a fight in diamond takes half a minute.
-raw/<clip>.json: the picture numbers of bite, throw, landing, Grub's arrival, every hit and the death, and "use": the best second, from-to. NEVER use a picture after "dead": there the game loads him anew ("Loading terrain")."""
+raw/<clip>.json: the picture numbers of bite, throw, landing, Grub's arrival and every hit, and "use": the best second, from-to. "lost": true = Grub really won that fight, on camera or right after it. Is there a "dead" in it, never use a picture after it: there the game loads him anew ("Loading terrain")."""
 from lesson import *
 A='AshenTheFox'; WX=-621.5      # the middle of Grub's wall
 def beat(g,n,hp,fox,yaw,grub,pearls=0,hand=None):
@@ -34,7 +34,9 @@ def go(g,name,h,fov,M,log):
         if 'dead' not in M and A+' was' in log(): M['dead']=q.s['f']
     h(g); g.put(virt=True,fps=30,fov=fov); g.hooks+=[h,w]; g.rec(name); return [h,w]
 def end(g,name,H,M,log):
-    g.until(lambda: 'dead' in M or not g.ents([GRUB]),200,each=lambda i: g.put(keys='')); g.step(8,keys=''); g.cut(); [g.hooks.remove(h) for h in H]; g.put(virt=True,fps=30,fov=75); g.camoff(); g.step(3,hum=True,om=8)
+    """a good second more for the cut, camera off, and then without film until Grub has really won: the swords on the wall count only real defeats"""
+    g.until(lambda: 'dead' in M or not g.ents([GRUB]),28,each=lambda i: g.put(keys='')); g.step(6 if 'dead' in M else 1,keys=''); g.cut(); [g.hooks.remove(h) for h in H]; g.put(virt=True,fps=30,fov=75); g.camoff(); g.fast(); g.step(3,hum=True,om=8)
+    M['lost']=g.until(lambda: A+' was' in log(),1200,each=lambda i: g.put(keys='') if i%20 else g.cmd(f'vexbot attack {A} {GRUB}'))
     g.cmd('scoreboard players set #st myth 8'); g.cmd(f'spawnpoint {A} -482 68 90'); g.cmd(f'vexbot kill {GRUB}'); g.step(8)
 def done(name,M,ok,use):
     M['use']=use; json.dump(M,open(f'raw/{name}.json','w')); print(name+':','PASSED' if ok else 'again',M,flush=True); return ok
@@ -49,8 +51,8 @@ def apple(g,tries=6):
         for i in range(33):
             if 'dead' in M: break
             g.step(1,keys='use')
-        eaten='dead' not in M; end(g,'apple',H,M,log); d=M.get('dead')
-        if done('apple',M,bool(d and M['hits']) and not eaten,[max(0,(M['hits'] or [0])[0]-14),(M['hits'] or [0])[0]+18]): return True
+        end(g,'apple',H,M,log)      # with luck he dies before the apple is finished, otherwise the apple helps him for ten more seconds, and he loses all the same
+        if done('apple',M,bool(M['lost'] and M['hits'] and 6<M['hits'][0]-M['bite']<40),[max(0,(M['hits'] or [0])[0]-14),(M['hits'] or [0])[0]+18]): return True
     return False
 def pearl(g,tries=8):
     P=(-607.5,68,48.5); fox=(-616,Y,73); yw=yawto(fox,P); a=math.radians(yw); f=(-math.sin(a),math.cos(a)); r=(f[1],-f[0])
@@ -64,7 +66,7 @@ def pearl(g,tries=8):
             if 'grub' not in M and 'land' in M and q.ent(GRUB) and q.d(q.ent(GRUB))<9: M['grub']=q.s['f']
         aim=g.pearl_aim(P); g.step(6,look=[aim[1],aim[2]],hum=False,om=60); H=go(g,'pearl',h,75,M,log); g.cmd(f'vexbot attack {A} {GRUB}'); g.step(5); M['throw']=g.s['f']; g.step(1,tap='use'); g.step(2,hum=True); g.until(lambda: 'land' in M or 'dead' in M,80); g.put(look=[yw-25,-3],om=9)      # he has made it, and looks round
         g.until(lambda: 'grub' in M or 'dead' in M,60); g.step(7,keys=''); g.step(12,ent=(g.ent(GRUB) or [0])[0],ey=1.45,om=13,keys=''); end(g,'pearl',H,M,log); L,G_=M.get('land',0),M.get('grub')
-        if done('pearl',M,bool(M.get('dead') and G_ and G_-L<60),dict(throw=[max(0,M['throw']-4),M['throw']+8],landed=[L+2,L+12],grub_lands=[(G_ or L)-5,(G_ or L)+22])): return True      # he came on foot: too late, again
+        if done('pearl',M,bool(M['lost'] and G_ and G_-L<60),dict(throw=[max(0,M['throw']-4),M['throw']+8],landed=[L+2,L+12],grub_lands=[(G_ or L)-5,(G_ or L)+22])): return True      # he came on foot: too late, again
     return False
 def run(g,tries=6):
     fox,to=(-607,68,67),(-607,68,51)      # behind z 42 stands a house, he once ran into its library and died between the books
@@ -81,7 +83,7 @@ def run(g,tries=6):
             if not e or g.p[2]>60 or t and g.s['f']-t>15: return None
             M.setdefault('looks_back',g.s['f']); return [e[3],e[4]+1.5,e[5]]
         g.go(*to,until=lambda: 'dead' in M or not g.ents([GRUB]),look=eyes,om=18); M['stops']=g.s['f']; g.put(look=[180,6],om=8); end(g,'run',H,M,log); k=next((x for x in M['hits'] if x>=M['stops']-4),None)
-        if done('run',M,bool(M.get('dead') and k and k-M['stops']<34),dict(running=[max(0,M['stops']-34),M['stops']],hit=[(k or 10)-8,(k or 10)+16])): return True
+        if done('run',M,bool(M['lost'] and k and k-M['stops']<34),dict(running=[max(0,M['stops']-34),M['stops']],hit=[(k or 10)-8,(k or 10)+16])): return True
     return False
 def nope(g,n=5):
     g.fast(); g.cmd('time set 3000'); g.cmd(f'vexbot kill {T}'); g.cmd(f'vexbot kill {GRUB}'); g.cmd(f'clear {A}'); armor(g,prot=1); g.cmd(f'tp {A} {WX+6} {Y} {Z+4} 180 0'); k=score(g,n); b=(WX-1.3,Y,57.1); g.foe(GRUB,'castle',*b); g.cmd(f'vexbot attack stop {GRUB}'); g.cmd('kill @e[type=item]'); g.cmd(f'effect clear {GRUB}'); g.cmd(f'tp {A} {WX+6} {Y} {Z+4} 180 0'); e=(WX-3.5+(1,3,5)[k%3]+.5,Y+(3.5 if k<3 else 1.5),53.1)
@@ -93,7 +95,7 @@ def cut():
     """the four clips one behind the other, cut by the numbers the takes wrote down themselves. The word stands at the start of its piece: lay the voice there"""
     import subprocess
     J={n:json.load(open(f'raw/{n}.json')) for n in ('apple','pearl','run','nope')}; a,p,r,n=J['apple'],J['pearl'],J['run'],J['nope']; P=p['use']; hit=lambda j,f: next((x for x in j['hits'] if x>=f),f); gh=hit(p,p['grub']-6); rh=hit(r,r['stops']-4)
-    parts=[('apple',a['hits'][0]-15,a['hits'][0]+16),('pearl',P['throw'][0],P['throw'][0]+8),('pearl',max(p['land']+14,gh-18),gh+15),('run',r['stops']-16,r['stops']),('run',rh-8,rh+13),('nope',n['turns']-2,n['turns']+36)]
+    parts=[('apple',a['hits'][0]-15,a['hits'][0]+16),('pearl',p['throw']-8,p['throw']+5),('pearl',max(p['land']+14,gh-18),gh+15),('run',r['stops']-16,r['stops']),('run',rh-8,rh+13),('nope',n['turns']-2,n['turns']+36)]
     parts=[(c,max(0,x),min(y,J[c].get('dead',1e9))) for c,x,y in parts]; I=[]; F=''; t=0
     for k,(c,x,y) in enumerate(parts):
         I+=['-i',f'raw/{c}.mkv','-f','s16le','-ar','44100','-ac','2','-i',f'raw/{c}.s16']; F+=f'[{2*k}:v]trim=start_frame={x}:end_frame={y},setpts=PTS-STARTPTS[v{k}];[{2*k+1}:a]atrim={x/30:.4f}:{y/30:.4f},asetpts=PTS-STARTPTS,apad=whole_dur={(y-x)/30:.4f}[a{k}];'
