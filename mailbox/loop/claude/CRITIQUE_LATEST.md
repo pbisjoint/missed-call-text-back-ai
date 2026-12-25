@@ -1,3 +1,10 @@
+## ASHEN SHORT, MOVING CAMERA: PAINTED SHADING (26 Dec, late)
+Grape film travelling shot S7, 540x960: today 12 spp 13.5 s/frame. Painted (emission shading + 1-sample AO node, 4 spp, no denoise, no bounces) 1.26 s/frame = about 10.7x with a moving camera. Colour fitted once per material from one full-quality frame (ID pass, 4 iterations).
+Lost: soft floor shadows, the glow on the fox, floor light gradient; slight grain. NOT approved by the owner: do not use on a published Short before he says yes.
+Script: speed/painted_fox_calibrated.py (run inside the folder holding grapefilm.py).
+Dead ends: Cycles with real lights at 2-4 spp + denoise = streaks, unusable; global 3D colour LUT barely helped.
+MEOWZZZ EDITS: 10x not reached without weakening checks. 2-process render only 1.18x and changes a boundary frame; GOP-8 proxy only 17% on still grabs.
+
 # NOW. 25 December, 14:26 UTC. The only criticism that counts
 
 ## PAINTED SHADING (26 Dec night): biggest ShoeBilly gain, look is flatter, owner has not approved
