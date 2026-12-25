@@ -757,5 +757,30 @@
   "search_phrase": "parachuting cats into borneo",
   "script_words": 58,
   "hook_words": 11
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "microwave-door-holes",
+  "title": "Why Do Microwave Doors Have Holes? | Everyday Object Secrets #6 🍿",
+  "topic": "Microwave door screen: each wave (about 12 cm) is too big for the holes and bounces back, light slips out so you see the food",
+  "video_id": "zernio:6b2e56bb36c4ca4de1f11457",
+  "slot": "2026-12-25 12:30 America/New_York",
+  "status": "scheduled",
+  "gate": "PASS (GATE_V9=1; 22.1 s, -16.0 LUFS, -1.5 dBFS)",
+  "note": "SB-1 n=6 of 10; kitchen class; Everyday Object Secrets #6",
+  "lane": "object",
+  "file": "shorts/2026-12-25_microwave-door-holes.mp4",
+  "series": "Everyday Object Secrets #6",
+  "script_words": 68,
+  "hook_words": 11,
+  "zernio_post_id": "6b2e56bb36c4ca4de1f11457",
+  "search_phrase": "why do microwave doors have holes",
+  "object_class": "kitchen",
+  "gate_detail": {
+   "duration_s": 22.1,
+   "lufs": -16.0,
+   "peak_dbfs": -1.5,
+   "dup_ratio": 0.0
+  }
  }
 ]

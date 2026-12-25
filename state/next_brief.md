@@ -1,10 +1,10 @@
-# NEXT BRIEF (rewritten 2026-12-25 00:21Z by daily stats; other jobs' open items kept)
+# NEXT BRIEF (rewritten 2026-12-25 11:50Z by sb make; other jobs' open items kept)
 1) BIGGEST BLOCK: ShoeBilly sits on its floor (last-10 median 1,254 vs 2,000 target) and loses viewers at 4-6 s (bottle caps loss46 0.18 vs 0.10). Ashen: 12 Shorts-feed views since 12-15 (data to 12-22); do not call it shadowbanned.
-2) NEXT SB MAKE: topic 11 (microwave door holes), then 10, 8, 9. Make 3-7 s ONE visible before/after event, no explanation shot before 7 s. Keep hero and labels above 0.64 of the height in every shot; recheck caption box after camera moves. Captions covered the plug socket last time.
+2) NEXT SB MAKE: topic 10 (gas pump arrow), then 8, 9. SHOW the failed try and the impact as motion (today's charge was only a cut), and make every demo object big enough to read on a phone (today's light dots were too small). Keep hero and labels above 0.64 of the height.
 3) COMPILE 12-25: UPLOAD SHOE THIEF v2 between 08:00Z and 23:00Z (state/ashen/pending_upload.json replacement; no other job does it). Read goat (VOpLvKUNq_M) YT_SEARCH 12-25 and 12-27; if the real goat burns, put that first in the description. Never publish KTFZPo9MP-k or cTzL6UvfnK0. No goldfish Reel.
 4) GRAPES: upload once 12-26/27 (pending_grapes.json, publish 12-28 12:00Z; not DONE at 12-27 compile: say so first). Both films are rendered, do not re-render. Make jobs: if throttled, write state/ashen/pending_<slug>.json and stop.
 5) FOX JOB: cat drop (1 of 2) DONE, ShoeBilly 12-26 23:30Z. 12-25 run: L3 emus for ShoeBilly 12-28 18:30 ET (2 of 2). BEFORE the full render, check the second 3-7 event in close stills and build the pack's end gag. Inky = Sun 12-27, Ashen 12-29 23:30Z. Trial read 72 h after the second on an ALIVE feed.
 6) 12-26+: set Ashen cron per schedule.md. Long video dXON4bNTdmc public 12-26 14:10Z: do not touch; report views and sources. Shoe thief Reel once public (12-26).
 7) 12-27 weekly review: Tier B read (do NOT restore the 30 loops); fox stories out of SB median; decide and date how SB-1 counts jeans (3 views, never served: recommend exclude, make an 11th). Never delete, re-upload or retitle soda can or jeans.
-8) Plug (SB-1 n=5) 72 h read 12-27 17:30Z. Quota: Windsor allows 1 upload a day (resets 08:00Z). Check Zernio for TikTok every run.
-9) WEAK (stats 12-25): Windsor daily rows end 12-22, so goat YT_SEARCH is still unread (compile 12-25). Open from fox make: 20.1 s, under ~24 s, tangled-parachute gag not built.
+8) Plug (n=5) 72 h read 12-27 17:30Z; microwave (n=6, public 12-25 17:30Z, Zernio 6b2e56bb36c4ca4de1f11457) 12-28. Windsor allows 1 upload a day (resets 08:00Z). Check Zernio for TikTok every run.
+9) WEAK (sb make 12-25): repeated the microwave set twice; 22.1 s barely clears the 22 s floor. Open from stats and fox: goat YT_SEARCH unread; tangled-parachute gag not built.
