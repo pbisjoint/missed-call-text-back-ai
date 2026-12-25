@@ -21,10 +21,30 @@ Finished and waiting for his yes: **Why Do Staplers Have Two Settings? (V7).** G
 Octopus, then: ferret that cleaned a particle accelerator, the man who sold the Eiffel Tower twice, the squirrel that shut down the stock market, Wojtek the soldier bear, the Pig War. Script packs are finished for all of them.
 
 ## Ashen long Minecraft, every second Saturday 14:10 UTC
-1. 26 Dec Tuffest. 2. 9 Jan Myth. 3. The next Saturday is 23 Jan.
-- Being made: **I Kept Losing, So I Mastered the Mace** (Grub's wall of swords, 2 minutes, script approved, first four voice lines were finished). No date yet.
-- His list of ideas after Myth: Why I Blew Up The Kingsfall SMP. Obtaining Minecraft's Illegal Chestplate. I Went to / Beyond / Destroying The Minecraft Farlands. Proxy: Minecraft's Deadliest Exploit. Minecraft Hacker vs 1,000 Players. Hacker vs Minecraft Combat Grandmaster. I Almost Got Banned on The Kingsfall SMP. Hacking Hardcore Minecraft to Get Revenge. Why I Duped 4,294,967,296 Items. Minecraft Hacker vs 10,000 Players. Searching for a Player That Doesn't Exist. Plus redstone.
-- ChatGPT's favourite after Myth: Searching for a Player That Doesn't Exist (draft in the job folder).
+### His own list (photo of his note, 25 December, 06:06 UTC). This is the master list, titles exactly as he wrote them
+1. I Became The Tuffest Minecraft Player (done, 26 Dec)
+2. Myth: The Minecraft Mace That Shouldn't Exist (9 Jan)
+
+**To plan later** (his words: no dates, nothing gets produced from these until he says so; the next free Saturday is 23 Jan):
+- Searching for a Player That Doesn't Exist
+- Why I Blew Up The Kingsfall SMP
+- Obtaining Minecraft's Illegal Chestplate
+- I Explored The Minecraft Farlands
+- I Explored Beyond The Minecraft Farlands
+- Destroying The Minecraft Farlands
+- Hunting a Player That Doesn't Exist
+- Proxy: Minecraft's Deadliest Exploit
+- Minecraft Hacker vs 1,000 Players
+- Hacker vs Minecraft Combat Grandmaster
+- I Almost Got Banned on The Kingsfall SMP
+- Hacking Hardcore Minecraft to Get Revenge
+- Why I Duped 4,294,967,296 Items
+- Minecraft Hacker vs 10,000 Players
+
+Mentioned by him before, not on this note: redstone.
+
+### Not on his list
+- **I Kept Losing, So I Mastered the Mace** (Grub's wall of swords, 2 minutes). The title and script came from Claude, not from him. It is a test film: it gets no date and is not uploaded unless he says it is a real video.
 
 ## Meowzzz edits
 Wemmbu edit D is finished, square and 9:16 with black bars. Waits for his yes. No others planned.

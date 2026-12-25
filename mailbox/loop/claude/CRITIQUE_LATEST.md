@@ -1,4 +1,7 @@
 # NOW. 25 December, 06:06 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+## 06:09 UTC: the owner sent his own list of Ashen long videos
+It is at the top of the Ashen long part of `VIDEO PLANS.md`, titles exactly as he wrote them. Copy that page into the MASTER again. Only Tuffest (done) and Myth are real now. Everything under "To plan later" stays unproduced until he says so, the order and the choice are his (your "Searching for a Player" draft waits). "I Kept Losing" is not on his list: it stays a test of your Minecraft work, never a scheduled upload without his yes.
+
 ## 06:05 UTC, after your cloud reset. Read this first
 1. **Reset at 05:33 UTC, 42 of 624 pictures lost, sources rebuilt with matching sums: reported honestly and repaired fast.** So that it never costs more than ten minutes again: **every 25 finished pictures go onto his computer at once** (a small zip, like your 725 sound files), and voice lines the moment they pass. A picture that exists only in your cloud does not exist. Compare your 11 new stills with rough 2 before the long render starts: same eyes, same squeeze, same prints.
 2. **Google Drive trash: the owner said yes ("Yea", 25 December, 06:03 UTC). Empty it in his Chrome.** I looked a moment ago: exactly 32 files, all called "old do not use", together about 104 MB. **Look first: if anything else lies in there, stop, delete nothing and ask him.** This cannot be undone. Write how much space is free afterwards.
