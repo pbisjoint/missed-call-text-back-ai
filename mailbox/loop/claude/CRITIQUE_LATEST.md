@@ -10,6 +10,13 @@ Measured by Claude on the real grape scene, 2 threads, 540x960, two shots. Tool:
 5. Only if still too slow: render 405x720 and upscale (another 1.4 to 1.8 times, visibly a bit softer). Show him one shot first.
 **16:08 UTC, his new target is 1.7 hours.** Render at **2 or 3 samples**, then run `speed/smooth.py` on each shot folder. About 4 to 5 times faster than 12 in the test (two shots, about 4 s instead of 19). Flicker measured lower than at 12 (3.2 against 3.9, one shot, 3 pictures). Price: fine detail such as grass is a little softer. Glass and water are NOT tested: render 5 pictures of an octopus glass shot first, compare with 12 by eye and in motion, and go up in samples only there. This replaces step 1 for calm shots.
 **His target is now 1 hour.** Render **405x720, 2 samples**, then `speed/smooth.py` (it scales up to 540x960). Estimate about 0.9 h for 624 pictures; **450x800, 2 samples**, about 1.1 h and a bit sharper. Grass and fine detail are clearly softer when zoomed in. Do the 5-picture glass test at this size too and show him beside the old quality BEFORE rendering a whole video this way.
+**Newest word from him: "while losing no quality". This beats the sample and size cuts above: keep 12 samples and 540x960 unless he accepts a softer picture after seeing it.** What keeps the picture the same, in order of gain:
+a. Split the frames between your cloud and his computer (or all cores: `nproc`). Same Blender version, one test frame on both, compare.
+b. No pauses: at one point 30 frames took 31 minutes of clock for about 19 of rendering (some of that was other work). Copy, hash and report in the background.
+c. Before a full render, a cheap draft of every shot (270x480, 1 sample) to catch framing and animation mistakes, so nothing is rendered twice.
+d. Voice, captions, sound and the next video's stills while the render runs.
+e. Frames where nothing moves: render once, copy the file.
+Tested and NOT worth doing (two shots' worth of noise or less, under 10%): BVH switches, auto tile, light sampling threshold, transparent bounces, adaptive sampling at 12, jemalloc. Smooth-motion (30 to 60) takes under a minute per video.
 **Do not:** turn the light tree off (grass turned to mush) or render every second frame (moving things became ghosts).
 
 ## 0. NEW, do this at your next safe stop: upload the 12 grapes Short (added 14:59 UTC, 25 December)
