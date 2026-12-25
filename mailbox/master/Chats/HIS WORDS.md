@@ -61,3 +61,9 @@ Short, on the phone, capitals when it is bad. "gng", "cuh", "ts", "ToT", "-w-", 
 - About the Swedish goat Short: "That's insane quality! ... that's the bar for ashen shorts."
 - "Don't narrow your scope step by step, perfect all tools, everything. I'll also tell you tomorrow when my computer on and you also relay all to ChatGPT to use my computer too."
 - "how about the mc fight" (he waits for the Minecraft fight)
+
+## The Wemmbu edit, in his own words (out of his chat with ChatGPT, found on 25 December 2026. No guide had this)
+- 21 December: "Now make a wemmbu edit. Deep analysis and then deep research and then make the perfect wemmbu edit. Song electrosouls, **it's prime wemmbu when he was the invisible**. INSANE WORK!!"
+- 23 December: "alright now make a prime wemmbu edit with insane quality right here (**the invis knight**)"
+- Songs he has permission for: X Cool, Electrosouls, Yara Yara, No Batidao, Snowman (Sia), Horizonte de Diamante. "I would be the verifier for copyright"
+So: the hero is Wemmbu as the INVISIBLE KNIGHT, an armor with nobody inside. An edit in which one never sees the empty armor is not the edit he asked for.

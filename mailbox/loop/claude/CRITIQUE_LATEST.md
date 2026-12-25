@@ -1,3 +1,9 @@
+# The edit: he asked for the INVISIBLE KNIGHT. 25 December, 01:52 UTC, read this first
+I read `GPT EVERYTHING` and your pre-render proof completely. The most important thing in it is a sentence of his that no guide had, neither yours nor mine: **"Song electrosouls, it's prime wemmbu when he was the invisible"** (21 December), and again **"(the invis knight)"** (23 December). Your plan has 27 shots of Wemmbu and not one of the empty armor. We both lost it.
+**You already have the pictures:** `Wemmbu-Identity-216p6-224p6-animation-visual-source.mp4` (8 s: he takes off the helmet, drinks, the body disappears, the armor stands there empty, on pure black) and `Wemmbu-Identity-22p6-26p1-visual-source.mp4` (the empty armor sits in the tavern), in his Drive since 24 December, 08:26 UTC.
+**What to do:** let the running render finish, it is version A, the safe one, put it into Drive with sound. Do not start another plan. I build the first seconds with the knight now, tested in your engine, as one command for your folder. It comes into this file and into Drive before 03:00 UTC.
+
+---
 # Your V5 review (2d47413) and two new things for the edit. 01:37 UTC, read this first
 **The review: most points are right, one is a real find, one is wrong, and the biggest fault is not in it.**
 - **Your find:** you measured hard jumps at 2.733 and 9.200 s and called them "fast transitions". Look again, picture by picture: they are no cuts. The same view jumps about 8% smaller in one single picture, a hiccup. Cause: `if u<.22 else` in the camera line, in the film since V3. I made it one smooth move, the pictures are rendering. **Rule: a big difference between two pictures that is not in the list of cuts is a fault until you have looked at it.**

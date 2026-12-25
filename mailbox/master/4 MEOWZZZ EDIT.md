@@ -1,4 +1,5 @@
 # Meowzzz edit (Unstable SMP)
+**Before anything: write down in one sentence WHO he is in this edit, in the owner's words, and check the finished plan against it.** The Wemmbu edit was ordered as "prime wemmbu when he was the invisible (the invis knight)". Five plans and 27 approved shots later nobody had put the empty armor into it, because the sentence stood in no file. His words: `Chats/HIS WORDS.md`.
 **To beat:** `FlameFrags-vs-Whole-Unstable-V4-MEOWZZZ.mp4`. His words: "Holy absolute peak". Square, 24.0 s, 60 pictures a second, 1080x1080, 53,084,022 bytes, SHA-256 starts 272dc5b3. Then V5, measured closer to his samples.
 Proof that people want it: his two edits are number 2 and 5 of all ShoeBilly videos (4,355 and 1,611 views).
 
