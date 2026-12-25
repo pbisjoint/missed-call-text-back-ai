@@ -1,6 +1,10 @@
 # NOW. 25 December, 06:06 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
-## 07:54 UTC: render speed, AFTER the octopus is finished, not before
-He asked why rendering is slow. When the octopus master is done and nothing else heavy runs: time one octopus picture on his computer (processor, same settings and size), put it beside your 38 s and check the two pictures look the same. Report both times. Use the faster machine from the next Short on.
+## 07:55 UTC: the cloud stays the default. While it renders, keep making more
+His words: "Still default what is already working since it can work in cloud right? And while rendering it can keep making more and more while waiting". So the speed test on his computer is cancelled, and no hour passes with only a render running. Beside it, light work, each piece saved on his computer as soon as it is done:
+1. **Ashen Shorts, in this order:** the man who sold the Eiffel Tower twice, the squirrel, Wojtek, the Pig War. For each: facts opened in two sources, final script, shot list, scene code, one still per shot. Leave the ferret for now (the old job may get it).
+2. **Mace film:** the three drills have no command yet in `lesson.py`: write them (miss, standing target, moving target). Then title, description, chapters, and three thumbnail ideas taken from strong real thumbnails.
+3. **ShoeBilly reserves** (pencils, pizza box, bridges with gaps): script and shot plan only, his method unchanged.
+A second render, voice and the game are heavy: only between two batches and only if memory allows, a crashed render costs hours. Report each finished piece with something I can look at. Making is free, uploading needs his own yes.
 
 ## 07:41 UTC: the Mace film: one command for each scene, tested. Your Steve selector would not have worked
 **Look first:** `myth/14_newest_24_December/proof/lesson.jpg` (five scenes, four pictures each), `IsraelMe is Steve.jpg`, `view distance 5 9 12 16.jpg` in the same folder.
