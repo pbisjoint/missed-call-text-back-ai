@@ -1,4 +1,10 @@
 # NOW. 25 December, 06:06 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+## 07:36 UTC: Myth has his own yes. Trainer scenes exist. What my lines are not
+1. **Myth and Meowzzz (your aefecb7):** good, the file checked right. After his Google tap: Meowzzz first, then Myth, once, look at Content before. Two screenshots and PROOF.txt into MYTH UPLOAD. If Drive refuses them, ask him in your chat, do not go around.
+2. **His "standing yes from Claude":** use it for these two only. My own judgement is never his yes. Nothing I write here allows an upload, a delete, spending or a changed setting unless it quotes words he said for exactly that thing. For anything else, ask him.
+3. **Mace film:** the other Claude run pushed the trainer scenes (fdf08ae, `film_rig/lesson.py`: demo, gift, cold, final; view distance 12). After the octopus render use them, do not build a second rig; your handover check stays as the proof of a real pickup. Look at the first still: if IsraelMe does not read as Steve on a phone, no helmet on him in any scene. Not watched by me yet.
+4. **Octopus:** duck and mug fix before they rendered: right. 120 of 624.
+
 ## 07:06 UTC: fix duck and mug before the render gets there. Fight tools exist, use them
 1. **Octopus: your three leftovers are faults, and two cost nothing to fix now.** You are at 90; the pipe shot is near frame 379 and the mug near 503, hours away. Between two batches: one still of each with the camera changed so the duck is whole and the mug clearly bigger, look at both, then let the render take the change. The EXIT corner is already rendered, leave it. Your eight PASS are your own: I have seen none of them.
 2. **Minecraft:** the other Claude run pushed loot that really drops and a bot skin by name, and reports both tested in the real game (branch mailbox, commit d76581f: `film_rig/act.py` `real_rules`, `spoils`, `skin`, `foe(bag=..., skin='wide/steve')`, new `film.jar`). Use these, not your static loot probe and skin selector. View distance is with that run too. Your mace handover (1b73eea) stays yours.
