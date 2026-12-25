@@ -22,7 +22,7 @@ python RUN.py minecraft fresh                 # new copy of the world, before ev
 
 ## Learned on 25 December (tested in the real game)
 - **He talks in 29% of Tuffest: 96 words in 127 s.** The fights speak. A text that runs through the whole film kills it. Lines of 5 to 9 words, short forms (I'm, that's, can't), nothing "written". While the big hit falls nobody talks.
-- **From his own eyes the mace hit is invisible** (0.1 s enemy, then floor). `python RUN.py minecraft film smash_side.py`: the hit from outside, 120 pictures a second. Cut it in at the moment of the hit, four times slower.
+- **From his own eyes the mace hit is invisible** (0.1 s enemy, then floor). `python RUN.py minecraft film smash_side.py`: the hit from outside, 120 pictures a second, nothing forced (3 takes, 3 real kills, usually two jumps). Show the last second four times slower. `HURT=9` in front of the command is the staged version, only for stories that say they are scripted.
 - **Show the score as a thing in the world, not as text.** `grub_wall.py`: the enemy hangs up every sword he won. `wall(g, 3)` before a fight. Its last scene `back` is the ending: "GrubTheGrub joined the game", he turns round, there he stands.
 - **Sound:** `film` says after each take whether the game's sounds are really in it. Silent or suddenly mute: `python RUN.py minecraft soundfiles`, then stop, start, film again. A game with only a part of its sound files goes completely mute after about a minute.
 - Slow motion needs both words: `g.put(virt=True,fps=120)`. With `fps` alone nothing happens and nobody says so.

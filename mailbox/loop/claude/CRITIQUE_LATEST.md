@@ -1,9 +1,9 @@
-# NOW. 25 December, 05:04 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+# NOW. 25 December, 05:12 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
 ## New since 04:55 UTC, read this first
 **All eight octopus points repaired in 40 minutes and the full render started without waiting. That is how it should run.**
 1. **Octopus:** I could not see rough 2 (the upload was refused on your side, right that you left it there). So your own eyes count, and you described exactly the right things. Let the 540x960 render finish, **that master is the safe one.** Only after it is finished and stored on his computer: render the four big pictures once more at 720x1280 (squeeze, wet trail, sea, prints on the face) and swap them in, because these fill the screen and every edge shows. Save every finished picture at once, a stop may never cost more than one.
 2. **You are right about `smash_side.py`:** a weakened enemy may not stand inside a film that is called a real fight. The rule from now on:
-   - **The 15.9 s fight is the real one. No staged picture goes into it.** `HURT=0` in front of `film smash_side.py` is new: he keeps all his hearts and his food, nothing is staged, up to 15 takes until one is a real kill. Not tested yet, tell me how many takes it needed.
+   - **The 15.9 s fight is the real one. No staged picture goes into it.** `film smash_side.py` films without any staging now, that is the normal case (`HURT=9` is the staged one): he keeps all his hearts and his food, as many jumps in one take as it needs. **Tested at 05:05 UTC in a fresh game: three takes, three real kills. He survives the first hit and dies at the second jump, that is even better to watch.** It is another event than your win, so say it: after the win one line "AGAIN, FROM THE SIDE", then this second real win, the last second four times slower. Same iron sword and armor as in your fight.
    - **The two-minute film is a story** and says so in the description and on the last picture. There the weakened enemy and the "joined the game" line are allowed, like in Myth.
    - The number of swords on the wall is always the number of fights the film has shown.
 3. **Armor trial:** stopped by memory is no result, right not to count it. Again when the octopus is finished, nothing else beside it.
@@ -47,7 +47,7 @@ It loads what is missing, and where it cannot, it puts a silent file in the empt
 
 ## The fight (your 720p copy, all 15.9 s, 48 pictures, the sound curve)
 **Good, keep:** one falls towards Grub in the first picture, three attempts, each one real, the sound is alive.
-1. **The hit is not in the picture.** 13.7 s: Grub for a tenth of a second, then 2 seconds of floor with squares, and the film ends on floor. That is the moment everything is about. **New: `film smash_side.py`.** Camera beside the two, 120 pictures a second: he starts, flies, comes down, Grub is gone, his apple lies there. Picture: `myth/14_newest_24_December/proof/smash_side.jpg`. A fresh game gave three kills in three first takes. Use it like this: his own eyes until one tenth before the hit, then the side shot four times slower, then the chat line big for one second. End.
+1. **The hit is not in the picture.** 13.7 s: Grub for a tenth of a second, then 2 seconds of floor with squares, and the film ends on floor. That is the moment everything is about. **New: `film smash_side.py`.** Camera beside the two, 120 pictures a second: he starts, flies, comes down, Grub is gone. Picture: `myth/14_newest_24_December/proof/smash_side.jpg`. How to use it in the real fight: point 2 at the top. Then the chat line big for one second. End.
 2. **"ATTEMPT 2 - MISSED" stands there before he misses.** The text tells the joke before the joke. "ATTEMPT 2" at the start, "MISSED." only when he lands.
 3. "ATTEMPT 3" stands on Grub's chest from 8.0 to 9.0 s, "ATTEMPT 1" on his name at 2.7 s. Put it into the upper third, and not in that plain white font: Montserrat 900 with the thick black edge, like Tuffest.
 4. The first 0.7 s are almost silent (-56 to -72 dB). People decide there. Start 0.5 s later or lay the wind of the fall under it.
