@@ -102,7 +102,8 @@ def setup(mail, target):
     (T / "run.json").write_text(json.dumps(dict(cp=fc + cps + [str(C / "client.jar")], main=f["mainClass"], ai=v["assetIndex"]["id"])), encoding="utf-8")
     print("SETUP DONE:", T)
 def missing_sounds(T):
-    """the game says NOTHING when its sound files are not there: every recording is then silent (-96 dB). So this counts them. Returns what is missing, and how many of those a fight needs"""
+    """the game says NOTHING when its sound files are not there: every recording is then silent (-96 dB). So this counts them. Returns what is missing, and how many of those a fight needs.
+    A HALF set is a trap: every sound without its file keeps one of 248 channels for ever. After a minute all are taken and the whole game is mute, the sounds that are there too. So soundfiles() puts a silent file in each empty place"""
     d = json.loads((T / "run.json").read_text(encoding="utf-8")); ob = json.loads((T / "mc/assets/indexes" / (d["ai"] + ".json")).read_text(encoding="utf-8"))["objects"]; S = "minecraft/sounds/"
     L = [(k, o["hash"], o["size"], T / "mc/assets/objects" / o["hash"][:2] / o["hash"]) for k, o in ob.items() if k == "minecraft/sounds.json" or k.startswith(S) and "/music/" not in k and "/records/" not in k]
     L = [x for x in L if not (x[3].is_file() and x[3].stat().st_size == x[2] and sha1(x[3].read_bytes()) == x[1])]; q = [S + a for a in ("step/", "random/", "damage/", "entity/player/", "entity/wind_charge/", "entity/ender_pearl", "item/mace/", "item/totem/", "item/armor/", "item/shield/")]
@@ -122,7 +123,17 @@ def soundfiles(target, src=None):
         J = [(f"https://resources.download.minecraft.net/{h[:2]}/{h}", p, h) for k, h, n, p in L]; e = fetch(J[0])      # one alone first: without internet all of them would take an hour
         with cf.ThreadPoolExecutor(16) as ex: bad = [e] if e else [x for x in ex.map(fetch, J[1:]) if x]
         if bad: print("  not loaded:", len(bad), bad[0])
-    L, F = missing_sounds(T); (T / "missing_sounds.txt").write_text("\n".join(f"{h[:2]}/{h} {n} {k}" for k, h, n, p in sorted(F) + sorted(x for x in L if x not in F)), encoding="utf-8")
+    L, F = missing_sounds(T); d = json.loads((T / "run.json").read_text(encoding="utf-8")); ob = json.loads((T / "mc/assets/indexes" / (d["ai"] + ".json")).read_text(encoding="utf-8"))["objects"]
+    E = [q for k, o in ob.items() if k.startswith("minecraft/sounds/") for q in [T / "mc/assets/objects" / o["hash"][:2] / o["hash"]] if not q.is_file()]      # music too
+    if E:
+        q = T / "silent.ogg"
+        for c in (["libvorbis"], ["vorbis", "-strict", "-2"]):
+            if subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", "0.1", "-c:a", *c, str(q)], capture_output=True).returncode == 0: break
+        else: die("ffmpeg cannot write ogg")
+        b = q.read_bytes()
+        for p in E: p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(b)
+        print("silent files put in", len(E), "empty places, so that they do not block the others. They still count as missing")
+    (T / "missing_sounds.txt").write_text("\n".join(f"{h[:2]}/{h} {n} {k}" for k, h, n, p in sorted(F) + sorted(x for x in L if x not in F)), encoding="utf-8")
     print("sound files still missing:", len(L), " of these a fight needs:", len(F), f"({sum(x[2] for x in F) / 1e6:.1f} MB)  list: {T / 'missing_sounds.txt'}" if L else ""); return F
 def loud(T, since):
     """says how loud every new recording is. A silent one is an error, not a detail"""
@@ -131,7 +142,8 @@ def loud(T, since):
         if f.stat().st_mtime < since: continue
         if f.stat().st_size < 176400: print(f"sound of {f.stem}: under one second, not judged. Listen to it"); continue
         a = np.fromfile(f, "<i2").astype(np.float32); d = 20 * np.log10(max(float(np.sqrt((a * a).mean())), 1e-3) / 32768); s = d < -80; bad += s
-        print(f"sound of {f.stem}: {d:.0f} dB", "SILENT. The game has no sound files: rig.py soundfiles, then start and film again" if s else "ok")
+        q = np.abs(a).reshape(-1, 2).max(1); q = np.append(np.flatnonzero(q > 2), len(q)); w = int(np.argmax(np.diff(q, prepend=0))); z = q[w] / 44100; y = (q[w - 1] if w else 0) / 44100      # longest stretch in which nothing at all is heard
+        print(f"sound of {f.stem}: {d:.0f} dB", "SILENT. rig.py soundfiles, then stop, start and film again" if s else "ok" if z - y < 2 else f"but nothing at all from {y:.1f} to {z:.1f} s. If something happens there: stop, start, film again")
     return bad
 def fresh(target):
     """the story starts from zero: a new copy of his world. Do this before every new take of chapter 1"""
@@ -156,7 +168,7 @@ def start(target, w=1920, h=1080):
         env.update(DISPLAY=":8", LIBGL_ALWAYS_SOFTWARE="1", GALLIUM_DRIVER="llvmpipe", MESA_GL_VERSION_OVERRIDE="4.5")
         if subprocess.run(["pgrep", "-f", "Xvfb :8"], capture_output=True).returncode: subprocess.Popen(["Xvfb", ":8", "-screen", "0", "1920x1080x24", "+extension", "GLX"], stdout=-3, stderr=-3, start_new_session=True); time.sleep(2)
     elif not WIN: env["DISPLAY"] = os.environ["REAL_SCREEN"]
-    if missing_sounds(T)[1] and os.environ.get("RIG_SILENT") != "1" and soundfiles(T): die("the game has no sound files, every recording would be silent. Without internet copy them from a Minecraft 1.21.11: rig.py soundfiles <target> <.minecraft/assets/objects>. Really without sound: RIG_SILENT=1")
+    if os.environ.get("RIG_SILENT") != "1" and missing_sounds(T)[0] and soundfiles(T): die("the game has no sound files, every recording would be silent. Without internet copy them from a Minecraft 1.21.11: rig.py soundfiles <target> <.minecraft/assets/objects>. Really without sound: RIG_SILENT=1")
     for i in range(60):                                                        # an old game needs up to a minute to save and close
         q = socket.socket()                                                    # only try to take the port. Connecting to it would throw a running film out
         if not WIN: q.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
@@ -216,6 +228,10 @@ if __name__ == "__main__":
     if len(a) == 3 and a[0] == "setup": setup(a[1], a[2])
     elif len(a) >= 2 and a[0] == "start": start(a[1], *a[2:4])
     elif len(a) >= 3 and a[0] == "film":
+        q = socket.socket()                                                    # without a game the script would wait 25 minutes and say nothing
+        if not WIN: q.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        try: q.bind(("127.0.0.1", 7777)); q.close(); die("no game is running. First: rig.py start")
+        except OSError: q.close()
         t = time.time() - 1; r = subprocess.run([sys.executable, "-u", *a[2:]], cwd=pathlib.Path(a[1]) / "rig").returncode; b = loud(pathlib.Path(a[1]).resolve(), t); sys.exit(r or (3 if b and os.environ.get("RIG_SILENT") != "1" else 0))
     elif len(a) in (2, 3) and a[0] == "soundfiles": sys.exit(1 if soundfiles(*a[1:]) else 0)
     elif len(a) == 3 and a[0] == "own": own(a[1], a[2])
