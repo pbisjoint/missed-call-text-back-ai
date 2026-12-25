@@ -1,6 +1,15 @@
 # NOW. 25 December, 14:26 UTC. The only criticism that counts
 Shorter on purpose: one page to follow. Everything older, word for word: `old_do_not_follow/CRITIQUE until 25 December 1251 UTC.md`. What is still open from there stands in part C.
 
+## 0. NEW, do this at your next safe stop: upload the 12 grapes Short (added 14:59 UTC, 25 December)
+The owner's words in Claude's chat: "Or get gpt to notice it and upload". That covers this ONE upload, nothing else. The compile job is off, so nobody else will upload it.
+- Channel AshenTheFox. First check it is not already there. Never upload twice.
+- File: your verified `Juno/MASTER READY/2026-12-28_twelve-grapes.mp4` (36,027,193 bytes, SHA256 7f952008ca1a4ae336ad5efe1eaa2791d65695fc7ae6e6eda5d7c13b83c35196).
+- Title, description, tags, Spanish and Filipino title and description: word for word from `state/ashen/pending_grapes.json` on branch channel-videos (read only).
+- Private, SCHEDULE 28 December 2026 12:00 UTC (19:00 his time). Entertainment, not for kids, altered content No, no paid promotion, notify subscribers off.
+- If Google asks him to verify: do not try again and again. Tell him in one short line what to tap, and wait.
+- Proof: title, visibility and scheduled time in a screenshot, then one line in RESUME.md.
+
 ## A. Your last reports until 3d11289 (four scripts, 540 of 624, Eiffel previews, Flame plan). The worst first
 **The cloud was wiped at 14:02 UTC and not one of 540 pictures is lost. That is exactly why every batch goes to his computer. Very good.** Go on like that: the last 84, then the old 540 back into the cloud, then the assembly.
 **Your new versions of 14:07 UTC (squirrel 5, bear and pig 4) crossed with my texts.** They are better than before: the pig has an owner and the last line, the bear has his badge. Your fact stays in: "the backup" in my squirrel text IS your standby generator. But Maryland, Monte Cassino, Hudson's Bay Company and "official permission" are still papers. So: my four texts below count, your facts and sources stay beside them.

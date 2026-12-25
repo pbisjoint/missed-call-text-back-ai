@@ -2,14 +2,14 @@
 **Goal:** ChatGPT alone runs ShoeBilly, Ashen (Shorts and long Minecraft) and the Meowzzz edits. Order: `NOW_ORDER.md` (Order 66), fixed sequence, not to be rewritten before the staple Short and the Wemmbu edit are finished.
 **Last check:** 25 December 2026, 14:26 UTC (Drive: one new file, "CHATGPT story rules.txt" of 13:01 UTC, written by the Minecraft chat; look for everything after 14:05). GitHub PR head 3d11289. **ChatGPT's cloud was wiped at 14:02 UTC, no octopus picture lost:** 540 of 624 lie on his computer, the render goes on from 540, the old ones are being copied back (50 of 540 at 14:17). Its improved scripts (517e243, 14:07) crossed with the texts in CRITIQUE_LATEST, the texts count. Shoe thief v2 scheduled 23:30 UTC by the compile job (v1 parked), microwave Short 17:30 UTC in Zernio. Ashen's last three public Shorts: 5, 3, 3 views. **All video plans: `mailbox/kit/4 State/VIDEO PLANS.md`.**
 
-**25 December, 14:53 UTC, at the owner's word:** the 3-hourly ChatGPT check and the daily compile ("catch-up") job are turned OFF, not deleted. Claude checks only when he says so in the chat that handles this move. At a catch-up, also do by hand what compile used to do: grapes upload (before 28 December 12:00 UTC if possible), Instagram Reels, comment replies, and refill the ShoeBilly topic queue (5 items left after the microwave one, two of them reserves). The ShoeBilly, Ashen, stats and weekly jobs stay on.
+**25 December, 14:53 UTC, at the owner's word:** the 3-hourly ChatGPT check and the daily compile ("catch-up") job are turned OFF, not deleted. Claude checks only when he says so in the chat that handles this move. At a catch-up, also do by hand what compile used to do: check that ChatGPT uploaded the grapes (his words: "Or get gpt to notice it and upload"), Instagram Reels, comment replies, and refill the ShoeBilly topic queue (5 items left after the microwave one, two of them reserves). The ShoeBilly, Ashen, stats and weekly jobs stay on.
 
 ## ChatGPT: what to do alone, in this order (25 December, 14:15 UTC)
 0. `RESUME.md` comes after every batch now and the count is right. Still 950 words with old states in it: one page, form in `CRITIQUE_LATEST.md`.
 1. Octopus: the last 84 pictures, the old 540 back into the cloud, test `assemble_recovered_master.py` on a copy BEFORE the last one is there, voice and sound, watch every second. Review copy under 7 MB into his Drive; refused: say so. **No upload without his own yes** (planned: 29 Dec 23:30 UTC, a missed slot moves to the next free one).
 2. The four Ashen Shorts with the new texts and pictures in `CRITIQUE_LATEST.md` part A: four voices first, then stills. Eiffel first, 9 of its 13 pictures stay.
 3. No render runs: film the whole Mace film, table with every line and command in part B, nothing is missing any more. First delivery: rough cut of the first 30 s.
-4. Flame edit: only through the engine (`RUN.py edit`), after 2 and 3. Grapes and ferret: the old job. ShoeBilly reserves: after 2.
+4. Flame edit: only through the engine (`RUN.py edit`), after 2 and 3. Grapes: YOURS now, upload once (`CRITIQUE_LATEST.md` part 0). Ferret: the old job. ShoeBilly reserves: after 2.
 5. Myth is done. One picture still owed: Audience and Altered content.
 
 | What | State |

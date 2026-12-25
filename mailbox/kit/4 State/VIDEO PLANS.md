@@ -10,7 +10,7 @@ The one list for both channels. Change it here whenever something changes. Detai
 | 25 Dec 23:30 | 26 Dec 06:30 | Ashen | The Fox That Stole 100 Shoes | version 2 scheduled by the compile job (English title only), version 1 parked. One copy goes out |
 | 26 Dec 14:10 | 21:10 | Ashen long | I Became Minecraft's Tuffest Player | uploaded, goes out by itself. Never touch |
 | 26 Dec 23:30 | 27 Dec 06:30 | ShoeBilly | the cat parachute story | uploaded |
-| 28 Dec 12:00 | 19:00 | Ashen | Why People Eat 12 Grapes Under The Table | finished, NOT uploaded. The job that was to upload it is OFF since 25 Dec at the owner's word, so nothing uploads it by itself. It goes up when he asks for a catch-up (with Spanish and Filipino title). ChatGPT: leave it unless he asks you. Worthless after New Year |
+| 28 Dec 12:00 | 19:00 | Ashen | Why People Eat 12 Grapes Under The Table | finished, not uploaded yet. **ChatGPT uploads it once** (owner, 25 Dec: "Or get gpt to notice it and upload"), scheduled for this time, with Spanish and Filipino title. Old jobs: leave it. Worthless after New Year |
 | 28 Dec 23:30 | 29 Dec 06:30 | ShoeBilly | the emu war story | fox job makes it |
 | 29 Dec 23:30 | 30 Dec 06:30 | Ashen | The Octopus That Escaped An Aquarium | ChatGPT is making it. Needs his yes to go out. The old job was told on 25 Dec 11:31 UTC to leave it and make the ferret |
 | 9 Jan 14:10 | 21:10 | Ashen long | Myth: The Minecraft Mace That Shouldn't Exist | **SCHEDULED, done.** ChatGPT uploaded it once on 25 Dec. Claude judged the proof and compared YouTube's data: channel, title, description, tags, length, date, thumbnail v3, no notice. Goes out by itself |
