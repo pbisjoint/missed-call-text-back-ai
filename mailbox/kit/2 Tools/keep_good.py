@@ -276,13 +276,19 @@ def options(i, S, taken, noise):
             if hit: break
     return sorted(out, key=lambda o: -o[0])
 
+EYE = {}
+def paint(T):
+    """the colours your eyes chose (--colours place:colour), also for a shot that was pinned into this place in the same call"""
+    for i, c in EYE.items(): T[i].update(mode="haze" if c == "fog" else "solid", hue="purple" if c == "fog" else c, rim="white" if c == "fog" else c)
+
 def colours(T, places, say, again=False):
     """the colour behind him, for shots nobody approved yet. The engine mixes colours when it plans, a repair took the colour of the old place: after the Wemmbu repair 9 of 17 chorus shots were purple
     behind a purple man, none blue, none in pale fog, and the best face of all versions (pink against cold blue) stood on pink. In his samples about 1 chorus shot in 5 is pale fog, "which makes the dark ones hit harder"."""
     ang = lambda a, b: min(abs(a - b), 360 - abs(a - b)); base = style.HUE_DEG.get(plan["theme"], 266); LOOK = ("mode", "hue", "rush", "glow", "rim", "particles"); ch = [i for i, s in enumerate(T) if s["phase"] != "A"]; mine = []
+    paint(T)
     for i in ch:
         s = T[i]
-        if i not in places or (verdict(s)[0] is True and not again): continue
+        if i in EYE or i not in places or (verdict(s)[0] is True and not again): continue
         g = [g for g in store["good"].values() if g["moment"] == s["moment"] and g["phase"] == s["phase"] and len(str(g.get("keep_because", "")).split()) >= 8 and span(g)[0] - 0.05 <= span(s)[0] and span(s)[1] <= span(g)[1] + 0.05]
         if g: s.update({f: copy.deepcopy(g[0][f]) for f in LOOK if f in g[0]})   # the one you called the strongest keeps the look you saw
         else: mine.append(i)
@@ -322,7 +328,7 @@ def usable(S, free):
     kept = {i: S[i] for i in range(len(S)) if i not in free}
     return {s["moment"] for s in kept.values()} | {o[1]["moment"] for i in free for o in options(i, S, kept, lambda: 0) if clean(o[1], False)}
 
-ALL = "--colours" in A and "all" in after("--colours"); EYE = {}
+ALL = "--colours" in A and "all" in after("--colours")
 for x in after("--colours"):
     if x == "all": continue
     a, _, c = x.partition(":")
@@ -334,7 +340,7 @@ recolour = [i for i, (o, _) in enumerate(state) if i not in EYE and ((o is None 
 if recolour or EYE:
     if ALL or EYE: shutil.copy2(W("plan.json"), W("plan_before_colours.json"))
     before = [(s["mode"], s["hue"]) for s in S]
-    for i, c in EYE.items(): S[i].update(mode="haze" if c == "fog" else "solid", hue="purple" if c == "fog" else c, rim="white" if c == "fog" else c)
+    paint(S)
     colours(S, recolour, {i: "approved" for i in recolour if state[i][0] is True}, ALL); made |= {i for i in recolour + list(EYE) if (S[i]["mode"], S[i]["hue"]) != before[i]}
     print("new colour behind him:", ", ".join("%.2f s %s" % (S[i]["t0"], "pale fog" if S[i]["mode"] == "haze" else S[i]["hue"]) for i in sorted(made)) or "nothing to change")
 elif "--colours" in A: print("--colours: every chorus shot is approved, so nothing was changed. If the colours are still poor: --colours all")
