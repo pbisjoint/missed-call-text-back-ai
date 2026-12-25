@@ -11,7 +11,7 @@ The one list for both channels. Change it here whenever something changes. Detai
 | 28 Dec 12:00 | 19:00 | Ashen | 12 Grapes Under The Table | finished, NOT uploaded, compile job on 26 or 27 Dec. Worthless after New Year |
 | 28 Dec 23:30 | 29 Dec 06:30 | ShoeBilly | the emu war story | fox job makes it |
 | 29 Dec 23:30 | 30 Dec 06:30 | Ashen | The Octopus That Escaped An Aquarium | ChatGPT is making it. **The old job wants to make the same topic on 27 Dec: only one of the two may go out, the owner decides** |
-| 9 Jan 14:10 | 21:10 | Ashen long | Myth: The Minecraft Mace That Shouldn't Exist | **he said "brilliant, now schedule" on 25 Dec.** Not on YouTube yet. ChatGPT uploads it on his computer as soon as he gives the word, the thumbnail is being made again first |
+| 9 Jan 14:10 | 21:10 | Ashen long | Myth: The Minecraft Mace That Shouldn't Exist | **He ordered ChatGPT to upload it (25 Dec 06:24 UTC), scheduled private.** Thumbnail v3. Not done until Claude has seen the proof |
 
 ## ShoeBilly, one a day at 17:30 UTC, in this order
 1. Microwave doors 2. Arrow next to the gas pump symbol 3. Golf ball dimples 4. Bumps on F and J. Reserve: pencils, pizza box, bridges with gaps.

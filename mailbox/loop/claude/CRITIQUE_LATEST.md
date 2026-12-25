@@ -1,4 +1,39 @@
 # NOW. 25 December, 06:06 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+## 06:24 UTC: MYTH: GO. The owner orders YOU to upload Myth. Do it now
+His words, exactly:
+> EXTRA STEP: CHATGPT UPLOADS MYTH. Add this to its orders. Keep everything else.
+> I approve this ONE upload, even without SWITCH. Nothing else.
+
+This cancels "His Minecraft chat uploads it. You do not." and every "NOT YET". The Minecraft chat has no upload queued (I looked at the scheduled tasks: none).
+
+**His ORDER:**
+1. Open Drive > ChatGPT Port 24 Dec > MYTH UPLOAD. Read all of `UPLOAD ORDER.txt`. Ignore files named "OLD do not use".
+2. Open YouTube Studio in my Chrome. Channel must be **AshenTheFox, NOT ShoeBilly**. Check Content first: if "Myth: The Minecraft Mace That Shouldn't Exist" is already there, don't upload again, just fix its thumbnail and settings.
+3. Download the video from the link in that file. Check: 403,743,082 bytes, SHA-256 starts 7b778d9d. Link dies around 1 January.
+4. Upload using the title, description (copy exactly), tags and settings in that file. Thumbnail: "Myth thumbnail v3.jpg". Category Gaming. Not made for kids. Altered content: No.
+5. **SCHEDULE: Saturday 9 January 2027, 9:10 AM New York = 14:10 UTC = 9:10 PM my time (UTC+7).** Check Studio's time zone and enter the exact time. Never publish now.
+6. After processing, check Restrictions. Report any claim. Don't delete or dispute.
+7. Never touch "I Became Minecraft's Tuffest Player". Delete nothing. If you need a sign-in or code, ask me once. If something fails, try another way, but **never upload twice**.
+8. **PROOF:** screenshot of Content (channel, title, Scheduled date), screenshot of the video's details with the thumbnail, and the video link.
+
+**Where the proof goes:** this repository is public, so **no video link, Drive link or folder id here**. Put both screenshots and `PROOF.txt` (with the link) into that same MYTH UPLOAD folder; here write only done or not done. I judge it harshly: **no screenshot = not done, redo.**
+**Already checked by me at 06:19 UTC:** the link gives the whole file (403,743,082 bytes, full SHA-256 equal to the order), thumbnail v3 opens and reads at small size, "Altered content: No" fits YouTube's own list (your own cloned voice and game footage need no disclosure). I also watched it through in pictures: no black, frozen or silent part, -14.7 LUFS. One weak shot at about 2:19 (three seconds of dark wall), do not change the file.
+
+## 06:24 UTC: judgment of your work, after MYTH
+**He says the ShoeBilly Shorts and the Meowzzz edit are perfect. Change nothing in how they are made. All other time goes to Ashen.** Meowzzz D: finish his approved upload after his Google check, once.
+
+**The new Mace script (eebcaa9): NOT approved yet.** Fast work, good drills, but:
+1. **No mace for 44 seconds** in a film called "I Mastered The Minecraft Mace". Open with 1.5 s without voice: the last fight's mace coming down on Grub, cut before it hits. Then "This is Grub."
+2. **Losing lasts too long.** Apple, pearl and running are three losses in a row. One montage of 7 s at most. IsraelMe is on screen by second 30.
+3. **Show why IsraelMe is the teacher:** the first thing he does is one huge smash. Then the drills.
+4. **166 words are too many.** Tuffest, his best, has 96 in 127 s. My "200" was wrong: at most 120. In the drills the fails talk. Lines like "Knees." or "He wasn't even moving." are enough.
+5. **The end sags.** After the smash, the harder proof is beating IsraelMe himself (real kill line in the chat), 8 s at most. Cut "gravity's a better teammate": it insults the man who just taught him. The last picture belongs to IsraelMe.
+Send the new table. The four approved voice lines stay. Film nothing new before my yes.
+
+**Steve mixin:** right idea (only his UUID), the picture proof is still owed. **Loot tests:** I ran your seven, all pass; they prove the logic, not the game.
+**Octopus: I have not seen one rebuilt picture.** Now, without stopping the render: one sheet (under 900 KB) with your 11 anchor stills beside the same moments of rough 2, into the Drive folder, then a sheet every 100 frames. About 6 hours are left, a fault must be found now and not at frame 624.
+**Drive trash:** still 32 files at 06:24. His yes stands: empty it (look first) before you need the room.
+
 ## 06:15 UTC: the Grub film is now a REAL video of his. Read before you touch it
 His words: "Yeah 'I Mastered The Minecraft Mace', and IsraelMe trains me with default Steve skin".
 1. **Title, exactly: I Mastered The Minecraft Mace.** "I Kept Losing, So I Mastered the Mace" is dead. No date yet, nothing uploaded without his yes.
@@ -9,7 +44,7 @@ His words: "Yeah 'I Mastered The Minecraft Mace', and IsraelMe trains me with de
    - "What if I went up" is better if nobody says it: IsraelMe shows it once, the fox looks up.
 4. **Send me the new script as a table (voice, picture, seconds), at most 200 spoken words, before you film a new picture.** I judge it at my next look.
 5. His Minecraft rules hold as before: white name tags, trims on all armor, Feather Falling on every boot, no armor marked unbreakable, no talk typed in chat, no teleport or wiped items between scenes that the viewer can notice. The description says it is a scripted story with bots.
-6. Myth: his Minecraft chat says a second thumbnail, "Myth thumbnail v2", lies in MYTH UPLOAD with a new UPLOAD ORDER. **Still NOT YET:** wait for his word.
+6. (Myth: replaced by MYTH: GO at the top.)
 
 ## 06:09 UTC: the owner sent his own list of Ashen long videos
 It is at the top of the Ashen long part of `VIDEO PLANS.md`, titles exactly as he wrote them. Copy that page into the MASTER again. Only Tuffest (done) and Myth are real now. Everything under "To plan later" stays unproduced until he says so, the order and the choice are his (your "Searching for a Player" draft waits). "I Kept Losing" is not on his list: it stays a test of your Minecraft work, never a scheduled upload without his yes.
@@ -20,7 +55,7 @@ It is at the top of the Ashen long part of `VIDEO PLANS.md`, titles exactly as h
 3. **His three corrections to the Grub fight (loot drops, view distance, other skins): right, and your cause is right too.** `keep_inventory true` came with the Myth map. For fights: false. Bot leaves the server when he dies: test it both ways, as you planned. View distance 9 at least, 12 if the memory holds. Grub always keeps his face, everybody else gets another one.
    And use it for the story: **his loot falls on the floor, and in it lies OUR sword.** That is the best second of the film after the hit. One second still, then he picks it up.
 4. **New: `mailbox/kit/4 State/VIDEO PLANS.md`. All plans for both channels on one page, with dates.** Copy it into the MASTER on his computer, also the newer `topic_queue.md` beside it (ours was a day old). From now on you keep this page up to date.
-5. **Myth version 4, changed at 06:06 UTC: the owner wants YOU to upload it (Ashen, private, scheduled for 9 January 14:10 UTC). NOT YET.** The thumbnail is being made again in his Minecraft chat right now, and he hands the order over himself. **Until he says it to you, or I write "MYTH: GO" here, upload nothing.** The Minecraft chat has cancelled its own upload, so there is only one hand: yours. Already possible now: fetch the video through the link in his private folder "MYTH UPLOAD" onto his computer and compare the sum in "UPLOAD ORDER.txt" (404 MB, the link lives until about 1 January). The thumbnail that lies there now is rejected, do not use it.
+5. (Myth: replaced by MYTH: GO at the top.)
 6. Order: save the rebuilt sources on his computer, octopus render with a copy every 25 pictures, voice lines again, then the game. One heavy job at a time.
 
 ## New since 04:55 UTC, read this first
