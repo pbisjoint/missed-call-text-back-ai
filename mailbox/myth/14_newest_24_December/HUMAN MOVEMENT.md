@@ -11,6 +11,7 @@ python RUN.py minecraft film duel.py      # one real fight, says WON or LOST at 
 | Fight lasts | 8.6 s | 12.2, 12.7 and 34.2 s, all won |
 | Middle distance between crosshair and chest | 2.0 degrees | 10.3 to 14.7 |
 | His lowest health of 20 | 12.2 | 7.8, 15.9, 17.6 |
+The black pillars of the place often stand in the picture: film on open ground when the clip has to be good. On a new world the story makes it night by itself, `duel.py` sets the day again before the camera starts.
 Without armor and apples he lost 4 of 5. For drama take the opponent `castle_elite` or armor with `prot=0`. A fight in which he is never below half his hearts is boring: film again.
 
 ## The bigger find: hits that did NOTHING

@@ -11,6 +11,7 @@ g.step(160)     # the 'update available' note of the bot mod goes away
 belt(g); g.cmd('tp @a[name=!AshenTheFox] -482 68 100'); g.cmd('tp AshenTheFox -620 69 59'); g.step(10)
 print('opponent, damage proven both ways:',g.foe('Duelist','castle',-614,69,62)); g.cmd('tp AshenTheFox -620 69 59')
 armor(g,prot=1); g.cmd('item replace entity AshenTheFox hotbar.5 with minecraft:golden_apple 5'); g.step(3)     # the hero's own set, full apples again for every take
+g.cmd('time set 3000'); g.cmd('weather clear'); g.step(20)      # again here: on a fresh world the story has just made it night
 OFF=[]; HP=[]; LOG=open('client.log',errors='replace'); LOG.seek(0,2)
 SAID=lambda: SAY.append(LOG.read()) or ''.join(SAY)      # who died, in the game's own words
 SAY=[]
