@@ -12,7 +12,8 @@ def yawto(a,b): return math.degrees(math.atan2(-(b[0]-a[0]),b[2]-a[2]))
 def pitchto(a,b): return -math.degrees(math.atan2(b[1]-a[1],math.hypot(b[0]-a[0],b[2]-a[2])))
 class Ashen(Game):
     def __init__(s,seed=1):
-        super().__init__(); s.put(virt=True,fps=30,noswap=True,rd=12); s.nav=Nav(s); s.R=random.Random(seed); s.t=0; s.talker=None; s.talkend=0; s.voices=[(0,'','')]; s.name=None; s.quiet=False; s.camf=None; s.hooks.append(s._voice)
+        super().__init__(); s.put(virt=True,fps=30,fov=75,noswap=True,rd=12,rec='',cam=None,hud=True); s.nav=Nav(s); s.R=random.Random(seed); s.t=0; s.talker=None; s.talkend=0; s.voices=[(0,'','')]; s.name=None; s.quiet=False; s.camf=None; s.hooks.append(s._voice)
+        # rec, cam, hud: a film that was stopped in the middle left its camera hanging in the air, and the next one was filmed from up there
         # rd=12: measured from the forge. 5 = no castle at all, 9 = half of it, 12 = all of it, for the same speed and 5 MB more
         s.step(2,shake=.35,om=8,hum=True); s._kc=''; s._kw=None; s._kwait=0; s._kheld=99; s._swing=.95
     # ---------- film
@@ -41,12 +42,13 @@ class Ashen(Game):
         L=[q.split()[1:4] for q in s.blocks('lava',int(x-r),int(y-3),int(z-r),int(x+r),int(y+4),int(z+r))]
         for a,b,c in L: s.cmd(f'execute if block {a} {int(b)+1} {c} air run setblock {a} {int(b)+1} {c} iron_trapdoor[half=bottom]')
         if L: print('   open lava covered:',len(L),flush=True)
-    def spoils(s,want=None,hold=20,rad=8,everything=False):
-        """after a kill: he watches it fall, looks at it for one second (hold: 20 = 1 s), walks there and picks it up. want: the thing it is about, for example 'diamond_sword'. everything=True: he collects all of it (5 s more).
+    def spoils(s,want=None,hold=20,rad=8,everything=False,named=None):
+        """after a kill: he watches it fall, looks at it for one second (hold: 20 = 1 s), walks there and picks it up. want: the thing it is about, for example 'diamond_sword'. everything=True: he collects all of it (5 s more). named: the name on it, for example 'My Sword', when the enemy had the same kind himself and two of them lie there.
         All real: the game drops it, the game plays the sound. Things of a dead player can be picked up 2 s after his death, not before"""
         s.until(lambda: bool(s.items(rad)),12); L=s.items(rad)
         if not L: print('   ! NOTHING FELL. gamerule keep_inventory has to be false',flush=True); return dict(fell=[],got=[])
-        e=next((q for q in L if q[1][5:]==want),None) or L[0]; fell=[q[1][5:] for q in L]; a={}
+        mine=lambda q: not named or named in s.cmd('execute positioned %.2f %.2f %.2f run data get entity @e[type=item,sort=nearest,limit=1] Item'%tuple(q[3:6]))
+        e=next((q for q in L if q[1][5:]==want and mine(q)),None) or L[0]; fell=[q[1][5:] for q in L]; a={}
         for i in s.me['inv']: a[i[1]]=a.get(i[1],0)+i[2]
         def now(n): return next((q for q in s.s['e'] if q[0]==n),None)
         s.mark('loot'); rest=0; c=list(e[3:6])      # c: where he died. The things fly in all directions first, eyes stay there until they lie
@@ -518,14 +520,15 @@ class Ashen(Game):
             s.step(1)
             if s.p[1]>to[1]-.6 and s.me['g']: break
         s.step(3); s.step(1,slot=s.best()); return s.p[1]>to[1]-1.5
-    def smash(s,names,until=lambda:False,chain=4,secs=9):
-        """wind charge under the feet, then come down on somebody with Myth. Wind Burst throws you back up, so go for the next one"""
+    def smash(s,names,until=lambda:False,chain=4,secs=9,high=False):
+        """wind charge under the feet, then come down on somebody with Myth. Wind Burst throws you back up, so go for the next one.
+        high=True: throw FIRST, jump one tick later. Measured 25 December, 8 jumps each: 11 blocks from standing, 9 from running. The old way (jump, then throw) gives 6 and 5.5, two ticks too late only 3"""
         w=s.hot('wind_charge'); mc=s.hot('mace')
         if w is None or mc is None or not s.open_above(): return False
         es=s.ents(names)
         if not es: return False
         e=es[0]; y=yawto(s.p,e[3:6])
-        s.step(5,slot=w,look=[y,87],hum=False,om=30,keys='up sprint'); s.step(1,tap='jump',keys='up sprint jump'); s.step(1,tap='use',keys='up sprint'); s.step(1,keys='up sprint'); s.step(1,slot=mc)
+        s.step(5,slot=w,look=[y,87],hum=False,om=30,keys='up sprint'); high and s.until(lambda: s.me['g'],12); (s.step(1,tap='use',keys='up sprint'),s.step(1,tap='jump',keys='up sprint jump')) if high else (s.step(1,tap='jump',keys='up sprint jump'),s.step(1,tap='use',keys='up sprint')); s.step(1,keys='up sprint'); s.step(1,slot=mc)
         hits=0; t=s.t; tgt=e[0]; air=0; last=None; peak=s.p[1]
         while s.t-t<secs*20 and not until():
             es=s.ents(names)

@@ -164,13 +164,25 @@ def loud(T, since):
     return bad
 def fresh(target):
     """the story starts from zero: a new copy of his world. Do this before every new take of chapter 1"""
-    T = pathlib.Path(target).resolve(); stop(T); w = T / "rig/game/saves/Kingsfall SMP"; shutil.rmtree(w, ignore_errors=True)
+    T = pathlib.Path(target).resolve(); stop(T); w = T / "rig/game/saves/Kingsfall SMP"
+    for i in range(30):                                                        # until 25 December: a game that was still saving wrote into the folder while it was deleted, half a world was left and the copy broke off
+        shutil.rmtree(w, ignore_errors=True)
+        if not w.exists(): break
+        time.sleep(1)
+    else: die(f"{w} cannot be deleted, some program still uses it. Close the game, then again")
     shutil.copytree(next(q for q in (T / "unpack").rglob("Kingsfall SMP") if q.is_dir()), w); newpack(T, w); n = T / "player.txt"
     print("world is new.", "Say your player name again: rig.py own" if n.is_file() else "")
 def stop(T):
     p = pathlib.Path(T) / "game.pid"
     if not p.is_file(): return
-    n = p.read_text().strip(); subprocess.run(["taskkill", "/PID", n, "/T", "/F"] if WIN else ["kill", n], capture_output=True); p.unlink(); time.sleep(3); print("stopped", n)
+    n = p.read_text().strip(); subprocess.run(["taskkill", "/PID", n, "/T", "/F"] if WIN else ["kill", n], capture_output=True); t = time.time()
+    while not WIN and running(n) and time.time() - t < 90: time.sleep(.5)      # the game saves the world first, that takes 5 to 60 s
+    if not WIN and running(n): subprocess.run(["kill", "-9", n], capture_output=True)
+    p.unlink(); time.sleep(3); print("stopped", n, f"after {time.time() - t:.0f} s")
+def running(n):
+    """is this process still there (one that only waits to be cleared away counts as gone)"""
+    try: return pathlib.Path(f"/proc/{n}/stat").read_text().rsplit(")", 1)[1].split()[0] != "Z"
+    except OSError: return not pathlib.Path("/proc").is_dir() and subprocess.run(["kill", "-0", n], capture_output=True).returncode == 0
 def start(target, w=1920, h=1080):
     T = pathlib.Path(target).resolve(); R = T / "rig"; d = json.loads((T / "run.json").read_text(encoding="utf-8")); stop(T); env = clean()
     ns = pathlib.Path(__file__).resolve().parent / "noscreen/libglfw_noscreen.so"; noscreen = not WIN and os.environ.get("RIG_NOSCREEN") == "1"
