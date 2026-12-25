@@ -1,7 +1,7 @@
 # Ashen Minecraft video
 Real Minecraft, played and filmed by a robot. The other players are bots with their own voices. He does not have to play or speak.
 **First read `mailbox/myth/14_newest_24_December/READ FIRST.md`.** It holds his newest words about fights, armor, health, potions, allies, human movement and the watcher. It beats everything older, this page too.
-**To beat:** "I Became Minecraft's Tuffest Player" (127 s) and Myth version 3 of 24 December (20:11, real armor, 20 HP). His verdicts so far: Tuffest good, a grey-block story film 0.1 out of 10 (voice 1 out of 1), Myth version 1 "BUT I'm really happy :3", then a list of faults after each version. All of them are in that file.
+**To beat:** "I Became Minecraft's Tuffest Player" (127 s) and Myth version 4 of 24 December (20:10, `Myth episode upload.mp4`: human hand, pearls, slow motion, watcher; he has not judged it yet). His verdicts so far: Tuffest good, a grey-block story film 0.1 out of 10 (voice 1 out of 1), Myth version 1 "BUT I'm really happy :3", then a list of faults after each version. All of them are in that file.
 
 ## Do it, step by step
 ```
@@ -25,7 +25,7 @@ python RUN.py minecraft fresh                 # new copy of the world, before ev
 Walking with subtitles is not an edit.
 
 ## Fight rules people will check
-Everybody has 20 HP and visible armor. Enemies wear red-trim iron with red names, friends have green names. On the ground a sword or an axe. The mace only for a falling hit, swapped in the air. A smash needs more than 1.5 blocks of fall. Axe breaks the shield, mace follows. Full netherite with Protection IV survives a 20 block smash without a crit. Totems must be in the hand. All tables: `Kit/6 History/ChatGPT reports/L1_report.md`.
+Everybody has 20 HP and visible armor. Enemies wear red-trim iron. Name tags stay white like in the normal game (his words: "Don't color nametags cuh keep it vanilla"). On the ground a sword or an axe. The mace only for a falling hit, swapped in the air. A smash needs more than 1.5 blocks of fall. Axe breaks the shield, mace follows. Full netherite with Protection IV survives a 20 block smash without a crit. Totems must be in the hand. All tables: `Kit/6 History/ChatGPT reports/L1_report.md`.
 
 ## Rebuild his best film (to learn, and because the original was lost)
 `python RUN.py tuffest setup "<raw recording>"`, then `python RUN.py tuffest part 0 15`, then `python RUN.py tuffest render`. The raw recording is `Minecraft_ 1.21.11 - Singleplayer 2026-12-22 17-31-33.mp4`, 157,352,644 bytes, SHA-256 starts 6acfe333.
@@ -34,4 +34,4 @@ Everybody has 20 HP and visible armor. Enemies wear red-trim iron with red names
 `Kit/1 Rules/13 Thumbnails and titles for long videos.md` and `Kit/4 State/MC_THUMBNAIL_PLAYBOOK.md`. His own approved ones are in `Kit/8 Examples to beat/Thumbnails he approved`. Cursed is good. Look at the strongest ones on YouTube and at the ones below 1,000 views, and know why.
 
 ## Known holes
-The narration recordings and the music of Myth were never saved. Texts, all 63 lines: `mailbox/myth/14_newest_24_December/film_rig/vo/narr.py`. Make them again with his voice. The finished Myth versions and the raw footage were sent to him in the old Minecraft chat; look for `Myth episode upload.mp4` in his Downloads. The robot can film all of it again. The human-looking aim, the ender pearl, Pip's slow death and the watcher were still being built when this was saved: they are described, not programmed.
+The narration recordings and the music of Myth were never saved. Texts, all 63 lines: `mailbox/myth/14_newest_24_December/film_rig/vo/narr.py`. Make them again with his voice. The finished Myth versions and the raw footage were sent to him in the old Minecraft chat; look for `Myth episode upload.mp4` in his Downloads. The robot can film all of it again. The human hand, the ender pearl, Pip's slow death and the watcher are programmed now (version 4), all in `film_rig`. Test of a whole fight with one command: `python RUN.py minecraft film duel.py`.

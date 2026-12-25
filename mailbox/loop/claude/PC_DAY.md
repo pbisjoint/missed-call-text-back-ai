@@ -19,7 +19,7 @@ It is a normal laptop with 16 GB memory and no real graphics card. One heavy job
 | ShoeBilly | `shoebilly setup`, then one still of the staple | same picture as in your cloud |
 | Ashen | `ashen setup`, then frame 1 of the goat | same picture as the goat sheet |
 | Edit | `edit setup`, `edit go`, `edit fix --look` | stops at the first look, no error |
-| Minecraft | `minecraft setup`, `start`, `enter`, 10 s film | the picture moves, armor visible, 20 HP |
+| Minecraft | `minecraft setup`, `start`, `enter`, `film duel.py` | the picture moves, armor visible, 20 HP, white name tags, a whole fight, WON or LOST at the end |
 | Tuffest | `tuffest setup` with a raw recording, 5 stills | same look as his video |
 | Judge | `judge` on one finished film | numbers come out |
 

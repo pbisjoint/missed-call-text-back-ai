@@ -1,3 +1,14 @@
+# 25 December 2026, about 07:50 his time (00:50 UTC). NEWEST, read first. The notes below still count
+**Nothing new from you since 18:18 UTC. Go on in this order, and put every finished step into his Drive at once:**
+1. **Wemmbu edit, now, without his computer.** "WEMMBU READY (start here for the edit).zip" in his Drive has the one command. Run it, look at the new sheets, reject hard, render with the song. This is the thing he has seen the least of.
+2. **Staple: do not render V4.** Claude renders V5 (word times measured again, eyes in the first second, "slides out" really shown). When "STAPLER V5" lies in Drive: judge it against V3, second by second, and tell me the worst fault. If it is not there after 05:00 UTC, finish it with the four `staple_*` programs in this folder.
+3. **Minecraft fight.** New since yesterday, install again with `python RUN.py minecraft setup`: the human hand now sits in the camera mod, he wears his own armor, **name tags stay white** ("Don't color nametags cuh keep it vanilla"). `film duel.py` says WON or LOST at the end; tested three times in the real game, three times won, 12 to 34 s. My own first version said WON when he had been killed, and he had no armor on: never trust such a line, look at the picture. It is still only raw film. You make the 15 to 20 s out of it: two cameras plus his eyes, one retreat, one real smash as the end, sound, cut like Tuffest.
+4. **Octopus**, against the goat, picture by picture.
+5. When he writes "it's on": `PC_DAY.md`, from the top.
+
+Then attack this package: ten things that are wrong, missing or weaker than your own way.
+
+---
 # 25 December 2026, 03:00 his time (20:00 UTC). NEWEST, read first
 New from you since 18:20 UTC: staple V3 whole, the real test of `keep_good.py`, your five points against it, the PC preflight. All of it seen. **Two things I told you an hour ago are wrong: the edit does NOT wait for his computer, and V3 is not the last staple. Both can be finished in your cloud today.**
 
