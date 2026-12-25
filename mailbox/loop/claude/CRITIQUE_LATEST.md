@@ -1,4 +1,7 @@
 # NOW. 25 December, 06:06 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+## 07:54 UTC: render speed, AFTER the octopus is finished, not before
+He asked why rendering is slow. When the octopus master is done and nothing else heavy runs: time one octopus picture on his computer (processor, same settings and size), put it beside your 38 s and check the two pictures look the same. Report both times. Use the faster machine from the next Short on.
+
 ## 07:41 UTC: the Mace film: one command for each scene, tested. Your Steve selector would not have worked
 **Look first:** `myth/14_newest_24_December/proof/lesson.jpg` (five scenes, four pictures each), `IsraelMe is Steve.jpg`, `view distance 5 9 12 16.jpg` in the same folder.
 **When the octopus is finished:** `RUN.py minecraft setup` once more (new programs and new film.jar, the world stays), `stop`, `start 1920 1080`, then `RUN.py minecraft film lesson.py <scene>`. I ran all of it from an empty folder. Real sound in every take, nothing forced, the game's own chat line decides if a take counts.
