@@ -8,6 +8,7 @@ Measured by Claude on the real grape scene, 2 threads, 540x960, two shots. Tool:
 3. **Never stop rendering to check or copy.** Copy and hash in the background, report every 100 frames, not every 30.
 4. **Try his computer as a second renderer** (half the shots, same Blender version), only when the game is not running. Time one frame first. Untested.
 5. Only if still too slow: render 405x720 and upscale (another 1.4 to 1.8 times, visibly a bit softer). Show him one shot first.
+**16:08 UTC, his new target is 1.7 hours.** Render at **2 or 3 samples**, then run `speed/smooth.py` on each shot folder. About 4 to 5 times faster than 12 in the test (two shots, about 4 s instead of 19). Flicker measured lower than at 12 (3.2 against 3.9, one shot, 3 pictures). Price: fine detail such as grass is a little softer. Glass and water are NOT tested: render 5 pictures of an octopus glass shot first, compare with 12 by eye and in motion, and go up in samples only there. This replaces step 1 for calm shots.
 **Do not:** turn the light tree off (grass turned to mush) or render every second frame (moving things became ghosts).
 
 ## 0. NEW, do this at your next safe stop: upload the 12 grapes Short (added 14:59 UTC, 25 December)
