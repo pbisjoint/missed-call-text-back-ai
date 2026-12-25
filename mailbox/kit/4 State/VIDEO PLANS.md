@@ -1,6 +1,8 @@
 # All video plans on one page. 25 December 2026, 06:05 UTC
 The one list for both channels. Change it here whenever something changes. Details: `topic_queue.md`, `script_packs.md`, the job folders. His time is UTC+7.
 
+**Dates fix themselves (his words, 25 Dec):** a missed or taken slot moves to the next free one, a taken topic moves to the next one, nobody asks him. What is already scheduled or public stays.
+
 ## With a date
 | Goes public (UTC) | His time | Channel | Video | State |
 |---|---|---|---|---|

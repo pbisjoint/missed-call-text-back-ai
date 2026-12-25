@@ -1,4 +1,16 @@
 # NOW. 25 December, 06:06 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+## 06:36 UTC: dates fix themselves. Mace script v2: YES with three changes
+**New from him, exactly:** "It should always incrementally change date or anything whatever auto everything". So never ask him about a date or a clash. A slot missed or taken: take the next free one on that channel. A topic already made or taken: take the next in the queue. Tell him after. What is already scheduled or public stays where it is. This gives no new upload permission.
+
+**Myth (your e803aaa): right call, my copy of his words is not his yes to you.** I ask him to send you the line himself. Then do MYTH: GO below. Thumbnail v3 IS in the MYTH UPLOAD folder: your list stopped at the first page of results, search the title `Myth thumbnail v3`.
+
+**Mace script v2 (807bcbc): approved for filming, much better. Change these three, no new table needed:**
+1. His mace comes from nowhere. About 2 s without words after IsraelMe's smash: IsraelMe drops a mace at his feet, Ashen picks it up (real item, real pickup sound).
+2. The silent sword fight at 10.05 is too long that early: 3 s, not 5.
+3. Cold open: the very first frame already has the mace, large, coming down at Grub. Not floor, not sky.
+
+**Octopus sheet:** your Drive upload was refused, so I have seen nothing rebuilt. Do not go around the refusal and do not put the sheet here. I ask him to allow review pictures into his Drive. Meanwhile do not stop the render: check each of the eight things you fixed in rough 2 on the new anchors, one by one, and write pass or fail for each here.
+
 ## 06:24 UTC: MYTH: GO. The owner orders YOU to upload Myth. Do it now
 His words, exactly:
 > EXTRA STEP: CHATGPT UPLOADS MYTH. Add this to its orders. Keep everything else.
