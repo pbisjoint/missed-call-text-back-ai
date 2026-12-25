@@ -5,6 +5,7 @@
   python RUN.py read [minecraft|ashen|shoebilly|edit]   what you must read, what is still open
   python RUN.py read done "<file>" "<what you learned>" tick one off, in your own words
   python RUN.py minecraft setup | start | enter | film <script.py> | photo <clip> <second> <out.jpg> | cut <script.py> <out.mp4> | fresh | stop
+  python RUN.py minecraft soundfiles [<.minecraft/assets/objects>]   the game films silently without its sound files and says nothing. This counts and loads them
   python RUN.py tuffest setup "<raw recording>" | part <from> <to> | render [workers] | stills <second> ...
   python RUN.py ashen setup | cycle <name> <step>       Ashen Shorts
   python RUN.py shoebilly setup | cycle <name> <step>   ShoeBilly Shorts (same engine)
@@ -325,7 +326,7 @@ def main(a):
         gate("minecraft"); rig = T / "rig.py"
         if a[0] == "setup": return go(PY, rig, "setup", H / "mailbox", mc) or go(PY, rig, "sounds", mc, H)
         if a[0] in ("start", "enter", "fresh", "stop"): return go(PY, rig, a[0], mc, *a[1:], env=noscreen())
-        if a[0] in ("film", "photo", "cut", "own"): return go(PY, rig, a[0], mc, *a[1:])
+        if a[0] in ("film", "photo", "cut", "own", "soundfiles"): return go(PY, rig, a[0], mc, *a[1:])
     if c == "tuffest" and a:
         gate("minecraft"); t = T / "tuffest.py"
         if a[0] == "setup" and len(a) == 2: return go(PY, t, "setup", H / "mailbox", H, a[1], tf)

@@ -8,6 +8,7 @@
   python rig.py film   <target folder> ep1.py             films chapter 1 into rig/raw (any script of the rig works)
   python rig.py photo  <target folder> 01c 9 out.jpg      one picture out of a clip, at second 9
   python rig.py sounds <target folder> <folder with the unpacked "Port" zips>   puts every sound of the edit engine in place
+  python rig.py soundfiles <target folder> [<folder>]     loads the sounds of the game that are missing. Without internet: <folder> = the "objects" folder of any Minecraft 1.21.11 (.minecraft/assets/objects), or loose files named <hash>.ogg
   python rig.py cut    <target folder> my_cut.py out.mp4  runs an edit script, adds the sound, loudness -14, one finished mp4
   python rig.py stop   <target folder>                    stops only the game that this file started
 Needs: Python 3.10+ with numpy (for cut also: pillow opencv-python soundfile scipy), ffmpeg in the PATH, Java 21 (the one inside his Minecraft launcher is found by itself).
@@ -100,6 +101,37 @@ def setup(mail, target):
     for d in ("raw", "snap"): (R / d).mkdir(exist_ok=True)
     (T / "run.json").write_text(json.dumps(dict(cp=fc + cps + [str(C / "client.jar")], main=f["mainClass"], ai=v["assetIndex"]["id"])), encoding="utf-8")
     print("SETUP DONE:", T)
+def missing_sounds(T):
+    """the game says NOTHING when its sound files are not there: every recording is then silent (-96 dB). So this counts them. Returns what is missing, and how many of those a fight needs"""
+    d = json.loads((T / "run.json").read_text(encoding="utf-8")); ob = json.loads((T / "mc/assets/indexes" / (d["ai"] + ".json")).read_text(encoding="utf-8"))["objects"]; S = "minecraft/sounds/"
+    L = [(k, o["hash"], o["size"], T / "mc/assets/objects" / o["hash"][:2] / o["hash"]) for k, o in ob.items() if k == "minecraft/sounds.json" or k.startswith(S) and "/music/" not in k and "/records/" not in k]
+    L = [x for x in L if not (x[3].is_file() and x[3].stat().st_size == x[2])]; q = [S + a for a in ("step/", "random/", "damage/", "entity/player/", "entity/wind_charge/", "entity/ender_pearl", "item/mace/", "item/totem/", "item/armor/", "item/shield/")]
+    return L, [x for x in L if x[0] == "minecraft/sounds.json" or any(x[0].startswith(a) for a in q) or "/step" in x[0]]
+def soundfiles(target, src=None):
+    T = pathlib.Path(target).resolve(); L, _ = missing_sounds(T); print(len(L), "sound files missing"); have = {}
+    if src:
+        if not pathlib.Path(src).is_dir(): die(f"{src} is not a folder")
+        for f in pathlib.Path(src).rglob("*"):
+            if f.is_file() and len(f.stem) == 40: have[f.stem] = f
+        for k, h, n, p in L:
+            if h in have:
+                b = have[h].read_bytes()
+                if sha1(b) == h: p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(b)
+                else: print("  wrong content, left out:", have[h].name)
+    elif L:
+        J = [(f"https://resources.download.minecraft.net/{h[:2]}/{h}", p, h) for k, h, n, p in L]; e = fetch(J[0])      # one alone first: without internet all of them would take an hour
+        with cf.ThreadPoolExecutor(16) as ex: bad = [e] if e else [x for x in ex.map(fetch, J[1:]) if x]
+        if bad: print("  not loaded:", len(bad), bad[0])
+    L, F = missing_sounds(T); (T / "missing_sounds.txt").write_text("\n".join(f"{h[:2]}/{h} {n} {k}" for k, h, n, p in sorted(F) + sorted(x for x in L if x not in F)), encoding="utf-8")
+    print("sound files still missing:", len(L), " of these a fight needs:", len(F), f"({sum(x[2] for x in F) / 1e6:.1f} MB)  list: {T / 'missing_sounds.txt'}" if L else ""); return F
+def loud(T, since):
+    """says how loud every new recording is. A silent one is an error, not a detail"""
+    import numpy as np; bad = 0
+    for f in sorted((T / "rig/raw").glob("*.s16")):
+        if f.stat().st_mtime < since or f.stat().st_size < 176400: continue
+        a = np.fromfile(f, "<i2").astype(np.float32); d = 20 * np.log10(max(float(np.sqrt((a * a).mean())), 1e-3) / 32768); s = d < -80; bad += s
+        print(f"sound of {f.stem}: {d:.0f} dB", "SILENT. The game has no sound files: rig.py soundfiles, then start and film again" if s else "ok")
+    return bad
 def fresh(target):
     """the story starts from zero: a new copy of his world. Do this before every new take of chapter 1"""
     T = pathlib.Path(target).resolve(); stop(T); w = T / "rig/game/saves/Kingsfall SMP"; shutil.rmtree(w, ignore_errors=True)
@@ -123,11 +155,15 @@ def start(target, w=1920, h=1080):
         env.update(DISPLAY=":8", LIBGL_ALWAYS_SOFTWARE="1", GALLIUM_DRIVER="llvmpipe", MESA_GL_VERSION_OVERRIDE="4.5")
         if subprocess.run(["pgrep", "-f", "Xvfb :8"], capture_output=True).returncode: subprocess.Popen(["Xvfb", ":8", "-screen", "0", "1920x1080x24", "+extension", "GLX"], stdout=-3, stderr=-3, start_new_session=True); time.sleep(2)
     elif not WIN: env["DISPLAY"] = os.environ["REAL_SCREEN"]
-    q = socket.socket()                                                        # only try to take the port. Connecting to it would throw a running film out
-    if not WIN: q.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    try: q.bind(("127.0.0.1", 7777))
-    except OSError: die("port 7777 is in use, another filming game is still running")
-    finally: q.close()
+    if missing_sounds(T)[1] and os.environ.get("RIG_SILENT") != "1" and soundfiles(T): die("the game has no sound files, every recording would be silent. Without internet copy them from a Minecraft 1.21.11: rig.py soundfiles <target> <.minecraft/assets/objects>. Really without sound: RIG_SILENT=1")
+    for i in range(60):                                                        # an old game needs up to a minute to save and close
+        q = socket.socket()                                                    # only try to take the port. Connecting to it would throw a running film out
+        if not WIN: q.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        try: q.bind(("127.0.0.1", 7777)); break
+        except OSError:
+            if i == 59: die("port 7777 is in use, another filming game is still running")
+            time.sleep(1)
+        finally: q.close()
     a = [java(), "-Xmx3500M", "-XX:+UseG1GC", "-cp", os.pathsep.join(d["cp"]), d["main"], "--username", os.environ.get("RIG_NAME", "AshenTheFox"), "--version", VER, "--gameDir", str(R / "game"), "--assetsDir", str(T / "mc/assets"), "--assetIndex", d["ai"], "--width", str(w), "--height", str(h), "--quickPlaySingleplayer", "Kingsfall SMP"]
     if noscreen: a[1:1] = ["-Dorg.lwjgl.glfw.libname=" + str(ns)]
     if WIN: q = T / "java.args"; q.write_text("\n".join('"' + x.replace("\\", "/") + '"' for x in a[1:]), encoding="utf-8"); a = [a[0], "@" + str(q)]      # Windows cuts very long command lines
@@ -178,7 +214,9 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if len(a) == 3 and a[0] == "setup": setup(a[1], a[2])
     elif len(a) >= 2 and a[0] == "start": start(a[1], *a[2:4])
-    elif len(a) >= 3 and a[0] == "film": sys.exit(subprocess.run([sys.executable, "-u", *a[2:]], cwd=pathlib.Path(a[1]) / "rig").returncode)
+    elif len(a) >= 3 and a[0] == "film":
+        t = time.time() - 1; r = subprocess.run([sys.executable, "-u", *a[2:]], cwd=pathlib.Path(a[1]) / "rig").returncode; b = loud(pathlib.Path(a[1]).resolve(), t); sys.exit(r or (3 if b and os.environ.get("RIG_SILENT") != "1" else 0))
+    elif len(a) in (2, 3) and a[0] == "soundfiles": sys.exit(1 if soundfiles(*a[1:]) else 0)
     elif len(a) == 3 and a[0] == "own": own(a[1], a[2])
     elif len(a) == 2 and a[0] == "fresh": fresh(a[1])
     elif len(a) == 2 and a[0] == "enter": enter(a[1])
