@@ -42,8 +42,9 @@
  "video_id": "c4dRBkvQHsQ",
  "done_at": "2026-12-23T08:05Z via Zapier",
  "replacement": {
-  "status": "RENDERED_WAITING_FOR_UPLOAD_QUOTA",
+  "status": "DONE",
   "video_url": "https://raw.githubusercontent.com/pbisjoint/missed-call-text-back-ai/d58385c026bae2ffa8b57465d5883b8c1bba5763/shorts/2026-12-25_fox-shoe-thief-v2.mp4",
-  "do": "between 2026-12-25T08:00Z and 23:00Z: upload once (Windsor 211184), private, publish_at 2026-12-25T23:30:00Z, same title/description/tags; then park c4dRBkvQHsQ (publish_at 2027-12-31T23:30:00Z, keep private) and update published.json. If not done, c4dRBkvQHsQ publishes as is, which is fine."
+  "do": "between 2026-12-25T08:00Z and 23:00Z: upload once (Windsor 211184), private, publish_at 2026-12-25T23:30:00Z, same title/description/tags; then park c4dRBkvQHsQ (publish_at 2027-12-31T23:30:00Z, keep private) and update published.json. If not done, c4dRBkvQHsQ publishes as is, which is fine.",
+  "done": "2026-12-25T12:39Z Windsor 9NXjKQawZNE, publish 23:30Z; c4dRBkvQHsQ parked private at 2027-12-31"
  }
 }

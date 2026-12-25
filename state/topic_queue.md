@@ -25,6 +25,8 @@ USED (2026-12-22 owner chat, A-1 restart n=1): L8 shoe thief = first video with 
 USED (2026-12-24, FOX-TRIAL 1 of 2, ShoeBilly 12-26 18:30 ET): L2 cats (fox story make job; marked before making).
 NEW ORDER for ASHEN from 2026-12-24: L9 Inky octopus, L10 ferret, L5 Eiffel, L11 squirrel, L7 Wojtek, L6 Pig War. (L2 cats 12-23 and L3 emus 12-25 stay on ShoeBilly.)
 
+ADDED 2026-12-25 compile: L12 Tama the station cat, L13 Jack the baboon. Old daily Ashen job order now: L10 ferret, L12, L13 (L9, L5, L11, L7, L6 are listed as ChatGPT's on branch mailbox, 'VIDEO PLANS.md', 12-25).
+
 AUTOCOMPLETE CHECK 2026-12-21 AM compile (suggestqueries, client=firefox): item 3 'why are pencils hexagonal' (YouTube ds=yt, exact); item 4 'why do jeans have a tiny pocket' (YouTube, exact); item 5 'why do soda cans have a concave bottom' (Google only, not YouTube: title it with 'concave'/'dented' per the make job's own recheck); item 6 'why is one side of a plug bigger than the other' and 'why do some plugs have one bigger prong' (Google only).
 
 ## USED / RESERVE (carried over)

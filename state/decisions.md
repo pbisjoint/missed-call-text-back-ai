@@ -91,3 +91,6 @@ Compile 12-26 or 12-27: confirm it went public. If Windsor shows it still privat
 
 ## 2026-12-23 AM compile (cloud 12:37Z)
 No bet reached N, no tree run, no STRATEGY_V2 change. SB-1: 4 of 10 made, 3 public: coin ridges 1,196, bottle cap 1,339, jeans 3 at 19 h (feed fault suspected; soda can goes public today 17:30Z). A-1: 0 of 5 clean (shoe thief 12-25 is n=1, per compile.md 3d). Fox trial 0 of 2. ShoeBilly trailing-14 median 1,220, subs/1k 0.37. Ashen feed indicator 8 SHORTS views on uploads since 12-15 (unchanged). Feed gate: BOTH DEAD. No premium video is due today, none moved. Retention (7 pre-bet and bet Shorts): rel5 0.36-0.57 against a 0.65 target; coin ridges loses the most at 4-6 s (0.23).
+
+## 2026-12-25 AM compile (cloud 12:37Z)
+No bet reached N, no tree run, no STRATEGY_V2 change. SB-1 6 of 10 made, 5 public; last-10 median 1,254. A-1 0 of 5 public (shoe thief v2 tonight = n=1). Fox trial 0 of 2 public. Feed gate: ShoeBilly ALIVE, Ashen DEAD. Shoe thief not held again (48 h limit used).
