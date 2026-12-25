@@ -4,14 +4,14 @@ wall(g, n) puts n swords up. Call it before each fight, then the wall behind the
 from ep5 import *
 from armor import armor
 X,Y,Z=-625,69,52      # lower left corner, the wall looks south (+z)
-def wall(g,n,name='GRUB'):
+def wall(g,n,name='GRUB',me=0,item='diamond_sword'):      # item: the sword you really lost with
     g.cmd(f'fill {X} {Y} {Z} {X+6} {Y+4} {Z} minecraft:dark_oak_planks'); g.cmd(f'fill {X} {Y+4} {Z} {X+6} {Y+4} {Z} minecraft:stripped_dark_oak_log[axis=x]')
     g.cmd(f'fill {X-1} {Y} {Z} {X-1} {Y+4} {Z} minecraft:stripped_dark_oak_log'); g.cmd(f'fill {X+7} {Y} {Z} {X+7} {Y+4} {Z} minecraft:stripped_dark_oak_log')
     g.cmd('kill @e[type=item_frame,tag=wall]')
     for i in range(6):
-        it=',Item:{id:"minecraft:diamond_sword",count:1}' if i<n else ''
+        it=',Item:{id:"minecraft:%s",count:1}'%item if i<n else ''
         q=(X+(1,3,5)[i%3],Y+(3 if i<3 else 1),Z+1); g.cmd('summon item_frame %d %d %d {block_pos:[I;%d,%d,%d],Facing:3b,Tags:["wall"],Fixed:1b,ItemRotation:7b%s}'%(*q,*q,it))
-    g.cmd(f'setblock {X+3} {Y+2} {Z+1} minecraft:dark_oak_wall_sign[facing=south]{{front_text:{{color:"white",has_glowing_text:1b,messages:["","{name} {n}","ME 0",""]}}}}')
+    g.cmd(f'setblock {X+3} {Y+2} {Z+1} minecraft:dark_oak_wall_sign[facing=south]{{front_text:{{color:"white",has_glowing_text:1b,messages:["","{name} {n}","ME {me}",""]}}}}')
     g.cmd(f'setblock {X-1} {Y+1} {Z+1} minecraft:lantern'); g.cmd(f'setblock {X+7} {Y+1} {Z+1} minecraft:lantern'); g.step(4)
 if __name__=='__main__':
     g=Ashen(7); g.fast(); g.cmd('weather clear'); g.cmd('gamerule spawn_mobs false')

@@ -146,10 +146,13 @@ def loud(T, since):
     for v in sorted((T / "rig/raw").glob("*.mkv")):
         f = v.with_suffix(".s16")
         if v.stat().st_mtime < since: continue
-        z = f.stat().st_size if f.is_file() else 0
-        if not z or z % 4: bad += 1; print(f"sound of {f.stem}:", "BROKEN FILE" if z else "NO SOUND FILE AT ALL", "film again"); continue
-        a = np.fromfile(f, "<i2").astype(np.float32); d = 20 * np.log10(max(float(np.sqrt((a * a).mean())), 1e-3) / 32768); q = np.abs(a).reshape(-1, 2).max(1) > 2; near = []
-        g = f.with_suffix(".jsonl"); fps = 30
+        z = f.stat().st_size if f.is_file() else 0; fps, sec = 30, None
+        try:
+            q = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate:format=duration", "-of", "json", str(v)], capture_output=True, text=True).stdout); x, y = q["streams"][0]["r_frame_rate"].split("/"); fps = int(x) / int(y); sec = float(q["format"]["duration"])      # slow motion is filmed with 120
+        except (KeyError, IndexError, ValueError, ZeroDivisionError, OSError): pass
+        e = "NO SOUND FILE AT ALL" if not z else "BROKEN SOUND FILE" if z % 4 else "THE SOUND FILE IS OLD" if f.stat().st_mtime < since else f"PICTURE {sec:.1f} s, SOUND {z / 176400:.1f} s" if sec and abs(sec - z / 176400) > max(.1, 3 / fps) else ""
+        if e: bad += 1; print(f"sound of {f.stem}: {e}. Film again"); continue
+        a = np.fromfile(f, "<i2").astype(np.float32); d = 20 * np.log10(max(float(np.sqrt((a * a).mean())), 1e-3) / 32768); q = np.abs(a).reshape(-1, 2).max(1) > 2; near = []; g = f.with_suffix(".jsonl")
         for l in (open(g, encoding="utf-8") if g.is_file() else ()):                                  # the game's own list of sounds: which were near enough to be heard, and were they?
             r = json.loads(l)
             for e in (r.get("snd") or []) if r.get("p") else ():
