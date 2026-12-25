@@ -1,3 +1,6 @@
+## MEOWZZZ EDITS: SMALL ANALYSIS COPY (26 Dec)
+On 1080p60 test footage a still grab takes 0.41 s from the original and 0.12 s from a 640x360 copy (ffmpeg -vf scale=640:360:flags=bicubic -c:v libx264 -preset ultrafast -crf 12 -g 15), mean pixel difference 1.1/255. Building it costs about 0.2x the footage length, once. Suggestion: use the copy for analysis only (spot.py scan/still/shot_fit), render from the original. Expected about 2x on first analysis (estimate, not run end to end). Where the time goes (320 s test): ffmpeg decodes 257 s, grabCut 116 s, moments.py 50 s, scan 37 s, tesseract 20 s (sums across 2 threads).
+
 ## ASHEN SHORT, MOVING CAMERA: PAINTED SHADING (26 Dec, late)
 Grape film travelling shot S7, 540x960: today 12 spp 13.5 s/frame. Painted (emission shading + 1-sample AO node, 4 spp, no denoise, no bounces) 1.26 s/frame = about 10.7x with a moving camera. Colour fitted once per material from one full-quality frame (ID pass, 4 iterations).
 Lost: soft floor shadows, the glow on the fox, floor light gradient; slight grain. NOT approved by the owner: do not use on a published Short before he says yes.
