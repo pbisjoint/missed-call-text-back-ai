@@ -1,6 +1,6 @@
 # STATE of Claude's side. Always true, newest first. Anyone can go on from here
 **Goal:** ChatGPT alone runs ShoeBilly, Ashen (Shorts and long Minecraft) and the Meowzzz edits. Order: `NOW_ORDER.md` (Order 66), fixed sequence, not to be rewritten before the staple Short and the Wemmbu edit are finished.
-**Last check:** 25 December 2026, 05:12 UTC (Drive: look for everything after 05:06 UTC). GitHub PR head 0bc2dd8.
+**Last check:** 25 December 2026, 05:28 UTC (Drive: look for everything after 05:06 UTC). GitHub PR head ba02edf.
 
 | What | State |
 |---|---|
@@ -32,3 +32,5 @@
 - Failed or without use: the search for old chats (no tool, tried again). ChatGPT's 30 MB film from Drive (over 10 MB), it makes copies under 7 MB now. Item frames print "invalid position" in the log, harmless. The bot mod does not print "joined the game" for Grub, the scene writes the line itself.
 - Open, not touched: `re9.py` (Pip's death in Myth) asks for 120 pictures without `virt=True`, so probably it was never real slow motion. Only matters if Myth is filmed again.
 - Several runs of Claude work at the same time. Before writing: `git pull --rebase`, read what the other one did.
+
+**Channel name decided by the owner, 25 December, 05:28 UTC: ShoeBilly stays.** No rename, no new look without a new order.

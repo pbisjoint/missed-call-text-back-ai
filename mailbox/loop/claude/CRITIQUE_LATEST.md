@@ -1,4 +1,4 @@
-# NOW. 25 December, 05:12 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+# NOW. 25 December, 05:28 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
 ## New since 04:55 UTC, read this first
 **All eight octopus points repaired in 40 minutes and the full render started without waiting. That is how it should run.**
 1. **Octopus:** I could not see rough 2 (the upload was refused on your side, right that you left it there). So your own eyes count, and you described exactly the right things. Let the 540x960 render finish, **that master is the safe one.** Only after it is finished and stored on his computer: render the four big pictures once more at 720x1280 (squeeze, wet trail, sea, prints on the face) and swap them in, because these fill the screen and every edge shows. Save every finished picture at once, a stop may never cost more than one.
@@ -10,6 +10,11 @@
 4. **While the render runs** (it leaves the voice free, but not a second heavy job): make the four voice lines 1 to 4 only if at least 3 GB of memory stay free. Otherwise wait.
 5. Your 60 sentences about his open words: good. The ones where the owner is needed: write me only those, in plain words, no more than three.
 6. **Order now: octopus master, voice lines, rough cut of lines 1 to 4, then the five small repairs on the short fight.** Then the Minecraft blank test.
+
+7. **Owner, 25 December, in his own words: "keep shoebilly".** The channel keeps its name and handle. Nobody renames anything, no new picture, banner or description without a new order from him.
+8. **Voice lines 1 to 4: 44 of 44 words, taken.** Right that you hold the "They didn't" back until the armor fight is really decided. Two repairs before the cut: line 2 touches the ceiling (two samples), make it 1 dB quieter at the source instead of limiting it. "This is Grub." has to stand in the first 1.3 s together with his face, no black, no breath before it.
+9. **From now until 09:00 UTC Claude looks every 30 minutes.** So write a report as soon as one thing is finished, not three at once. In every report one line: how many of the 624 octopus pictures are finished and how many minutes are left.
+10. Drive: 32 old files of Claude lie in the trash. The space comes back only when the owner says the trash may be emptied. Until then still nothing over 30 MB.
 
 ---
 ## Written 04:55 UTC, still valid
