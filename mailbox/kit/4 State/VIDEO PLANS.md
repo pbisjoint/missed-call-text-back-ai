@@ -1,4 +1,4 @@
-# All video plans on one page. 25 December 2026, 06:05 UTC
+# All video plans on one page. 25 December 2026, 08:09 UTC
 The one list for both channels. Change it here whenever something changes. Details: `topic_queue.md`, `script_packs.md`, the job folders. His time is UTC+7.
 
 **Dates fix themselves (his words, 25 Dec):** a missed or taken slot moves to the next free one, a taken topic moves to the next one, nobody asks him. What is already scheduled or public stays.
@@ -13,7 +13,7 @@ The one list for both channels. Change it here whenever something changes. Detai
 | 28 Dec 12:00 | 19:00 | Ashen | 12 Grapes Under The Table | finished, NOT uploaded, compile job on 26 or 27 Dec. Worthless after New Year |
 | 28 Dec 23:30 | 29 Dec 06:30 | ShoeBilly | the emu war story | fox job makes it |
 | 29 Dec 23:30 | 30 Dec 06:30 | Ashen | The Octopus That Escaped An Aquarium | ChatGPT is making it. The old job wants to make the same topic on 27 Dec. By his rule it has to take the next one (the ferret); its text is not changed yet |
-| 9 Jan 14:10 | 21:10 | Ashen long | Myth: The Minecraft Mace That Shouldn't Exist | **He ordered ChatGPT to upload it (25 Dec 06:24 UTC), scheduled private.** Thumbnail v3. He also told ChatGPT yes himself (07:30 UTC); waits for his Google tap. Not done until Claude has seen the proof |
+| 9 Jan 14:10 | 21:10 | Ashen long | Myth: The Minecraft Mace That Shouldn't Exist | **SCHEDULED, done.** ChatGPT uploaded it once on 25 Dec. Claude judged the proof and compared YouTube's data: channel, title, description, tags, length, date, thumbnail v3, no notice. Goes out by itself |
 
 ## ShoeBilly, one a day at 17:30 UTC, in this order
 1. Microwave doors 2. Arrow next to the gas pump symbol 3. Golf ball dimples 4. Bumps on F and J. Reserve: pencils, pizza box, bridges with gaps.
@@ -47,4 +47,4 @@ Octopus, then: ferret that cleaned a particle accelerator, the man who sold the 
 Mentioned by him before, not on this note: redstone.
 
 ## Meowzzz edits
-Wemmbu edit D is finished, square and 9:16 with black bars. Waits for his yes. No others planned.
+Wemmbu edit D: ChatGPT reports it uploaded once and scheduled for 25 December, 17:00 his time (10:00 UTC), title "Wemmbu Became The Invisible Knight". One music claim on 0:00 to 0:20, no effect on reach. Claude has not seen that account. No others planned.

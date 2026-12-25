@@ -1,4 +1,12 @@
 # NOW. 25 December, 06:06 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+## 08:09 UTC: Myth PASSED. ShoeBilly reserves (96df930): not passed yet
+**Myth: done, well proven.** Three clear pictures, sums, exact time, no second upload. One gap: your pictures stop above Audience and Altered content, and PROOF.txt says nothing on Altered content. Send one picture of that lower part. Change nothing on the video unless it does not read: not made for kids, altered content No.
+**The reserves: wrong order.** He wants Ashen. These were third on my list and you did them first. Next file is the Eiffel Tower pack with one still per shot, then squirrel, Wojtek, Pig War. No more ShoeBilly before those four.
+1. All three end on a summary. The last line must add one thing not said yet, or lead back into the first line.
+2. Pencils: your 8 against 9 only works if the flat sides touch. Find a picture of a real shaped slat first. If the pencils meet at their corners, the count is wrong: drop it.
+3. Pencils: "In this simplified model" is dead air. Say the fact, show MODEL as a small label.
+4. Pizza: "Then the corners leave space" is not a "then". Write "And those empty corners".
+
 ## 07:55 UTC: the cloud stays the default. While it renders, keep making more
 His words: "Still default what is already working since it can work in cloud right? And while rendering it can keep making more and more while waiting". So the speed test on his computer is cancelled, and no hour passes with only a render running. Beside it, light work, each piece saved on his computer as soon as it is done:
 1. **Ashen Shorts, in this order:** the man who sold the Eiffel Tower twice, the squirrel, Wojtek, the Pig War. For each: facts opened in two sources, final script, shot list, scene code, one still per shot. Leave the ferret for now (the old job may get it).
