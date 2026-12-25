@@ -52,7 +52,11 @@ def setup(mail, target):
     M = pathlib.Path(mail).resolve(); T = pathlib.Path(target).resolve(); R, C, Y = T / "rig", T / "mc", T / "myth"
     if not (M / "myth/11_film_rig").is_dir(): die(f"{M} is not the folder 'mailbox' of the repo")
     if not shutil.which("ffmpeg"): die("ffmpeg is not in the PATH")
-    print("java:", java()); print("1/4 copy")
+    print("java:", java())
+    import importlib.util as iu
+    need = [p for m, p in (("numpy", "numpy"), ("cv2", "opencv-python-headless"), ("PIL", "pillow"), ("scipy", "scipy"), ("soundfile", "soundfile")) if not iu.find_spec(m)]      # film and cut need them
+    if need and subprocess.run([sys.executable, "-m", "pip", "install", "-q", *need]).returncode and subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", *need]).returncode: print("    NOT INSTALLED:", *need, " Without them no film. No pip here? Make an own Python with it: uv venv --seed, or python -m venv")
+    print("1/4 copy")
     cp = lambda a, b: shutil.copytree(a, b, dirs_exist_ok=True)
     cp(M / "myth/11_film_rig", R); cp(M / "myth/02_myth_voices/ogg", Y / "vo/ogg"); cp(M / "myth/01_myth_source/vo", Y / "vo"); shutil.copy2(M / "myth/02_myth_voices/lines.json", Y / "vo/lines.json")
     if (M / NEW).is_dir(): cp(M / NEW / "film_rig", R); shutil.copy2(M / NEW / "myth_datapack.zip", T / "myth_datapack.zip")
@@ -125,6 +129,7 @@ def soundfiles(target, src=None):
         if bad: print("  not loaded:", len(bad), bad[0])
     L, F = missing_sounds(T); d = json.loads((T / "run.json").read_text(encoding="utf-8")); ob = json.loads((T / "mc/assets/indexes" / (d["ai"] + ".json")).read_text(encoding="utf-8"))["objects"]
     E = [q for k, o in ob.items() if k.startswith("minecraft/sounds/") for q in [T / "mc/assets/objects" / o["hash"][:2] / o["hash"]] if not q.is_file()]      # music too
+    E += [x[3] for x in L if x[3].is_file() and x[0].endswith(".ogg") and not ((T / "silent.ogg").is_file() and x[3].read_bytes() == (T / "silent.ogg").read_bytes())]      # a broken file blocks its channel just like a missing one
     if E:
         q = T / "silent.ogg"
         for c in (["libvorbis"], ["vorbis", "-strict", "-2"]):
@@ -138,12 +143,21 @@ def soundfiles(target, src=None):
 def loud(T, since):
     """says how loud every new recording is. A silent one is an error, not a detail"""
     import numpy as np; bad = 0
-    for f in sorted((T / "rig/raw").glob("*.s16")):
-        if f.stat().st_mtime < since: continue
-        if f.stat().st_size < 176400: print(f"sound of {f.stem}: under one second, not judged. Listen to it"); continue
-        a = np.fromfile(f, "<i2").astype(np.float32); d = 20 * np.log10(max(float(np.sqrt((a * a).mean())), 1e-3) / 32768); s = d < -80; bad += s
-        q = np.abs(a).reshape(-1, 2).max(1); q = np.append(np.flatnonzero(q > 2), len(q)); w = int(np.argmax(np.diff(q, prepend=0))); z = q[w] / 44100; y = (q[w - 1] if w else 0) / 44100      # longest stretch in which nothing at all is heard
-        print(f"sound of {f.stem}: {d:.0f} dB", "SILENT. rig.py soundfiles, then stop, start and film again" if s else "ok" if z - y < 2 else f"but nothing at all from {y:.1f} to {z:.1f} s. If something happens there: stop, start, film again")
+    for v in sorted((T / "rig/raw").glob("*.mkv")):
+        f = v.with_suffix(".s16")
+        if v.stat().st_mtime < since: continue
+        z = f.stat().st_size if f.is_file() else 0
+        if not z or z % 4: bad += 1; print(f"sound of {f.stem}:", "BROKEN FILE" if z else "NO SOUND FILE AT ALL", "film again"); continue
+        a = np.fromfile(f, "<i2").astype(np.float32); d = 20 * np.log10(max(float(np.sqrt((a * a).mean())), 1e-3) / 32768); q = np.abs(a).reshape(-1, 2).max(1) > 2; near = []
+        g = f.with_suffix(".jsonl"); fps = 30
+        for l in (open(g, encoding="utf-8") if g.is_file() else ()):                                  # the game's own list of sounds: which were near enough to be heard, and were they?
+            r = json.loads(l)
+            for e in (r.get("snd") or []) if r.get("p") else ():
+                t = e.split()
+                if len(t) > 4 and ".ambient" not in t[1] and sum((float(t[2 + i]) - r["p"][i]) ** 2 for i in range(3)) < 64: near.append(int(t[0]) / fps)
+        lost = [x for x in near if x + .3 < len(q) / 44100 and not q[int(x * 44100):int((x + .25) * 44100)].any()]
+        s = len(lost) >= 3 or d < -80 and (len(lost) > 0 or not g.is_file()); bad += s
+        print(f"sound of {f.stem}: {d:.0f} dB,", f"{len(lost)} OF {len(near)} NEAR SOUNDS ARE MISSING, from second {min(lost, default=0):.1f} on. rig.py soundfiles, then stop, start and film again" if s else f"{len(near)} near sounds, all there" if near and not lost else "nothing near makes a noise" if not near else f"{len(lost)} of {len(near)} near sounds not heard, listen to it")
     return bad
 def fresh(target):
     """the story starts from zero: a new copy of his world. Do this before every new take of chapter 1"""
