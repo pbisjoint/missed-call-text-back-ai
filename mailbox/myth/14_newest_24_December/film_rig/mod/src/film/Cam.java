@@ -51,6 +51,17 @@ public class Cam {
   static double[] cp0,cp1; static double[] ca0,ca1; public static boolean free=false,noswap=false; static double fovk=0; static boolean cur=false; static double mx,my,mtx,mty,mom=10; static boolean mouse=false; static double hz=0;
   static String[] KN={"up","down","left","right","jump","sneak","sprint","use","attack"};
   static KeyMapping km(Minecraft mc,String k){ Options o=mc.options; return switch(k){ case "up"->o.keyUp; case "down"->o.keyDown; case "left"->o.keyLeft; case "right"->o.keyRight; case "jump"->o.keyJump; case "sneak"->o.keyShift; case "sprint"->o.keySprint; case "use"->o.keyUse; case "attack"->o.keyAttack; case "inv"->o.keyInventory; case "drop"->o.keyDrop; case "swap"->o.keySwapOffhand; case "chat"->o.keyChat; default->throw new RuntimeException(k); }; }
+  // ---------- a skin for a bot, by name, straight from this computer: nothing is uploaded, no account is asked. "wide/steve" = out of the game itself (never out of a resource pack: the fox pack replaces all 18 default skins), or a 64x64 png file, " slim" behind it for thin arms. "" = his own one again
+  static final Map<String,net.minecraft.world.entity.player.PlayerSkin> SK=new HashMap<>();
+  static String skin(Minecraft mc,String n,String w){
+    var i=mc.getConnection()==null?null:mc.getConnection().getPlayerInfo(n); if(w.isEmpty()){ SK.remove(n); if(i!=null) ((MxInfo)i).filmSkin(null); return n+" has his own skin again"; }
+    boolean own=w.startsWith("wide/")||w.startsWith("slim/"), slim=w.startsWith("slim/")||w.endsWith(" slim"); String f=w.endsWith(" slim")?w.substring(0,w.length()-5):w;
+    try{ InputStream q; if(own){ var r=mc.getVanillaPackResources().getResource(net.minecraft.server.packs.PackType.CLIENT_RESOURCES,net.minecraft.resources.Identifier.withDefaultNamespace("textures/entity/player/"+f+".png")); if(r==null) return "NO SUCH SKIN: "+w; q=r.get(); } else q=new FileInputStream(f);
+      com.mojang.blaze3d.platform.NativeImage im; try(InputStream z=q){ im=com.mojang.blaze3d.platform.NativeImage.read(z); } if(im.getWidth()!=64||im.getHeight()!=64) return "NOT A 64x64 SKIN: "+w;
+      var id=net.minecraft.resources.Identifier.fromNamespaceAndPath("film","skin/"+n.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9_]","_")); mc.getTextureManager().register(id,new net.minecraft.client.renderer.texture.DynamicTexture(()->id.toString(),im));
+      SK.put(n,new net.minecraft.world.entity.player.PlayerSkin(new net.minecraft.core.ClientAsset.ResourceTexture(id,id),null,null,slim?net.minecraft.world.entity.player.PlayerModelType.SLIM:net.minecraft.world.entity.player.PlayerModelType.WIDE,true)); skins(mc);
+      return n+" wears "+w+(i==null?", as soon as he comes":""); }catch(Exception e){ return "NO SKIN: "+e; } }
+  static void skins(Minecraft mc){ if(SK.isEmpty()||mc.getConnection()==null) return; for(var e:SK.entrySet()){ var i=mc.getConnection().getPlayerInfo(e.getKey()); if(i!=null){ var k=e.getValue(); ((MxInfo)i).filmSkin(()->k); } } }
   static double d(JsonObject o,String k,double z){ return o.has(k)&&!o.get(k).isJsonNull()?o.get(k).getAsDouble():z; }
   static double[] arr(JsonElement e){ JsonArray q=e.getAsJsonArray(); double[] v=new double[q.size()]; for(int i=0;i<v.length;i++) v[i]=q.get(i).getAsDouble(); return v; }
   static void btn(Minecraft mc,int b,int act,int mod){ ((MxMouse)mc.mouseHandler).filmButton(mc.getWindow().handle(),new MouseButtonInfo(b,mod),act); }
@@ -62,6 +73,7 @@ public class Cam {
     if(o.has("findb")){ JsonObject q=new JsonObject(); double[] v=arr(o.get("box")); String w=o.get("findb").getAsString(); var sv=mc.getSingleplayerServer(); JsonArray z=new JsonArray(); try{ sv.submit(()->{ var m=new net.minecraft.core.BlockPos.MutableBlockPos(); for(int x=(int)v[0];x<=v[3];x++) for(int y=(int)v[1];y<=v[4];y++) for(int k=(int)v[2];k<=v[5];k++){ m.set(x,y,k); var t=sv.overworld().getBlockState(m); if(t.isAir()) continue; String n=BuiltInRegistries.BLOCK.getKey(t.getBlock()).getPath(); if(n.matches(w)) z.add(n+" "+x+" "+y+" "+k+" "+t.getValues().values()); } }).get(60,TimeUnit.SECONDS); }catch(Exception e){ z.add(""+e); } q.add("out",z); send(q); return false; }
     if(o.has("save")){ var sv=mc.getSingleplayerServer(); JsonObject q=new JsonObject(); try{ q.addProperty("out",""+sv.submit(()->sv.saveEverything(true,true,true)).get(60,TimeUnit.SECONDS)); }catch(Exception e){ q.addProperty("out",""+e); } send(q); return false; }
     if(o.has("state")){ send(state(mc)); return false; }
+    if(o.has("skin")){ JsonArray z=o.getAsJsonArray("skin"); JsonObject q=new JsonObject(); q.addProperty("out",skin(mc,z.get(0).getAsString(),z.get(1).getAsString())); send(q); return false; }
     if(o.has("virt")){ setVirt(o.get("virt").getAsBoolean()); fps=d(o,"fps",fps); }
     if(o.has("norender")) ((MxMc)mc).filmNoRender(o.get("norender").getAsBoolean());
     if(o.has("rec")){ stopRec(); String f=o.get("rec").getAsString(); if(!f.isEmpty()) startRec(mc,f,d(o,"crf",16)); }
@@ -89,6 +101,7 @@ public class Cam {
   }
   static void send(JsonObject o) throws IOException { out.write(G.toJson(o)); out.write("\n"); out.flush(); }
   public static void tick(Minecraft mc){
+    skins(mc);      // every tick: a bot that comes back is a new entry in the player list
     if(sock==null) return; if(mc.screen==null) ((MxMouse)mc.mouseHandler).filmGrab(true);
     try{ send(state(mc)); while(true){ String l=in.readLine(); if(l==null) throw new EOFException(); if(handle(mc,JsonParser.parseString(l).getAsJsonObject())) break; } if(((MxMc)mc).filmNoRender()) preRender(mc,1f); }
     catch(IOException e){ System.out.println("[film] driver gone"); try{sock.close();}catch(Exception x){} sock=null; }

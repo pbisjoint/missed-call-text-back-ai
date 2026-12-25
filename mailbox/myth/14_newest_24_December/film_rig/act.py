@@ -25,8 +25,49 @@ class Ashen(Game):
         if s.log: s.log.write(json.dumps({'mark':m,'f':s.s['f']})+'\n')
         print(f"   [{s.s['f']}] {m}",flush=True)
     who='AshenTheFox'
-    def foe(s,name,gear,x,y,z,tough=1.):
-        """a real opponent for a fight of your own. The story pack puts everybody with the tag npc into your team while no story fight runs, then no hit does damage in either direction. This takes him out of it and PROVES it before you film"""
+    def skin(s,name,what='wide/steve'):
+        """a skin for a bot, by name, without account and upload: 'wide/steve' (any default skin out of the game: wide/ or slim/ alex ari efe kai makena noor steve sunny zuri) or the path of a 64x64 png, ' slim' behind it for thin arms. '' = his own again.
+        Say it before he comes or later, both works. Never trust the name alone: with internet the bot mod gives a bot the skin of the REAL account of that name, and our fox pack turns every default skin into the fox"""
+        s.put(skin=[name,str(what)]); s.put(state=1); r=json.loads(s.r.readline())
+        if 'out' not in r: raise RuntimeError('this film.jar is too old for skins: RUN.py minecraft setup, then stop and start')
+        s.r.readline()
+        if ' has his own skin' not in r['out'] and ' wears ' not in r['out']: raise RuntimeError(r['out'])
+        print('  ',r['out'],flush=True)
+    def real_rules(s,x,y,z,r=14):
+        """for a fight of your own: who dies loses his things, they lie on the floor (the story pack keeps them, that was his complaint 'loot drops'). Open lava near the place gets an iron grate: beside the forge it is 9 blocks away, it killed the fox and burned the loot"""
+        if 'false' not in s.cmd('gamerule keep_inventory false'): raise RuntimeError('keep_inventory did not change')
+        L=[q.split()[1:4] for q in s.blocks('lava',int(x-r),int(y-3),int(z-r),int(x+r),int(y+4),int(z+r))]
+        for a,b,c in L: s.cmd(f'execute if block {a} {int(b)+1} {c} air run setblock {a} {int(b)+1} {c} iron_trapdoor[half=bottom]')
+        if L: print('   open lava covered:',len(L),flush=True)
+    def spoils(s,want=None,hold=20,rad=8,everything=False):
+        """after a kill: he watches it fall, looks at it for one second (hold: 20 = 1 s), walks there and picks it up. want: the thing it is about, for example 'diamond_sword'. everything=True: he collects all of it (5 s more).
+        All real: the game drops it, the game plays the sound. Things of a dead player can be picked up 2 s after his death, not before"""
+        s.until(lambda: bool(s.items(rad)),12); L=s.items(rad)
+        if not L: print('   ! NOTHING FELL. gamerule keep_inventory has to be false',flush=True); return dict(fell=[],got=[])
+        e=next((q for q in L if q[1][5:]==want),None) or L[0]; fell=[q[1][5:] for q in L]; a={}
+        for i in s.me['inv']: a[i[1]]=a.get(i[1],0)+i[2]
+        def now(n): return next((q for q in s.s['e'] if q[0]==n),None)
+        s.mark('loot'); rest=0; c=list(e[3:6])      # c: where he died. The things fly in all directions first, eyes stay there until they lie
+        for i in range(hold+30):
+            q=now(e[0])
+            if not q: break
+            still=math.dist(q[3:6],e[3:6])<.12; e=q; rest+=still; h=math.hypot(q[3]-s.p[0],q[5]-s.p[2])
+            s.zoom(1 if rest>3 and h>3 else 0); s.step(1,at=[q[3],q[4]+.25,q[5]] if rest else [c[0],c[1]-.6,c[2]],om=14,keys='down' if rest and h<2.3 and s.ground(s.p[0]*2-q[3],s.p[2]*2-q[5],s.p[1]) is not None else '')      # it lies at his feet: one step back, otherwise it is behind the hotbar
+            if rest>=hold: break
+        for i in range(6): s.zoom(0); s.step(1)
+        s.zoom(0,True)
+        for n in [e[0]]+([q[0] for q in L if q[0]!=e[0]] if everything else []):
+            for k in range(120):
+                q=now(n)
+                if not q or math.dist(q[3:6],s.p)>rad+4: break
+                h=math.hypot(q[3]-s.p[0],q[5]-s.p[2]); s.step(1,at=[q[3],q[4]+.25,q[5]] if h>1.2 else [q[3]+(q[3]-s.p[0]),q[4],q[5]+(q[5]-s.p[2])],om=10,keys=s.steer(yawto(s.p,q[3:6]),sprint=False) if h>.5 else '')
+        s.step(6,keys=''); b={}
+        for i in s.me['inv']: b[i[1]]=b.get(i[1],0)+i[2]
+        got=[k for k in b if b[k]>a.get(k,0)]; print('   on the floor:',', '.join(fell),'| picked up:',', '.join(got) or 'NOTHING',flush=True); return dict(fell=fell,got=got)
+    def foe(s,name,gear,x,y,z,tough=1.,bag=(),skin=None):
+        """a real opponent for a fight of your own. The story pack puts everybody with the tag npc into your team while no story fight runs, then no hit does damage in either direction. This takes him out of it and PROVES it before you film.
+        bag: things in his bag that fall when he dies. skin: see skin(). The world keeps the changed rules: before you film story chapters again RUN.py minecraft fresh"""
+        s.real_rules(x,y,z); skin and s.skin(name,skin)
         s.cmd(f'vexbot kill {name}'); s.step(20); s.cmd(f'vexbot spawn {name} {x} {y} {z}')
         if not s.until(lambda: bool(s.ents([name])),400): raise RuntimeError(name+' did not come')
         s.step(8)
@@ -34,6 +75,7 @@ class Ashen(Game):
         s.step(5); a=s.cmd(f'damage {name} 4 minecraft:player_attack by {s.who}'); s.step(12); b=s.cmd(f'damage {s.who} 1 minecraft:player_attack by {name}'); s.step(12)
         if 'Applied' not in a or 'Applied' not in b: raise RuntimeError('hits do nothing: '+a+' | '+b+' | team, tag or gamerule pvp')
         for q in (name,s.who): s.cmd(f'effect give {q} minecraft:instant_health 1 20 true')
+        for i,it in enumerate(bag): s.cmd(f'item replace entity {name} inventory.{10+i} with minecraft:{it}')      # what falls out when he dies, for example the sword he took from you
         s.cmd(f'vexbot attack {s.who} {name}'); s.step(3); return s.ent(name)
     # ---------- facts
     def sc(s,k): return s.s.get('sc',{}).get(k,0)
