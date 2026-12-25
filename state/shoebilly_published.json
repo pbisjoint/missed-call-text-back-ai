@@ -782,5 +782,22 @@
    "peak_dbfs": -1.5,
    "dup_ratio": 0.0
   }
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "emu-war",
+  "title": "How Emus Beat The Army: The Great Emu War 🪶",
+  "topic": "Great Emu War 1932: three soldiers sent after about 20,000 emus; the army withdrew and the emus mostly got away",
+  "video_id": "zernio:6b2e878177672c8ef61a9d1e",
+  "slot": "2026-12-28 18:30 America/New_York",
+  "status": "scheduled",
+  "gate": "PASS (GATE_V9=1, GATE_DUR_MIN=22; 22.9 s, -15.5 LUFS, -2.5 dBFS)",
+  "note": "FOX-TRIAL n=2 of 2; fox story L3 emus; excluded from SB medians",
+  "lane": "fox-story",
+  "file": "shorts/2026-12-25_emu-war.mp4",
+  "zernio_post_id": "6b2e878177672c8ef61a9d1e",
+  "search_phrase": "great emu war",
+  "script_words": 65,
+  "hook_words": 8
  }
 ]
