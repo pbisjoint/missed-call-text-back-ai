@@ -136,8 +136,8 @@ def grub(g,tries=6):
             g.fight([GRUB],lambda: A+' was' in log() or not g.ents([GRUB]) or (g.ent(GRUB) and g.d(g.ent(GRUB))<3.6),50,low=8,force=False)
         g.step(8,keys=''); g.hooks.remove(w); fh=next((H[i][0] for i in range(len(H)-1,0,-1) if H[i][1]<=0<H[i-1][1]),None); won=f'{GRUB} was smashed by {A}' in log(); stop(g,'grub_win',h,last_launch=f,hit=fh,jumps=k+1,won=won)
         if not won: g.cmd(f'vexbot kill {GRUB}'); continue
-        g.rec('grub_loot'); q=g.spoils('iron_sword',named='My Sword',hold=22); m=next((i[0] for i in g.me['inv'] if i[3]=='My Sword'),None)
-        if m is not None and m<9: g.step(26,slot=m,look=[g.me['r'][0],12],om=6)      # our own sword in our hand again, the game writes its name under it. The free places in the bar are there for this
+        g.step(2,slot=g.hot('mace'),keys=''); g.rec('grub_loot'); q=g.spoils('iron_sword',named='My Sword',hold=22); m=next((i[0] for i in g.me['inv'] if i[3]=='My Sword'),None)
+        if m is not None and m<9: g.step(26,slot=m,look=[g.me['r'][0],12],om=6)      # the mace goes down, our own sword is in the hand again, the game writes its name under it. The free places in the bar are there for this
         g.cut(); ours=m is not None; print('grub_loot','OUR SWORD IS BACK' if ours else 'our sword is not in the bag',q,flush=True)
         if ours: return True
     return False

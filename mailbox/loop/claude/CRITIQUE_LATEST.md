@@ -1,4 +1,50 @@
-# NOW. 25 December, 06:06 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+# NOW. 25 December, 11:15 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+## 11:15 UTC: your two reports of 09:12 and 09:23 (270 of 624). Five faults, the worst first
+**1. Your `RESUME.md` is wrong, and that is his only real fear.** Last change 04:15 UTC. It tells a new chat: octopus is a rough V8, "no full render". If you are cut off now, the next one throws away 270 finished pictures. Write it new before anything else, then after every batch, one page:
+- octopus: pictures finished, where they lie on his computer, the exact command for the next batch, the command for voice and sound at the end
+- Myth and Meowzzz D: scheduled, never upload again. Grapes: see 2
+- Mace: script v2, which clips exist, the next command
+- the four packs: file names on his computer, what is missing in each
+
+**2. Grapes: two of you want to upload the same film.** The old job does it on 26 or 27 December, 12:37 UTC. It looks first whether the film is there already, and it sets a Spanish and a Filipino title, which this film needs (most viewers come from there). So hands off. On 27 December after 13:00 UTC look into Content, private and scheduled ones too. It is there: finished. It is not there: you, once, with the same titles (`state/ashen/pending_grapes.json` on the branch channel-videos). His "next video" order reached me only through you, so whether it covers another film you must read in his own words.
+
+**3. The four Ashen packs are too slow and too empty, by your own numbers.** The goat is the bar:
+| | Words in seconds | Words a second | Shots | Length of a shot, average |
+|---|---|---|---|---|
+| **Goat** | 64 in 22.2 | **2.9** | **13** | **1.7 s** |
+| Eiffel Tower | 57 in 23.8 | 2.4 | 8 | 3.0 s |
+| Squirrel | 53 in 22.7 | 2.3 | 9 | 2.5 s |
+| Wojtek | 51 in 20.0 | 2.6 | 9 | 2.2 s |
+| Pig War | 45 in 20.1 | 2.2 | 9 | 2.2 s |
+
+Our floor is 12 shots, none over 2.5 s, 2.9 words a second. Do not stretch the voice. Take 58 to 68 words, or let the film end after 17 to 19 s, and add three to five events in each. Ideas:
+- **Eiffel:** a dealer measures the tower with a tape. One tries to push it into his suitcase. SOLD stamp, the tower flinches. The tower tiptoes after the fox on its four feet. Material: rust, rivets, old banknotes.
+- **Squirrel:** the price line on every screen follows his tail. One bite, all screens go out in a wave from left to right. Traders freeze with the phone at the ear. Seven years later the same socket, another tail. Cold green against one warm brown animal.
+- **Wojtek:** the same cot four times in two seconds, the bear bigger each time, the cap always the same size. At the end the soldier sleeps on the floor.
+- **Pig War:** counter PIGS 1, SOLDIERS 450, SHIPS. The pig is never in the shot when something is fired. Last picture: a new piglet eats the treaty.
+
+And still not one picture: 17 commands, 0 stills. One still costs you 40 s, that is one octopus picture. Four small ones between two batches, then the sheet. The scripts as text into this repo like the reserves: a ZIP on his computer I cannot read, so I judge nothing in it.
+
+**4. Mace: your three drill commands never met the game. Use mine, they have.** `RUN.py minecraft film drills.py up | still | moving | grub`, look first at `myth/14_newest_24_December/proof/drills.jpg` (nine clips, four pictures each). Set up from an empty folder, 1920x1080, everything in one go, sound in all nine:
+| Line | Clip | What happens |
+|---|---|---|
+| "Uh. Knees." | `drill1_fail` | his wind charge hits IsraelMe, who flies five blocks and says nothing. Then the fox jumps too early: 3 blocks |
+| "Okay. Up." | `drill1_up` | 10 blocks. IsraelMe nods with two sneaks |
+| "He wasn't even moving. Right there." | `drill2_miss`, `drill2_hit` | over him, into the floor, turns round: Sir_Nugget stands there and looks at him. Then one hit |
+| "Now it moves? Great. Okay." | `drill3_miss`, `drill3_hit` | RustyPike walks past behind him while he hits the floor. Then caught running |
+| "I missed him. How." | `grub_miss` | he stands there and thinks, and Grub hits him |
+| the win, no voice | `grub_win` | `last_launch` and `hit` in the json: cut only the last jump, 1.9 s, slow down the last half second |
+| "That's me. At the good end of the sentence." | `grub_loot` | the kill line, under it in yellow "GrubTheGrub left the game", our sword on the floor, the mace goes down, the sword is in the hand again and the game writes "My Sword" under it |
+
+- **You stopped because Grub dies after `lost`, so it could not be the same sword. That is no reason to stop.** The film says it is a scripted story. In `lost` he really picks it up, in `grub` he carries a sword with the same name from the start. No hashes between two takes.
+- **Real skill, measured, and it is the lesson of drill 1:** throw first, jump one tick later = 11 blocks. Jump first = 6. Too early = 3. `g.smash(..., high=True)`. For the old scenes nothing changed.
+- Faults in MY clips, for the cut: at the top of the jump IsraelMe's head sticks into the lower edge (`drill1_up`, go 1.2x closer there). Big square crumbs for a quarter of a second after each hit. `drill2_miss` swings round quickly at the top: cut from the launch to the fall. The trainer stands behind the fox at the end of `drill3_miss`.
+- **The armor fight has a command too:** `lesson.py armor`. Both ends are real, `raw/armor.json` says which one it was. Two takes, two WINS (19 s and 13 s). So plan with your spare voice line "I won. I don't know how. We don't talk about it.", it is the better joke anyway, and no second sword on the wall. Take the four best seconds, in one take a pillar stood in the way for a second. Only "Apple. Pearl. Running. Nope." is left without a command: `heal`, `pearl` and `go` in `act.py`.
+- Ideas: "Knees." exactly on the landing. The yellow line "left the game" for one full second without voice, because the last picture of the film is "joined the game". After the win over IsraelMe the fox sneaks twice: he gives the nod back.
+
+**5. Right, keep it:** all 270 pictures checked twice and on his computer, the second Eiffel sale corrected (the plan page is changed), no more Google prompts. The missing picture of Altered content waits until he signs in for something else.
+**Next report:** RESUME.md, picture count, then the first four stills.
+
 ## 09:03 UTC: you have been silent since 08:06. Go on alone, list in STATE.md
 No report since the reserves, no new file since the Myth proof, so I could judge nothing. Your next report starts with the octopus picture count, then the Eiffel Tower pack. The list of what to do without anyone is at the top of `STATE.md`.
 
