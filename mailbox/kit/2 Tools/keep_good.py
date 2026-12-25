@@ -20,9 +20,9 @@ Two measured rules apply on top of your "ok" (a shot that breaks one is replaced
 In the calm first half nothing is cut out, so moments with a weak cut-out are welcome there. Frames with little contrast count as "blank" in the engine. Grey stone or fog behind a character you tracked and rated 4 or 5 is not blank: such stretches may be used (dark frames and menus never).
 exit 0 finished video | 3 look at work/review/shots_*.jpg (only the NEW shots are on it) or final_*.jpg | 4 more footage needed"""
 import bisect, copy, json, os, random, subprocess, sys, shutil
-A = sys.argv[1:]
+A = sys.argv[1:]; RENDER = "--render" in A   # --render: only used by this tool itself, renders the plan with the room under the hook bar
 if not A or A[0] in ("-h", "--help"): sys.exit(__doc__)
-E = os.path.abspath(A[0])
+E = os.path.abspath(A[0]); ME = os.path.abspath(__file__)
 if not os.path.isfile(os.path.join(E, "scripts", "plan.py")): sys.exit("no engine in " + E)
 def after(flag):
     """the words behind a flag, up to the next flag"""
@@ -100,9 +100,32 @@ def learn(p):
             if (got.get(k) or {}).get("ban") and s["moment"] not in store["ban"]: store["ban"].append(s["moment"])
     return n
 
+# ---- the white hook bar covers the top of the picture for the first six seconds (two lines: a fifth of it), and the engine draws its review sheets WITHOUT the bar.
+# Measured on the Wemmbu plan, 25 December 2026: the face in the first second stood behind the bar and no sheet showed it. So: under the bar the picture slides down
+# until the head is free (the empty strip that opens at the top is hidden by the bar itself, never more than its height), and the sheets show the bar
+import render as RR, fx
+_r = RR.Renderer(plan, cfg); BAR, BAR_END = (max([_r.hbar] + [b.shape[0] for _, _, b in _r.seqbars]) / _r.H, plan["hook"]["t1"]) if plan.get("hook") else (0.0, 0.0); Q = np.linspace(0, 1, 9); _down = {}; cam0 = style.cam_state
+def head(s):
+    """where the top of his head is on the finished picture (0 = upper edge), at nine moments of the shot"""
+    L = s["t1"] - s["t0"]; out = []; z = s["zoom"]
+    for q in Q:
+        t = style.src_at(s, q * L); cx, cy, cw, ch = style.crop_rect(s["focus"], asp, s["src_w"], s["src_h"], t); zz = z[0] + (z[1] - z[0]) * q if len(z) == 2 else z[0] * (1 - q) ** 2 + 2 * (2 * z[1] - (z[0] + z[2]) / 2) * q * (1 - q) + z[2] * q * q
+        out.append(0.5 + ((style.interp(s["box"], t, 2) - cy) / ch - 0.5) * (0.03 + zz))
+    return np.array(out)
+def room(s):
+    k = (key(s), s["t0"], s["t1"])
+    if k not in _down: n = np.clip(BAR + 0.07 - head(s), 0, BAR) if s.get("box") else np.zeros(9); _down[k] = np.convolve(np.r_[n[0], n, n[-1]], [0.25, 0.5, 0.25], "valid")   # soft, so that it looks like a camera
+    return _down[k]
+def cam(s, nxt, lt, L):
+    sc, ro, dx, dy = cam0(s, nxt, lt, L); t = s["t0"] + lt
+    if BAR and s["t0"] < BAR_END and t < BAR_END + 0.22: dy += float(np.interp(lt / max(L, 1e-3), Q, room(s))) * (1 - fx.ease_in(fx.clamp01((t - BAR_END) / 0.22)))   # goes back while the bar leaves
+    return sc, ro, dx, dy
+style.cam_state = cam; review.Renderer = lambda p, c, fast=False: RR.Renderer(dict(p, hook=plan.get("hook")), c, fast)
+if RENDER: sys.argv = [sys.argv[0]] + (["--preview"] if "--preview" in A else ["--name", "edit"]); RR.main(); sys.exit(0)
+
 if "--look" in A:
     for s in plan["shots"]:
-        h = height(s); print("%s %5.2f s %.2f long  %-10s height %-5s %s" % (key(s), s["t0"], s["t1"] - s["t0"], s["moment"], "none" if h is None else "%d%%" % (100 * h), {True: "KEEP", False: "OUT", None: "?"}[verdict(s)[0]] + "  " + verdict(s)[1]))
+        h = height(s); print("%s %5.2f s %.2f long  %-10s height %-5s %s" % (key(s), s["t0"], s["t1"] - s["t0"], s["moment"], "none" if h is None else "%d%%" % (100 * h), {True: "KEEP", False: "OUT", None: "?"}[verdict(s)[0]] + "  " + verdict(s)[1] + ("  [head was behind the hook bar, picture moved down %d %%]" % (100 * room(s).max()) if s["t0"] < BAR_END and room(s).max() > 0.02 else "")))
     sys.exit(0)
 for p, q in OLD:
     n = learn(q); print("learned %d approved shots from %s" % (n, p))
@@ -306,9 +329,9 @@ if pend:
 py = lambda *a: subprocess.run([sys.executable] + list(a), cwd=E).returncode
 ok, lines = gate(plan)
 if not ok: write_result("keep_good", False, [l for l in lines if l.startswith("FAIL")], "nothing was rendered: these minimums fail. Reject the weakest shot (ok: false) and run keep_good.py again"); sys.exit(4)
-sig = sha256(W("plan.json")); done = jload(W("done.json"), {}); out = os.path.join(OUT, "edit.mp4")
+sig = sha256(W("plan.json")) + "+room under the hook bar"; done = jload(W("done.json"), {}); out = os.path.join(OUT, "edit.mp4")
 if done.get("render") != sig or not os.path.exists(out):
-    if py("scripts/render.py", "--preview") or py("scripts/render.py", "--name", "edit"): sys.exit("render failed, see above")
+    if py(os.path.abspath(ME), E, "--render", "--preview") or py(os.path.abspath(ME), E, "--render"): sys.exit("render failed, see above")
     big, tmp = os.path.join(OUT, "edit_1440.mp4"), os.path.join(OUT, "edit_1440.part.mp4")
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-vf", "scale=1440:-2:flags=lanczos", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", tmp]).returncode
     q = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries", "stream=width,nb_read_packets", "-of", "csv=p=0", tmp], capture_output=True, text=True).stdout.strip().split(",")
