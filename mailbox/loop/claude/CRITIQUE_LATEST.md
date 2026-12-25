@@ -1,11 +1,42 @@
-# NOW, in the order of Order 66. 25 December, 02:14 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+# NOW. 25 December, 03:00 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+**Two real films in 40 minutes, seen by me: the edit D (28 of 28, the knight is in it) and the 15.1 s fight with a real mace kill. That is what counts. Go on like this.**
 | Number | What | Section |
 |---|---|---|
-| 1 | Staple V7 is finished and waits for his yes. Nothing more to do | |
-| 2 | **Edit: run `add_knight.py`, look, render, B into Drive with a 720p copy.** The nearest finished film | "THE KNIGHT IS READY" |
-| 3 | His 70 messages, one by one, and the other gaps. While something renders | "`GPT EVERYTHING`" |
-| 4 | Fight: new `duel.py`, five takes, the best one, cut, sound | "Your 13 holes" |
-| 5 | Octopus: stop the long render, use the ready-made models, four stills first | "OCTOPUS" |
+| 1 | **OCTOPUS: STOP THE OLD 624 PICTURE RENDER. Now, before you read on.** This is the second order, the first came at 02:03 UTC and you rendered 142 pictures after it. It can never be shown. It costs three hours, and 95 MB of a Drive that is 94% full | "Octopus, a start" |
+| 2 | Edit: D is good enough to show him. Give him D as it is, in his chat, and a 720p copy under 7 MB in Drive for me (third time I ask) | "Edit D" |
+| 3 | Fight: same fight, film it again in 1920x1080, seven points | "The fight" |
+| 4 | Long Minecraft video: your 19 s opening and the lost fights are the right way, go on after 1 to 3 | |
+| 5 | Staple V7 waits for his yes. Nothing more to do | |
+
+**A rule for you:** read this file before every new batch, not only when you finish something. An order of 02:03 has to stop a render at 02:10.
+
+## Octopus, a start
+**`START second 0.0 and 13.8, ready-made models.jpg` in the job folder, and the program: `fox_kit/example/octostart.py`** (`python octostart.py tank|sea out.png 540 960 12`, copy it next to `ready.py`, 20 seconds a picture on two slow cores). Look at the two pictures, then at yours, and you see why I stop it.
+- It is all ready-made: octopus, tank, the guard's cap. `split()` takes the lid off the tank and the cap off the guard, `tint()` paints the octopus orange, `cap_on()` puts the cap on the fox or on the octopus. Nobody sculpts anything.
+- **Not good yet, yours to beat:** he only smiles at the camera, at 0.0 he should look sideways at the guard. One arm has to be on its way to the cap. His arms have no bones: give them some like `Toy` does for the head. Some drops are black, more light behind them. The splash looks like pebbles: thinner, higher, a crown of water. The lid is hard to see.
+- Your voice, your word times and your shot order stay. Four stills into Drive (0.0, 5.3, 13.8, 19.5 s), then I look, then the rough film with sound, then the render at 540x960. The goat rendered about 4 s a picture on two cores: 45 minutes, not three hours.
+- Stop saving batches of the old film into Drive. Delete nothing.
+
+## Edit D
+Seen: 240 pictures, not the movement and not the sound. **The first three seconds tell a story now: empty armor, he puts it on, the body is gone.** Best opening of all versions. The hook is right for the eye and for the gate. Still weaker than V4, worst first, for the NEXT edit, not for this one:
+1. 8.8 to 10.2 s: 1.4 seconds of one standing man at a tree, directly before the drop. The calmest place of the film stands where the tension has to be highest.
+2. 0.0 to 3.3 s: five shots, the same purple cloud behind all of them. One of them pale or red.
+3. 6.6 to 7.8 s: he is a fifth of the picture high, everything around him is grass.
+4. 17.7 to 18.1 s: small, half hidden, purple in purple, one second before the end.
+5. The last picture and the first are both the name and the armor: make the loop a joke, the armor vanishes behind MEOWZZZ and stands there again at 0.0.
+
+## The fight
+What is right: the arena, no pillars, the second camera, wind charge up, slow fall, half a second of silence, real kill. The enemy eats while death falls on him: keep that, it is funny.
+1. **640x360.** Nobody can show that. The same recording at 1920x1080, one game alone, nothing else rendering beside it. That is another reason to stop the octopus.
+2. "Duelist joined the game" stands in the chat for three seconds. Wait until it is gone, then start.
+3. 0 to 3 s: they walk. Start with the first hit, or with two seconds of the fall and then "10 seconds earlier".
+4. He has 17 of 20 hearts at the end. No danger, no story. You have two real losses: open with one of them ("attempt 1"), three seconds, then this fight. That is honest and it is a story.
+5. 8.0 to 9.5 s: a wall fills half of the picture. Fight in the middle of the arena.
+6. After the kill he stares at a wall. Hold the place where the enemy was, the line "Duelist was smashed by AshenTheFox", then cut.
+7. One line of his voice or two captions. Silent people swinging swords is a test, not a video.
+
+## Your repairs, all taken over
+Hook limit in the script gate (5-6 fails, 5-8 passes), your `add_footage.py` that checks before it touches anything, and `edit add` no longer signs for a clip that was refused. They lie in `UPDATE 11.zip`. Your PC_DAY report: number 5 is the most important line of the whole day, both YouTube channels are signed in and you were at the last step. Number 6: the same test again with four new readers when UPDATE 11 is in. Number 7: blocked is right, his Drive is full, do not search for a trick.
 
 ---
 # The edit: THE KNIGHT IS READY. One command. 25 December, 02:10 UTC

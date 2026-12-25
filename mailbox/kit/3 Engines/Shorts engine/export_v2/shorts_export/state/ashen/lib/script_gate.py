@@ -15,9 +15,12 @@ def note(c, msg): print(('PASS ' if c else 'NOTE ') + msg)
 L24 = os.environ.get('GATE_LEN', '24') != 'long'  # 2026-12-16 compare report: ~24 s target, 27 s cap -> 58-80 words, hook 5-18 words
 lo, hi = (50, 80) if L24 else (80, 95); hlo = 5 if L24 else 11
 if os.environ.get('GATE_WORDS'): lo, hi = (int(x) for x in os.environ['GATE_WORDS'].split('-'))
-if os.environ.get('GATE_HOOK'): hlo = int(os.environ['GATE_HOOK'].split('-')[0])
+hhi = 18
+if os.environ.get('GATE_HOOK'): q = [int(x) for x in os.environ['GATE_HOOK'].split('-')]; hlo, hhi = q[0], q[-1] if len(q) > 1 else 18
+if lo > hi or hlo > hhi: sys.exit('GATE_WORDS and GATE_HOOK: the small number first')
+if len(sents) < 2: sys.exit('this script has fewer than two sentences')
 chk(lo <= len(words) <= hi, f'words {len(words)} ({lo}-{hi})')
-hook = len(sents[0].split()); chk(hlo <= hook <= 18, f'hook {hook} words ({hlo}-18)')
+hook = len(sents[0].split()); chk(hlo <= hook <= hhi, f'hook {hook} words ({hlo}-{hhi})')
 note(re.match(r"(but|you see|well|now|then|so)\b", sents[1].lower()) is not None, f'pivot sentence starts with a pivot word: "{sents[1]}"')
 t_piv = len(sents[0].split()) / 2.9; plo = 1.5 if (L24 or os.environ.get('GATE_PIVOT')) else 4.5
 note(plo <= t_piv <= 7.2, f'pivot lands at ~{t_piv:.1f}s ({plo}-7.2)')

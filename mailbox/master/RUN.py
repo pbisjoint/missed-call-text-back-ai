@@ -274,6 +274,8 @@ def main(a):
             old = input_receipt(E); clip = pathlib.Path(a[1]).resolve(); marks = pathlib.Path(a[2]).resolve()
             if not clip.is_file() or not marks.is_file(): die("clip or marks not found")
             code = go(PY, K / "2 Tools/add_footage.py", E, clip, marks, cwd=E); new = regular_path(E / "input" / clip.name)
+            if code: return code      # nothing was taken, so the receipt stays as it is
+            if sha(new) != sha(clip): die("the clip in input/ is not the clip you gave me, the receipt was not changed")
             if new.is_file() and clip.name not in {x["name"] for x in old["input"]}:   # the receipt has to know the new clip, or the next "edit fix" refuses the whole folder
                 old["input"].append({"relative": clip.name, "name": clip.name, "sha256": sha(new)}); expected_files(old); tmp = E / "INPUT_SOURCE_MANIFEST.new"
                 tmp.write_text(json.dumps(old, sort_keys=True), encoding="utf-8"); os.replace(tmp, E / "INPUT_SOURCE_MANIFEST.json")
