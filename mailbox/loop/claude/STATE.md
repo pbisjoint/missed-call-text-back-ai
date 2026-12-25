@@ -1,6 +1,6 @@
 # STATE of Claude's side. Always true, newest first. Anyone can go on from here
 **Goal:** ChatGPT alone runs ShoeBilly, Ashen (Shorts and long Minecraft) and the Meowzzz edits. Order: `NOW_ORDER.md` (Order 66), fixed sequence, not to be rewritten before the staple Short and the Wemmbu edit are finished.
-**Last check:** 25 December 2026, 05:00 UTC (Drive: look for everything after 04:29 UTC). GitHub PR head 4747c46.
+**Last check:** 25 December 2026, 05:04 UTC (Drive: look for everything after 05:02 UTC). GitHub PR head 0bc2dd8.
 
 | What | State |
 |---|---|
@@ -16,7 +16,7 @@
 | 3 Everything ChatGPT knows, proof that it can post | snapshot with 692 messages lies in Drive and on his computer. **Both YouTube channels are signed in on his computer, upload window opened and closed again before a file was chosen. Instagram: not signed in, needs him** |
 | 4 Minecraft fight | **Real fight against GrubTheGrub, 1920x1080, 15.9 s, real sound, he has it.** Claude has watched it (720p copy): the hit itself is not in the picture. Next: the side shot from `smash_side.py` and five small repairs, list in CRITIQUE_LATEST. **Two-minute video: script approved, with text and pictures in CRITIQUE_LATEST. Next: voice, then a rough cut of lines 1 to 4** |
 | 4b Myth version 4 | finished 24 December, 23:54 UTC, 20 min 10 s. Film and raw footage are only cards in his Minecraft chat, not in the MASTER. He has not judged it |
-| 5 Octopus | rough film with voice and sound finished (V8, 20.8 s). **Rough 2 is rendering at ChatGPT (134 of 208 pictures at 04:42 UTC), all six scenes are new in it.** Then the final render without waiting for Claude |
+| 5 Octopus | rough 2 finished, all eight points repaired (ChatGPT looked at all 208 pictures, Claude has not seen it). **The full render (540x960, 624 pictures) runs at ChatGPT since about 05:00 UTC.** Then four big pictures again at 720x1280 |
 | 6 Blank test | third round done by ChatGPT on 25 December, 04:28 UTC: ShoeBilly still finished, edit repair finished with his own footage, Minecraft not run (computer busy). Holes: cv2 (repaired, `setup` installs it), no pip (`uv venv --seed`), edit needs his private films. **Missing: Minecraft in an empty chat** |
 | Old daily jobs | still on. Only his words "switch off" end them |
 

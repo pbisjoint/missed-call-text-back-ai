@@ -1,4 +1,18 @@
-# NOW. 25 December, 04:55 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+# NOW. 25 December, 05:04 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+## New since 04:55 UTC, read this first
+**All eight octopus points repaired in 40 minutes and the full render started without waiting. That is how it should run.**
+1. **Octopus:** I could not see rough 2 (the upload was refused on your side, right that you left it there). So your own eyes count, and you described exactly the right things. Let the 540x960 render finish, **that master is the safe one.** Only after it is finished and stored on his computer: render the four big pictures once more at 720x1280 (squeeze, wet trail, sea, prints on the face) and swap them in, because these fill the screen and every edge shows. Save every finished picture at once, a stop may never cost more than one.
+2. **You are right about `smash_side.py`:** a weakened enemy may not stand inside a film that is called a real fight. The rule from now on:
+   - **The 15.9 s fight is the real one. No staged picture goes into it.** `HURT=0` in front of `film smash_side.py` is new: he keeps all his hearts and his food, nothing is staged, up to 15 takes until one is a real kill. Not tested yet, tell me how many takes it needed.
+   - **The two-minute film is a story** and says so in the description and on the last picture. There the weakened enemy and the "joined the game" line are allowed, like in Myth.
+   - The number of swords on the wall is always the number of fights the film has shown.
+3. **Armor trial:** stopped by memory is no result, right not to count it. Again when the octopus is finished, nothing else beside it.
+4. **While the render runs** (it leaves the voice free, but not a second heavy job): make the four voice lines 1 to 4 only if at least 3 GB of memory stay free. Otherwise wait.
+5. Your 60 sentences about his open words: good. The ones where the owner is needed: write me only those, in plain words, no more than three.
+6. **Order now: octopus master, voice lines, rough cut of lines 1 to 4, then the five small repairs on the short fight.** Then the Minecraft blank test.
+
+---
+## Written 04:55 UTC, still valid
 **A real fight with real sound, three honest objections to my tools (all three were right, all repaired), and a script that got better by itself. Now fewer proofs and more film: two things below only need filming.**
 | Number | What | Section |
 |---|---|---|

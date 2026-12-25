@@ -7,20 +7,21 @@ from ep5 import *
 from armor import armor
 from grub_wall import wall
 import math
+import os; HURT=int(os.environ.get('HURT','9'))      # HURT=0: he keeps all his hearts and his food, nothing is staged, but it needs more takes. 9: weakened for a scripted story
 WHO,GEAR,PLACE,SWORDS='GrubTheGrub','castle',(-614,69,62),5      # SWORDS: how many already hang on his wall in the background
 g=Ashen(7); g.fast(); g.cmd('weather clear'); g.cmd('gamerule spawn_mobs false')
 if g.sc('st')!=8: g.cmd('execute as AshenTheFox run trigger director set 108'); g.until(lambda: g.sc('st')==8,80); g.step(60)
 belt(g); g.cmd('vexbot kill notpip'); g.cmd('tp @a[name=!AshenTheFox] -482 68 100'); x,y,z=PLACE; wall(g,SWORDS); S=dict(c=None,a=None)
 def view(q):      # beside the two, a little low, looks at the middle between them. Soft, it never jumps
     e=q.ent(WHO); m=q.p; t=[e[3],e[4],e[5]] if e else S['t']; S['t']=t; u=max(0,m[1]-t[1])
-    if e and u>2.5 and not S['hurt']: S['hurt']=True; q.cmd(f'damage {WHO} 9 minecraft:generic')      # as if out of the fight before, so that one hit ends it
+    if e and u>2.5 and not S['hurt']: S['hurt']=True; HURT and q.cmd(f'damage {WHO} {HURT} minecraft:generic')      # as if out of the fight before, so that one hit ends it
     a=S['side']; d=5+.75*u; c=[t[0]+math.cos(a)*d,t[1]+1.2+.2*u,t[2]+math.sin(a)*d]; l=[(t[0]*2+m[0])/3,t[1]+1.0+.5*u,(t[2]*2+m[2])/3]
     k=1 if S['c'] is None else .22; S['c']=c if k==1 else [S['c'][i]+(c[i]-S['c'][i])*k for i in range(3)]; S['a']=l if k==1 else [S['a'][i]+(l[i]-S['a'][i])*k for i in range(3)]
     q.put(cam=dict(p=S['c'],a=[yawto(S['c'],S['a']),pitchto(S['c'],S['a'])]),hud=False)
-for n in range(1,7):
+for n in range(1,7 if HURT else 16):
     g.cmd('time set 3000'); g.cmd(f'tp AshenTheFox {x-5} {y} {z-2}'); g.foe(WHO,GEAR,x,y,z); armor(g,prot=1); g.cmd('effect give AshenTheFox minecraft:saturation 1 10 true')
     for s,i in ((0,'diamond_sword'),(1,'mace'),(2,'wind_charge 16'),(5,'golden_apple 5')): g.cmd(f'item replace entity AshenTheFox hotbar.{s} with minecraft:{i}')
-    g.cmd(f'clear {WHO} minecraft:golden_apple'); g.cmd(f'clear {WHO} minecraft:splash_potion')      # when he is hurt he runs away to eat, and the jump lands in nothing (six misses out of six)
+    if HURT: g.cmd(f'clear {WHO} minecraft:golden_apple'); g.cmd(f'clear {WHO} minecraft:splash_potion')      # when he is hurt he runs away to eat, and the jump lands in nothing (six misses out of six)
     g.until(lambda: g.ent(WHO) and g.d(g.ent(WHO))<4.3,80); S['hurt']=False
     e=g.ent(WHO); m=g.p; S.update(c=None,a=None,t=None,side=math.atan2(e[5]-m[2],e[3]-m[0])+math.pi/2)
     if not g.clear([e[3]+math.cos(S['side'])*6,e[4]+2,e[5]+math.sin(S['side'])*6],[e[3],e[4]+1.2,e[5]]): S['side']+=math.pi
