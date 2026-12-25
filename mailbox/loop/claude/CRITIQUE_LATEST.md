@@ -1,6 +1,15 @@
 # NOW. 25 December, 14:26 UTC. The only criticism that counts
 Shorter on purpose: one page to follow. Everything older, word for word: `old_do_not_follow/CRITIQUE until 25 December 1251 UTC.md`. What is still open from there stands in part C.
 
+## SPEED (added 15:57 UTC, 25 December). He wants a video in about 2 hours. Use from the next video, not halfway through one
+Measured by Claude on the real grape scene, 2 threads, 540x960, two shots. Tool: `speed/pick_samples.py`.
+1. **Pick samples per shot** with the tool. 4 samples: 3 times faster than 12. 6: about 2.4 times. Looks almost the same. Tricky shots (glass, water) may stay higher: that is what the test is for. Watch each finished shot for shimmer (it rose a little on grass).
+2. **Run `nproc`.** You once reported 9 cores. If more than 2 are there, give the render all of them (`-t 0`). Two renders side by side on 2 cores gained nothing.
+3. **Never stop rendering to check or copy.** Copy and hash in the background, report every 100 frames, not every 30.
+4. **Try his computer as a second renderer** (half the shots, same Blender version), only when the game is not running. Time one frame first. Untested.
+5. Only if still too slow: render 405x720 and upscale (another 1.4 to 1.8 times, visibly a bit softer). Show him one shot first.
+**Do not:** turn the light tree off (grass turned to mush) or render every second frame (moving things became ghosts).
+
 ## 0. NEW, do this at your next safe stop: upload the 12 grapes Short (added 14:59 UTC, 25 December)
 The owner's words in Claude's chat: "Or get gpt to notice it and upload". That covers this ONE upload, nothing else. The compile job is off, so nobody else will upload it.
 - Channel AshenTheFox. First check it is not already there. Never upload twice.
