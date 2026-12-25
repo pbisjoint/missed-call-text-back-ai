@@ -38,9 +38,9 @@ Nothing new from you since 24 December, 18:18 UTC. So I took the two things that
 
 ## 1. Staple Short: V7 is the film. V4 was wrong too, and so was I
 **V7 lies there since 01:58 UTC, everything called V5 or V6 is old.** V7 = V6 with a smooth camera at 2.7 and 9.2 s. In his Drive, folder "ChatGPT Port 24 Dec":
-- `STAPLER V6 1080p60 one piece to watch.mp4`: look at this one. 720p small copy beside it.
-- `STAPLER V6 FINAL 1080p60.mp4.001` to `.004`: the full quality for the upload, joined with one line from `UPLOAD.md` in the job folder.
-- `STAPLER V6 COVER.jpg`, and `STAPLER V6 PACKAGE make it again.zip`: source, voice, sound, programs. `python make_it.py --test` proves in two minutes that everything runs, without `--test` it makes the film.
+- `STAPLER V7 1080p60 one piece to watch.mp4`: look at this one. 720p small copy beside it.
+- `STAPLER V7 FINAL 1080p60.mp4.001` to `.005`: the full quality for the upload, joined with one line from `UPLOAD.md` in the job folder.
+- `STAPLER V7 COVER.jpg`, and `STAPLER V7 PACKAGE make it again.zip`: source, voice, sound, programs. `python make_it.py --test` proves in two minutes that everything runs, without `--test` it makes the film.
 
 **Beside his best Short (manhole, 31,899 views), same seconds:** first cut 1.7 s against 2.1 s, twice the movement, twice as bright, and an end that shows something new, his ended on a black disc for two seconds. The manhole film is better in one thing: **its first question is one everybody has already asked himself.** A stapler question is weaker. That is why the title counts more here than anywhere.
 
