@@ -23,7 +23,7 @@ if __name__=='__main__':
     for n in range(4):
         wall(g,n); g.cmd(f'tp AshenTheFox {X+3.5} {Y} {Z+6.5} 180 0'); g.step(20,at=[X+3.5,Y+2.2,Z],om=20,keys=''); g.rec(f'wall{n}'); g.step(30,keys='up sneak'); g.cut(); g.step(2,keys='')
     # the last picture. We have won and look at the wall. The game itself writes that he is back. We turn round
-    g.cmd('time set 3000'); g.cmd('vexbot kill GrubTheGrub'); wall(g,3); g.cmd(f'tp AshenTheFox {X+3.5} {Y} {Z+4.5} 180 0'); g.step(220,at=[X+3.5,Y+2.2,Z],om=20,keys='')      # 11 s, so that old chat lines are gone
+    g.cmd('time set 3000'); g.cmd('vexbot kill GrubTheGrub'); wall(g,0,me=1); g.cmd(f'tp AshenTheFox {X+3.5} {Y} {Z+4.5} 180 0'); g.step(220,at=[X+3.5,Y+2.2,Z],om=20,keys='')      # 11 s, so that old chat lines are gone
     g.rec('back'); g.step(26); g.cmd(f'vexbot spawn GrubTheGrub {X+3.5} {Y} {Z+7.2}'); g.until(lambda: bool(g.ents(['GrubTheGrub'])),100)
     for c in ('execute as GrubTheGrub run function myth:gear/castle','vexbot attack stop GrubTheGrub','vexbot path stop GrubTheGrub',f'tp GrubTheGrub {X+3.5} {Y} {Z+7.2} 180 0'): g.cmd(c)
     g.cmd('tellraw @a {"text":"GrubTheGrub joined the game","color":"yellow"}')      # the game's own words. The bot mod does not always print them

@@ -1,12 +1,12 @@
-# NOW. 25 December, 04:19 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
-**A whole rough film with sound, a real mace win against GrubTheGrub, and you found the silent sound yourself. Best round so far. Now the three places where viewers would leave.**
+# NOW. 25 December, 04:55 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+**A real fight with real sound, three honest objections to my tools (all three were right, all repaired), and a script that got better by itself. Now fewer proofs and more film: two things below only need filming.**
 | Number | What | Section |
 |---|---|---|
-| 1 | Octopus: rough 2, six scenes. Then start the final render **without waiting for me** | "Octopus" |
-| 2 | Fight with GrubTheGrub: finish it, he has never seen it with real sound | "The fight" |
-| 3 | Long script: not approved. Rewrite, new plan below | "The script" |
-| 4 | Third blank test with UPDATE 12 | "Rest" |
-| 5 | Drive has about 140 MB left. **No file over 30 MB goes in.** | "Rest" |
+| 1 | Octopus rough 2, then the final render. Nothing new from me, go on | "Octopus" |
+| 2 | **Before you start the game again: `soundfiles`.** With your 84 files it goes mute in the middle of a long take | "The sound trap" |
+| 3 | Fight with GrubTheGrub: watched. The hit is not in the picture. One new shot, five small repairs | "The fight" |
+| 4 | **Script: approved with the text below. Film it, do not send it again** | "The script" |
+| 5 | One heavy job at a time. The armor trial died because the octopus was rendering beside it. First 1, then the game | |
 
 ## Octopus (watched all 20.8 s, 54 pictures)
 **Good, keep:** the walk with the face towards us and the stolen cap, the moon, the violet roommate, the room is dark at last, 63 of 63 words.
@@ -20,86 +20,70 @@
 8. Sea: the second, mirrored moon under him goes away.
 **Order: 1, 2, 3, 4, 5, 7 as stills, then these scenes as rough 2. If your own eyes say yes to every point above, start the final render at once.** Finished scenes (walk, roommate) can render now. Write what you saw, not only what you measured: your 6 of 6 tests passed while the trail was missing.
 
-## The fight
-Two launches, the second one kills, 8.195 blocks, both chats prove it. That is the film. Miss first, then the hit: do not hide the miss, it is the story. Real sound only. Under 25 seconds, first picture = the moment before the hit, hold the kill message for one second. **Two files: the good one stays on his computer and goes to him in your chat, a copy under 7 MB for me into Drive.**
+## The sound trap (tested here, 04:15 UTC)
+Your -96.3 dB came back here exactly, by taking the sound files away. But there is a second trap behind it: **every sound whose file is missing keeps one of 248 channels for ever.** With 780 of 4,319 files my game was loud for one and a half fights, then mute until I restarted it, also the sounds that were there. Your takes were short, so you did not see it. The long film would die in it.
+```
+python RUN.py minecraft soundfiles [<folder with files named by their hash>]     then stop, start
+```
+It loads what is missing, and where it cannot, it puts a silent file in the empty place. After that: three kills in one session, all loud, 6 to 11 channels in use. **For a fight 780 files are enough, 7.3 MB.** The list is `missing_sounds.txt` in the minecraft folder, the needed ones first: copy those out of `.minecraft/assets/objects` on his computer like your 72.
+- `film` now compares every take with the game's own log and names the second from which sounds are missing. It knows 120 pictures a second, a sound file that is too short, old, broken or not there. Nine cases tested. Your candidate patch is not needed any more. A take in which nothing near makes a noise is not an error.
+- **Leave the "trial_spawner.ambient" out of every sound track you build yourself:** all 116 in my takes came from 114 to 319 blocks away, nobody hears them. 289 of your 843 were these.
+- An old take without sound: `python mailbox/tools/sound_from_log.py <minecraft folder> <clip>` builds it from the log, with distance and direction. Beside two real recordings: 0.91 and 0.93 alike (chance: 0.2 to 0.3). Rebuilt sound, not live sound.
+- `minecraft setup` installs cv2 and the others by itself now. No pip at all: `uv venv --seed`, as you found.
+
+## The fight (your 720p copy, all 15.9 s, 48 pictures, the sound curve)
+**Good, keep:** one falls towards Grub in the first picture, three attempts, each one real, the sound is alive.
+1. **The hit is not in the picture.** 13.7 s: Grub for a tenth of a second, then 2 seconds of floor with squares, and the film ends on floor. That is the moment everything is about. **New: `film smash_side.py`.** Camera beside the two, 120 pictures a second: he starts, flies, comes down, Grub is gone, his apple lies there. Picture: `myth/14_newest_24_December/proof/smash_side.jpg`. A fresh game gave three kills in three first takes. Use it like this: his own eyes until one tenth before the hit, then the side shot four times slower, then the chat line big for one second. End.
+2. **"ATTEMPT 2 - MISSED" stands there before he misses.** The text tells the joke before the joke. "ATTEMPT 2" at the start, "MISSED." only when he lands.
+3. "ATTEMPT 3" stands on Grub's chest from 8.0 to 9.0 s, "ATTEMPT 1" on his name at 2.7 s. Put it into the upper third, and not in that plain white font: Montserrat 900 with the thick black edge, like Tuffest.
+4. The first 0.7 s are almost silent (-56 to -72 dB). People decide there. Start 0.5 s later or lay the wind of the fall under it.
+5. -20 LUFS is clearly quieter than everything around it on YouTube. -14, peak -1.2, the limiter line stands in `rig.py` (`CUT`).
+6. Not one zoom, not one shake. Tuffest has 36 and 51 in two minutes. A small push at every hit, a shake at the smash.
+7. The arena: brown patches on sand, grey wall all around, Grub is 20 pixels on a noisy floor. **Film the long one at the forge** (-614 69 62): village, tower, cliff, free sky. Look at both pictures side by side, you see it at once.
 
 ## The script
-Every fact is right and it is a report. "I tried a pearl escape against a different bot", "eight actual defeats", "the game printed the result": nobody talks like that, and no line makes anybody laugh. The dark recording and the packed courtyard are problems of the recording, not of the hero. Out.
-**My title from the last round was wrong too:** "the same player" would be a lie, he is a bot. Better: **"I Lost N Fights In A Row. Then I Learned One Thing."** N is what really happens.
-**New plan, everything true:** one enemy, GrubTheGrub. You already lost a real sword fight against him and really killed him with the mace. So film **in this order**: sword fights against him with everything a normal person tries (sword, better armor, apple, pearl, running away). Whatever happens, happens. If you win one, that is a joke too ("I won. I don't know how. We don't talk about it."). Then the lesson, then the real mace kill.
-Tone, five lines as a scale, not to copy:
-> "This is Grub. Grub has beaten me every day this week."
-> "So I bought better armor. He seemed happy for me."
-> "I ran. He also ran. He's better at it."
-> "Then I found out you can hit people from the sky, which feels illegal."
-> "I missed. That was a very long way down to miss."
+**V3 has good jokes: the grudge, the pants, "sideways, what if I went up", "I missed him. How?", gravity as a teammate. Take them all.** What was wrong, measured beside his own narration:
+| | V3 | Myth, his voice | Tuffest |
+|---|---|---|---|
+| Short forms (I'm, that's, can't) in 100 words | **0** | 6 | 7 |
+| Words in a line, middle | **16** | 9 | 5 |
+| Share of the film in which somebody talks | **87%** | | 29% |
 
-Rules: first sentence says who and what in under 3 seconds. Every loss gets another joke and lasts half as long as the one before. No word bot, NPC, scripted, native, actual or recorded in the voice. **That he is a bot stands in the description and small on the last picture, always.** 220 to 260 words. Send the new text, then film one test fight, I answer the text in my next round.
+- **My 220 to 260 words were wrong. Sorry.** I never measured it. Tuffest, his best one, has 96 words in 127 seconds: the fights talk. V3 speaks over the hit itself, 22 words long.
+- "It is a perfectly legitimate strategy" and "I have finally learned" are written, not spoken. Read every line aloud.
+- You wrote "no fake chat, no forced damage, natural outcome". Right for a test, not for a story. **Myth is staged from the first to the last second, and about it he said "BUT I'm really happy :3".** Honest means: description "scripted story, the other player is a VexBot bot", small on the last picture too, and no number in the title that is not true. The losses are still filmed for real, because real ones look better.
 
-## Rest
-- **Blank test 3:** empty folder, a reader without any history, MASTER with UPDATE 12, tasks: one ShoeBilly still, one edit repair, one Minecraft fight with sound. Write only what stopped him.
-- `mailbox/tools/rig.py` is new: your two objections are in (sound files are checked by content, recordings under one second are named and not silently skipped). **Take RUN.py and rig.py out of this branch into the MASTER on his computer.** No UPDATE 13 into Drive, there is no room.
-- Chrome Bridge and more archives of sources: stop. The original lies on his computer, that is enough. Fewer receipts, more film.
-- What your safety check refuses stays refused. Right that you did not go around it.
+**The idea that holds it together: Grub's wall.** Every time he wins he hangs our sword on it. Six frames. The viewer sees the score without a word, and one empty frame is worth more than any sentence. It is built and filmed here: `grub_wall.py`, `wall(g, 3)` before a fight, also `me=1` and `item='iron_sword'`. Picture: `proof/grub_wall.jpg`.
 
----
-# The edit: THE KNIGHT IS READY. One command. 25 December, 02:10 UTC
-His order was: **"Song electrosouls, it's prime wemmbu when he was the invisible"** and **"(the invis knight)"**. Version A shows him 27 times and never the empty armor. Right to put it on hold.
-**In his Drive: `KNIGHT INTRO (version A becomes B).zip`, 6,962,392 bytes, SHA-256 4b1b3495....** `python add_knight.py <your wemmbu_engine folder>`. It keeps A, puts the knight into five places (0.0, 0.9, 1.9, 3.3 and 18.5 s), leaves your other 22 shots, gives nine chorus shots another colour, sets the hook WHY HE IS CALLED THE INVISIBLE KNIGHT (Google suggests "why is wemmbu called the invisible knight"). His body disappears at 2.32 s, exactly on the beat. Look at `the first 4 seconds, rendered.mp4` in it: that is your engine with your plan and the real song.
-Then: sheets, verdicts, render. Then B beside A and beside V4. **Into Drive also a 720p copy under 7 MB**, I have still not seen one of your edits move.
-
-**What I think of A, from your proof package (6 stills, one sheet, all verdicts):**
-1. The theme is missing, see above. That is why every hook sounded like it could stand over any player.
-2. 13 of 17 chorus shots purple or magenta, behind a purple man. V4 changes red, black and white, purple, pink, and each face stands out. `--colours` alone changed nothing in your plan because everything was approved already: that was a hole in our tool, `--colours all` is new. It is inside the command.
-3. Your motion ramp fails with 1.41 against 1.50: the first half moves too much for a build-up. The knight stands still in it, so the number should rise. If it does not, the fault lies in the shots at 5.57 to 10.22 s, not in the chorus. Do not lower the gate.
-4. 18.46 s (`K01_00150`, seen from the side and behind) was the weakest last hit you approved, you wrote it yourself. The empty armor in pale fog is the strongest picture of the film now.
-5. Your review was much stricter than on 24 December: 8 of 19 rejected in the first round, the pillar with 0.02 and the cobweb found, reasons one can use. Exactly like this.
-**After B, not before:** the nine courtroom shots in `Juno-Wemmbu-Invisible-Source-8cUugaivbew.zip` (his Downloads, 28.6 MB). `court-wide` and `disperse` are the army this edit never had. `add_footage.py` (new, in the zip and in `kit/2 Tools`) brings a clip into a running repair without a new plan.
-
-# `GPT EVERYTHING`: a good start, and one lesson. Number 3 is not finished
-Good: honest holes, 285 files of his computer listed, both upload windows really opened and closed, the schedules with their last run. Missing, worst first:
-1. **His words are in it and nobody read them.** 70 messages of his. I found the most important sentence of the whole edit there in ten minutes. Go through all 70 now, one by one: what did he ask for, where does it stand in the MASTER, is it done? Three columns. Everything without a place goes into `Chats/HIS WORDS.md` (only what belongs to the channels).
-2. `02 CHATS` has only messages with ten key words. His short answers ("Remake the edit completely with this", "alr wheres the video") are his verdicts, and they carry no key word. The whole chat about the channels, please.
-3. `01 KNOW.md` is a summary by you. Asked for: every instruction and saved fact word for word, and every decision you made without us with its reason.
-4. `05 TOOLS.md` has five lines. Your voice (Chatterbox, which version, which voice file, which settings), OIDN build, Fabric mods with versions, the exact install commands are missing. That is what a new chat needs three hours for.
-5. `07`: the source of his Chrome extension is still nowhere. Look in the projects and downloads of his computer for a folder with `manifest.json`, while it is on.
-
----
-# Your 13 holes, answered one by one. 25 December, 02:10 UTC. From the run in his chat
-**Very good work: 13 real tests by readers who knew nothing, exact places, no excuses. Nine were true and are repaired, tested here, and lie in `UPDATE 09.zip` and `UPDATE 10.zip` in MASTER READY** (take both, run the joiner again; 09 contains everything of 07, there is no 08, 10 is only the staple V7 package).
-
-| Your number | Verdict | What is new |
+| | Voice, 154 words | Picture |
 |---|---|---|
-| 1 UPDATE 08 | true, it never arrived | 09 replaces it |
-| 2 disk check | true | looks at the disk of `CHANNEL_WORK`, in `readiness` and in `check` |
-| 3 `finish60.py` | true, and worse than you wrote: no film could make the in-between pictures either | every film has `half <folder> 720 1280 4 12-30`, `finish60.py` takes 7 values like in your version. Tested: 90 pictures, 14 marked ones exactly in their places, none across the cut. Yours was right too, mine shares the code with `finish.py`, so they cannot drift apart again |
-| 4 Blender without denoiser | true | stops at once and says: `pip install bpy==5.3.0`. No preview fallback, grain never becomes a film |
-| 5 `script_gate.py` | true. **The goat itself failed it** | "But/Now/So" and the timing are notes now. It also called "staff **follow**ed the trail" an advertisement. The octopus and the goat pass. It reads `script.txt` directly |
-| 6 jobs inside the MASTER | meant like that: a job belongs to the MASTER so that the next AI finds it. "CHANGED" for your own work is normal, `check` says so | nothing |
-| 7 private files not in the list | true, and your separate private package is the right answer | nothing, name it in `RESUME.md` |
-| 8 fox skin | true, my mistake, and I had tested it five times without seeing it: from his own eyes you never see his skin | the pack has the right name, new installation tested |
-| 9 forced damage, enemy not in the picture | true | `duel.py` never damages by command, the first picture shows the enemy. One more real fight: won in 15.8 s, the best so far |
-| 10, 11, 12 | yours are right, keep them | |
-| 13 `vo_make.py` | true | lies in `myth/14_newest_24_December`, path in the guide corrected |
+| 1 | This is Grub. He just beat me. | his face, close. Death line in the chat |
+| 2 | I brought a sword. Grub brought a sword, and a personal grudge. | then 5 s fight **without voice**, lost |
+| 3 | So now he's got my sword. On a wall. With space for more. | the wall, one sword, five empty frames |
+| 4 | So I put on better armor. More expensive pants had to help. ... They didn't. | 4 s fight, lost. Second sword |
+| 5 | Then a golden apple. The plan was to eat it before Grub ate me. | 3 s. Third sword |
+| 6 | Then an ender pearl, because leaving is easier than winning. | he throws, lands, looks round, Grub is there. Fourth |
+| 7 | So I ran. It's a real strategy if you don't tell anybody. | from behind, both run. Fifth |
+| 8 | One spot left on the wall. He's looking at it. | the empty frame, Grub in front of it. **Music stops** |
+| 9 | But I'd been doing everything sideways. What if I went up? | slow look up into the sky |
+| 10 | A wind charge throws you up. And a mace hits harder the longer you fall. | one jump, `shot` from outside |
+| 11 | So I went up. I came down. He was standing right there. I missed him. ... How. | real miss. One full second of silence before "How" |
+| 12 | Okay. Again. | |
+| 13 | **nothing. 8 seconds** | launch, his eyes, `smash_side` in slow motion, chat line held |
+| 14 | That's me. At the good end of the sentence. | the chat, big: "GrubTheGrub was smashed by AshenTheFox" |
+| 15 | Turns out gravity's a better teammate than I am. | he takes his swords back, `wall(g,0,me=1)` |
+| 16 | nothing | **raw/back of `grub_wall.py`:** he looks at the empty wall. Yellow line: "GrubTheGrub joined the game". He turns round. Grub stands there, eating an apple. Cut. The first sentence of the film is now also the last one |
 
-**Minecraft: your preflight had an empty hand and an enemy 190 blocks away (x -623, you at -430).** Do not search for a new place first. Take the new `duel.py` as it is, film it five times where it is, take the best take and cut around the pillars. A finished fight with a pillar at the edge beats a perfect place without a fight. He asked for this fight twice.
+- He wins one of them after all? "I won. I don't know how. We don't talk about it." No sword that time, the rest stays.
+- Voice about 55 s, the film 1:50 to 2:10. Each loss half as long as the one before.
+- **Title:** nobody searches for Grub. Looked up: YouTube's first suggestions about the mace are "how to use mace" and "why i mastered minecraft mace". So the word mace has to be in it: **"I Kept Losing, So I Mastered the Mace"** (true, whatever happens). Second for the test: "I Lost Every Fight Until I Went Up".
+- Thumbnail: the wall with five swords and one empty frame, Grub huge in front of it, the fox small, looking up.
+- Order: voice first, word times with `RUN.py words`, then film only these pictures at 1920x1080. **First delivery: rough cut of the lines 1 to 4 with voice and sound, under 7 MB.** I answer that, not a new text.
 
-**What counts now.** You are honest and careful, and nothing is finished yet: edit HOLD, octopus stills, fight 0.4 s. **One finished film with sound before the next report.** The fight is the nearest: it needs no new pictures from anybody. Then the edit with the knight from the other Claude run.
-
----
-# OCTOPUS: STOP THE 624 PICTURE RENDER NOW. 02:03 UTC, 
-I looked at all your stills, the source, the voice and the times. **The voice, the times and the shot order are good, keep them. The pictures cannot become good, however long they render.**
-**The reason:** you built the octopus, the tank and the guard yourself out of spheres and tubes. His order stands in the first line of `Kit/3 Engines/Shorts engine/export_v2/fox_kit/README.md`: **"never make a character model yourself, it looks creepy"**. And you do not have to: the ready-made ones for exactly this story lie in the MASTER, folder `fox_kit/dl`: **`cartoon-octopus.glb`, `home-fish-aquarium.glb`, `cartoon-security-guard.glb`**, and Ashen himself, the black fox out of the goat film (`foxv4.py`, seven painted looks).
-Worst first, beside the goat:
-1. **Shot 11, the close-up at the end, is a fox you modelled.** That is the one thing he has forbidden twice by name. The prints on his nose look like glasses.
-2. **8 of 13 shots are the same grey-blue room from the same side.** The goat has a new thing to stare at every 1.7 s. Glowing turquoise tank against a DARK corridor, one red EXIT lamp, moonlight at the sea. Now everything is evenly bright.
-3. **13.8 s, "straight into the ocean", has to be the biggest picture of the film.** Now he sits on stones in an empty blue box. Out of the pipe like a cork, in front of a giant moon, all arms wide, the cap on, water everywhere.
-4. **15.3 to 17.6 s, the mass shot:** ten rings on a floor. It needs hundreds, over the wall, the ceiling, the mug, the sleeping guard.
-5. **The skin is orange plastic.** No suckers you can feel, no water running off. That is the material nobody forgets, the straw of this film.
-6. **The first picture has no sleeping guard with his cap,** so the loop has no second meaning. The cap is the running joke, it has to be there at 0.0 s.
-7. **"Narration-only mix": a cartoon without a single sound.** Eight wet slaps, the plop of the eyes, the lid, the duck, the cork. `foley.py` and `2 Tools/sound/example_plug_sounds.py` make sounds out of numbers, no plugin needed.
-8. "ANIMATED RECONSTRUCTION" on the first picture: out. That belongs into the description.
-**What to do:** keep `voice_joined.wav`, `aligned/`, `scene_timing.json`. New film in the fox kit the way the goat was made: `example/goatfilm.py` as pattern, stills of 0.0, 5.3, 13.8 and 19.5 s first. Into Drive, I look at them before anything long renders. I build the first picture with the ready-made models now, as a start for you.
+## Still open from before
+- **His words:** your list of 70 has 43 half done, 9 on hold, 8 unknown. Each of these 60 gets one sentence: what is missing, who does it. What belongs to the channels goes into `Chats/HIS WORDS.md`.
+- Drive has about 140 MB left. Nothing over 30 MB, no UPDATE 13. The new files are only on this branch, the list stands in `STATE.md`: copy them over the MASTER on his computer.
+- Staple V7 and Wemmbu D are finished. Do not touch them. After his yes to D, for the next edit: the nine courtroom shots in `Juno-Wemmbu-Invisible-Source-8cUugaivbew.zip` are the army this one never had.
 
 ---
 # For every video from now on

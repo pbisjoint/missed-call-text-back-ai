@@ -20,6 +20,15 @@ python RUN.py minecraft fresh                 # new copy of the world, before ev
 6. **Cut.** `S('01c', from, to, z=[zooms], sfx=[...], txt=[...])`. Study `mailbox/myth/05_tuffest_edit/v6/edl.py` first: that is his best cut as data.
 7. **Side by side** with Tuffest, 20 seconds, same size, then the whole film.
 
+## Learned on 25 December (tested in the real game)
+- **He talks in 29% of Tuffest: 96 words in 127 s.** The fights speak. A text that runs through the whole film kills it. Lines of 5 to 9 words, short forms (I'm, that's, can't), nothing "written". While the big hit falls nobody talks.
+- **From his own eyes the mace hit is invisible** (0.1 s enemy, then floor). `python RUN.py minecraft film smash_side.py`: the hit from outside, 120 pictures a second. Cut it in at the moment of the hit, four times slower.
+- **Show the score as a thing in the world, not as text.** `grub_wall.py`: the enemy hangs up every sword he won. `wall(g, 3)` before a fight. Its last scene `back` is the ending: "GrubTheGrub joined the game", he turns round, there he stands.
+- **Sound:** `film` says after each take whether the game's sounds are really in it. Silent or suddenly mute: `python RUN.py minecraft soundfiles`, then stop, start, film again. A game with only a part of its sound files goes completely mute after about a minute.
+- Slow motion needs both words: `g.put(virt=True,fps=120)`. With `fps` alone nothing happens and nobody says so.
+- An enemy that is hurt runs away and eats. For a planned hit take his apple away first (`clear <name> minecraft:golden_apple`).
+- Look at the background before you film: the forge (-614 69 62) has village, tower, cliff and sky, the arena is grey wall and noisy floor.
+
 ## The floor, measured in his own best cut. Go above it
 53 shots in 123 s, typical 2.2 s, longest 5 s. Every shot has a moving camera, zoom 1x to 8x. 36 punch-ins, 51 shakes, 41 picture elements (cards, counters, chat lines). 107 sounds of 30 kinds, 52 per minute. Speed from 0.4x to 2.8x. Black screens and one chat line as a punchline. Loudness -14. Captions Montserrat 900, capitals, thick black edge, the spoken word yellow, one key word per line in colour.
 Walking with subtitles is not an edit.
@@ -34,4 +43,4 @@ Everybody has 20 HP and visible armor. Enemies wear red-trim iron. Name tags sta
 `Kit/1 Rules/13 Thumbnails and titles for long videos.md` and `Kit/4 State/MC_THUMBNAIL_PLAYBOOK.md`. His own approved ones are in `Kit/8 Examples to beat/Thumbnails he approved`. Cursed is good. Look at the strongest ones on YouTube and at the ones below 1,000 views, and know why.
 
 ## Known holes
-The narration recordings and the music of Myth were never saved. Texts, all 63 lines: `mailbox/myth/14_newest_24_December/film_rig/vo/narr.py`. Make them again with his voice. The finished Myth versions and the raw footage were sent to him in the old Minecraft chat; look for `Myth episode upload.mp4` in his Downloads. The robot can film all of it again. The human hand, the ender pearl, Pip's slow death and the watcher are programmed now (version 4), all in `film_rig`. Test of a whole fight with one command: `python RUN.py minecraft film duel.py`.
+The narration recordings and the music of Myth were never saved. Texts, all 63 lines: `mailbox/myth/14_newest_24_December/film_rig/vo/narr.py`. Make them again with his voice. The finished Myth versions and the raw footage were sent to him in the old Minecraft chat; look for `Myth episode upload.mp4` in his Downloads. The robot can film all of it again. The human hand, the ender pearl, Pip's death and the watcher are programmed now (version 4), all in `film_rig`. Test of a whole fight with one command: `python RUN.py minecraft film duel.py`.
