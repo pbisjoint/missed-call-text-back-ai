@@ -1,4 +1,4 @@
-"""Staple Short, sound of V5 = the G48 mix, word for word and cue for cue, plus two recorded sounds: he slides out (11.56-12.00 s) and pops free (12.00 s, in the silence of the 't' of 'out'). The leg curls with the spring at 3.58 instead of 4.00 s, on 'curl in'. In the hook the feet give way on 'bend' (small creak, 1.15 s) and snap out on 'outward' (1.80 s). The tick of the blinking spectator goes from 12.40 to 12.78 s, into the pause before 'just visiting'.
+"""Staple Short, sound of V5 = the G48 mix, word for word and cue for cue, plus two recorded sounds: he slides out (11.56-12.00 s) and pops free (12.00 s, in the silence of the 't' of 'out'). The leg curls with the spring at 3.58 instead of 4.00 s, on 'curl in'. In the hook the feet give way on 'bend' (small creak, 1.15 s) and snap out on 'outward' (1.84 s). The tick of the blinking spectator goes from 12.40 to 12.78 s, into the pause before 'just visiting'.
 The last two words are a new take of the same narrator (Chatterbox, seed 7, the usual settings): in the old one two listening models heard 'just listening' instead of 'just visiting'.
   python staple_sound.py <folder with A_trim_V5.wav press.mp3 spring.mp3 paper.mp3 tick.mp3 release.mp3> <out.wav> [old|new]
 All sounds are the five CC0 recordings of G48 (sources.json there). Nothing is synthesised."""
@@ -22,7 +22,7 @@ if new:
     n=round(.44*S);sp_=glide(hp(dec(D/'spring.mp3')[round(13.22*S):],1800),.92,1.38,n);pa=hp(dec(D/'paper.mp3')[round(1.52*S):round(1.52*S)+n],1500)
     env=np.linspace(0,1,n)**.8;sl=sp_/max(abs(sp_))*env+.35*pa/max(abs(pa))*(1-env*.7);sl=fades(sl,.05,.012);put(sl*10**(-21/20)/max(abs(sl)),11.56)
     c=dec(D/'spring.mp3')[round(12.98*S):round(13.16*S)];c=fades(hp(c,900),.02,.05);put(c*10**(-30/20)/max(abs(c)),1.13)
-    z=dec(D/'press.mp3')[round(.235*S):round(.40*S)];z=fades(hp(z,500),.004,.07);put(z*10**(-13/20)/max(abs(z)),1.80-int(np.argmax(abs(z)))/S)
+    z=dec(D/'press.mp3')[round(.235*S):round(.40*S)];z=fades(hp(z,500),.004,.07);put(z*10**(-13/20)/max(abs(z)),1.84-int(np.argmax(abs(z)))/S)
     k=dec(D/'tick.mp3');c=round(7.13*S);c=c-round(.004*S)+int(np.argmax(abs(k[c-round(.004*S):c+round(.03*S)])));k=k[c-round(.003*S):c+round(.055*S)];k=np.interp(np.arange(0,len(k)-1,.72),np.arange(len(k)),k)
     r=dec(D/'press.mp3')[round(.262*S):round(.262*S)+len(k)];q=k/max(abs(k))+.45*r/max(abs(r));q=fades(q,.0015,.045);j=int(np.argmax(abs(q)));put(q*10**(-14.5/20)/max(abs(q)),12.00-j/S)
 raw=out.with_suffix('.f32');raw.write_bytes(m.astype('<f4').tobytes());I=['-f','f32le','-ar','48000','-ac','1','-i',str(raw)]

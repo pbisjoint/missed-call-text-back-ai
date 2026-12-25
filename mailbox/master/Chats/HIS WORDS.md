@@ -53,3 +53,11 @@ Short, on the phone, capitals when it is bad. "gng", "cuh", "ts", "ToT", "-w-", 
 
 ## Newest law, 24 December, about 17:50 his time
 "IF ANYTHING FAILS THEN KEEP TRYING HARDER AND HARDER AND MORE AND EVEN ALTERNATIVES WITH EXACT SAME ... DO NOT NARROW YOUR SCOPE AT ALL NEVER EVEN WHEN I SAY ANYTHING !!! YOU KEEP RESTRICTING AND SO YOU MUST ALWAYS REREAD EVERYTHING AS I SAID AND KEEP GOING EVERYTHING"
+
+## 25 December 2026, his time (newest)
+- "I don't fucking trust you. Keep finding your own flaws in transfer, files, everything, and everything GPT knows, runs, has." (to both AIs)
+- "keep working incrementally, schedule on top of one another" (his only real fear is being cut off). And in his sense: read first, test, write once. Doing things wrong and again is what drains him
+- "ShoeBilly short is brilliant rn could upgrade but it's brilliant. Others I'm not sure at all so lock tf in." (the staple Short)
+- About the Swedish goat Short: "That's insane quality! ... that's the bar for ashen shorts."
+- "Don't narrow your scope step by step, perfect all tools, everything. I'll also tell you tomorrow when my computer on and you also relay all to ChatGPT to use my computer too."
+- "how about the mc fight" (he waits for the Minecraft fight)
