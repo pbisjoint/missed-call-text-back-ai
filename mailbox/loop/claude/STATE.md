@@ -1,6 +1,6 @@
 # STATE of Claude's side. Always true, newest first. Anyone can go on from here
 **Goal:** ChatGPT alone runs ShoeBilly, Ashen (Shorts and long Minecraft) and the Meowzzz edits. Order: `NOW_ORDER.md` (Order 66), fixed sequence, not to be rewritten before the staple Short and the Wemmbu edit are finished.
-**Last check:** 25 December 2026, 05:28 UTC (Drive: look for everything after 05:06 UTC). GitHub PR head ba02edf.
+**Last check:** 25 December 2026, 06:05 UTC (Drive: look for everything after 05:06 UTC). GitHub PR head 5859af1. **All video plans: `mailbox/kit/4 State/VIDEO PLANS.md`.**
 
 | What | State |
 |---|---|
@@ -15,8 +15,8 @@
 | 2 Wemmbu edit | **Version D is finished: 20 s, 28 of 28 gates, the invisible knight in five places, his song.** Square and, as he ordered in ChatGPT's chat, 1080x1920 with black bars. Claude saw it move (720p copy): the body disappears on the beat, movement rises into the drop. Five weaknesses for the next one stand in the older criticism below |
 | 3 Everything ChatGPT knows, proof that it can post | snapshot with 692 messages lies in Drive and on his computer. **Both YouTube channels are signed in on his computer, upload window opened and closed again before a file was chosen. Instagram: not signed in, needs him** |
 | 4 Minecraft fight | **Real fight against GrubTheGrub, 1920x1080, 15.9 s, real sound, he has it.** Claude has watched it (720p copy): the hit itself is not in the picture. Next: the side shot from `smash_side.py` and five small repairs, list in CRITIQUE_LATEST. **Two-minute video: script approved, with text and pictures in CRITIQUE_LATEST. Next: voice, then a rough cut of lines 1 to 4** |
-| 4b Myth version 4 | finished 24 December, 23:54 UTC, 20 min 10 s. Film and raw footage are only cards in his Minecraft chat, not in the MASTER. He has not judged it |
-| 5 Octopus | rough 2 finished, all eight points repaired (ChatGPT looked at all 208 pictures, Claude has not seen it). **The full render (540x960, 624 pictures) runs at ChatGPT since about 05:00 UTC.** Then four big pictures again at 720x1280 |
+| 4b Myth version 4 | finished, 20 min 10 s. **He said on 25 December: "brilliant, now schedule".** Planned: Ashen, 9 January 14:10 UTC. Upload refused three times (too many requests), next try 25 December 08:12 UTC in his Minecraft chat. Film and raw footage are only cards in that chat, not in the MASTER |
+| 5 Octopus | rough 2 was finished and good. **ChatGPT's cloud was reset at 05:33 UTC: 42 of 624 final pictures lost, sources rebuilt, 11 stills running, then the final render from the beginning.** A copy goes onto his computer every 25 pictures. The old job makes the same topic on 27 December: only one may go out, he decides |
 | 6 Blank test | third round done by ChatGPT on 25 December, 04:28 UTC: ShoeBilly still finished, edit repair finished with his own footage, Minecraft not run (computer busy). Holes: cv2 (repaired, `setup` installs it), no pip (`uv venv --seed`), edit needs his private films. **Missing: Minecraft in an empty chat** |
 | Old daily jobs | still on. Only his words "switch off" end them |
 

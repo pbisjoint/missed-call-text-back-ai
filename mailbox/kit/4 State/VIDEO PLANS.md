@@ -1,0 +1,30 @@
+# All video plans on one page. 25 December 2026, 06:05 UTC
+The one list for both channels. Change it here whenever something changes. Details: `topic_queue.md`, `script_packs.md`, the job folders. His time is UTC+7.
+
+## With a date
+| Goes public (UTC) | His time | Channel | Video | State |
+|---|---|---|---|---|
+| 25 Dec 17:30 | 26 Dec 00:30 | ShoeBilly | Why Do Microwave Doors Have Holes? | the old daily job makes it today |
+| 25 Dec 23:30 | 26 Dec 06:30 | Ashen | The Fox That Stole 100 Shoes | uploaded. Version 2 has better captions, the compile job (12:37 UTC) puts it in |
+| 26 Dec 14:10 | 21:10 | Ashen long | I Became Minecraft's Tuffest Player | uploaded, goes out by itself. Never touch |
+| 26 Dec 23:30 | 27 Dec 06:30 | ShoeBilly | the cat parachute story | uploaded |
+| 28 Dec 12:00 | 19:00 | Ashen | 12 Grapes Under The Table | finished, NOT uploaded, compile job on 26 or 27 Dec. Worthless after New Year |
+| 28 Dec 23:30 | 29 Dec 06:30 | ShoeBilly | the emu war story | fox job makes it |
+| 29 Dec 23:30 | 30 Dec 06:30 | Ashen | The Octopus That Escaped An Aquarium | ChatGPT is making it. **The old job wants to make the same topic on 27 Dec: only one of the two may go out, the owner decides** |
+| 9 Jan 14:10 | 21:10 | Ashen long | Myth: The Minecraft Mace That Shouldn't Exist | **he said "brilliant, now schedule" on 25 Dec.** Upload refused three times (too many requests), next try in his Minecraft chat 25 Dec 08:12 UTC |
+
+## ShoeBilly, one a day at 17:30 UTC, in this order
+1. Microwave doors 2. Arrow next to the gas pump symbol 3. Golf ball dimples 4. Bumps on F and J. Reserve: pencils, pizza box, bridges with gaps.
+Finished and waiting for his yes: **Why Do Staplers Have Two Settings? (V7).** Good typed questions for later: sinks with holes, QR codes with three squares.
+
+## Ashen Shorts, true stories with the black fox (the goat is the bar)
+Octopus, then: ferret that cleaned a particle accelerator, the man who sold the Eiffel Tower twice, the squirrel that shut down the stock market, Wojtek the soldier bear, the Pig War. Script packs are finished for all of them.
+
+## Ashen long Minecraft, every second Saturday 14:10 UTC
+1. 26 Dec Tuffest. 2. 9 Jan Myth. 3. The next Saturday is 23 Jan.
+- Being made: **I Kept Losing, So I Mastered the Mace** (Grub's wall of swords, 2 minutes, script approved, first four voice lines were finished). No date yet.
+- His list of ideas after Myth: Why I Blew Up The Kingsfall SMP. Obtaining Minecraft's Illegal Chestplate. I Went to / Beyond / Destroying The Minecraft Farlands. Proxy: Minecraft's Deadliest Exploit. Minecraft Hacker vs 1,000 Players. Hacker vs Minecraft Combat Grandmaster. I Almost Got Banned on The Kingsfall SMP. Hacking Hardcore Minecraft to Get Revenge. Why I Duped 4,294,967,296 Items. Minecraft Hacker vs 10,000 Players. Searching for a Player That Doesn't Exist. Plus redstone.
+- ChatGPT's favourite after Myth: Searching for a Player That Doesn't Exist (draft in the job folder).
+
+## Meowzzz edits
+Wemmbu edit D is finished, square and 9:16 with black bars. Waits for his yes. No others planned.

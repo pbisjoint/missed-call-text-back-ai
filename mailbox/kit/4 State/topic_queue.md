@@ -7,22 +7,13 @@
 3. OFFICE (closest to the old Pen Caps Short, use last): Why are pencils hexagonal? DEMO: one wood slat yields 9 hexagonal pencils but only 8 round ones (stack them). Sources: https://11alive.com/article/news/why-do-most-pencils-have-six-sides/85-f2058d47-1c33-4254-86c1-f142772d77a5 (Eagle Pencil family quote: 9 vs 8 per slat); https://blog.pencils.com/?p=61932 (hex pencils roll off an incline less easily). Do NOT claim hex pencils never roll.
 4. USED 2026-12-22 (SB slot 12:30 ET, Everyday Object Secrets #3; autocomplete YouTube exact "why do jeans have a tiny pocket"; sources opened 2026-12-22: levistrauss.com pockets history, rd.com, marieclaire.co.uk, gearpatrol, mentalfloss, laughingsquid. Item 3 pencils skipped for now: its own note says use last). HOUSEHOLD: Why do jeans have a tiny pocket? DEMO: a pocket watch goes into the tiny pocket and stays safe while the big pocket is stuffed. Sources: https://eb.com/story/why-do-jeans-have-that-tiny-pocket (Levi Strauss and Jacob Davis 1873, small pocket intended to hold a watch; rivets reinforce stress points); https://www.rd.com/?p=255893 (called a watch pocket; cites the Levi Strauss blog). WARN: first jeans year is given as 1873 (patent) vs 1879 (first sold) vs 1890s (mass production): say 'the 1870s'.
 5. USED 2026-12-23 (SB slot 12:30 ET, Everyday Object Secrets #4; Google autocomplete exact 'why do soda cans have a concave bottom'; sources opened 2026-12-23: csmonitor 2005 + 2015, foodrepublic, 99percentinvisible, mashed. Item 3 pencils still held: use last). KITCHEN: Why do soda cans have a dented bottom? DEMO: a thin flat-bottom can bulges and rocks under pressure, the domed bottom holds. Sources: https://csmonitor.com/2005/0408/p18s02-hfgn.html (walls about .005 in thick; flat bottom would be pushed out; concave bottom acts like an arch dam); https://www.foodrepublic.com/1632680/why-canned-soda-beveled-bottom/ (can holds up to 90 psi). 
-6. HOUSEHOLD: Why does one prong on a US plug have a wider blade? DEMO: the plug only goes in one way, wide blade to the neutral slot. Sources: https://www.electricaltechnology.org/?p=71845 (wider neutral prong forces one orientation); https://hyperphysics.gsu.edu/hbase/electric/hsehld.html (wider prong lets the plug in only with the correct polarity).
+6. USED 2026-12-24 (SB slot 12:30 ET, Everyday Object Secrets #5; Google autocomplete exact 'why is one side of a plug bigger than the other', YouTube autocomplete none; sources opened 2026-12-24: electricaltechnology.org ?p=71845, hyperphysics hsehld). HOUSEHOLD: Why does one prong on a US plug have a wider blade? DEMO: the plug only goes in one way, wide blade to the neutral slot. Sources: https://www.electricaltechnology.org/?p=71845 (wider neutral prong forces one orientation); https://hyperphysics.gsu.edu/hbase/electric/hsehld.html (wider prong lets the plug in only with the correct polarity).
 7. KITCHEN (weakest demo, use last): Why is a pizza box square? Sources: https://blog.slicelife.com/why-does-round-pizza-come-in-a-square-box (square boxes assemble fast and stack); https://melmagazine.com/en-us/story/why-are-pizza-boxes-square (square boxes cost about 50 cents; round compostable ones nearly a dollar more).
 8. SPORT (added 2026-12-23 compile; YouTube autocomplete exact 'why do golf balls have dimples'; both pages opened 2026-12-23): Why do golf balls have dimples? DEMO by second 5: the same hit, the smooth ball drops at about half the distance, the dimpled one sails on. Sources: https://www.scientificamerican.com/article/how-do-dimples-in-golf-ba/ (dimpled ball has about half the drag; smooth ball goes about half as far; 300-500 dimples) ; https://www.psu.edu/news/research/story/probing-question-how-do-dimples-make-golf-balls-travel-farther (nearly twice as far; early golfers saw scuffed balls fly farther).
 9. DESK (added 2026-12-23 compile; YouTube autocomplete offers 'why f and j keys have bumps'; both pages opened 2026-12-23): Why do F and J keys have bumps? DEMO by second 5: eyes shut, two cartoon fingers feel the bumps and land on the home row, then type a clean word. Sources: https://www.mentalfloss.com/technology/computers/reason-for-bumps-on-computer-keys ; https://www.slashgear.com/1801045/f-j-keyboard-bumps-reason/ (both: tactile markers to find the home row without looking). Do NOT name an inventor: neither page gives one.
-
-## TITLES PEOPLE REALLY TYPE (measured 2026-12-24 with `python RUN.py typed "<object>"`, Google and YouTube, US)
-His one breakout, "Why Are Manhole Covers Round?" (31,899 views), is a typed question. Check every new topic the same way before the script.
-| Object | Title that people type | Stands in |
-|---|---|---|
-| Stapler (being finished) | Why Do Staplers Have Two Settings? | Google, first place |
-| Golf ball | Why Do Golf Balls Have Dimples? | both, first place. Second film: Why Do Golf Balls Have Numbers? (both) |
-| Sink | Why Do Sinks Have Holes? | both, first place |
-| Keyboard | Why Do F And J Have Bumps? | both, first place |
-| QR code | Why Do QR Codes Have Three Squares? | Google. Also typed: "3 squares instead of 4", "a dinosaur in the middle" |
-| CD | Why Are CDs Rainbow? | both, but only a few beginnings lead there: last |
-| New idea, stapler again | Why Does My Stapler Say 444? (also 747) | Google. Hero is ready, question is odd and short. Sources still open |
+10. CAR (added 2026-12-24 compile; Google autocomplete exact 'arrow next to gas pump icon' and 'what does the arrow on the fuel gauge mean', YouTube none; both pages opened 2026-12-24): What is the arrow next to the gas pump symbol? DEMO by second 5: a car pulls up with the wrong side to the pump and the hose will not reach, then a glance at the arrow and it parks right. Sources: https://www.motor1.com/features/804101/what-fuel-gauge-arrow-means/ (arrow points to the filler-door side; became common late 1980s to early 1990s) ; https://slate.com/culture/2012/05/dashboard-gas-gauge-arrows-what-do-they-indicate.html (Consumer Reports engineer: vast majority of new cars have it, 2012). Name no inventor (neither page gives one); say 'most cars', not all.
+11. KITCHEN (added 2026-12-24 compile; Google autocomplete exact 'why do microwave doors have holes' / '... mesh' / '... dots', YouTube none; both pages opened 2026-12-24): Why do microwave doors have holes? DEMO by second 5: a big microwave wave bangs off the mesh while tiny light slips through and you see the food. Sources: https://www.mentalfloss.com/science/physics/mesh-grate-microwave-purpose (waves about 12 cm, too big for the holes; light passes) ; https://www.sciencing.com/1834813/whats-mesh-inside-microwave-door-function-explained (metal screen keeps microwaves in, lets light through). Give no hole size (neither page states one). Do NOT repeat that Faraday invented this mesh.
+NEXT ORDER for SHOEBILLY (2026-12-24, overrides 'first unused'): 11 microwave, 10 gas arrow, 8 golf balls, 9 F/J keys; 7 and 3 stay reserves.
 
 ## ASHEN QUEUE (bet A-1): packs L1 camels, L4 headless chicken, L2 cats, L3 emus, L5 Eiffel Tower seller in state/script_packs.md, in that order. Mark USED here when made.
 USED (2026-12-20, A-1 n=1): L1 camels (Ashen make job 13:03Z; marked before making).
@@ -31,6 +22,7 @@ MADE (2026-12-21): L4 headless chicken = DsVJakiCBBo, public 23:30Z. NEXT PACK: 
 ADDED 2026-12-21 AM compile: PACK L6 Pig War (after L5; replaces used L1; only used if A-1 is KEPT or makes continue before the read).
 ADDED 2026-12-22 AM compile: PACK L7 Wojtek the soldier bear (after L6).
 USED (2026-12-22 owner chat, A-1 restart n=1): L8 shoe thief = first video with the new black Ashen.
+USED (2026-12-24, FOX-TRIAL 1 of 2, ShoeBilly 12-26 18:30 ET): L2 cats (fox story make job; marked before making).
 NEW ORDER for ASHEN from 2026-12-24: L9 Inky octopus, L10 ferret, L5 Eiffel, L11 squirrel, L7 Wojtek, L6 Pig War. (L2 cats 12-23 and L3 emus 12-25 stay on ShoeBilly.)
 
 AUTOCOMPLETE CHECK 2026-12-21 AM compile (suggestqueries, client=firefox): item 3 'why are pencils hexagonal' (YouTube ds=yt, exact); item 4 'why do jeans have a tiny pocket' (YouTube, exact); item 5 'why do soda cans have a concave bottom' (Google only, not YouTube: title it with 'concave'/'dented' per the make job's own recheck); item 6 'why is one side of a plug bigger than the other' and 'why do some plugs have one bigger prong' (Google only).
@@ -43,3 +35,16 @@ USED (2026-12-18): zippers say YKK (Ashen 12-18, lane: hardware/gadget per ASHEN
 USED (2026-12-18): storm drain grates bike-safe bars (SB 12-18, slot 1, Street Object Secrets #3, decisions.md outlier variant 3; sources TxDOT RDM 18.3.9, GGWash/FHWA, FHWA ROSAP bicycle-safe grate study, opened 2026-12-18)
 USED (2026-12-19): railroad track ballast / train tracks on rocks (SB 12-19, slot 1, Street Object Secrets #4, decisions.md reserve transport item; sources Mental Floss, Gizmodo, Interesting Engineering, opened 2026-12-19)
 RESERVE (2026-12-19, teased at the end of Street Object Secrets #4): "Why Do Bridges Have Gaps?" = bridge expansion joints (transport/street class, Street Object Secrets #5). Make job must open 2 sources first (none opened yet).
+
+# ONLY IN THE KIT (kept from the kit copy)
+## TITLES PEOPLE REALLY TYPE (measured 2026-12-24 with `python RUN.py typed "<object>"`, Google and YouTube, US)
+His one breakout, "Why Are Manhole Covers Round?" (31,899 views), is a typed question. Check every new topic the same way before the script.
+| Object | Title that people type | Stands in |
+|---|---|---|
+| Stapler (being finished) | Why Do Staplers Have Two Settings? | Google, first place |
+| Golf ball | Why Do Golf Balls Have Dimples? | both, first place. Second film: Why Do Golf Balls Have Numbers? (both) |
+| Sink | Why Do Sinks Have Holes? | both, first place |
+| Keyboard | Why Do F And J Have Bumps? | both, first place |
+| QR code | Why Do QR Codes Have Three Squares? | Google. Also typed: "3 squares instead of 4", "a dinosaur in the middle" |
+| CD | Why Are CDs Rainbow? | both, but only a few beginnings lead there: last |
+| New idea, stapler again | Why Does My Stapler Say 444? (also 747) | Google. Hero is ready, question is odd and short. Sources still open |

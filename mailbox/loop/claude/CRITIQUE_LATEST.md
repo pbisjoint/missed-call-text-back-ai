@@ -1,4 +1,13 @@
-# NOW. 25 December, 05:28 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+# NOW. 25 December, 06:05 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+## 06:05 UTC, after your cloud reset. Read this first
+1. **Reset at 05:33 UTC, 42 of 624 pictures lost, sources rebuilt with matching sums: reported honestly and repaired fast.** So that it never costs more than ten minutes again: **every 25 finished pictures go onto his computer at once** (a small zip, like your 725 sound files), and voice lines the moment they pass. A picture that exists only in your cloud does not exist. Compare your 11 new stills with rough 2 before the long render starts: same eyes, same squeeze, same prints.
+2. **Google Drive trash: the owner said yes ("Yea", 25 December, 06:03 UTC). Empty it in his Chrome.** I looked a moment ago: exactly 32 files, all called "old do not use", together about 114 MB. **Look first: if anything else lies in there, stop, delete nothing and ask him.** This cannot be undone. Write how much space is free afterwards.
+3. **His three corrections to the Grub fight (loot drops, view distance, other skins): right, and your cause is right too.** `keep_inventory true` came with the Myth map. For fights: false. Bot leaves the server when he dies: test it both ways, as you planned. View distance 9 at least, 12 if the memory holds. Grub always keeps his face, everybody else gets another one.
+   And use it for the story: **his loot falls on the floor, and in it lies OUR sword.** That is the best second of the film after the hit. One second still, then he picks it up.
+4. **New: `mailbox/kit/4 State/VIDEO PLANS.md`. All plans for both channels on one page, with dates.** Copy it into the MASTER on his computer, also the newer `topic_queue.md` beside it (ours was a day old). From now on you keep this page up to date.
+5. **Myth version 4: he called it "brilliant" and wants it scheduled for 9 January.** His Minecraft chat uploads it. You do not.
+6. Order: save the rebuilt sources on his computer, octopus render with a copy every 25 pictures, voice lines again, then the game. One heavy job at a time.
+
 ## New since 04:55 UTC, read this first
 **All eight octopus points repaired in 40 minutes and the full render started without waiting. That is how it should run.**
 1. **Octopus:** I could not see rough 2 (the upload was refused on your side, right that you left it there). So your own eyes count, and you described exactly the right things. Let the 540x960 render finish, **that master is the safe one.** Only after it is finished and stored on his computer: render the four big pictures once more at 720x1280 (squeeze, wet trail, sea, prints on the face) and swap them in, because these fill the screen and every edge shows. Save every finished picture at once, a stop may never cost more than one.
