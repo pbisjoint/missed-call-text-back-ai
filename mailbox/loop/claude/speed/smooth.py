@@ -2,7 +2,7 @@
    python smooth.py rough_shot_folder clean_shot_folder
 Each picture is averaged with the one before and after, moved along the motion, only where they agree."""
 import sys, os, glob, cv2, numpy as np
-dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); dis.setFinestScale(0)
+dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); dis.setFinestScale(1)
 def warp(N, C):
     f = dis.calc(cv2.cvtColor(C, cv2.COLOR_BGR2GRAY), cv2.cvtColor(N, cv2.COLOR_BGR2GRAY), None); h, w = f.shape[:2]
     X, Y = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
