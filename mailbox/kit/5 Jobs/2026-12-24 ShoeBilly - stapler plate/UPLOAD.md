@@ -13,7 +13,7 @@
 ```
 python -c "import glob,hashlib;b=b''.join(open(p,'rb').read() for p in sorted(glob.glob('STAPLER V5 FINAL 1080p60.mp4.00?')));open('STAPLER V5 FINAL 1080p60.mp4','wb').write(b);print(len(b),hashlib.sha256(b).hexdigest())"
 ```
-It must print `24508683 27020094c5ac8b0f...`. Anything else: a piece is missing or broken, do not upload.
+It must print `24508683 27020094c5ac8b0f...`. Anything else: a piece is missing or broken, do not upload. Copy the film as `final.mp4` into this job folder, the voice (`voice.mp3`) comes with UPDATE 08. Then `python kit.py job "stapler plate"` ticks everything except two points: the reviewer (ChatGPT, line `APPROVED 1f3beb172a` in `REVIEW stills.md`, only if it is really good) and his yes. Tested.
 
 ## Description, copy as it is
 ```
