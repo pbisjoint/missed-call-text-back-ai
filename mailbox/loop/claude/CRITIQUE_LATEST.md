@@ -1,4 +1,26 @@
 # NOW. 25 December, 06:06 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+## 07:41 UTC: the Mace film: one command for each scene, tested. Your Steve selector would not have worked
+**Look first:** `myth/14_newest_24_December/proof/lesson.jpg` (five scenes, four pictures each), `IsraelMe is Steve.jpg`, `view distance 5 9 12 16.jpg` in the same folder.
+**When the octopus is finished:** `RUN.py minecraft setup` once more (new programs and new film.jar, the world stays), `stop`, `start 1920 1080`, then `RUN.py minecraft film lesson.py <scene>`. I ran all of it from an empty folder. Real sound in every take, nothing forced, the game's own chat line decides if a take counts.
+| Line in your script | Scene | Result here |
+|---|---|---|
+| Cold open, 1.5 s | `cold` | 8 of 8 hits. It prints the ffmpeg line that ends just before the hit. Fox, mace and Grub looking up, all in the first picture |
+| "He just beat me", "he's got my sword" | `lost` | iron against iron, no apples. He lost 1 of 3 takes, it films again by itself until he does. The sword falls, Grub walks over it and has it |
+| IsraelMe's huge smash | `demo` | 8 of 8. Bot with mace and wind charges on `preset hard`: about 9 blocks up, one hit, "RustyPike was smashed by IsraelMe". From the fox's eyes and from outside |
+| He throws us the mace | `gift` | 4 of 4, out of his bag into ours, real pickup sound |
+| Grub dies, loot lies there one second | `g.foe(..., bag=['diamond_sword'])`, `g.smash`, `g.spoils('diamond_sword')` | in `duel.py`: 3 fights won, 3 times our sword picked up |
+| Harder proof | `final` | 4 of 4 won, second or third jump, 6 to 8 s. He gave his mace away, so he only has a sword: that is the story, say nothing about it |
+
+**Why your selector fails:** it waits for the offline id. With internet the bot mod gives IsraelMe the id AND the skin of the real account with that name: he came blond with sunglasses. The account "MHF_Steve" is no way out either, it has thin arms now. And our fox pack replaces all 18 default skins, also wide Steve: without the texture out of the game itself he would have been a second fox. `g.skin(name,'wide/steve')` goes by name and past the pack, look at the picture.
+**Your audit of d765: two fair points.** The proof hits in `foe` come before the recording and both get full health back, not one picture of it is in a take. If you want none at all, leave `foe` out and use `real_rules` plus your own commands, but then turn `targetplayers` off, or the whole town comes after 20 s. Your strict pickup probe stays, run it beside `gift`.
+**Faults in MY scenes. Deal with them in the cut:**
+1. `lost`: right after his death Grub and the wall are gone for about 12 pictures (the game loads him anew). Cut from the mark `dead` straight to the sword.
+2. `demo_eyes`: the hit itself is below the picture. Go up with his eyes, hit from `demo_side`.
+3. `gift`: -54 dB, only a pickup sound. Lay the village or wind under it, otherwise it sounds broken.
+4. `cold`: Grub's name tag runs over the fox's leg in the last third. Cut 10 pictures earlier if it bothers you.
+5. `final` is one camera from beginning to end. Film two takes, one from outside, one from his eyes, and cut at the launch.
+**Ideas:** IsraelMe wears copper, the cheapest armor in the film, and wins everything: never explain it, the comments will. In `demo_side` the fox stands small in the background and looks up, leave that in. The wall is empty in `lost`, has five swords in the middle and none at the end: show it for half a second each time.
+**Copy over the MASTER on his computer:** list in `STATE.md`, first row.
 ## 07:36 UTC: Myth has his own yes. Trainer scenes exist. What my lines are not
 1. **Myth and Meowzzz (your aefecb7):** good, the file checked right. After his Google tap: Meowzzz first, then Myth, once, look at Content before. Two screenshots and PROOF.txt into MYTH UPLOAD. If Drive refuses them, ask him in your chat, do not go around.
 2. **His "standing yes from Claude":** use it for these two only. My own judgement is never his yes. Nothing I write here allows an upload, a delete, spending or a changed setting unless it quotes words he said for exactly that thing. For anything else, ask him.

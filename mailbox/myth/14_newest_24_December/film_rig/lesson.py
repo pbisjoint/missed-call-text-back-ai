@@ -1,24 +1,25 @@
 """The pictures for "I Mastered The Minecraft Mace" that need the trainer. Everything in them happens for real: no forced damage, no summoned items.
+  RUN.py minecraft film lesson.py lost      raw/lost        a real loss: same iron sword and iron armor on both sides, no apples. The fox falls, his sword lies there, Grub walks over it and has it. "So now he's got my sword"
   RUN.py minecraft film lesson.py demo      raw/demo_eyes   IsraelMe shows it once, seen by the fox: wind charge, about 9 blocks up, one smash, the guard is gone
                                             raw/demo_side   the same again from outside, 120 pictures a second (another real jump)
   RUN.py minecraft film lesson.py gift      raw/gift        he throws his mace at the fox's feet, the fox picks it up
   RUN.py minecraft film lesson.py cold      raw/cold        first picture of the film: our mace comes down on Grub, camera over our shoulder. raw/cold.json says at which picture it hits
   RUN.py minecraft film lesson.py final     raw/final       the harder proof: the fox beats IsraelMe himself. He gave his mace away, so he has only a sword now. From outside, 120 pictures a second
   RUN.py minecraft film lesson.py           all of them
-trainer(g,x,y,z) brings him into any scene of your own: default Steve, copper armor. Slow motion 4 times: ffmpeg -i raw/demo_side.mkv -vf "setpts=4*PTS,fps=30" -an x.mp4"""
+trainer(g,x,y,z) brings him into any scene of your own: default Steve, copper armor, no helmet. Slow motion 4 times: ffmpeg -i raw/demo_side.mkv -vf "setpts=4*PTS,fps=30" -an x.mp4"""
 from ep5 import *
 from armor import armor
 from grub_wall import wall
 import sys,json,math
 T,GUARD,GRUB='IsraelMe','RustyPike','GrubTheGrub'; X,Y,Z=-614,69,62
-def trainer(g,x,y,z,mace=True):
-    """IsraelMe, the owner's words: "default Steve skin". Copper armor on purpose: nobody else wears it, and the best player here looks like a beginner"""
+def trainer(g,x,y,z,mace=True,helmet=False):
+    """IsraelMe, the owner's words: "default Steve skin". Copper armor on purpose: nobody else wears it, and the best player here looks like a beginner. No helmet: under it nobody on a phone sees that it is Steve"""
     g.cmd(f'vexbot kill {T}'); g.step(12); g.skin(T,'wide/steve'); g.cmd(f'vexbot spawn {T} {x} {y} {z}')
     if not g.until(lambda: bool(g.ents([T])),400): raise RuntimeError('the trainer did not come')
     g.step(8)
     for c in (f'tag {T} remove npc',f'gamemode survival {T}',f'team join pals {T}','team modify pals color reset','team modify foes color reset',f'clear {T}',f'item replace entity {T} hotbar.0 with minecraft:iron_sword'): g.cmd(c)
     if mace: g.cmd(f'item replace entity {T} hotbar.1 with minecraft:mace'); g.cmd(f'item replace entity {T} hotbar.2 with minecraft:wind_charge 16')
-    for a,t in (('head','helmet'),('chest','chestplate'),('legs','leggings'),('feet','boots')):
+    for a,t in (('head','helmet'),('chest','chestplate'),('legs','leggings'),('feet','boots'))[0 if helmet else 1:]:
         g.cmd('item replace entity %s armor.%s with minecraft:copper_%s[enchantments={"minecraft:unbreaking":3%s},trim={material:"minecraft:emerald",pattern:"minecraft:wild"}]'%(T,a,t,',"minecraft:feather_falling":4' if t=='boots' else ''))
     g.cmd(f'vexbot difficulty player {T} preset hard'); g.cmd('vexbot settings targetplayers off'); g.cmd(f'vexbot attack stop {T}'); g.cmd(f'tp {T} {x} {y} {z}'); g.step(3)      # targetplayers off: otherwise he starts before the camera does
 def pos(g,n): 
@@ -42,7 +43,7 @@ def demo(g,tries=4):
     for name in ('demo_eyes','demo_side'):
         az=Z+7.5 if name=='demo_eyes' else Z-6      # from outside the fox stands in the background and looks up
         for n in range(tries):
-            g.fast(); g.cmd('time set 3000'); kit(g); g.cmd('kill @e[type=item]'); g.cmd(f'tp AshenTheFox {X-1} {Y} {az} {180 if az>Z else 0} 0'); g.foe(GUARD,'castle',X+3,Y,Z); g.cmd(f'vexbot attack stop {GUARD}'); trainer(g,X-4,Y,Z)
+            g.fast(); g.cmd('time set 3000'); kit(g); wall(g,5); g.cmd('kill @e[type=item]'); g.cmd(f'tp AshenTheFox {X-1} {Y} {az} {180 if az>Z else 0} 0'); g.foe(GUARD,'castle',X+3,Y,Z); g.cmd(f'vexbot attack stop {GUARD}'); trainer(g,X-4,Y,Z)
             g.cmd(f'tp AshenTheFox {X-1} {Y} {az} {180 if az>Z else 0} 0'); g.cmd(f'tp {GUARD} {X+3} {Y} {Z} 90 0'); g.cmd(f'vexbot lookat {T} {GUARD}'); g.step(24,slot=0,keys='',ent=g.ent(T)[0],ey=1.4,om=9); log=said(g); S=dict(c=None,a=None,t=None,m=None)
             if name=='demo_side': S['side']=math.pi/2; beside(g,T,GUARD,S); g.put(virt=True,fps=120,fov=62); h=lambda q: beside(q,T,GUARD,S); g.hooks.append(h)
             g.rec(name); g.step(16 if name=='demo_eyes' else 6); g.cmd(f'vexbot attack {GUARD} {T}'); done=False
@@ -64,6 +65,7 @@ def gift(g):
     r=g.spoils('mace',hold=16); m=g.hot('mace'); g.step(4)
     if m is not None: g.step(16,slot=m,ent=g.ent(T)[0],ey=1.45,om=7)      # the mace in our hand, eyes back to him
     g.cut(); h=g.cmd(f'data get entity {T} Inventory'); ok='mace' in r['got'] and 'minecraft:mace' not in h; print('gift','PASSED: out of his bag, into ours' if ok else 'FAILED',flush=True); g.cmd(f'vexbot control {T} release'); return ok
+m_yaw=lambda q: q.me['r'][0]
 CAMS=dict(top=(-.35,1.5,1.9,.35),side=(1.05,2.3,.3,.52),front=(1.9,1.3,-.2,.6))      # forward, to the right, up from his feet, and where to look: 1 = the mace, 0 = Grub's head
 def cold(g,tries=6,mode=None):
     """1.5 s for the very start: the mace is in the first picture, large, on its way down to Grub. Camera over our right shoulder, so the mace is big and Grub below looks up at it"""
@@ -72,22 +74,50 @@ def cold(g,tries=6,mode=None):
         g.fast(); g.cmd('time set 3000'); kit(g); g.cmd('kill @e[type=item]'); g.cmd(f'vexbot kill {T}'); wall(g,5); g.cmd(f'tp AshenTheFox {X-5} {Y} {Z} -90 0'); g.foe(GRUB,'castle',X,Y,Z)
         g.cmd('item replace entity AshenTheFox hotbar.1 with minecraft:mace'); g.cmd('item replace entity AshenTheFox hotbar.2 with minecraft:wind_charge 16'); g.until(lambda: g.ent(GRUB) and g.d(g.ent(GRUB))<4.3,80); S=dict(c=None,t=None); log=said(g); H=[]
         def view(q):
-            t=pos(q,GRUB) or S['t']; S['t']=t; m=q.p; dx,dz=t[0]-m[0],t[2]-m[2]; h=math.hypot(dx,dz); a=S.setdefault('a',math.atan2(dz,dx))
-            if h>1.5: a=S['a']=math.atan2(dz,dx)
+            t=pos(q,GRUB) or S['t']; S['t']=t; m=q.p; dx,dz=t[0]-m[0],t[2]-m[2]; h=math.hypot(dx,dz); yw=math.radians(m_yaw(q)); a=math.atan2(math.cos(yw),-math.sin(yw)); a=S['a']=a if 'a' not in S else S['a']+math.remainder(a-S['a'],2*math.pi)*.25      # the side of his right hand, where the mace is
             f,r=(math.cos(a),math.sin(a)),(-math.sin(a),math.cos(a)); F,Q,U,k=CAMS[mode]; c=[m[0]+f[0]*F+r[0]*Q,m[1]+U,m[2]+f[1]*F+r[1]*Q]; hd=[m[0]+r[0]*.35,m[1]+1.1,m[2]+r[1]*.35]; l=[hd[i]*k+(t[0],t[1]+1.5,t[2])[i]*(1-k) for i in range(3)]
             S['c']=c if S['c'] is None else [S['c'][i]+(c[i]-S['c'][i])*.8 for i in range(3)]; S['l']=l if 'l' not in S else [S['l'][i]+(l[i]-S['l'][i])*.35 for i in range(3)]; q.put(cam=dict(p=S['c'],a=[yawto(S['c'],S['l']),pitchto(S['c'],S['l'])]),hud=False)
-            e=q.ent(GRUB); H.append((q.s['f'],e[6] if e else 0,m[1]-t[1]))
+            e=q.ent(GRUB); H.append((q.s['f'],e[6] if e else 0,m[1]-t[1],math.cos(math.remainder(math.atan2(math.cos(yw),-math.sin(yw))-a,2*math.pi))))
         view(g); g.put(virt=True,fps=240,fov=70); g.hooks.append(view); g.rec('cold'); g.smash([GRUB],chain=1,secs=5); g.step(6,keys=''); g.cut(); g.hooks.remove(view); g.put(virt=True,fps=30,fov=75); g.camoff(); g.step(3); g.cmd(f'vexbot kill {GRUB}')
         hit=next((H[i][0] for i in range(1,len(H)) if H[i][1]<H[i-1][1]-3),None)
+        seen=[x[3] for x in H if hit and hit-47<=x[0]<=hit]
+        if hit and hit>90 and min(seen)<.5: print('cold: he turned round, the mace is hidden behind him, again',flush=True); continue
         if hit and hit>90:
             json.dump(dict(hit=hit),open('raw/cold.json','w')); a=max(0,hit-47)/240
             print(f'cold: it hits at picture {hit}. Cut, 8 times slower, ends just before the hit:  ffmpeg -ss {a:.3f} -t 0.1875 -i raw/cold.mkv -vf "setpts=8*(PTS-STARTPTS),fps=30" -an cold_open.mp4',flush=True); return True
         print('cold: missed, again',flush=True)
     return False
+def lost(g,tries=9):
+    """he dies for real, so his things really fall. The story would send him back to the start of the chapter: #st 0 switches it off, the respawn point lies behind the camera"""
+    for n in range(tries):
+        g.fast(); kit(g); wall(g,0); g.cmd('kill @e[type=item]'); g.cmd(f'vexbot kill {T}'); g.cmd(f'tp AshenTheFox {X-5} {Y} {Z} -90 0'); g.foe(GRUB,'castle',X,Y,Z); g.cmd('scoreboard players set #st myth 0'); g.cmd(f'spawnpoint AshenTheFox {X} {Y} {Z+12}'); g.cmd('vexbot settings pickuploot on')
+        g.cmd('clear AshenTheFox'); armor(g,'iron',prot=0); g.cmd('item replace entity AshenTheFox hotbar.0 with minecraft:iron_sword[custom_name={text:"My Sword",italic:false}]'); g.cmd(f'item replace entity {GRUB} hotbar.2 with minecraft:air'); g.cmd(f'clear {GRUB} minecraft:splash_potion'); g.cmd(f'vexbot difficulty player {GRUB} preset hard'); g.cmd(f'tp AshenTheFox {X-5} {Y} {Z} -90 0')
+        g.step(6,slot=0,keys='',ent=g.ent(GRUB)[0],ey=1.3,om=9); log=said(g); S=dict(c=None,a=None,t=None,m=None,side=side_of(g,g.p,pos(g,GRUB))); beside(g,g.who,GRUB,S); gone=lambda: g.who+' was' in log()
+        def h(q):
+            if S.get('over'):      # he is dead and stands somewhere else now: the camera stays with Grub and the sword
+                S['m']=pos(q,GRUB) or S['m']; t=S['w']; c=S['c']; d=math.hypot(c[0]-t[0],c[2]-t[2]) or 1; w=[t[0]+(c[0]-t[0])/d*3.3,t[1]+.9,t[2]+(c[2]-t[2])/d*3.3]; c=S['c']=[c[i]+(w[i]-c[i])*.07 for i in range(3)]; S['a']=[S['a'][i]+(t[i]-S['a'][i])*.12 for i in range(3)]; q.put(cam=dict(p=c,a=[yawto(c,S['a']),pitchto(c,S['a'])]),hud=False)
+            else: beside(q,q.who,GRUB,S)
+        g.hooks.append(h); g.rec('lost'); t0=g.t; g.fight([GRUB],lambda: gone() or not g.ents([GRUB]) or g.t-t0>500,800,low=0,force=False); ok=gone()
+        if ok:
+            S['w']=list(S['m']); S['over']=True; g.mark('dead'); g.step(14,keys=''); sw=lambda: next((q for q in g.s['e'] if q[1]=='item:iron_sword'),None); q=sw()
+            if q:
+                S['w']=q[3:6]; g.cmd(f'vexbot attack stop {GRUB}'); g.step(10); q=sw() or q; S['w']=[q[3],q[4]+.6,q[5]]
+                for i in range(110):
+                    if i%12==0: g.cmd(f'vexbot goto {GRUB} {q[3]:.2f} {q[4]:.2f} {q[5]:.2f}')
+                    g.step(1); q=sw() or q
+                    if 'My Sword' in g.cmd(f'data get entity {GRUB} Inventory'): break
+                has='My Sword' in g.cmd(f'data get entity {GRUB} Inventory'); g.step(24)
+            else: has=False
+        else: has=False
+        f=g.s['f']; g.cut(); g.hooks.remove(h); g.camoff(); g.step(3); g.cmd('vexbot settings pickuploot off'); g.cmd('scoreboard players set #st myth 8'); g.cmd('spawnpoint AshenTheFox -482 68 90'); g.cmd(f'vexbot kill {GRUB}'); g.step(10)
+        print('lost:','he fell' if ok else 'he did not lose, again','| Grub has our sword' if has else '',f'| {f/30:.1f} s',flush=True)
+        if ok and has: return True
+    return False
 def final(g,tries=6):
     """nothing forced: both full health, he fights back on his hardest setting. A take in which the fox dies is a lost take, film again, never cut it into a win"""
     for n in range(tries):
         g.fast(); g.cmd('time set 3000'); kit(g); g.cmd('kill @e[type=item]'); g.cmd(f'vexbot kill {GRUB}'); g.real_rules(X,Y,Z); trainer(g,X,Y,Z,mace=False)
+        wall(g,0,me=1)
         for c in (f'team join foes {T}',f'item replace entity {T} hotbar.2 with minecraft:golden_apple 2',f'item replace entity AshenTheFox hotbar.1 with minecraft:mace','item replace entity AshenTheFox hotbar.2 with minecraft:wind_charge 16',f'tp AshenTheFox {X-5} {Y} {Z} -90 0'): g.cmd(c)
         g.step(24,slot=0,keys='',ent=g.ent(T)[0],ey=1.4,om=9); log=said(g); S=dict(c=None,a=None,t=None,m=None,side=side_of(g,g.p,pos(g,T))); beside(g,g.who,T,S); g.put(virt=True,fps=120,fov=62); h=lambda q: beside(q,q.who,T,S); g.hooks.append(h)
         g.rec('final'); g.cmd(f'vexbot attack {g.who} {T}'); low=20
@@ -100,7 +130,7 @@ def final(g,tries=6):
         if won: return True
     return False
 if __name__=='__main__':
-    W=sys.argv[1:] or ['demo','gift','cold','final']; g=Ashen(7); g.fast(); g.cmd('weather clear'); g.cmd('gamerule spawn_mobs false')
+    W=sys.argv[1:] or ['lost','demo','gift','cold','final']; g=Ashen(7); g.fast(); g.cmd('weather clear'); g.cmd('gamerule spawn_mobs false')
     if g.sc('st')!=8: g.cmd('execute as AshenTheFox run trigger director set 108'); g.until(lambda: g.sc('st')==8,80); g.step(60)
     belt(g); g.cmd('vexbot kill notpip'); g.cmd('tp @a[name=!AshenTheFox] -482 68 100')
-    for w in W: dict(demo=demo,gift=gift,cold=cold,final=final)[w](g)
+    for w in W: dict(lost=lost,demo=demo,gift=gift,cold=cold,final=final)[w](g)

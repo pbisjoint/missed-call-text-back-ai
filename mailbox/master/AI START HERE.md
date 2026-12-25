@@ -35,6 +35,7 @@ If you cannot run programs, say so in one sentence and tell him which AI can: on
 | Folder | What |
 |---|---|
 | `Kit` | rules, state, engines for Shorts and edits, history, examples to beat |
+| `Kit/4 State/VIDEO PLANS.md` | **every planned video of both channels on one page, with dates. Look here before you choose a topic.** A slot or a topic is taken: take the next one, do not ask him |
 | `mailbox/myth` | the Minecraft side: world, cast, voices, film robot, his edit code |
 | `mailbox/tools` | `rig.py` (plays and films Minecraft), `tuffest.py` (rebuilds his best film), `judge.py` |
 | `Port` | all heavy files of the old chats: sounds, voices, pictures, skins |

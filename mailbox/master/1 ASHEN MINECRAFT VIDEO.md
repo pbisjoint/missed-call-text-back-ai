@@ -29,6 +29,22 @@ python RUN.py minecraft fresh                 # new copy of the world, before ev
 - An enemy that is hurt runs away and eats. For a planned hit take his apple away first (`clear <name> minecraft:golden_apple`).
 - Look at the background before you film: the forge (-614 69 62) has village, tower, cliff and sky, the arena is grey wall and noisy floor.
 
+## His three corrections of 25 December: loot, view distance, skins. Built in and tested in the real game
+He watched the fight against Grub and missed three things. All three come by themselves now when you bring an opponent in with `g.foe(...)`:
+| He missed | What it was | Now |
+|---|---|---|
+| Things on the floor when somebody dies | The story pack keeps everybody's things (`keep_inventory true`) | `foe` switches it off. `bag=['diamond_sword']` puts our sword into the enemy's bag. After the kill `g.spoils('diamond_sword')`: he watches it fall, looks at it for one second, walks there, picks it up |
+| Seeing far | view distance 5 | 12, always. From the forge: 5 shows no castle, 9 half of it, 12 all of it, for the same speed. Picture: `proof/view distance 5 9 12 16.jpg` |
+| Other faces | bots got the wrong skin | `g.skin('IsraelMe','wide/steve')` or a 64x64 png. **Never trust the name:** with internet a bot wears the skin of the REAL account of that name (IsraelMe came blond with sunglasses), and our fox pack turns all 18 default skins into the fox |
+
+**Four more faults that nobody had seen, found while testing, all repaired:**
+- After 30 s of fighting it was night: the story turns its clock 16 times too fast. After 20 s the whole town came and hit him too. Open lava lies 9 blocks beside the forge: it killed the fox and burned the loot, it has an iron grate now.
+- `armor(g, prot=0)` left the hero naked and said nothing. Now it works, and it stops with an error when the game refuses.
+- The arm needs a third of a second for a mace hit. The sword was back in the hand at once, so nobody ever saw the mace strike. `smash` waits now.
+- The changed rules stay in the world. Before you film story chapters again: `python RUN.py minecraft fresh`.
+
+**The trainer film ("I Mastered The Minecraft Mace"): `python RUN.py minecraft film lesson.py lost | demo | gift | cold | final`.** Grub wins and takes our sword, IsraelMe shows one huge smash, he throws us his mace, the opening picture, the fox beats IsraelMe. Nothing in it is forced. Pictures: `proof/lesson.jpg`. His own fights with VexBot: a bot with a mace and wind charges on `preset hard` really jumps and smashes by himself.
+
 ## The floor, measured in his own best cut. Go above it
 53 shots in 123 s, typical 2.2 s, longest 5 s. Every shot has a moving camera, zoom 1x to 8x. 36 punch-ins, 51 shakes, 41 picture elements (cards, counters, chat lines). 107 sounds of 30 kinds, 52 per minute. Speed from 0.4x to 2.8x. Black screens and one chat line as a punchline. Loudness -14. Captions Montserrat 900, capitals, thick black edge, the spoken word yellow, one key word per line in colour.
 Walking with subtitles is not an edit.

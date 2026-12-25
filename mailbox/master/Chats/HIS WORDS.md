@@ -62,6 +62,13 @@ Short, on the phone, capitals when it is bad. "gng", "cuh", "ts", "ToT", "-w-", 
 - "Don't narrow your scope step by step, perfect all tools, everything. I'll also tell you tomorrow when my computer on and you also relay all to ChatGPT to use my computer too."
 - "how about the mc fight" (he waits for the Minecraft fight)
 
+- "keep shoebilly" (the channel keeps its name and its look)
+- "Yeah 'I Mastered The Minecraft Mace', and IsraelMe trains me with default Steve skin" (a real long video for Ashen, spelled like that)
+- "It should always incrementally change date or anything whatever auto everything" (a slot is taken or missed: next free slot. A topic is taken: next topic. Tell him after, never ask. This gives no new upload permission)
+- About Myth: "EXTRA STEP: CHATGPT UPLOADS MYTH. Add this to its orders. Keep everything else." and "I approve this ONE upload, even without SWITCH. Nothing else."
+- Told on, not word for word: in the fight against Grub he missed the loot on the floor, a far view and other skins. The ShoeBilly Shorts and the Meowzzz edit are perfect, leave the way they are made alone
+- His list of long Ashen videos, titles as he wrote them: `Kit/4 State/VIDEO PLANS.md`
+
 ## The Wemmbu edit, in his own words (out of his chat with ChatGPT, found on 25 December 2026. No guide had this)
 - 21 December: "Now make a wemmbu edit. Deep analysis and then deep research and then make the perfect wemmbu edit. Song electrosouls, **it's prime wemmbu when he was the invisible**. INSANE WORK!!"
 - 23 December: "alright now make a prime wemmbu edit with insane quality right here (**the invis knight**)"

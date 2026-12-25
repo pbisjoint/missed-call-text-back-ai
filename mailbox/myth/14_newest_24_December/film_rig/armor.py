@@ -1,9 +1,11 @@
 def armor(g,mat='diamond',prot=3,skip=()):
     "the same trimmed set the good takes wear, undamaged"
+    pr=f',"minecraft:protection":{prot}' if prot else ''      # level 0 does not exist: the game refused the command and he stood there naked
     for slot,p in (('head','helmet'),('chest','chestplate'),('legs','leggings'),('feet','boots')):
         if slot in skip: continue
         ff=',"minecraft:feather_falling":4' if p=='boots' else ''
-        g.cmd(f'item replace entity AshenTheFox armor.{slot} with minecraft:{mat}_{p}[enchantments={{"minecraft:unbreaking":3,"minecraft:protection":{prot}{ff}}},trim={{pattern:"minecraft:coast",material:"minecraft:resin"}}]')
+        r=g.cmd(f'item replace entity AshenTheFox armor.{slot} with minecraft:{mat}_{p}[enchantments={{"minecraft:unbreaking":3{pr}{ff}}},trim={{pattern:"minecraft:coast",material:"minecraft:resin"}}]')
+        if 'Replaced' not in r: raise RuntimeError('no armor: '+r)
     g.step(3)
 def myth(g,charges=True):
     "Ashen keeps Myth: exactly one, in the first slot"
