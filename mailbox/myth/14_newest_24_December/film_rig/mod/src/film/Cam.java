@@ -101,6 +101,7 @@ public class Cam {
   }
   static void send(JsonObject o) throws IOException { out.write(G.toJson(o)); out.write("\n"); out.flush(); }
   public static void tick(Minecraft mc){
+    mc.getToastManager().clear(); // no pop-ups in a film: "Update available" of the bot mod, "New recipes unlocked!"
     skins(mc);      // every tick: a bot that comes back is a new entry in the player list
     if(sock==null) return; if(mc.screen==null) ((MxMouse)mc.mouseHandler).filmGrab(true);
     try{ send(state(mc)); while(true){ String l=in.readLine(); if(l==null) throw new EOFException(); if(handle(mc,JsonParser.parseString(l).getAsJsonObject())) break; } if(((MxMc)mc).filmNoRender()) preRender(mc,1f); }

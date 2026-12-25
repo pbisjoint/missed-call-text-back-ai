@@ -88,9 +88,13 @@ def run(g,tries=6):
 def nope(g,n=5):
     g.fast(); g.cmd('time set 3000'); g.cmd(f'vexbot kill {T}'); g.cmd(f'vexbot kill {GRUB}'); g.cmd(f'clear {A}'); armor(g,prot=1); g.cmd(f'tp {A} {WX+6} {Y} {Z+4} 180 0'); k=score(g,n); b=(WX-1.3,Y,57.1); g.foe(GRUB,'castle',*b); g.cmd(f'vexbot attack stop {GRUB}'); g.cmd('kill @e[type=item]'); g.cmd(f'effect clear {GRUB}'); g.cmd(f'tp {A} {WX+6} {Y} {Z+4} 180 0'); e=(WX-3.5+(1,3,5)[k%3]+.5,Y+(3.5 if k<3 else 1.5),53.1)
     c=[WX+.35,Y+1.65,59.2]; l=[WX-.35,Y+1.75,52]; o=(b[0],Y+1.62,b[2]); yw,pt=yawto(o,c),pitchto(o,c); turn=lambda y,p: g.cmd(f'vexbot control {GRUB} look {y:.0f} {p:.0f}'); turn(yawto(o,e),pitchto(o,e)); g.step(20,keys='')
+    for i in range(3):      # foe() lets him attack for a moment, so he had walked off, once right in front of the camera
+        g.cmd(f'tp {GRUB} {b[0]} {b[1]} {b[2]}'); turn(yawto(o,e),pitchto(o,e)); g.step(15,keys=''); q=pos(g,GRUB)
+        if q and math.dist(q,b)<.4: break
+    else: raise RuntimeError('Grub does not stay at his place: '+str(q))
     g.put(cam=dict(p=c,a=[yawto(c,l),pitchto(c,l)]),hud=False,virt=True,fps=30,fov=62); g.step(3); g.rec('nope'); g.step(10); M=dict(turns=g.s['f']); turn(yw,pt); g.step(9); M['shakes']=g.s['f']
     for d in (24,-24,20,-14,0): turn(yw+d,pt); g.step(4)
-    g.step(8); f=g.s['f']; g.cut(); g.put(fov=75); g.camoff(); g.cmd(f'vexbot kill {GRUB}'); return done('nope',M,True,[max(0,M['turns']-6),f-1])
+    g.step(8); f=g.s['f']; g.cut(); g.put(fov=75); g.camoff(); q=pos(g,GRUB); g.cmd(f'vexbot kill {GRUB}'); return done('nope',M,bool(q) and math.dist(q,b)<.6,[max(0,M['turns']-6),f-1])
 def cut():
     """the four clips one behind the other, cut by the numbers the takes wrote down themselves. The word stands at the start of its piece: lay the voice there"""
     import subprocess

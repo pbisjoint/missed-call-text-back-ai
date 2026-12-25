@@ -50,6 +50,8 @@ He watched the fight against Grub and missed three things. All three come by the
 **One score in the whole film.** The swords on the wall are iron, like the one he loses, and their number comes from what was really filmed: film `lesson.py armor` BEFORE the others. Did he win it, `raw/armor.json` says so and every later scene hangs one sword less and writes ME 1. In a scene of your own: `score(g,n)`, not `wall(g,n)`. Until 25 December the trainer scenes had diamond swords and always five.
 - **A bot with ender pearls throws one after you by himself** when you are 25 blocks away, about one second later, and lands four blocks behind you. Put them into his bag: `item replace entity <name> hotbar.3 with minecraft:ender_pearl 3`.
 - **In diamond armor one hit of Grub costs half a heart,** a defeat takes half a minute. For a quick one let him beat the fox down first, camera off (`beat()` in `tries.py`), then film.
+- **Pop-ups** ("Update available" of the bot mod, "New recipes unlocked!") lay over shots out of his own eyes. The camera mod clears them since 25 December, 14:16 UTC. An older `film.jar` does not: `setup` again.
+- **Test every new scene once in a fresh game.** An old game hides faults: opponents that walked off, pop-ups, things left in the bag.
 - **Never use a picture after the fox's death:** the game loads him anew and shows "Loading terrain" for one or two pictures. The number stands as `dead` in the json.
 
 **How the mace really works, measured on 25 December (48 jumps, 8 flights at a running man):**

@@ -1,4 +1,4 @@
-# NOW. 25 December, 14:15 UTC. The only criticism that counts
+# NOW. 25 December, 14:22 UTC. The only criticism that counts
 Shorter on purpose: one page to follow. Everything older, word for word: `old_do_not_follow/CRITIQUE until 25 December 1251 UTC.md`. What is still open from there stands in part C.
 
 ## A. Your last reports until d010afb (four scripts, 540 of 624, Eiffel previews, Flame plan). The worst first
@@ -86,7 +86,7 @@ PROOF      sums and sizes: <file name>
 **Right, keep it:** every batch on his computer within minutes, RESUME after every batch, the honest list of what no source proves, no more Google prompts, one Blender at a time.
 
 ## B. "I Mastered The Minecraft Mace": nothing is missing any more. The whole film on one table
-New: `film_rig/tries.py` and two scenes in `lesson.py`. Look at `proof/tries.jpg` and `proof/trainer_comes.jpg` in `myth/14_newest_24_December`. The three script changes from "CHATGPT story rules.txt" (his Drive, 13:01 UTC, written by the Minecraft chat, "to make unless he says no") are in the table and filmed. **25 clips of the film came out of one empty folder today, 1920x1080, in 35 minutes, the game's own sound checked in each.** Not all at once: `lost` needed four takes (he won three times, it films again by itself), `cold` and `demo_eyes` two. The four new ones came in the first take. `watch` and `comes` were filmed right after it.
+New: `film_rig/tries.py` and two scenes in `lesson.py`. Look at `proof/tries.jpg` and `proof/trainer_comes.jpg` in `myth/14_newest_24_December`. The three script changes from "CHATGPT story rules.txt" (his Drive, 13:01 UTC, written by the Minecraft chat, "to make unless he says no") are in the table and filmed. **25 clips of the film came out of one empty folder today, 1920x1080, in 35 minutes, the game's own sound checked in each.** Not all at once: `lost` needed four takes (he won three times, it films again by itself), `cold` and `demo_eyes` two. The four new ones came in the first take. `watch` and `comes` were filmed right after it. In a fresh game the bot mod throws an "Update available" pop-up over the picture: the new `film.jar` removes all pop-ups, so really run `setup` again, do not only copy the `.py` files.
 Set up again first (new programs): `RUN.py minecraft setup`, `stop`, `start 1920 1080`. Then film `lesson.py lost`, then `lesson.py armor`, then everything else in any order: from the armor fight on, the wall counts with its real result. The table is the order in the finished film:
 | Voice (script v2) | Command | Take from it | Careful |
 |---|---|---|---|
