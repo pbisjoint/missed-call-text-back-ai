@@ -6,6 +6,8 @@
   RUN.py minecraft film lesson.py gift      raw/gift        he throws his mace at the fox's feet, the fox picks it up
   RUN.py minecraft film lesson.py cold      raw/cold        first picture of the film: our mace comes down on Grub, camera over our shoulder. raw/cold.json says at which picture it hits
   RUN.py minecraft film lesson.py final     raw/final       the harder proof: the fox beats IsraelMe himself. He gave his mace away, so he has only a sword now. From outside, 120 pictures a second
+  RUN.py minecraft film lesson.py watch     raw/watch       one second for the FIRST sword fight: over the shoulder of somebody who stands on Grub's wall and looks down at the two. No name tag, no face, nobody says a word about it: only "comes" shows who it was
+  RUN.py minecraft film lesson.py comes     raw/comes       "Then IsraelMe came down. He'd been watching. Rude."  out of the fox's eyes: he looks at the wall with the swords, IsraelMe drops from the top of it and stands in front of him
   RUN.py minecraft film lesson.py           all of them
 trainer(g,x,y,z) brings him into any scene of your own: default Steve, copper armor, no helmet. Slow motion 4 times: ffmpeg -i raw/demo_side.mkv -vf "setpts=4*PTS,fps=30" -an x.mp4"""
 from ep5 import *
@@ -18,7 +20,7 @@ def trainer(g,x,y,z,mace=True,helmet=False):
     g.cmd(f'vexbot kill {T}'); g.step(12); g.skin(T,'wide/steve'); g.cmd(f'vexbot spawn {T} {x} {y} {z}')
     if not g.until(lambda: bool(g.ents([T])),400): raise RuntimeError('the trainer did not come')
     g.step(8)
-    for c in (f'tag {T} remove npc',f'gamemode survival {T}',f'team join pals {T}','team modify pals color reset','team modify foes color reset',f'clear {T}',f'item replace entity {T} hotbar.0 with minecraft:iron_sword'): g.cmd(c)
+    for c in (f'tag {T} remove npc',f'gamemode survival {T}',f'team join pals {T}','team modify pals color reset','team modify foes color reset','team modify pals nametagVisibility always',f'clear {T}',f'item replace entity {T} hotbar.0 with minecraft:iron_sword'): g.cmd(c)
     if mace: g.cmd(f'item replace entity {T} hotbar.1 with minecraft:mace'); g.cmd(f'item replace entity {T} hotbar.2 with minecraft:wind_charge 16')
     for a,t in (('head','helmet'),('chest','chestplate'),('legs','leggings'),('feet','boots'))[0 if helmet else 1:]:
         g.cmd('item replace entity %s armor.%s with minecraft:copper_%s[enchantments={"minecraft:unbreaking":3%s},trim={material:"minecraft:emerald",pattern:"minecraft:wild"}]'%(T,a,t,',"minecraft:feather_falling":4' if t=='boots' else ''))
@@ -125,6 +127,24 @@ def lost(g,tries=9,name='lost',mat='iron',swords=0,sword='My Sword',either=False
         if either and (won or ok and has): json.dump(dict(lost=ok,won=won),open(f'raw/{name}.json','w')); return True      # both ends are real, the voice has a line for each
         if ok and has: return True
     return False
+TOP=(-621.5,74,52.5)      # on top of Grub's wall, in the middle
+def on_the_wall(g):
+    trainer(g,TOP[0],TOP[1],TOP[2],mace=False); g.cmd(f'tp {T} {TOP[0]} {TOP[1]} {TOP[2]} 0 25'); g.cmd(f'vexbot lookat {T} {g.who}'); g.step(12,keys='')
+    if abs(pos(g,T)[1]-74)>.6: raise RuntimeError('he does not stand on the wall but at '+str(pos(g,T)))
+def watch(g,tries=4):
+    for n in range(tries):
+        g.fast(); g.cmd('time set 3000'); kit(g); wall(g,0,item='iron_sword'); g.cmd('kill @e[type=item]'); g.cmd(f'vexbot kill {GRUB}'); g.cmd(f'tp {g.who} -623.5 {Y} 62 -90 0'); g.foe(GRUB,'castle',-619,Y,62); g.cmd(f'vexbot attack stop {GRUB}'); armor(g,'iron',prot=0); g.cmd(f'item replace entity {GRUB} hotbar.2 with minecraft:air'); on_the_wall(g)
+        g.cmd(f'tp {g.who} -623.5 {Y} 62 -90 0'); g.cmd(f'tp {GRUB} -619 {Y} 62 90 0'); g.step(8,slot=0,keys='',ent=g.ent(GRUB)[0],ey=1.3,om=14); log=said(g); M={}; S={}
+        def h(q):
+            e=pos(q,g.who) or [-621,Y,61]; b=pos(q,GRUB) or e; m=[(e[i]+b[i])/2 for i in range(3)]; S['m']=m if 'm' not in S else [S['m'][i]+(m[i]-S['m'][i])*.12 for i in range(3)]; c=[TOP[0]+1.25,TOP[1]+2.15,TOP[2]-1.9]; l=[TOP[0]+.35+(S['m'][0]-TOP[0])*.35,TOP[1]-1.2,TOP[2]+4.5]; q.put(cam=dict(p=c,a=[yawto(c,l),pitchto(c,l)]),hud=False)
+        h(g); g.put(fov=58); g.hooks.append(h); g.cmd('team modify pals nametagVisibility never'); g.rec('watch'); g.cmd(f'vexbot attack {g.who} {GRUB}'); t0=g.t; ok=lambda: g.who+' was' not in log() and bool(g.ents([GRUB]))      # his name would give it away
+        g.fight([GRUB],lambda: g.t-t0>66 or not ok(),90,low=0,force=False); good=ok(); f=g.s['f']; M['use']=[max(0,f-60),f-30]; g.cut(); g.hooks.remove(h); g.put(fov=75); g.camoff(); g.cmd('team modify pals nametagVisibility always'); g.step(3); g.cmd(f'vexbot kill {GRUB}'); json.dump(M,open('raw/watch.json','w')); print('watch','PASSED' if good else 'again',M,flush=True)
+        if good: return True
+    return False
+def comes(g):
+    g.fast(); g.cmd('time set 3000'); kit(g); g.real_rules(X,Y,Z); score(g,5); g.cmd('kill @e[type=item]'); g.cmd(f'vexbot kill {GRUB}'); g.cmd(f'tp {g.who} {TOP[0]} {Y} 58 180 -4'); on_the_wall(g); g.cmd(f'tp {g.who} {TOP[0]} {Y} 58 180 -4'); g.step(215,slot=0,keys='',at=[TOP[0],Y+2.1,52.9],om=14); M={}      # 215: old chat lines are gone
+    g.cmd(f'vexbot lookat {T} stop'); g.cmd(f'vexbot control {T} look 0 25'); g.rec('comes'); g.step(16); g.cmd(f'vexbot control {T} move forward'); M['steps_off']=g.s['f']; g.until(lambda: pos(g,T)[2]>52.95,40); g.put(ent=g.ent(T)[0],ey=1.3,om=16); g.until(lambda: pos(g,T)[2]>54.4,40); g.cmd(f'vexbot control {T} stop'); g.until(lambda: pos(g,T)[1]<69.2,40); M['lands']=g.s['f']; g.cmd(f'vexbot control {T} release'); g.cmd(f'vexbot lookat {T} {g.who}'); g.step(46,ent=g.ent(T)[0],ey=1.5,om=9); g.cut()
+    e=pos(g,T); ok=bool(e) and e[1]<69.6 and 1.2<math.dist(e,g.p)<5; json.dump(M,open('raw/comes.json','w')); print('comes','PASSED' if ok else 'FAILED',M,[round(v,1) for v in e or []],flush=True); return ok
 def final(g,tries=6):
     """nothing forced: both full health, he fights back on his hardest setting. A take in which the fox dies is a lost take, film again, never cut it into a win"""
     for n in range(tries):
@@ -142,5 +162,5 @@ def final(g,tries=6):
         if won: return True
     return False
 if __name__=='__main__':
-    W=sys.argv[1:] or ['lost','demo','gift','cold','final']; g=start()
-    for w in W: dict(lost=lost,armor=lambda g: lost(g,name='armor',mat='diamond',swords=1,sword='My Other Sword',either=True),demo=demo,gift=gift,cold=cold,final=final)[w](g)
+    W=sys.argv[1:] or ['lost','watch','comes','demo','gift','cold','final']; g=start()
+    for w in W: dict(lost=lost,armor=lambda g: lost(g,name='armor',mat='diamond',swords=1,sword='My Other Sword',either=True),watch=watch,comes=comes,demo=demo,gift=gift,cold=cold,final=final)[w](g)
