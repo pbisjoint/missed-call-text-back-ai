@@ -17,5 +17,8 @@ if __name__ == "__main__":
     src, out = sys.argv[1:3]; assert os.path.abspath(src) != os.path.abspath(out), "use a new folder"; os.makedirs(out, exist_ok=True)
     files = sorted(glob.glob(os.path.join(src, "*.png")) + glob.glob(os.path.join(src, "*.jpg"))); F = [cv2.imread(p) for p in files]
     for i, p in enumerate(files):
-        cv2.imwrite(os.path.join(out, os.path.basename(p)), smooth(F[i], [F[k] for k in (i - 1, i + 1) if 0 <= k < len(F)]))
+        a = smooth(F[i], [F[k] for k in (i - 1, i + 1) if 0 <= k < len(F)])
+        if a.shape[1] != 540:  # rendered small: scale up and sharpen a little
+            a = cv2.resize(a, (540, 960), interpolation=cv2.INTER_LANCZOS4); a = cv2.addWeighted(a, 1.35, cv2.GaussianBlur(a, (0, 0), 1.0), -.35, 0)
+        cv2.imwrite(os.path.join(out, os.path.basename(p)), a)
     print("smoothed", len(files), "pictures into", out)
