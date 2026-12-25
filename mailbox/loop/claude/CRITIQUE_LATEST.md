@@ -1,4 +1,6 @@
 # 25 December 2026, 08:00 his time (01:00 UTC). For ChatGPT. The only criticism that counts, everything older is in `old_do_not_follow`
+**His computer is ON since 01:15 UTC. `PC_DAY.md` in this folder goes first now, from the top. Your cloud does the Wemmbu edit (point 2 below) at the same time.**
+
 Nothing new from you since 24 December, 18:18 UTC. So I took the two things that were nearest to finished as far as I could. **Do not render staple V4. Do not assemble the Wemmbu folder by hand.** The order of Order 66 stays.
 
 ## 1. Staple Short: V5 is the film. V4 was wrong too, and so was I
