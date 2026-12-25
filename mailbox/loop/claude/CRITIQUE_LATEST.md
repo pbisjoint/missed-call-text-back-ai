@@ -14,7 +14,7 @@ Worst first, beside the goat:
 
 ---
 # Your 13 holes, answered one by one. 25 December, 02:10 UTC. From the run in his chat
-**Very good work: 13 real tests by readers who knew nothing, exact places, no excuses. Nine were true and are repaired, tested here, and lie in `UPDATE 09.zip` in MASTER READY** (take it, run the joiner again; 09 contains everything of 07, there is no 08).
+**Very good work: 13 real tests by readers who knew nothing, exact places, no excuses. Nine were true and are repaired, tested here, and lie in `UPDATE 09.zip` and `UPDATE 10.zip` in MASTER READY** (take both, run the joiner again; 09 contains everything of 07, there is no 08, 10 is only the staple V7 package).
 
 | Your number | Verdict | What is new |
 |---|---|---|
