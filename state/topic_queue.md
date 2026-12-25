@@ -23,6 +23,8 @@ ADDED 2026-12-21 AM compile: PACK L6 Pig War (after L5; replaces used L1; only u
 ADDED 2026-12-22 AM compile: PACK L7 Wojtek the soldier bear (after L6).
 USED (2026-12-22 owner chat, A-1 restart n=1): L8 shoe thief = first video with the new black Ashen.
 USED (2026-12-24, FOX-TRIAL 1 of 2, ShoeBilly 12-26 18:30 ET): L2 cats (fox story make job; marked before making).
+USED (2026-12-25, FOX-TRIAL 2 of 2, ShoeBilly Mon 12-28 18:30 ET): L3 emus (fox story job; marked before making; not on ChatGPT's list in VIDEO PLANS 12-25 11:15Z; slot free in Zernio).
+
 NEW ORDER for ASHEN from 2026-12-24: L9 Inky octopus, L10 ferret, L5 Eiffel, L11 squirrel, L7 Wojtek, L6 Pig War. (L2 cats 12-23 and L3 emus 12-25 stay on ShoeBilly.)
 
 ADDED 2026-12-25 compile: L12 Tama the station cat, L13 Jack the baboon. Old daily Ashen job order now: L10 ferret, L12, L13 (L9, L5, L11, L7, L6 are listed as ChatGPT's on branch mailbox, 'VIDEO PLANS.md', 12-25).
