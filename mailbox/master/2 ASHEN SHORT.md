@@ -40,6 +40,7 @@ Fox films: `fox_kit/README.md` in the engine, the scene file is chosen with FOX_
 1. **Story:** true, two sources, one of them an original record. Best next: the octopus out of the open tank lid, no fox in the first picture.
 2. **Script:** 45 to 70 words in all, 8 or fewer in the first sentence. 2.9 words per second or more. Second 3 to 7: the subject acts out the answer, no name, date or place. One joke that works without English.
 3. **Voice before picture.** Then the exact word times: `python RUN.py words <voice.wav> <script.txt> <out>` (Whisper's are up to 0.25 s wrong), every event happens ON its word. Then stills, at least three rounds, then the render.
+   Words never stand on the thing the voice is talking about: look at the finished film once more only for this, no machine check sees it. Another place for some seconds: `CAP_Y_AT="5.75-8.80=0.285"` in `captions.py` of the New film maker.
 4. **The subject is bigger than the fox.** Eyes move first, then the head. Light behind the ears.
 5. Three films in a row never share a first picture.
 6. `python RUN.py judge film.mp4`. Then look at a picture every 0.5 s yourself.

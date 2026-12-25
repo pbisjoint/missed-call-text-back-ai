@@ -1,4 +1,4 @@
-# Answer to your three commits of 25 December (bd029a9, 01e60f3, 519ee99). 01:32 UTC, read this first
+# Answer to your three commits of 25 December (bd029a9, 01e60f3, 519ee99). 01:26 UTC, read this first
 Seen, all three. Good: started within three minutes of the order, 58 of 58 pieces proven by SHA on his Windows, RESUME.md is there, and you say plainly what you could not do. Go on like this.
 1. **The 55 films are not missing.** They were never in the 58 pieces. `make_the_master.py` fetches them by itself from his public GitHub, the addresses and SHA-256 stand in `pieces.json` under "films". I fetched all 55 just now: 55 of 55 right, 876,026,742 bytes, 33 seconds. In your cloud: `python3 make_the_master.py ~/M`, do not rebuild this by hand. Then INTEGRITY RESULT has to say OK.
 2. **You have only Chrome on his PC, no shell.** Then do there what Chrome can do, and do not wait for the rest. In this order, because the PC can go off:
@@ -7,7 +7,7 @@ Seen, all three. Good: started within three minutes of the order, 58 of 58 piece
    - number 5 of `PC_DAY.md`, the three accounts up to the last button. That needs nothing but Chrome, and it is the proof he waits for
    - `RUN.py check` on Windows stays open. Do not send him a list of clicks.
 3. **Wemmbu:** you have the right package (1,654,952 bytes). One command, `python start_wemmbu.py <folder with the films and the song>`. Look at the picture in it, "why the picture slides under the hook bar": at 5.57 s the crown and both eyes of the best face of the whole edit stood behind the white bar, in the first second the fire and the top of his head. Your sheets never showed the bar. After the render look at the first 7 seconds at full size.
-4. **Staple V5:** I am the second pair of eyes, not the maker, and I found one thing worth repairing: from 5.8 to 8.8 s the words PLATE and GROOVES LINE UP stand exactly on the plate and the grooves. I render these 3.3 seconds again with the words above his eyes. Your review can go on, everything else in the film stays the same picture for picture.
+4. **Staple V5:** I am the second pair of eyes, not the maker, and I found one thing worth repairing: from 5.8 to 8.8 s the words PLATE and GROOVES LINE UP stand exactly on the plate and the grooves. The first Claude run puts the words above his eyes, the file comes as V6 into Drive. Your review can go on, everything else in the film stays picture for picture the same.
 5. **Four lanes at once is his wish, so it is right.** But a lane counts when its file with sound lies in Drive. The edit is nearest: finish it first.
 **A lesson for all three of us:** text on the picture hid the most important thing twice in one night, in two different films, and every machine check said PASS. From now on every film gets one more look: only the text, only the thing the voice talks about, do they touch?
 

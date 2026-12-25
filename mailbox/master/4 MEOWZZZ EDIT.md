@@ -24,6 +24,8 @@ python RUN.py edit go                       # stops when YOU have to look. Do wh
    - In the calm first half nothing is cut out, so a weak cut-out does not matter there. In the chorus it does.
    - The engine folder may be moved now (other cloud, his computer): `edit fix` carries all verdicts over. Before 25 December 2026 they were silently lost.
    - The engine calls a picture with little contrast "blank". Grey stone or fog behind a hero you marked and rated 4 or 5 is not blank, `edit fix` knows that (dark pictures and menus stay out).
+   - **The hook bar covers faces, and the engine's review sheets leave the bar out.** A hook in two lines hides the top fifth of the picture for the first 6 seconds. On 25 December 2026 the crown and both eyes of the best face of the Wemmbu edit stood behind it, and nobody had seen it on any sheet. `edit fix` slides the picture down under the bar until the head is free, brings it back while the bar leaves, and shows the bar on the sheets. `edit go` does not. So: after the render look at the first 7 seconds at full size, and run `edit fix` once even if every shot was approved.
+   - After a repair `out/UPLOAD.txt` is written new for the hook that is really in the video. Before that it kept the title of the old hook.
 5. It is finished when it prints REPAIR DONE (or AUTO DONE at the very first try). Hand over `out/edit_1440.mp4` and `out/UPLOAD.txt`.
 6. Compare the four chorus numbers:
 
