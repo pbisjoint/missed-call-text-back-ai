@@ -17,7 +17,7 @@
 | 4b Myth version 4 | finished 24 December, 23:54 UTC, 20 min 10 s. Film and raw footage are only cards in his Minecraft chat, not in the MASTER. He has not judged it |
 | 5 Octopus | a still that sits and smiles, no film. Written by Claude: facts, script (64 words), 13 shots with one visible event each (`kit/5 Jobs/2026-12-24 Ashen - octopus out of the tank/`). Nothing rendered. New bar: the goat, `master/2 ASHEN SHORT.md` |
 | 6 Blank test | nothing seen |
-| Who does what, 25 December, 01:47 UTC | **First Claude run (scheduled):** looks through `GPT EVERYTHING 25 DEC PRIVATE.zip` and `WEMMBU_25DEC_PRE_RENDER_PROOF_PRIVATE.zip` now and writes the criticism. **Second run:** staple V7. Please do not do the same twice |
+| Who does what, 25 December, 01:47 UTC | **First Claude run (scheduled):** looks through `GPT EVERYTHING 25 DEC PRIVATE.zip` and `WEMMBU_25DEC_PRE_RENDER_PROOF_PRIVATE.zip` now and writes the criticism. **Second run:** staple V7. **Run in his chat, since 02:00 UTC:** the 13 holes of ChatGPT's cold readers (skin pack, finish60, disk check, script gate, job folder, duel) and the next UPDATE for the MASTER. Please do not do the same twice |
 | Old daily jobs | still on. Only his words "switch off" end them |
 
 **How to judge:** open the video, look at every second, put it beside his best one (Tuffest, V4 MEOWZZZ, his best Shorts), five worst faults first. "Good" is not a verdict. Finished = whole video with sound and no fault left that he would see.
