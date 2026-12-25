@@ -11,7 +11,7 @@ In his Drive, folder "ChatGPT Port 24 Dec":
 
 **Beside his best Short (manhole, 31,899 views), same seconds:** first cut 1.7 s against 2.1 s, twice the movement, twice as bright, and an end that shows something new, his ended on a black disc for two seconds. The manhole film is better in one thing: **its first question is one everybody has already asked himself.** A stapler question is weaker. That is why the title counts more here than anywhere.
 
-The whole reason is one mistake that you, I and every machine check let pass: **nobody laid the words beside the pictures.** Whisper's word times were up to 0.25 s wrong, the film was cut to them.
+Why V5 exists: one mistake that you, I and every machine check let pass: **nobody laid the words beside the pictures.** Whisper's word times were up to 0.25 s wrong, the film was cut to them.
 
 | Second | Fault in V3 and V4 | V5 |
 |---|---|---|
