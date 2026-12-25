@@ -185,6 +185,98 @@ def stage_inputs(E,pairs,requested,reuse):
     with regular_path(E/"INPUT_SOURCE_MANIFEST.json").open("x",encoding="utf-8") as out:
         json.dump(requested,out,sort_keys=True)
 
+def edit_add_transaction(E, clip_arg, marks_arg):
+    """RUN owns the receipt and therefore owns the add transaction.
+    Retain every rollback artifact outside input/work; never remove the source.
+    A process interruption leaves an ACTIVE marker and blocks other edit commands.
+    """
+    old = input_receipt(E)
+    clip, marks = regular_path(clip_arg), regular_path(marks_arg)
+    if not clip.is_file() or not marks.is_file(): die("clip or marks not found")
+    if clip.suffix.lower() not in EDIT_EXT["input"]: die("unsupported clip format")
+    new = regular_path(E/"input"/clip.name)
+    digest = sha(clip)
+    current = expected_files(old)["input"]
+    for name, oldhash in current.items():
+        if name.casefold() == clip.name.casefold() and (name != clip.name or oldhash != digest):
+            die("ambiguous or different destination; choose a fresh name")
+    receipt = regular_path(E/"INPUT_SOURCE_MANIFEST.json")
+    work = regular_path(E/"work")
+    # The current ingestion code touches one feature file and three JSON files.
+    # Snapshot the feature slot even when a stale feature file already occupies it.
+    try:
+        foot = json.loads((work/"footage.json").read_text(encoding="utf-8"))
+        idx = max(f["idx"] for f in foot)+1
+    except (OSError, ValueError, KeyError, TypeError):
+        die("verified footage metadata required before adding")
+    paths = [new, receipt, *(work/n for n in ("footage.json","moments.json","cutouts.json","footage.json.tmp","moments.json.tmp","cutouts.json.tmp",f"features_{idx}.npz"))]
+    paths = [regular_path(path) for path in paths]
+    for path in paths:
+        if path.exists() and not path.is_file(): die("unexpected transaction path: "+str(path))
+    txroot = regular_path(E/".add_transactions")
+    txroot.mkdir(exist_ok=True)
+    marker = regular_path(txroot/"ACTIVE")
+    tx = regular_path(txroot/("add_"+str(time.time_ns())))
+    tx.mkdir()
+    # Exclusive marker prevents another add from opening an overlapping journal.
+    with marker.open("x",encoding="utf-8") as f: f.write(tx.name)
+    journal = {}
+    mutating = False
+    try:
+        for i,path in enumerate(paths):
+            entry = {"path":path.relative_to(E).as_posix(),"existed":path.exists()}
+            if entry["existed"]:
+                entry["sha256"] = sha(path)
+                # Existing input media is verified but never intentionally rewritten.
+                if path != new:
+                    backup = tx/("before_"+str(i))
+                    shutil.copy2(path,backup)
+                    if sha(backup)!=entry["sha256"]: die("transaction backup mismatch")
+                    entry["backup"]=backup.name
+            journal[str(i)]=entry
+        (tx/"journal.json").write_text(json.dumps(journal,indent=2),encoding="utf-8")
+        mutating = True
+        code = go(PY,K/"2 Tools/add_footage.py",E,clip,marks,cwd=E,env={"EDIT_ADD_TRANSACTION":tx.name})
+        if code:
+            print("add failed; restoring the prior edit and receipt")
+            return code
+        if not new.is_file() or sha(new)!=digest or sha(clip)!=digest:
+            die("source changed during add; restoring prior edit")
+        requested = json.loads(json.dumps(old))
+        if clip.name not in current:
+            requested["input"].append({"relative":clip.name,"name":clip.name,"sha256":digest})
+        expected = expected_files(requested)
+        if any(staged_files(E/kind)!=files for kind,files in expected.items()):
+            die("unexpected staged input; restoring prior edit")
+        tmp = tx/"receipt.new"
+        tmp.write_text(json.dumps(requested,sort_keys=True),encoding="utf-8")
+        os.replace(tmp,receipt)
+        input_receipt(E)
+        # Mark committed only after the receipt and staged directories agree.
+        (tx/"COMMITTED").write_text("verified",encoding="utf-8")
+        mutating = False
+        return 0
+    finally:
+        if mutating:
+            # Quarantine changed files first, then atomically restore backups.
+            # No user file is deleted; failure artifacts remain outside engine input/work.
+            for i,path in enumerate(paths):
+                ent=journal[str(i)]
+                if ent["existed"] and path.is_file() and sha(path)==ent["sha256"]: continue
+                if ent["existed"] and "backup" not in ent:
+                    raise RuntimeError("existing clip unexpectedly changed; transaction remains ACTIVE")
+                if path.exists():
+                    os.replace(path,tx/("quarantine_"+str(i)))
+                if ent["existed"]:
+                    restore=tx/("restore_"+str(i))
+                    shutil.copy2(tx/ent["backup"],restore)
+                    os.replace(restore,path)
+                    if sha(path)!=ent["sha256"]: raise RuntimeError("transaction restore hash mismatch")
+            input_receipt(E)
+            (tx/"ROLLED_BACK").write_text("verified",encoding="utf-8")
+        # Move the temporary lock into the journal; never delete user data.
+        os.replace(marker,tx/"FINISHED")
+
 def edit_workspace():
     job=os.environ.get("EDIT_JOB")
     if not job: return W/"edit"
@@ -246,6 +338,8 @@ def main(a):
         if a[0] == "cycle": return go(PY, "tools/cycle.py", *a[1:], cwd=X)
     if c == "edit" and a:
         gate("edit"); E = ed / "unstable_engine"; N = "UNSTABLE_SMP_EDIT_ENGINE_ALL_IN_ONE.txt"
+        if regular_path(E/".add_transactions"/"ACTIVE").exists():
+            die("interrupted/in-progress add transaction: preserve the job and inspect .add_transactions/ACTIVE before editing")
         if a[0] == "setup" and len(a) == 3:
             pairs,requested,reuse=input_preflight(E,a[1],a[2])
             ed.mkdir(parents=True,exist_ok=True)
@@ -271,15 +365,7 @@ def main(a):
             input_receipt(E)
             return go(PY, K / "2 Tools/keep_good.py", E, *a[1:], cwd=E)
         if a[0] == "add" and len(a) == 3:
-            old = input_receipt(E); clip = pathlib.Path(a[1]).resolve(); marks = pathlib.Path(a[2]).resolve()
-            if not clip.is_file() or not marks.is_file(): die("clip or marks not found")
-            code = go(PY, K / "2 Tools/add_footage.py", E, clip, marks, cwd=E); new = regular_path(E / "input" / clip.name)
-            if code: return code      # nothing was taken, so the receipt stays as it is
-            if sha(new) != sha(clip): die("the clip in input/ is not the clip you gave me, the receipt was not changed")
-            if new.is_file() and clip.name not in {x["name"] for x in old["input"]}:   # the receipt has to know the new clip, or the next "edit fix" refuses the whole folder
-                old["input"].append({"relative": clip.name, "name": clip.name, "sha256": sha(new)}); expected_files(old); tmp = E / "INPUT_SOURCE_MANIFEST.new"
-                tmp.write_text(json.dumps(old, sort_keys=True), encoding="utf-8"); os.replace(tmp, E / "INPUT_SOURCE_MANIFEST.json")
-            return code
+            return edit_add_transaction(E,a[1],a[2])
     if c in ("job", "jobs"): return go(PY, K / "2 Tools/kit.py", *((["new"] + a[1:]) if a[:1] == ["new"] else [c] + a))
     if c == "where" and a:
         q = " ".join(a).lower(); D = H / "Port/ALREADY THERE.csv"; [print(p.relative_to(H).as_posix()) for p in sorted(H.rglob("*")) if p.is_file() and q in p.name.lower()]

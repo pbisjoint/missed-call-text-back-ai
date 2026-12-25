@@ -71,3 +71,4 @@ Seen and not good yet: at night the fight is too dark, and the view turns like a
 - **Human hand:** in the camera mod itself (`hum`, `Cam.java` `hand()`), late eyes, quick flicks, tremor. Fingers too: keys change late and stay down (`act.py` `fingers`). A panic throw needs `hum=False` for a moment, otherwise he turns too slowly.
 - A fight that runs for minutes without a totem pop: the hits do not hurt. Look at the numbers after 60 s, not after the take.
 - Change something in `mod/src/film/*.java`: `python mailbox/tools/build_cam_mod.py <minecraft folder>`, needs a JDK 21.
+- **Where the sound is:** `raw/<clip>.mkv` is silent, always. The real sound of the game lies beside it as `raw/<clip>.s16` (44100, stereo, 16 bit). `cut/mix.py` reads it by itself. By hand: `ffmpeg -f s16le -ar 44100 -ac 2 -i raw/x.s16 -i raw/x.mkv -map 1:v -map 0:a -c:v copy -c:a aac x.mp4`. Empty? Then the game has no sound files, run `RUN.py minecraft setup`.

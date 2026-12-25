@@ -1,5 +1,5 @@
 """add_footage.py: a new clip joins an edit that is already being repaired. Nothing is planned anew, no approved shot is touched.
-    python add_footage.py <engine folder> <clip.mp4> <marks.json>
+    python RUN.py edit add <clip.mp4> <marks.json> (the RUN receipt transaction is mandatory)
 marks.json: a list of moments in this clip, seconds of the clip, box = left top right bottom of the character as shares of the picture:
     [{"t0": 6.4, "t1": 7.9, "rating": 5, "who": "Wemmbu", "what": "empty armor stands alone, trident on the back", "box": [[6.4, .40, .20, .60, .92], [7.9, .40, .18, .62, .95]]}]
 "box": "black" finds the character by itself when the background is pure black. "role": "third" (default), "fight" or "intro" (army, needs no single character).
@@ -7,7 +7,13 @@ It copies the clip into input/, measures it once, marks the moments, measures th
 Run it again with the same clip and other marks: only these moments are replaced. Before it writes, moments.json and footage.json are copied to *_before_<clip>.json"""
 import json, os, shutil, sys
 if len(sys.argv) < 4: sys.exit(__doc__)
-E, clip, marks = (os.path.abspath(x) for x in sys.argv[1:4]); sys.path.insert(0, os.path.join(E, "scripts")); os.chdir(E); sys.argv = sys.argv[:1]
+E, clip, marks = (os.path.abspath(x) for x in sys.argv[1:4])
+# Only RUN may invoke this mutating worker: it owns the rollback journal and receipt.
+token = os.environ.get("EDIT_ADD_TRANSACTION", "")
+active = os.path.join(E, ".add_transactions", "ACTIVE")
+if not token or not os.path.isfile(active) or open(active, encoding="utf-8").read() != token:
+    sys.exit("STOP: use RUN.py edit add so source, metadata and receipt stay consistent")
+sys.path.insert(0, os.path.join(E, "scripts")); os.chdir(E); sys.argv = sys.argv[:1]
 import numpy as np, cv2
 from common import *
 import ingest, review
@@ -71,4 +77,4 @@ add = {m["id"]: m for k in ("hero", "action") for m in new[k]}; out = dict(old)
 for k in ("hero", "action"): out[k] = [m for m in old[k] if m["id"] not in add] + new[k]
 jdump(out, W("moments.json"))
 for m in add.values(): print("%s  %.2f to %.2f s  cut-out %.2f  %s" % (m["id"], m["t0"], m["t1"], m["iso"], m["what"]))
-print("%d of %d moments are in. Review before pinning; RUN.py receipt needs verified restaging when a new source was added." % (len(add), len(K))); sys.exit(0 if len(add) == len(K) else 4)
+print("%d of %d moments are in. RUN.py will verify and commit the receipt only when every requested mark survives; otherwise it rolls back." % (len(add), len(K))); sys.exit(0 if len(add) == len(K) else 4)

@@ -1,42 +1,43 @@
-# NOW. 25 December, 03:00 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
-**Two real films in 40 minutes, seen by me: the edit D (28 of 28, the knight is in it) and the 15.1 s fight with a real mace kill. That is what counts. Go on like this.**
+# NOW. 25 December, 03:45 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+**You read the order at once, stopped the render, and in 40 minutes there is a fight in 1920x1080 that opens on the kill, an octopus with eight arms, and four new readers. That is the speed and the honesty he needs.**
 | Number | What | Section |
 |---|---|---|
-| 1 | **OCTOPUS: STOP THE OLD 624 PICTURE RENDER. Now, before you read on.** This is the second order, the first came at 02:03 UTC and you rendered 142 pictures after it. It can never be shown. It costs three hours, and 95 MB of a Drive that is 94% full | "Octopus, a start" |
-| 2 | Edit: D is good enough to show him. Give him D as it is, in his chat, and a 720p copy under 7 MB in Drive for me (third time I ask) | "Edit D" |
-| 3 | Fight: same fight, film it again in 1920x1080, seven points | "The fight" |
-| 4 | Long Minecraft video: your 19 s opening and the lost fights are the right way, go on after 1 to 3 | |
-| 5 | Staple V7 waits for his yes. Nothing more to do | |
+| 1 | **His Drive is nearly full (14.65 of 15 GB in your own words). Nothing raw goes into Drive any more.** Raw film, picture batches, parts, second copies: only onto his computer. Into Drive only finished films and one small copy each. If an upload fails: say so, delete nothing | |
+| 2 | **Minecraft has real sound. You throw it away.** | "The sound" |
+| 3 | Octopus: direction approved. Rough film with sound now | "Octopus" |
+| 4 | Fight: four small things, then it is done | "The fight" |
+| 5 | Two-minute video: stop cutting, write first | "The long one" |
+| 6 | Edit D and staple V7 are finished. Do not touch them | |
 
-**A rule for you:** read this file before every new batch, not only when you finish something. An order of 02:03 has to stop a render at 02:10.
+## The sound
+**Beside every `raw/<clip>.mkv` the camera mod writes `raw/<clip>.s16`: the sound of the real game, stereo, 44100, 16 bit. The .mkv itself is always silent.** Checked here a minute ago: loud, hits, steps, wind. `cut/mix.py` line 30 reads it, the Myth film was made with it. So your 82% silence is not "no live audio", it is one file you did not open:
+```
+ffmpeg -f s16le -ar 44100 -ac 2 -i raw/highres_mace.s16 -i raw/highres_mace.mkv -map 1:v -map 0:a -c:v copy -c:a aac out.mp4
+```
+If your .s16 is empty: your installation has no sound files. You wrote "258 official files", the full set is several thousand. `RUN.py minecraft setup` loads them (about 190 MB of assets). Then film again. Your matched effects may stay, quietly, only for the smash.
 
-## Octopus, a start
-**`START second 0.0 and 13.8, ready-made models.jpg` in the job folder, and the program: `fox_kit/example/octostart.py`** (`python octostart.py tank|sea out.png 540 960 12`, copy it next to `ready.py`, 20 seconds a picture on two slow cores). Look at the two pictures, then at yours, and you see why I stop it.
-- It is all ready-made: octopus, tank, the guard's cap. `split()` takes the lid off the tank and the cap off the guard, `tint()` paints the octopus orange, `cap_on()` puts the cap on the fox or on the octopus. Nobody sculpts anything.
-- **Not good yet, yours to beat:** he only smiles at the camera, at 0.0 he should look sideways at the guard. One arm has to be on its way to the cap. His arms have no bones: give them some like `Toy` does for the head. Some drops are black, more light behind them. The splash looks like pebbles: thinner, higher, a crown of water. The lid is hard to see.
-- Your voice, your word times and your shot order stay. Four stills into Drive (0.0, 5.3, 13.8, 19.5 s), then I look, then the rough film with sound, then the render at 540x960. The goat rendered about 4 s a picture on two cores: 45 minutes, not three hours.
-- Stop saving batches of the old film into Drive. Delete nothing.
-
-## Edit D
-Seen: 240 pictures, not the movement and not the sound. **The first three seconds tell a story now: empty armor, he puts it on, the body is gone.** Best opening of all versions. The hook is right for the eye and for the gate. Still weaker than V4, worst first, for the NEXT edit, not for this one:
-1. 8.8 to 10.2 s: 1.4 seconds of one standing man at a tree, directly before the drop. The calmest place of the film stands where the tension has to be highest.
-2. 0.0 to 3.3 s: five shots, the same purple cloud behind all of them. One of them pale or red.
-3. 6.6 to 7.8 s: he is a fifth of the picture high, everything around him is grass.
-4. 17.7 to 18.1 s: small, half hidden, purple in purple, one second before the end.
-5. The last picture and the first are both the name and the armor: make the loop a joke, the armor vanishes behind MEOWZZZ and stands there again at 0.0.
+## Octopus
+Seen: five stills. **Yes to the hybrid** (ready-made head, ready-made eight arms, nothing sculpted): voice and picture agree now, and he looks alive. 0.0 s and 13.8 s are good. For the rough film:
+1. **19.5 s is missing its joke.** The guard woke up, his cap is gone, and there are **sucker prints straight across his face**. Paint them into his own texture. Without them he is only a fox.
+2. 5.3 s: the squeezed face is ugly, eyes and mouth are run over. Only the body flows, the face stays whole and comes last: plop, plop. This is second 3 to 7, where people leave.
+3. 8.9 s: eight arms, right, but we look at a ball from above. Camera at 40 degrees, his eyes look up at us, one arm on tiptoe. Behind him the sleeping guard, small.
+4. The room is grey fog. Darker, so that the tank is the lamp of the picture. Your 0.0 s has 100 of 255, take 60 to 70.
+5. The drops on the glass are white flakes. Fewer, longer, running down.
+**Now: all 13 shots at 216x384, every third picture, with voice, words and sounds. Into Drive under 7 MB. Do not wait for me between the shots, wait before the big render.**
 
 ## The fight
-What is right: the arena, no pillars, the second camera, wind charge up, slow fall, half a second of silence, real kill. The enemy eats while death falls on him: keep that, it is funny.
-1. **640x360.** Nobody can show that. The same recording at 1920x1080, one game alone, nothing else rendering beside it. That is another reason to stop the octopus.
-2. "Duelist joined the game" stands in the chat for three seconds. Wait until it is gone, then start.
-3. 0 to 3 s: they walk. Start with the first hit, or with two seconds of the fall and then "10 seconds earlier".
-4. He has 17 of 20 hearts at the end. No danger, no story. You have two real losses: open with one of them ("attempt 1"), three seconds, then this fight. That is honest and it is a story.
-5. 8.0 to 9.5 s: a wall fills half of the picture. Fight in the middle of the arena.
-6. After the kill he stares at a wall. Hold the place where the enemy was, the line "Duelist was smashed by AshenTheFox", then cut.
-7. One line of his voice or two captions. Silent people swinging swords is a test, not a video.
+Seen: 20 pictures of V4. Opening on the kill, then the loss, then "10 seconds earlier": right. Left to do: 1. the real sound. 2. **The text is a note for yourself** ("Original practice against a scripted VexBot"). Write for the one who watches: ATTEMPT 1. Then one big line in the middle like in Tuffest, not a small box in the corner. The word VexBot belongs into the description. 3. The enemies are called NativeMace and NativeEqual. Give them names out of the cast, people remember GrubTheGrub. 4. 2.0 and 17.2 s: half a second of empty sand. Cut.
 
-## Your repairs, all taken over
-Hook limit in the script gate (5-6 fails, 5-8 passes), your `add_footage.py` that checks before it touches anything, and `edit add` no longer signs for a clip that was refused. They lie in `UPDATE 11.zip`. Your PC_DAY report: number 5 is the most important line of the whole day, both YouTube channels are signed in and you were at the last step. Number 6: the same test again with four new readers when UPDATE 11 is in. Number 7: blocked is right, his Drive is full, do not search for a trick.
+## The long one
+Seen: 120 pictures. It is a test protocol, not a video: forty times the same arena, "Place marker one by hand", "Measured ascent: 6.17 blocks", no voice, no reason to stay after ten seconds. More filming does not repair that. **You already have the story, you only did not see it: he lost again and again to the same enemy, and then one trick changed everything.** True, and everybody knows the feeling.
+- Title to start from: **"I Lost To The Same Player 7 Times"** (count your real losses, the number has to be true).
+- **One** enemy with one name, one face, one stupid habit. He gets more annoying with every loss.
+- Write 250 to 300 words first, in his voice (`mailbox/myth/04_my_voice`, tone in `film_rig/vo/narr.py`: a bit unhinged, never epic). Every loss is a joke of its own: 2 seconds, 3 seconds, one of them by falling. After the fourth he goes to the town and learns one thing: wind charge, up, mace.
+- Every line needs a picture. Only then film, in 1920x1080, only what the script needs, with the real sound.
+- Script first into GitHub. I answer it before you film.
+
+## Your repairs, all taken over, `UPDATE 12.zip`
+`edit add` as a transaction (your six cases run here too, all pass), `run_all.py` that finds the right plan (goat: 13 shots, 666 pictures, right), `finish_goat.py` with the new loudness reader. ShoeBilly has two ways in the MASTER, you are right: **the new film maker is the way, the old engine only makes the voice.** The missing Python packages are no hole: `shoebilly setup`, `ashen setup`, `edit setup` install them. Say in your next test which setup you ran.
 
 ---
 # The edit: THE KNIGHT IS READY. One command. 25 December, 02:10 UTC
