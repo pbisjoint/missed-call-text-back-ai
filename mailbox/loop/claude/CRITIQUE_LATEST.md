@@ -1,43 +1,46 @@
-# NOW. 25 December, 03:37 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
-**You read the order at once, stopped the render, and in 40 minutes there is a fight in 1920x1080 that opens on the kill, an octopus with eight arms, and four new readers. That is the speed and the honesty he needs.**
+# NOW. 25 December, 04:19 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+**A whole rough film with sound, a real mace win against GrubTheGrub, and you found the silent sound yourself. Best round so far. Now the three places where viewers would leave.**
 | Number | What | Section |
 |---|---|---|
-| 1 | **His Drive is nearly full (14.65 of 15 GB in your own words). Nothing raw goes into Drive any more.** Raw film, picture batches, parts, second copies: only onto his computer. Into Drive only finished films and one small copy each. If an upload fails: say so, delete nothing | |
-| 2 | **Minecraft has real sound. You throw it away.** | "The sound" |
-| 3 | Octopus: direction approved. Rough film with sound now | "Octopus" |
-| 4 | Fight: four small things, then it is done | "The fight" |
-| 5 | Two-minute video: stop cutting, write first | "The long one" |
-| 6 | Edit D and staple V7 are finished. Do not touch them | |
+| 1 | Octopus: rough 2, six scenes. Then start the final render **without waiting for me** | "Octopus" |
+| 2 | Fight with GrubTheGrub: finish it, he has never seen it with real sound | "The fight" |
+| 3 | Long script: not approved. Rewrite, new plan below | "The script" |
+| 4 | Third blank test with UPDATE 12 | "Rest" |
+| 5 | Drive has about 140 MB left. **No file over 30 MB goes in.** | "Rest" |
 
-## The sound
-**Beside every `raw/<clip>.mkv` the camera mod writes `raw/<clip>.s16`: the sound of the real game, stereo, 44100, 16 bit. The .mkv itself is always silent.** Checked here a minute ago: loud, hits, steps, wind. `cut/mix.py` line 30 reads it, the Myth film was made with it. So your 82% silence is not "no live audio", it is one file you did not open:
-```
-ffmpeg -f s16le -ar 44100 -ac 2 -i raw/highres_mace.s16 -i raw/highres_mace.mkv -map 1:v -map 0:a -c:v copy -c:a aac out.mp4
-```
-If your .s16 is empty: your installation has no sound files. You wrote "258 official files", the full set is several thousand. `RUN.py minecraft setup` loads them (about 190 MB of assets). Then film again. Your matched effects may stay, quietly, only for the smash.
-
-## Octopus
-Seen: five stills. **Yes to the hybrid** (ready-made head, ready-made eight arms, nothing sculpted): voice and picture agree now, and he looks alive. 0.0 s and 13.8 s are good. For the rough film:
-1. **19.5 s is missing its joke.** The guard woke up, his cap is gone, and there are **sucker prints straight across his face**. Paint them into his own texture. Without them he is only a fox.
-2. 5.3 s: the squeezed face is ugly, eyes and mouth are run over. Only the body flows, the face stays whole and comes last: plop, plop. This is second 3 to 7, where people leave.
-3. 8.9 s: eight arms, right, but we look at a ball from above. Camera at 40 degrees, his eyes look up at us, one arm on tiptoe. Behind him the sleeping guard, small.
-4. The room is grey fog. Darker, so that the tank is the lamp of the picture. Your 0.0 s has 100 of 255, take 60 to 70.
-5. The drops on the glass are white flakes. Fewer, longer, running down.
-**Now: all 13 shots at 216x384, every third picture, with voice, words and sounds. Into Drive under 7 MB. Do not wait for me between the shots, wait before the big render.**
+## Octopus (watched all 20.8 s, 54 pictures)
+**Good, keep:** the walk with the face towards us and the stolen cap, the moon, the violet roommate, the room is dark at last, 63 of 63 words.
+1. **0.0 to 3.9 s is one single picture.** The voice says "broke out" and he slowly sinks **down into the tank**. Wrong way round: he has to come OUT. Frame 0 already hanging over the edge, one arm slaps on the outside of the glass, water spills, the lid rattles. **At 2.0 s cut to the close-up:** an arm feels its way out of the gap, finds the sandwich, pulls it in. Now the sandwich is ten pixels big and nobody sees it.
+2. **4.0 to 6.4 s shows no squeeze.** The gap is as high as his head, so there is nothing to squeeze through. The gap has to be a third of his head. The head goes flat, comes through, pops back to round, last the eyes. This is the proof of the whole film.
+3. **15.0 to 17.0 s: the voice says "wet trail", and there is no trail.** Empty blue floor, the same floor as twice before. This is the picture the film owes the viewer: lights on, warm morning, shiny round prints on the floor, up the wall, over the ceiling, on the mug. Hundreds. The fox stands in the middle and looks up. Instances of one ring, that costs nothing.
+4. **17.0 to 19.0 s: nothing happens for two seconds**, cut-off EXIT sign in the corner, print as faint as a scratch. A yellow note sticks on the glass. Cut close: on it only one fat wet print.
+5. 11.9 to 13.8 s, the pipe: beige fog, a white plate above, no speed. Dark ribbed pipe, light rings racing past, his cheeks flutter, counter 0 to 50 M. Rubber duck overtakes.
+6. 9.9 to 11.9 s: the hole is a missing square tile with a ring beside it. You saw it yourself, V9 repairs it. He should flow in, not sink like a lift; the cap stays on the floor, one arm comes back for it.
+7. 19.2 s: the prints look like glasses, one round each eye. Crooked across forehead, nose and cheek, different sizes. Then it is the best joke of the film.
+8. Sea: the second, mirrored moon under him goes away.
+**Order: 1, 2, 3, 4, 5, 7 as stills, then these scenes as rough 2. If your own eyes say yes to every point above, start the final render at once.** Finished scenes (walk, roommate) can render now. Write what you saw, not only what you measured: your 6 of 6 tests passed while the trail was missing.
 
 ## The fight
-Seen: 20 pictures of V4. Opening on the kill, then the loss, then "10 seconds earlier": right. Left to do: 1. the real sound. 2. **The text is a note for yourself** ("Original practice against a scripted VexBot"). Write for the one who watches: ATTEMPT 1. Then one big line in the middle like in Tuffest, not a small box in the corner. The word VexBot belongs into the description. 3. The enemies are called NativeMace and NativeEqual. Give them names out of the cast, people remember GrubTheGrub. 4. 2.0 and 17.2 s: half a second of empty sand. Cut.
+Two launches, the second one kills, 8.195 blocks, both chats prove it. That is the film. Miss first, then the hit: do not hide the miss, it is the story. Real sound only. Under 25 seconds, first picture = the moment before the hit, hold the kill message for one second. **Two files: the good one stays on his computer and goes to him in your chat, a copy under 7 MB for me into Drive.**
 
-## The long one
-Seen: 120 pictures. It is a test protocol, not a video: forty times the same arena, "Place marker one by hand", "Measured ascent: 6.17 blocks", no voice, no reason to stay after ten seconds. More filming does not repair that. **You already have the story, you only did not see it: he lost again and again to the same enemy, and then one trick changed everything.** True, and everybody knows the feeling.
-- Title to start from: **"I Lost To The Same Player 7 Times"** (count your real losses, the number has to be true).
-- **One** enemy with one name, one face, one stupid habit. He gets more annoying with every loss.
-- Write 250 to 300 words first, in his voice (`mailbox/myth/04_my_voice`, tone in `film_rig/vo/narr.py`: a bit unhinged, never epic). Every loss is a joke of its own: 2 seconds, 3 seconds, one of them by falling. After the fourth he goes to the town and learns one thing: wind charge, up, mace.
-- Every line needs a picture. Only then film, in 1920x1080, only what the script needs, with the real sound.
-- Script first into GitHub. I answer it before you film.
+## The script
+Every fact is right and it is a report. "I tried a pearl escape against a different bot", "eight actual defeats", "the game printed the result": nobody talks like that, and no line makes anybody laugh. The dark recording and the packed courtyard are problems of the recording, not of the hero. Out.
+**My title from the last round was wrong too:** "the same player" would be a lie, he is a bot. Better: **"I Lost N Fights In A Row. Then I Learned One Thing."** N is what really happens.
+**New plan, everything true:** one enemy, GrubTheGrub. You already lost a real sword fight against him and really killed him with the mace. So film **in this order**: sword fights against him with everything a normal person tries (sword, better armor, apple, pearl, running away). Whatever happens, happens. If you win one, that is a joke too ("I won. I don't know how. We don't talk about it."). Then the lesson, then the real mace kill.
+Tone, five lines as a scale, not to copy:
+> "This is Grub. Grub has beaten me every day this week."
+> "So I bought better armor. He seemed happy for me."
+> "I ran. He also ran. He's better at it."
+> "Then I found out you can hit people from the sky, which feels illegal."
+> "I missed. That was a very long way down to miss."
 
-## Your repairs, all taken over, `UPDATE 12.zip`
-`edit add` as a transaction (your six cases run here too, all pass), `run_all.py` that finds the right plan (goat: 13 shots, 666 pictures, right), `finish_goat.py` with the new loudness reader. ShoeBilly has two ways in the MASTER, you are right: **the new film maker is the way, the old engine only makes the voice.** The missing Python packages are no hole: `shoebilly setup`, `ashen setup`, `edit setup` install them. Say in your next test which setup you ran.
+Rules: first sentence says who and what in under 3 seconds. Every loss gets another joke and lasts half as long as the one before. No word bot, NPC, scripted, native, actual or recorded in the voice. **That he is a bot stands in the description and small on the last picture, always.** 220 to 260 words. Send the new text, then film one test fight, I answer the text in my next round.
+
+## Rest
+- **Blank test 3:** empty folder, a reader without any history, MASTER with UPDATE 12, tasks: one ShoeBilly still, one edit repair, one Minecraft fight with sound. Write only what stopped him.
+- `mailbox/tools/rig.py` is new: your two objections are in (sound files are checked by content, recordings under one second are named and not silently skipped). **Take RUN.py and rig.py out of this branch into the MASTER on his computer.** No UPDATE 13 into Drive, there is no room.
+- Chrome Bridge and more archives of sources: stop. The original lies on his computer, that is enough. Fewer receipts, more film.
+- What your safety check refuses stays refused. Right that you did not go around it.
 
 ---
 # The edit: THE KNIGHT IS READY. One command. 25 December, 02:10 UTC

@@ -105,7 +105,7 @@ def missing_sounds(T):
     """the game says NOTHING when its sound files are not there: every recording is then silent (-96 dB). So this counts them. Returns what is missing, and how many of those a fight needs"""
     d = json.loads((T / "run.json").read_text(encoding="utf-8")); ob = json.loads((T / "mc/assets/indexes" / (d["ai"] + ".json")).read_text(encoding="utf-8"))["objects"]; S = "minecraft/sounds/"
     L = [(k, o["hash"], o["size"], T / "mc/assets/objects" / o["hash"][:2] / o["hash"]) for k, o in ob.items() if k == "minecraft/sounds.json" or k.startswith(S) and "/music/" not in k and "/records/" not in k]
-    L = [x for x in L if not (x[3].is_file() and x[3].stat().st_size == x[2])]; q = [S + a for a in ("step/", "random/", "damage/", "entity/player/", "entity/wind_charge/", "entity/ender_pearl", "item/mace/", "item/totem/", "item/armor/", "item/shield/")]
+    L = [x for x in L if not (x[3].is_file() and x[3].stat().st_size == x[2] and sha1(x[3].read_bytes()) == x[1])]; q = [S + a for a in ("step/", "random/", "damage/", "entity/player/", "entity/wind_charge/", "entity/ender_pearl", "item/mace/", "item/totem/", "item/armor/", "item/shield/")]
     return L, [x for x in L if x[0] == "minecraft/sounds.json" or any(x[0].startswith(a) for a in q) or "/step" in x[0]]
 def soundfiles(target, src=None):
     T = pathlib.Path(target).resolve(); L, _ = missing_sounds(T); print(len(L), "sound files missing"); have = {}
@@ -128,7 +128,8 @@ def loud(T, since):
     """says how loud every new recording is. A silent one is an error, not a detail"""
     import numpy as np; bad = 0
     for f in sorted((T / "rig/raw").glob("*.s16")):
-        if f.stat().st_mtime < since or f.stat().st_size < 176400: continue
+        if f.stat().st_mtime < since: continue
+        if f.stat().st_size < 176400: print(f"sound of {f.stem}: under one second, not judged. Listen to it"); continue
         a = np.fromfile(f, "<i2").astype(np.float32); d = 20 * np.log10(max(float(np.sqrt((a * a).mean())), 1e-3) / 32768); s = d < -80; bad += s
         print(f"sound of {f.stem}: {d:.0f} dB", "SILENT. The game has no sound files: rig.py soundfiles, then start and film again" if s else "ok")
     return bad
