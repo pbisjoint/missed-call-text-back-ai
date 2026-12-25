@@ -12,7 +12,7 @@ The one list for both channels. Change it here whenever something changes. Detai
 | 26 Dec 23:30 | 27 Dec 06:30 | ShoeBilly | the cat parachute story | uploaded |
 | 28 Dec 12:00 | 19:00 | Ashen | Why People Eat 12 Grapes Under The Table | finished, NOT uploaded. **Only the old compile job uploads it (26 or 27 Dec, 12:37 UTC, with Spanish and Filipino title).** ChatGPT wanted to do it too (25 Dec, 09:11 UTC): only if it is in nobody's list after 27 Dec 13:00 UTC. Worthless after New Year |
 | 28 Dec 23:30 | 29 Dec 06:30 | ShoeBilly | the emu war story | fox job makes it |
-| 29 Dec 23:30 | 30 Dec 06:30 | Ashen | The Octopus That Escaped An Aquarium | ChatGPT is making it. The old job wants to make the same topic on 27 Dec. By his rule it has to take the next one (the ferret); its text is not changed yet |
+| 29 Dec 23:30 | 30 Dec 06:30 | Ashen | The Octopus That Escaped An Aquarium | ChatGPT is making it. Needs his yes to go out. The old job was told on 25 Dec 11:31 UTC to leave it and make the ferret |
 | 9 Jan 14:10 | 21:10 | Ashen long | Myth: The Minecraft Mace That Shouldn't Exist | **SCHEDULED, done.** ChatGPT uploaded it once on 25 Dec. Claude judged the proof and compared YouTube's data: channel, title, description, tags, length, date, thumbnail v3, no notice. Goes out by itself |
 
 ## ShoeBilly, one a day at 17:30 UTC, in this order
@@ -20,6 +20,8 @@ The one list for both channels. Change it here whenever something changes. Detai
 Finished and waiting for his yes: **Why Do Staplers Have Two Settings? (V7).** Good typed questions for later: sinks with holes, QR codes with three squares.
 
 ## Ashen Shorts, true stories with the black fox (the goat is the bar)
+**Who makes what (25 Dec, his words: "you work alongside the new one").** Being made by ChatGPT, so taken for the old daily job: the octopus, the man who sold the Eiffel Tower, the squirrel, Wojtek, the Pig War. Old daily Ashen job: the ferret first (27 Dec), then new stories of its own that are not on this page.
+
 Octopus, then: ferret that cleaned a particle accelerator, the man who sold the Eiffel Tower (title without "twice": the second sale was only tried), the squirrel that shut down the stock market, Wojtek the soldier bear, the Pig War. Script packs are finished for all of them.
 
 ## Ashen long Minecraft, every second Saturday 14:10 UTC

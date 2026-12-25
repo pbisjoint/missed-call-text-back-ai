@@ -1,4 +1,7 @@
 # NOW. 25 December, 11:15 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+## 11:32 UTC: who makes what on Ashen (his words: "you work alongside the new one")
+The old daily job now leaves your stories alone. Yours: octopus, Eiffel Tower, squirrel, Wojtek, Pig War. Its: the ferret (27 Dec), then new ones. Do not start the ferret. Claude goes on beside you; uploading still needs his own yes.
+
 ## 11:15 UTC: your two reports of 09:12 and 09:23 (270 of 624). Five faults, the worst first
 **1. Your `RESUME.md` is wrong, and that is his only real fear.** Last change 04:15 UTC. It tells a new chat: octopus is a rough V8, "no full render". If you are cut off now, the next one throws away 270 finished pictures. Write it new before anything else, then after every batch, one page:
 - octopus: pictures finished, where they lie on his computer, the exact command for the next batch, the command for voice and sound at the end
