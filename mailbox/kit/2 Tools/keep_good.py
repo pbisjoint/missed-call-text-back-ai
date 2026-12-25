@@ -11,6 +11,8 @@ and "drop": true forbids the whole moment, also the parts that were good.
                                                               Only for this run. The other minimums still count, the pinned shot is shown to you like every new one
 
     python keep_good.py <engine folder> --colours             a repair that is already running: gives every chorus shot you have NOT approved yet a new colour behind him (see colours() below). Approved ones stay
+    python keep_good.py <engine folder> --colours all         the same when everything is approved already: only the colours behind him change, moment, cut and size stay. Every changed shot has to be looked at once more. The plan before it: work/plan_before_colours.json
+    python keep_good.py <engine folder> --colours 14:blue 11:fog   YOUR eyes choose: place:colour, places counted from 0. Colours: fog, purple, magenta, blue, red, orange, green, crimson. Goes together with "all"
 
 What it does: approved shots stay exactly as they are (one exception: a pose standing longer than 1.6 s in the build is cut in two and shown to you again). Only the rejected ones
 are replaced: moments not yet in the edit first, then approved shots of older versions, then unused stretches of clean footage. Every shot whose length, speed or file changed is shown to you again.
@@ -266,13 +268,13 @@ def options(i, S, taken, noise):
             if hit: break
     return sorted(out, key=lambda o: -o[0])
 
-def colours(T, places, say):
+def colours(T, places, say, again=False):
     """the colour behind him, for shots nobody approved yet. The engine mixes colours when it plans, a repair took the colour of the old place: after the Wemmbu repair 9 of 17 chorus shots were purple
     behind a purple man, none blue, none in pale fog, and the best face of all versions (pink against cold blue) stood on pink. In his samples about 1 chorus shot in 5 is pale fog, "which makes the dark ones hit harder"."""
     ang = lambda a, b: min(abs(a - b), 360 - abs(a - b)); base = style.HUE_DEG.get(plan["theme"], 266); LOOK = ("mode", "hue", "rush", "glow", "rim", "particles"); ch = [i for i, s in enumerate(T) if s["phase"] != "A"]; mine = []
     for i in ch:
         s = T[i]
-        if i not in places or verdict(s)[0] is True: continue
+        if i not in places or (verdict(s)[0] is True and not again): continue
         g = [g for g in store["good"].values() if g["moment"] == s["moment"] and g["phase"] == s["phase"] and len(str(g.get("keep_because", "")).split()) >= 8 and span(g)[0] - 0.05 <= span(s)[0] and span(s)[1] <= span(g)[1] + 0.05]
         if g: s.update({f: copy.deepcopy(g[0][f]) for f in LOOK if f in g[0]})   # the one you called the strongest keeps the look you saw
         else: mine.append(i)
@@ -284,8 +286,8 @@ def colours(T, places, say):
     W_ = style.THEMES[plan["theme"]]; share = {h: 0.5 * w + 0.5 / len(W_) for h, w in W_}; solid = [i for i in ch if T[i]["mode"] == "solid"]; todo = [i for i in mine if i in solid]; n = {h: sum(T[i]["hue"] == h for i in solid if i not in todo) for h in share}
     for i in sorted(todo, key=lambda i: (i not in soft, i)):   # shots that were approved with their colour keep it as long as there is not too much of it
         s = T[i]; near = [T[j]["hue"] for j in (i - 1, i + 1) if 0 <= j < len(T) and T[j]["mode"] == "solid" and (j not in todo or j in soft or j < i)]; his = M.get(s["moment"], {}).get("shue"); his = base if his is None else his
-        if not (i in soft and s["hue"] in share and n[s["hue"]] < share[s["hue"]] * len(solid) and s["hue"] not in near):
-            s["hue"] = max(share, key=lambda h: min(ang(his, style.HUE_DEG[h]), 90) / 90.0 - 1.2 * n[h] / (share[h] * len(solid)) - 1.5 * (h in near)); s["rim"] = s["hue"]
+        if not (i in soft and s["hue"] in share and n[s["hue"]] < share[s["hue"]] * len(solid) and s["hue"] not in near and not (again and ang(his, style.HUE_DEG[s["hue"]]) < 34)):   # 34 degrees: the engine's own rule, nobody stands in front of his own colour
+            s["hue"] = max(share, key=lambda h: min(ang(his, style.HUE_DEG[h]), 90) / 90.0 - 1.2 * n[h] / (share[h] * len(solid)) - 1.5 * (h in near) - 2.0 * (again and ang(his, style.HUE_DEG[h]) < 34)); s["rim"] = s["hue"]
         if s["hue"] in n: n[s["hue"]] += 1
 
 def solve(p, S, free, rnd):
@@ -312,10 +314,22 @@ def usable(S, free):
     kept = {i: S[i] for i in range(len(S)) if i not in free}
     return {s["moment"] for s in kept.values()} | {o[1]["moment"] for i in free for o in options(i, S, kept, lambda: 0) if clean(o[1], False)}
 
-recolour = [i for i, (o, _) in enumerate(state) if o is None and S[i]["phase"] != "A"] if "--colours" in A else []
-if recolour:
-    before = [(s["mode"], s["hue"]) for s in S]; colours(S, recolour, {}); made |= {i for i in recolour if (S[i]["mode"], S[i]["hue"]) != before[i]}
-    print("new colour behind him:", ", ".join("%.2f s %s %s" % (S[i]["t0"], S[i]["mode"], S[i]["hue"]) for i in sorted(made)) or "nothing to change")
+ALL = "--colours" in A and "all" in after("--colours"); EYE = {}
+for x in after("--colours"):
+    if x == "all": continue
+    a, _, c = x.partition(":")
+    if not a.isdigit() or int(a) >= len(S) or (c != "fog" and c not in style.HUE_DEG): sys.exit("--colours needs all or place:colour, for example 14:blue. Places 0 to %d, colours fog, %s" % (len(S) - 1, ", ".join(style.HUE_DEG)))
+    if S[int(a)]["phase"] == "A": sys.exit("place %s is in the calm first half, there is no colour behind him" % a)
+    EYE[int(a)] = c
+calm = lambda s: s["phase"] == "A" or s["kind"] == "end" or s["trans"]["type"] == "drop" or len(str((got.get(key(s)) or {}).get("keep_because") or s.get("keep_because", "")).split()) >= 8   # drop and ending keep the colour of the theme, the strongest shot keeps its look
+recolour = [i for i, (o, _) in enumerate(state) if i not in EYE and ((o is None and S[i]["phase"] != "A") or (o is True and ALL and not calm(S[i])))] if "--colours" in A else []
+if recolour or EYE:
+    if ALL or EYE: shutil.copy2(W("plan.json"), W("plan_before_colours.json"))
+    before = [(s["mode"], s["hue"]) for s in S]
+    for i, c in EYE.items(): S[i].update(mode="haze" if c == "fog" else "solid", hue="purple" if c == "fog" else c, rim="white" if c == "fog" else c)
+    colours(S, recolour, {i: "approved" for i in recolour if state[i][0] is True}, ALL); made |= {i for i in recolour + list(EYE) if (S[i]["mode"], S[i]["hue"]) != before[i]}
+    print("new colour behind him:", ", ".join("%.2f s %s" % (S[i]["t0"], "pale fog" if S[i]["mode"] == "haze" else S[i]["hue"]) for i in sorted(made)) or "nothing to change")
+elif "--colours" in A: print("--colours: every chorus shot is approved, so nothing was changed. If the colours are still poor: --colours all")
 for i, (name, x) in PIN.items():   # a pin that cannot work says why, before anything is searched
     if not options(i, S, {j: S[j] for j in range(len(S)) if j not in free}, lambda: 0):
         L = S[i]["t1"] - S[i]["t0"]; have = [(M[name]["t0"], M[name]["t1"])] if (M.get(name) or {}).get("box") else [span(g) for g in store["good"].values() if g["moment"] == name]

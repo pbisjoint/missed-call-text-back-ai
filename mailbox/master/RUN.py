@@ -9,7 +9,7 @@
   python RUN.py ashen setup | cycle <name> <step>       Ashen Shorts
   python RUN.py shoebilly setup | cycle <name> <step>   ShoeBilly Shorts (same engine)
   python RUN.py edit setup "<footage folder>" "<songs folder>" | go [engine options]
-  python RUN.py edit fix [--look] [--learn old_plan.json ...] [--pin place:moment:second ...] [--colours]   after the first look at the shots: keeps every approved shot, swaps only the bad ones
+  python RUN.py edit fix [--look] [--learn old_plan.json ...] [--pin place:moment:second ...] [--colours [all] [place:colour ...]]   after the first look at the shots: keeps every approved shot, swaps only the bad ones
   python RUN.py job new <shoebilly|ashen|long|meowzzz> "<name>" | job <folder> | jobs
   python RUN.py words <voice.wav> <script.txt> <out>    exact second of every spoken word. Cut the pictures to THESE times, not to Whisper's
   python RUN.py words --fix <voice folder>             the same for a voice folder of the Shorts engine. New engines do it by themselves in the step "words"
