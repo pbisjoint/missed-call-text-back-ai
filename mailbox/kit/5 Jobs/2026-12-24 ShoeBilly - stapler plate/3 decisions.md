@@ -10,3 +10,4 @@
 | Word times | Whisper, Whisper per line, measured in the sound | measured (`word_times.py`) | one tool more | a word more than 0.05 s beside its sound |
 | First cut | 2.30 s (V4), 1.92 s after the question, 1.70 s on "outward" | 1.70 s: close-up, one big eye looks at its own foot snapping out | the hook gets a cut before the question is finished | more than 25% leave in the first 2 s |
 | "just visiting" | the old take, louder, a new take | new take of the same narrator: two listening models heard "listening" in the old one | the voice is 0.05 s later than planned | none, both models hear it right now |
+| Words from 5.5 to 8.8 s | on the plate (V5), right above his eyes at 0.285, over the press at 0.215 | 0.215: free of his eyes in every picture, so nothing jumps inside the shot | the eye has to go up at the cut and down again | loss from 5.5 to 8.8 s higher than the seconds before |

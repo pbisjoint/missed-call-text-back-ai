@@ -42,9 +42,9 @@ try:
         for im in V:p.stdin.write(im.tobytes())
         p.stdin.close();assert p.wait()==0;L.append(f"file '{d}'\n")
     (tmp/'l.txt').write_text(''.join(L));caps=tmp/'caps'
-    run(sys.executable,HERE/'captions.py',vo,caps,1080,1920,END,env=dict(os.environ,CAPFPS='60',CAP_Y='.70',CAP_Y_AT='5.50-8.80=0.215',CAP_FACES=str(tmp/'faces.json')))
+    run(sys.executable,HERE/'captions.py',vo,caps,1080,1920,END,env=dict(os.environ,CAPFPS='60',CAP_Y='.70',CAP_Y_AT='5.53-8.80=0.215',CAP_FACES=str(tmp/'faces.json')))
     from PIL import Image
-    for a,b in ((8.80,9.05),(13.43,END)):                  # "LINE UP" and "VISITING" must not stand over the next picture
+    for a,b in ((8.80,9.07),(13.43,END)):                  # "LINE UP" and "VISITING" must not stand over the next picture
         for q in range(round(a*60),round(b*60)):Image.new('RGBA',(1080,1920)).save(caps/f'cap_{q+1:04d}.png')
     run('ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',tmp/'l.txt','-framerate',60,'-i',caps/'cap_%04d.png','-i',mix,'-filter_complex',"[0:v]scale=1080:1920:flags=lanczos,eq=contrast=1.05:saturation=1.10,unsharp=5:5:0.45:5:5:0,split[a][b];[b]curves=all='0/0 0.78/0 1/1',scale=270:480,gblur=sigma=9,scale=1080:1920[h];[a]format=gbrp[a1];[h]format=gbrp[h1];[a1][h1]blend=all_mode=screen:all_opacity=0.35,format=yuv420p[v];[v][1:v]overlay=0:0:format=auto,format=yuv420p[o]",'-map','[o]','-map','2:a','-t',END,'-r',60,'-c:v','libx264','-crf',17,'-preset','medium','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-b:a','256k','-movflags','+faststart',out)
     small=out.with_name(out.stem+' 720p.mp4');run('ffmpeg','-y','-loglevel','error','-i',out,'-vf','scale=720:1280:flags=lanczos','-c:v','libx264','-crf',20,'-maxrate','5200k','-bufsize','9000k','-preset','slow','-c:a','copy','-movflags','+faststart',small)
