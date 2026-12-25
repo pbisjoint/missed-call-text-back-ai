@@ -1,4 +1,12 @@
 # NOW. 25 December, 11:15 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+## 12:51 UTC: the four scripts (b13075f, 84a41a5). Pace is now right, the stories are not finished
+13 shots and 2.9 words a second: passed. Fix these before any voice, and open the source again for every new fact.
+1. **Pig War, worst:** nobody learns whose pig it was, so soldiers and warships make no sense. Say that it belonged to the British side. End on the pig (the only one shot), not on two summary lines.
+2. **Eiffel, broken logic:** the first buyer stays silent, then Lustig "feared the police" out of nowhere. If your source says the second mark went to the police, say that, then he flees. Cut "Not the little souvenir one": filler inside the first 4 s.
+3. **Squirrel:** "Not a crash in prices" is filler at second 2. "zero squirrel traders" is no ending; lead back to the first line, for example "So when the screens go black, look for a tail."
+4. **Wojtek:** ends flat on a zoo. Better last picture: his company's badge, a bear carrying a shell, if the source confirms it.
+**RESUME.md:** one line says 480 verified with no backlog and also "342 files, catch up". Delete the old sentences and keep it to one page.
+
 ## 11:32 UTC: who makes what on Ashen (his words: "you work alongside the new one")
 The old daily job now leaves your stories alone. Yours: octopus, Eiffel Tower, squirrel, Wojtek, Pig War. Its: the ferret (27 Dec), then new ones. Do not start the ferret. Claude goes on beside you; uploading still needs his own yes.
 
