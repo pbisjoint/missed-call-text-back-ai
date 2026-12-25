@@ -21,6 +21,10 @@
 Work happens in the folder ChannelWork in your home folder (other place: set CHANNEL_WORK). This folder stays clean."""
 import csv, hashlib, json, os, pathlib, platform, shutil, subprocess, sys, time, zipfile
 H = pathlib.Path(__file__).resolve().parent; W = pathlib.Path(os.environ.get("CHANNEL_WORK") or pathlib.Path.home() / "ChannelWork"); K = H / "Kit"; T = H / "mailbox/tools"; PY = sys.executable
+def space():      # free bytes on the disk where the work goes (CHANNEL_WORK), not where the home folder is
+    p = W.resolve()
+    while not p.exists() and p != p.parent: p = p.parent
+    return shutil.disk_usage(p).free
 def die(t): sys.exit("STOP: " + t)
 def go(*a, cwd=None, env=None): r = subprocess.run([str(x) for x in a], cwd=cwd, env={**os.environ, **(env or {})}); return r.returncode
 def sha(p):
@@ -66,7 +70,7 @@ def check():
         print(f"{n} files in the list, {bad} missing, {ch} changed", "" if not ch else "(your own work since the last save is normal, anything else is damage)")
     else: bad = 1; print("NOT OK: MASTER_LIST.csv is missing, nothing can be checked")
     v = lambda c: (subprocess.run(c, capture_output=True, text=True, shell=False).stdout or "").splitlines()[:1] if shutil.which(c[0]) else None
-    print("\nTHIS COMPUTER:", platform.system(), platform.release(), "|", os.cpu_count(), "cores | Python", platform.python_version()); f = shutil.disk_usage(pathlib.Path.home()).free / 2**30; print(f"  free space {f:.0f} GB", "" if f > 20 else "  (Shorts need about 20)")
+    print("\nTHIS COMPUTER:", platform.system(), platform.release(), "|", os.cpu_count(), "cores | Python", platform.python_version()); f = space() / 2**30; print(f"  free space {f:.0f} GB", "" if f > 20 else "  (Shorts need about 20)")
     for c, why in ((["ffmpeg", "-version"], "needed for everything"), (["java", "-version"], "Minecraft. His launcher's own Java 21 is found by rig.py on Windows"), (["git", "--version"], "only to fetch news from GitHub")): print("  " + c[0].ljust(8), "ok" if shutil.which(c[0]) else "NOT FOUND", " ", why)
     for m, why in (("numpy", "all"), ("cv2", "Minecraft cut, Tuffest, edits. pip name: opencv-python"), ("PIL", "pip name: pillow"), ("scipy", "sound"), ("soundfile", "sound"), ("librosa", "beats of the songs, edits only. edit setup installs it")):
         try: __import__(m); s = "ok"
@@ -199,7 +203,7 @@ def readiness(lane):
     for cmd in ("ffmpeg","ffprobe"): need(bool(shutil.which(cmd)),cmd)
     if lane in ("ashen","shoebilly"):
         need(sys.version_info[:2]==(3,13) and struct.calcsize("P")==8,"64-bit Python 3.13")
-        need(shutil.disk_usage(pathlib.Path.home()).free>=20*2**30,"20 GiB free")
+        need(space()>=20*2**30,f"20 GiB free where the work goes ({W}): {space()/2**30:.0f}")
         modules=("numpy","cv2","PIL","psutil","tzdata","googleapiclient","google_auth_oauthlib")
         X=W/"shorts"/"shorts_export"
         for name in ("venv","venv_tts"):

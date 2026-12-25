@@ -384,7 +384,7 @@ class Ashen(Game):
         s.step(1,keys='')
     def dry(s,x,z,r=6):
         X,Z=math.floor(x)-s.nav.X0,math.floor(z)-s.nav.Z0; w=s.nav.wat[X-r:X+r+1,Z-r:Z+r+1,:80].any(2); return w.mean()<.08
-    def fight(s,names,until,limit=4000,low=8,each=None,smash=0,home=None,face=None,reach=99,level=99):
+    def fight(s,names,until,limit=4000,low=8,each=None,smash=0,home=None,face=None,reach=99,level=99,force=True):
         s.arm()
         if s.me['slot']!=s.best(): s.step(1,slot=s.best())            # draw the sword
         for i in range(limit):
@@ -393,7 +393,8 @@ class Ashen(Game):
             es=[q for q in s.ents(names) if s.d(q)<reach and abs(q[4]-s.p[1])<level]
             if s.me['dead']: s.step(1,keys=''); continue
             if s.me['w']: s.ashore(); continue
-            if i and i%700==0: s.cmd('execute as @a[tag=foe] run damage @s 9 minecraft:player_attack by AshenTheFox')
+            if force and i and i%700==0:      # story scenes only: a stuck guard dies in the end. Never in a fight that has to be honest
+                s.cmd('execute as @a[tag=foe] run damage @s 9 minecraft:player_attack by AshenTheFox')
             if not es:
                 if home and math.hypot(home[0]-s.p[0],home[2]-s.p[2])>1.6: s.go(*home,stop=1.2,limit=50,until=lambda: until() or bool(s.ents(names)),look=(lambda: face) if face else None); continue
                 if face: s.put(at=list(face),om=6)

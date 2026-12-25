@@ -95,7 +95,8 @@ def setup(mail, target):
     for d in ("vexbot_skins", "vexbot_teamskins"):
         for q in z.rglob(d):
             if q.is_dir(): cp(q, R / "game" / d); break
-    (R / "game/resourcepacks").mkdir(exist_ok=True); shutil.copy2(R / "ashen_skin_pack.zip", R / "game/resourcepacks"); shutil.copy2(R / "keep/options.txt", R / "game/options.txt")
+    (R / "game/resourcepacks").mkdir(exist_ok=True); shutil.copy2(R / "ashen_skin_pack.zip", R / "game/resourcepacks/ashen.zip")      # options.txt asks for this name, otherwise he has no fox skin
+    shutil.copy2(R / "keep/options.txt", R / "game/options.txt")
     for d in ("raw", "snap"): (R / d).mkdir(exist_ok=True)
     (T / "run.json").write_text(json.dumps(dict(cp=fc + cps + [str(C / "client.jar")], main=f["mainClass"], ai=v["assetIndex"]["id"])), encoding="utf-8")
     print("SETUP DONE:", T)

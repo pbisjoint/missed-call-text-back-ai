@@ -11,14 +11,17 @@ from mathutils import Vector, Euler, Matrix
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); import face_kit as fk
 R = math.radians; FPS = 30; S = type("S", (), {})()
 def start(end, hdri="studio_small_03_1k.hdr", sky=.22):
-    if len(sys.argv) < 6: sys.exit("use: <film>.py stills <folder> 360 640 4 0 1.5 3.2   or   <film>.py anim <folder> 720 1280 4")
+    if len(sys.argv) < 6: sys.exit("use: <film>.py stills <folder> 360 640 4 0 1.5 3.2   or   <film>.py anim <folder> 720 1280 4   or   <film>.py half <folder> 720 1280 4 12-30 95")
     S.mode, S.out = sys.argv[1], sys.argv[2]; S.W, S.H, spp = map(int, sys.argv[3:6]); S.N = int(round(end * FPS)); bpy.ops.wm.read_factory_settings(use_empty=True); s = S.s = bpy.context.scene; r, c = s.render, s.cycles
     r.engine = "CYCLES"; r.resolution_x, r.resolution_y, r.resolution_percentage, r.fps = S.W, S.H, 100, FPS; r.use_persistent_data = True; r.film_transparent = False; r.image_settings.file_format = "PNG"
     dev = os.environ.get("ZS_DEVICE", "CPU").upper(); c.device = "CPU"
     if dev != "CPU":
         try: q = bpy.context.preferences.addons["cycles"].preferences; q.compute_device_type = dev; q.get_devices(); assert any(d.type != "CPU" for d in q.devices); [setattr(d, "use", d.type != "CPU") for d in q.devices]; c.device = "GPU"
         except Exception as e: print("no graphics card, using the processor:", e)
-    c.samples = spp; c.use_denoising = True; c.denoiser = "OPENIMAGEDENOISE"; c.denoising_input_passes = "RGB_ALBEDO_NORMAL"; c.denoising_quality = "BALANCED"; c.denoising_prefilter = "FAST"
+    c.samples = spp; c.use_denoising = True
+    try: c.denoiser = "OPENIMAGEDENOISE"
+    except TypeError: sys.exit("STOP: this Blender was built without OpenImageDenoise, every picture would be full of dots. Take the official one: pip install bpy==5.3.0 (Python 3.13)")
+    c.denoising_input_passes = "RGB_ALBEDO_NORMAL"; c.denoising_quality = "BALANCED"; c.denoising_prefilter = "FAST"
     # measured on two slow cores at 720x1280: these four lines save a third of the time and cost nothing you can see
     c.max_bounces = 3; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transmission_bounces = 2; c.transparent_max_bounces = 6; c.use_light_tree = False; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 8.0
     s.view_settings.view_transform = "AgX"
@@ -117,6 +120,13 @@ def run(frame, faces=None):
         import json; J = []
         for i in range(S.N): frame(i); J.append(faces() if faces else [])
         json.dump({"fps": FPS, "reference_size": [1080, 1920], "faces": J}, open(os.path.join(S.out, "faces.json"), "w")); print("FACES", S.N, flush=True); return
+    if S.mode == "half":                                                         # <film>.py half <folder> 720 1280 4 12-30 95  -> h_0012.png lies between f_0012 and f_0013. Then finish60.py. For fast moments only
+        for q in sys.argv[6:]:
+            a, _, b = q.partition("-")
+            for i in range(int(a), int(b or a) + 1):
+                fn = f"h_{i:04d}.png"
+                if not os.path.exists(os.path.join(S.out, fn)): frame(i - .5); go(fn); print("HALF", i, flush=True)
+        print("HALF_DONE", flush=True); return
     if S.mode == "stills":
         for t in sys.argv[6:]: frame(int(round(float(t) * FPS))); go(f"s_{float(t):06.2f}.png"); print("STILL", t, flush=True)
     else:

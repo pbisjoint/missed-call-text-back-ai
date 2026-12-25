@@ -18,6 +18,7 @@ SAY=[]
 def log(q):
     e=q.ent('Duelist')
     if e: OFF.append((wrap(yawto(q.eye,e[3:6])-q.me['r'][0]),q.d(e))); HP.append((q.me['hp'],e[6]))
-g.hooks.append(log); g.rec('duel'); t=g.t; g.fight(['Duelist'],lambda: g.who+' was' in SAID() or not g.ents(['Duelist']) or g.t-t>700,1500,low=8,home=(-620,69,59)); g.step(12,keys=''); g.cut()
+g.step(8,ent=g.ent('Duelist')[0] if g.ent('Duelist') else None,keys=''); g.hooks.append(log); g.rec('duel')      # the first picture shows the enemy, not a hill
+t=g.t; g.fight(['Duelist'],lambda: g.who+' was' in SAID() or not g.ents(['Duelist']) or g.t-t>700,1500,low=8,home=(-620,69,59),force=False); g.step(12,keys=''); g.cut()
 g.step(5); won='Duelist was slain' in SAID() and g.who+' was' not in SAID(); g.cmd('vexbot kill Duelist'); json.dump(dict(off=OFF,hp=HP,won=won),open('raw/duel.off.json','w')); a=sorted(abs(o[0]) for o in OFF)
 print('%s | %.1f s | aim error median %.1f deg (the old machine aim had 2.0) | lowest health of 20: mine %.1f his %.1f'%('WON' if won else 'LOST or not finished, film it again',(g.t-t)/20,a[len(a)//2],min(h[0] for h in HP),min(h[1] for h in HP)))

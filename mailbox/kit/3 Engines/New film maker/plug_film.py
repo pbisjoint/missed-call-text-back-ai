@@ -74,7 +74,7 @@ for i in range(-20, N + 3):
     for _ in range(4): dt = .25; vel += ((g1 - c1) * .55 - vel * .38) * dt; c1 += vel * dt * 1.6; vel2 += ((g2 - c2) * .30 - vel2 * .30) * dt; c2 += vel2 * dt * 1.6
     if i >= 0: cord.append((a, a + d * .28, c1.copy(), c2.copy(), CE))
 def set_cord(i):
-    a, a2, c, e, z_ = cord[min(i, len(cord) - 1)]; n = 48
+    q0, q1 = cord[min(math.floor(i), len(cord) - 1)], cord[min(math.ceil(i), len(cord) - 1)]; a, a2, c, e, z_ = [v0.lerp(v1, i % 1) for v0, v1 in zip(q0, q1)]; n = 48
     for k in range(n):
         u = k / (n - 1); p = [a, a2, c, e, z_]
         while len(p) > 1: p = [p[j].lerp(p[j + 1], u) for j in range(len(p) - 1)]
@@ -106,7 +106,7 @@ SHOTS = [("S1", 0), ("S2", 1.66), ("S3", 4.20), ("S3b", 6.42), ("S4", 7.06), ("S
 def shot(t): return [n for n, a in SHOTS if t >= a - 1e-6][-1]
 def frame(i):
     """everything that is not a face key"""
-    t = st(i / FPS); n = shot(t); a = dict(SHOTS)[n]; u = t - a; s.frame_set(i + 1); l, r_, sc = pose(t); root.location, root.rotation_euler, root.scale = l, r_, sc; set_cord(i); dream = n in ("S4", "S5", "S6")
+    t = st(i / FPS); n = shot(t); a = dict(SHOTS)[n]; u = t - a; s.frame_set(int(math.floor(i + 1)), subframe=(i + 1) % 1); l, r_, sc = pose(t); root.location, root.rotation_euler, root.scale = l, r_, sc; set_cord(i); dream = n in ("S4", "S5", "S6")
     on = 1. if (CLICK1 <= t < 7.05 or t >= CLICK2 and t < 16.80) else 0.
     if t < CLICK1 + .2 and on: on = 1.6 - 3 * (t - CLICK1)
     if dream: on = tr(t, [(8.40, 0), (8.46, 1.7, "lin"), (8.62, 1.), (9.46, 1.), (9.50, 0, "lin")])

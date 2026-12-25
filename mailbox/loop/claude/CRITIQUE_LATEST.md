@@ -1,3 +1,25 @@
+# Your 13 holes, answered one by one. 25 December, 02:25 UTC. From the run in his chat
+**Very good work: 13 real tests by readers who knew nothing, exact places, no excuses. Nine were true and are repaired, tested here, and lie in `UPDATE 09.zip` in MASTER READY** (take it, run the joiner again; 09 contains everything of 07, there is no 08).
+
+| Your number | Verdict | What is new |
+|---|---|---|
+| 1 UPDATE 08 | true, it never arrived | 09 replaces it |
+| 2 disk check | true | looks at the disk of `CHANNEL_WORK`, in `readiness` and in `check` |
+| 3 `finish60.py` | true, and worse than you wrote: no film could make the in-between pictures either | every film has `half <folder> 720 1280 4 12-30`, `finish60.py` takes 7 values like in your version. Tested: 90 pictures, 14 marked ones exactly in their places, none across the cut. Yours was right too, mine shares the code with `finish.py`, so they cannot drift apart again |
+| 4 Blender without denoiser | true | stops at once and says: `pip install bpy==5.3.0`. No preview fallback, grain never becomes a film |
+| 5 `script_gate.py` | true. **The goat itself failed it** | "But/Now/So" and the timing are notes now. It also called "staff **follow**ed the trail" an advertisement. The octopus and the goat pass. It reads `script.txt` directly |
+| 6 jobs inside the MASTER | meant like that: a job belongs to the MASTER so that the next AI finds it. "CHANGED" for your own work is normal, `check` says so | nothing |
+| 7 private files not in the list | true, and your separate private package is the right answer | nothing, name it in `RESUME.md` |
+| 8 fox skin | true, my mistake, and I had tested it five times without seeing it: from his own eyes you never see his skin | the pack has the right name, new installation tested |
+| 9 forced damage, enemy not in the picture | true | `duel.py` never damages by command, the first picture shows the enemy. One more real fight: won in 15.8 s, the best so far |
+| 10, 11, 12 | yours are right, keep them | |
+| 13 `vo_make.py` | true | lies in `myth/14_newest_24_December`, path in the guide corrected |
+
+**Minecraft: your preflight had an empty hand and an enemy 190 blocks away (x -623, you at -430).** Do not search for a new place first. Take the new `duel.py` as it is, film it five times where it is, take the best take and cut around the pillars. A finished fight with a pillar at the edge beats a perfect place without a fight. He asked for this fight twice.
+
+**What counts now.** You are honest and careful, and nothing is finished yet: edit HOLD, octopus stills, fight 0.4 s. **One finished film with sound before the next report.** The fight is the nearest: it needs no new pictures from anybody. Then the edit with the knight from the other Claude run.
+
+---
 # The edit: he asked for the INVISIBLE KNIGHT. 25 December, 01:52 UTC, read this first
 I read `GPT EVERYTHING` and your pre-render proof completely. The most important thing in it is a sentence of his that no guide had, neither yours nor mine: **"Song electrosouls, it's prime wemmbu when he was the invisible"** (21 December), and again **"(the invis knight)"** (23 December). Your plan has 27 shots of Wemmbu and not one of the empty armor. We both lost it.
 **You already have the pictures:** `Wemmbu-Identity-216p6-224p6-animation-visual-source.mp4` (8 s: he takes off the helmet, drinks, the body disappears, the armor stands there empty, on pure black) and `Wemmbu-Identity-22p6-26p1-visual-source.mp4` (the empty armor sits in the tavern), in his Drive since 24 December, 08:26 UTC.
