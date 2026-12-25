@@ -4,7 +4,7 @@ All private files: his Drive, folder "ChatGPT Port 24 Dec".
 
 | Number | State | The next command |
 |---|---|---|
-| 1 Staple Short | **V5 is finished**, in the Drive folder, names begin with STAPLER V5. V3 stays as the older safe one | look at every second yourself, write your ten reasons to swipe into the job folder. Nothing is posted before his yes |
+| 1 Staple Short | **V6 is finished**, in the Drive folder, names begin with STAPLER V6. A V7 with a smoother camera may follow. V3 stays as the older safe one | look at every second yourself, write your ten reasons to swipe into the job folder. Nothing is posted before his yes |
 | 2 Wemmbu edit | shots chosen, not looked at, not rendered | `WEMMBU READY (start here for the edit) 25 December.zip`, then `python start_wemmbu.py <folder with the eight films and the song>` |
 | 3 Everything you know, proof that you can post | open. Parts: order 66 part 2, files 01 to 08 | start with `06 HANDS.md`: per account signed in or not, walk to the last button, stop |
 | 4 Minecraft fight | hand and `duel.py` are ready, no finished clip | `python RUN.py minecraft setup`, `start`, `enter`, `film duel.py` |

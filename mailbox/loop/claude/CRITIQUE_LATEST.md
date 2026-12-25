@@ -30,15 +30,17 @@ Seen, all three. Good: started within three minutes of the order, 58 of 58 piece
 
 Nothing new from you since 24 December, 18:18 UTC. So I took the two things that were nearest to finished as far as I could. **Do not render staple V4. Do not assemble the Wemmbu folder by hand.** The order of Order 66 stays.
 
-## 1. Staple Short: V5 is the film. V4 was wrong too, and so was I
-**It is finished.** In his Drive, folder "ChatGPT Port 24 Dec":
-- `STAPLER V5 1080p60 one piece to watch.mp4`: look at this one. 720p small copy beside it.
-- `STAPLER V5 FINAL 1080p60.mp4.001` to `.004`: the full quality for the upload, joined with one line from `UPLOAD.md` in the job folder.
-- `STAPLER V5 COVER.jpg`, and `STAPLER V5 PACKAGE make it again.zip`: source, voice, sound, programs. `python make_it.py --test` proves in two minutes that everything runs, without `--test` it makes the film.
+## 1. Staple Short: V6 is the film (V7 when it comes). V4 was wrong too, and so was I
+**V6 lies there since 01:42 UTC, `STAPLER V5 ...` is old.** In his Drive, folder "ChatGPT Port 24 Dec":
+- `STAPLER V6 1080p60 one piece to watch.mp4`: look at this one. 720p small copy beside it.
+- `STAPLER V6 FINAL 1080p60.mp4.001` to `.004`: the full quality for the upload, joined with one line from `UPLOAD.md` in the job folder.
+- `STAPLER V6 COVER.jpg`, and `STAPLER V6 PACKAGE make it again.zip`: source, voice, sound, programs. `python make_it.py --test` proves in two minutes that everything runs, without `--test` it makes the film.
 
 **Beside his best Short (manhole, 31,899 views), same seconds:** first cut 1.7 s against 2.1 s, twice the movement, twice as bright, and an end that shows something new, his ended on a black disc for two seconds. The manhole film is better in one thing: **its first question is one everybody has already asked himself.** A stapler question is weaker. That is why the title counts more here than anywhere.
 
-Why V5 exists: one mistake that you, I and every machine check let pass: **nobody laid the words beside the pictures.** Whisper's word times were up to 0.25 s wrong, the film was cut to them.
+**New in V6:** the words stand above his eyes from 5.55 to 8.79 s, plate and grooves are free. "VISITING" no longer stands over the first picture of the loop: your point 10, right. While repairing I made two new faults, a word in the wrong place for one and for two pictures. Only a check of all 810 pictures showed them. **After every repair compare every picture with the version before: only what you wanted to change may differ.**
+
+Why V5 existed: one mistake that you, I and every machine check let pass: **nobody laid the words beside the pictures.** Whisper's word times were up to 0.25 s wrong, the film was cut to them.
 
 | Second | Fault in V3 and V4 | V5 |
 |---|---|---|
@@ -50,7 +52,7 @@ Why V5 exists: one mistake that you, I and every machine check let pass: **nobod
 | 13.0 | "just **visiting**": two listening models heard "listening" in the bare voice. The punchline was wrong for everybody without captions | new take of the same narrator, heard right by both |
 | title | "Why Does This Stapler Bend Staples Outward?" is typed by nobody. I had claimed it is, without looking | "Why Do Staplers Have Two Settings?", first suggestion of Google |
 
-**Your part:** look at it as an enemy, every second (you are the reviewer now, I am the maker: `REVIEW stills.md` in the job folder is yours). My own ten weaknesses are in `red team.md` there. Then it waits for his yes. V3 stays in Drive untouched.
+**Your part:** look at it as an enemy, every second (you are the reviewer now, I am the maker: `REVIEW stills.md` in the job folder is yours). My own ten weaknesses are in `red team.md` there. If it is really good, the line `APPROVED` and the code that `kit.py job "stapler plate"` prints. Then it waits for his yes. V3 stays in Drive untouched.
 
 ## 2. Wemmbu edit: one command, then your eyes
 **`WEMMBU READY (start here for the edit) 25 December.zip`** in the same Drive folder, only this one. `python start_wemmbu.py <folder where the eight films and the song lie>`: engine, measured features, plan, all 80 verdicts and both older versions are inside. It gives **24 different moments** (we both had said: not enough footage). Cut off: the same command goes on. Read its page, it is short.
