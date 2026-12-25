@@ -18,7 +18,7 @@ Two measured rules apply on top of your "ok" (a shot that breaks one is replaced
   1 the character has a tracked box      (R3: all 10 without one were rejected, 4 by ChatGPT, 6 by Claude. Allowed without: army pictures you rated 4 or 5)
   2 he fills 45 to 88 % of the height    (8 of 9 closer ones were rejected; the last shot may be closer)
 In the calm first half nothing is cut out, so moments with a weak cut-out are welcome there. Frames with little contrast count as "blank" in the engine. Grey stone or fog behind a character you tracked and rated 4 or 5 is not blank: such stretches may be used (dark frames and menus never).
-exit 0 finished video | 3 look at work/review/shots_*.jpg (only the NEW shots are on it) or final_*.jpg | 4 more footage needed"""
+exit 0 finished video, with out/UPLOAD.txt for its hook | 3 look at work/review/shots_*.jpg (only the NEW shots are on it) or final_*.jpg | 4 more footage needed"""
 import bisect, copy, json, os, random, subprocess, sys, shutil
 A = sys.argv[1:]; RENDER = "--render" in A   # --render: only used by this tool itself, renders the plan with the room under the hook bar
 if not A or A[0] in ("-h", "--help"): sys.exit(__doc__)
@@ -337,6 +337,13 @@ if done.get("render") != sig or not os.path.exists(out):
     q = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries", "stream=width,nb_read_packets", "-of", "csv=p=0", tmp], capture_output=True, text=True).stdout.strip().split(",")
     if r or q[0] != "1440" or abs(int(q[1]) - plan["T"] * plan["fps"]) > 2: sys.exit("the 1440 copy is broken (%s), nothing is marked as finished" % q)
     os.replace(tmp, big); done["render"] = sig; jdump(done, W("done.json"))
+# the engine writes UPLOAD.txt only when it plans anew. After a repair the old one was still there (title of another hook) or none at all
+import ideas
+hk = plan["hook"]["text"] if plan.get("hook") else ""; c2 = dict(cfg, plot=ideas.plot_of(hk)); cs = ideas.generate(c2, plan["palette"], 40); con = dict(next((c for c in cs if c["hook_text"].upper() == hk), cs[0])); pk = jload(W("picks.json"), {})
+if str(pk.get("hook_text", "")).upper() == hk: con.update({k: pk[k] for k in ("title", "description", "hashtags") if pk.get(k)})   # your own wording, if it was written for this hook
+music = os.path.splitext(os.path.basename(plan["song"]["file"].replace("\\", "/")))[0].replace("-full", "").replace("-", " ")
+if music.lower() not in con["description"].lower(): con["description"] += "\nMusic: " + music
+open(os.path.join(OUT, "UPLOAD.txt"), "w", encoding="utf-8").write(P.upload_text(c2, plan, {"_concept": con}))
 if py("scripts/qa.py", "out/edit.mp4"): sys.exit(1)
 if not review.check_final(cfg): sys.exit(3)
 print("REPAIR DONE: out/edit.mp4 with sound. Put it beside his best edit and write down where that one is still better")
