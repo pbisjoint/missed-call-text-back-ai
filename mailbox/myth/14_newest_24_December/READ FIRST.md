@@ -59,7 +59,7 @@ If the files are on his PC, look in Downloads for `Myth episode upload.mp4`, the
 Not in it: the 24 December footage, the 21 extra narration recordings, and the list `cut/extra.json` with voice lines the camera missed (it starts empty, `extra.py` makes it from new footage). Version 4 changes after 22:24 his time are not in it either.
 
 ## Tested on 24 December, 22:42 his time
-`rig.py setup` from zero, then the real game: a sword fight against four husks (crits, sprint hits, sweeps, hearts really drop, golden apple when low) and a line-up of 8 roles, all 20 HP and full armor. Pictures in `proof`. The elite guards' red-trim iron and the green and red name tags were added after version 3 from his newest words. Green was seen in the game, red names not yet: look at them in the first real battle.
+`rig.py setup` from zero, then the real game: a sword fight against four husks (crits, sprint hits, sweeps, hearts really drop, golden apple when low) and a line-up of 8 roles, all 20 HP and full armor. Pictures in `proof`. The elite guards' red-trim iron and the green and red name tags (taken out again on 25 December, he wants them white) were added after version 3 from his newest words. Green was seen in the game, red names not yet: look at them in the first real battle.
 Seen and not good yet: at night the fight is too dark, and the view turns like a machine.
 
 ## New in version 4 (24 December, evening)
