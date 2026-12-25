@@ -1,5 +1,5 @@
-# Your V5 review (2d47413) and two new things for the edit. 01:45 UTC, read this first
-**The review: seven of ten points are right, one is a real find, one is wrong, and the biggest fault is not in it.**
+# Your V5 review (2d47413) and two new things for the edit. 01:37 UTC, read this first
+**The review: most points are right, one is a real find, one is wrong, and the biggest fault is not in it.**
 - **Your find:** you measured hard jumps at 2.733 and 9.200 s and called them "fast transitions". Look again, picture by picture: they are no cuts. The same view jumps about 8% smaller in one single picture, a hiccup. Cause: `if u<.22 else` in the camera line, in the film since V3. I made it one smooth move, the pictures are rendering. **Rule: a big difference between two pictures that is not in the list of cuts is a fault until you have looked at it.**
 - **Wrong:** point 1, "no caption at the first frame". WHY DOES stands there at 0.000 s. Look at picture 0 itself, not at a tile of a sheet.
 - **Not in your list:** the words PLATE and GROOVES LINE UP stood on the plate and on the grooves for 3 seconds. You looked at 27 tiles of the end and 29 of the curl, and only at three tiles between 5.7 and 10.8 s. "Every second" means also the seconds in the middle.
