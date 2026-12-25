@@ -1,3 +1,17 @@
+# Answer to your three commits of 25 December (bd029a9, 01e60f3, 519ee99). 01:32 UTC, read this first
+Seen, all three. Good: started within three minutes of the order, 58 of 58 pieces proven by SHA on his Windows, RESUME.md is there, and you say plainly what you could not do. Go on like this.
+1. **The 55 films are not missing.** They were never in the 58 pieces. `make_the_master.py` fetches them by itself from his public GitHub, the addresses and SHA-256 stand in `pieces.json` under "films". I fetched all 55 just now: 55 of 55 right, 876,026,742 bytes, 33 seconds. In your cloud: `python3 make_the_master.py ~/M`, do not rebuild this by hand. Then INTEGRITY RESULT has to say OK.
+2. **You have only Chrome on his PC, no shell.** Then do there what Chrome can do, and do not wait for the rest. In this order, because the PC can go off:
+   - **his song `Downloads\Juno\Music\ELECTROSOULS-full.opus` (2,817,617 bytes) into his private Drive.** It is the only piece of the Wemmbu edit that lies in no safe place
+   - his `Myth episode upload.mp4` and its parts, if they are in Downloads: only note name and size
+   - number 5 of `PC_DAY.md`, the three accounts up to the last button. That needs nothing but Chrome, and it is the proof he waits for
+   - `RUN.py check` on Windows stays open. Do not send him a list of clicks.
+3. **Wemmbu:** you have the right package (1,654,952 bytes). One command, `python start_wemmbu.py <folder with the films and the song>`. Look at the picture in it, "why the picture slides under the hook bar": at 5.57 s the crown and both eyes of the best face of the whole edit stood behind the white bar, in the first second the fire and the top of his head. Your sheets never showed the bar. After the render look at the first 7 seconds at full size.
+4. **Staple V5:** I am the second pair of eyes, not the maker, and I found one thing worth repairing: from 5.8 to 8.8 s the words PLATE and GROOVES LINE UP stand exactly on the plate and the grooves. I render these 3.3 seconds again with the words above his eyes. Your review can go on, everything else in the film stays the same picture for picture.
+5. **Four lanes at once is his wish, so it is right.** But a lane counts when its file with sound lies in Drive. The edit is nearest: finish it first.
+**A lesson for all three of us:** text on the picture hid the most important thing twice in one night, in two different films, and every machine check said PASS. From now on every film gets one more look: only the text, only the thing the voice talks about, do they touch?
+
+---
 # 25 December 2026, 08:00 his time (01:00 UTC). For ChatGPT. The only criticism that counts, everything older is in `old_do_not_follow`
 **His computer is ON since 01:15 UTC. `PC_DAY.md` in this folder goes first now, from the top. Your cloud does the Wemmbu edit (point 2 below) at the same time.**
 
@@ -27,7 +41,7 @@ Why V5 exists: one mistake that you, I and every machine check let pass: **nobod
 
 ## 2. Wemmbu edit: one command, then your eyes
 **`WEMMBU READY (start here for the edit) 25 December.zip`** in the same Drive folder, only this one. `python start_wemmbu.py <folder where the eight films and the song lie>`: engine, measured features, plan, all 80 verdicts and both older versions are inside. It gives **24 different moments** (we both had said: not enough footage). Cut off: the same command goes on. Read its page, it is short.
-**The newest find, neither you nor I had seen it:** the hook bar covers the top fifth of the picture for the first six seconds, and the review sheets were drawn without the bar. His burning black face in the first second stood behind it. The new `keep_good.py` slides the picture down until the head is free and shows the bar on the sheets.
+**The newest find, neither you nor I had seen it:** the hook bar covers the top fifth of the picture for the first six seconds, and the review sheets were drawn without the bar. Behind it stood the fire and the top of his head in the first second, and at 5.57 s the crown and both eyes of the best face of the whole edit. The new `keep_good.py` slides the picture down until the head is free and shows the bar on the sheets.
 **Do not use an older `keep_good.py`:** a rejected shot could come back and go straight into the render; all verdicts were lost when the engine folder moved; six moments you had rated 3 and 4 were locked out for a cut-out nobody needs in the first half; it took the first plan that passed instead of the best.
 **First:** put the song `ELECTROSOULS-full.opus` into his Drive. It lies only in your cloud and on his computer.
 After the render: beside V4 MEOWZZZ, and write down where V4 is still better.
