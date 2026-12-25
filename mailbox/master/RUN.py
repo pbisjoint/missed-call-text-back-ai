@@ -10,6 +10,7 @@
   python RUN.py shoebilly setup | cycle <name> <step>   ShoeBilly Shorts (same engine)
   python RUN.py edit setup "<footage folder>" "<songs folder>" | go [engine options]
   python RUN.py edit fix [--look] [--learn old_plan.json ...] [--pin place:moment:second ...] [--colours [all] [place:colour ...]]   after the first look at the shots: keeps every approved shot, swaps only the bad ones
+  python RUN.py edit add <clip.mp4> <marks.json>        a new clip joins an edit that is being repaired, nothing is planned anew. Then edit fix --pin
   python RUN.py job new <shoebilly|ashen|long|meowzzz> "<name>" | job <folder> | jobs
   python RUN.py words <voice.wav> <script.txt> <out>    exact second of every spoken word. Cut the pictures to THESE times, not to Whisper's
   python RUN.py words --fix <voice folder>             the same for a voice folder of the Shorts engine. New engines do it by themselves in the step "words"
@@ -269,6 +270,14 @@ def main(a):
         if a[0] == "fix":
             input_receipt(E)
             return go(PY, K / "2 Tools/keep_good.py", E, *a[1:], cwd=E)
+        if a[0] == "add" and len(a) == 3:
+            old = input_receipt(E); clip = pathlib.Path(a[1]).resolve(); marks = pathlib.Path(a[2]).resolve()
+            if not clip.is_file() or not marks.is_file(): die("clip or marks not found")
+            code = go(PY, K / "2 Tools/add_footage.py", E, clip, marks, cwd=E); new = regular_path(E / "input" / clip.name)
+            if new.is_file() and clip.name not in {x["name"] for x in old["input"]}:   # the receipt has to know the new clip, or the next "edit fix" refuses the whole folder
+                old["input"].append({"relative": clip.name, "name": clip.name, "sha256": sha(new)}); expected_files(old); tmp = E / "INPUT_SOURCE_MANIFEST.new"
+                tmp.write_text(json.dumps(old, sort_keys=True), encoding="utf-8"); os.replace(tmp, E / "INPUT_SOURCE_MANIFEST.json")
+            return code
     if c in ("job", "jobs"): return go(PY, K / "2 Tools/kit.py", *((["new"] + a[1:]) if a[:1] == ["new"] else [c] + a))
     if c == "where" and a:
         q = " ".join(a).lower(); D = H / "Port/ALREADY THERE.csv"; [print(p.relative_to(H).as_posix()) for p in sorted(H.rglob("*")) if p.is_file() and q in p.name.lower()]
