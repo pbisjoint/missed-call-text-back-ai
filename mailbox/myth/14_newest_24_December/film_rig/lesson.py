@@ -23,6 +23,16 @@ def trainer(g,x,y,z,mace=True,helmet=False):
     for a,t in (('head','helmet'),('chest','chestplate'),('legs','leggings'),('feet','boots'))[0 if helmet else 1:]:
         g.cmd('item replace entity %s armor.%s with minecraft:copper_%s[enchantments={"minecraft:unbreaking":3%s},trim={material:"minecraft:emerald",pattern:"minecraft:wild"}]'%(T,a,t,',"minecraft:feather_falling":4' if t=='boots' else ''))
     g.cmd(f'vexbot difficulty player {T} preset hard'); g.cmd('vexbot settings targetplayers off'); g.cmd(f'vexbot attack stop {T}'); g.cmd(f'tp {T} {x} {y} {z}'); g.step(3)      # targetplayers off: otherwise he starts before the camera does
+def score(g,n,me=0):
+    """the wall, the same in every scene of the film: n = how many of our swords hang there if the armor fight was lost. raw/armor.json says he won it: one sword less, and his side of the sign says 1 more. Always iron swords, because that is what he loses"""
+    try: w=int(json.load(open('raw/armor.json'))['won'])
+    except (OSError,ValueError,KeyError): w=0
+    k=max(0,n-w) if n>1 else n; wall(g,k,item='iron_sword',me=me+(w if n>1 or me else 0)); return k
+def start():
+    """story stands still, the town is away. Every film of this video begins with it"""
+    g=Ashen(7); g.fast(); g.cmd('weather clear'); g.cmd('gamerule spawn_mobs false')
+    if g.sc('st')!=8: g.cmd('execute as AshenTheFox run trigger director set 108'); g.until(lambda: g.sc('st')==8,80); g.step(60)
+    g.cmd('vexbot kill notpip'); g.cmd('tp @a[name=!AshenTheFox] -482 68 100'); return g
 def pos(g,n): 
     if n==g.who: return list(g.p)
     e=g.ent(n); return e and e[3:6]
@@ -38,13 +48,13 @@ def side_of(g,a,b):
 def said(g):
     f=open('client.log',errors='replace'); f.seek(0,2); b=[]; return lambda: b.append(f.read()) or ''.join(b)
 def kit(g):
-    belt(g); armor(g,prot=1); g.cmd('effect give AshenTheFox minecraft:saturation 1 10 true'); g.cmd('clear AshenTheFox minecraft:mace')
-    for s,i in ((0,'diamond_sword'),(5,'golden_apple 5')): g.cmd(f'item replace entity AshenTheFox hotbar.{s} with minecraft:{i}')
+    g.cmd('clear AshenTheFox'); armor(g,prot=1); g.cmd('effect give AshenTheFox minecraft:saturation 1 10 true')      # only what he owns in this story: diamond armor, an iron sword, apples. The bag of the Myth story had two diamond swords and spare boots in it, one saw them in the bar
+    for s,i in ((0,'iron_sword'),(5,'golden_apple 5')): g.cmd(f'item replace entity AshenTheFox hotbar.{s} with minecraft:{i}')
 def demo(g,tries=4):
     for name in ('demo_eyes','demo_side'):
         az=Z+7.5 if name=='demo_eyes' else Z-6      # from outside the fox stands in the background and looks up
         for n in range(tries):
-            g.fast(); g.cmd('time set 3000'); kit(g); wall(g,5); g.cmd('kill @e[type=item]'); g.cmd(f'tp AshenTheFox {X-1} {Y} {az} {180 if az>Z else 0} 0'); g.foe(GUARD,'castle',X+3,Y,Z); g.cmd(f'vexbot attack stop {GUARD}'); trainer(g,X-4,Y,Z)
+            g.fast(); g.cmd('time set 3000'); kit(g); score(g,5); g.cmd('kill @e[type=item]'); g.cmd(f'tp AshenTheFox {X-1} {Y} {az} {180 if az>Z else 0} 0'); g.foe(GUARD,'castle',X+3,Y,Z); g.cmd(f'vexbot attack stop {GUARD}'); trainer(g,X-4,Y,Z)
             g.cmd(f'tp AshenTheFox {X-1} {Y} {az} {180 if az>Z else 0} 0'); g.cmd(f'tp {GUARD} {X+3} {Y} {Z} 90 0'); g.cmd(f'vexbot lookat {T} {GUARD}'); g.step(24,slot=0,keys='',ent=g.ent(T)[0],ey=1.4,om=9); log=said(g); S=dict(c=None,a=None,t=None,m=None)
             if name=='demo_side': S['side']=math.pi/2; beside(g,T,GUARD,S); g.put(virt=True,fps=120,fov=62); h=lambda q: beside(q,T,GUARD,S); g.hooks.append(h)
             g.rec(name); g.step(16 if name=='demo_eyes' else 6); g.cmd(f'vexbot attack {GUARD} {T}'); done=False
@@ -72,7 +82,7 @@ def cold(g,tries=6,mode=None):
     """1.5 s for the very start: the mace is in the first picture, large, on its way down to Grub. Camera over our right shoulder, so the mace is big and Grub below looks up at it"""
     import os; mode=mode or os.environ.get('CAM','side')
     for n in range(tries):
-        g.fast(); g.cmd('time set 3000'); kit(g); g.cmd('kill @e[type=item]'); g.cmd(f'vexbot kill {T}'); wall(g,5); g.cmd(f'tp AshenTheFox {X-5} {Y} {Z} -90 0'); g.foe(GRUB,'castle',X,Y,Z)
+        g.fast(); g.cmd('time set 3000'); kit(g); g.cmd('kill @e[type=item]'); g.cmd(f'vexbot kill {T}'); score(g,5); g.cmd(f'tp AshenTheFox {X-5} {Y} {Z} -90 0'); g.foe(GRUB,'castle',X,Y,Z)
         g.cmd('item replace entity AshenTheFox hotbar.1 with minecraft:mace'); g.cmd('item replace entity AshenTheFox hotbar.2 with minecraft:wind_charge 16'); g.until(lambda: g.ent(GRUB) and g.d(g.ent(GRUB))<4.3,80); S=dict(c=None,t=None); log=said(g); H=[]
         def view(q):
             t=pos(q,GRUB) or S['t']; S['t']=t; m=q.p; dx,dz=t[0]-m[0],t[2]-m[2]; h=math.hypot(dx,dz); yw=math.radians(m_yaw(q)); a=math.atan2(math.cos(yw),-math.sin(yw)); a=S['a']=a if 'a' not in S else S['a']+math.remainder(a-S['a'],2*math.pi)*.25      # the side of his right hand, where the mace is
@@ -119,7 +129,7 @@ def final(g,tries=6):
     """nothing forced: both full health, he fights back on his hardest setting. A take in which the fox dies is a lost take, film again, never cut it into a win"""
     for n in range(tries):
         g.fast(); g.cmd('time set 3000'); kit(g); g.cmd('kill @e[type=item]'); g.cmd(f'vexbot kill {GRUB}'); g.real_rules(X,Y,Z); trainer(g,X,Y,Z,mace=False)
-        wall(g,0,me=1)
+        score(g,0,me=1)
         for c in (f'team join foes {T}',f'item replace entity {T} hotbar.2 with minecraft:golden_apple 2',f'item replace entity AshenTheFox hotbar.1 with minecraft:mace','item replace entity AshenTheFox hotbar.2 with minecraft:wind_charge 16',f'tp AshenTheFox {X-5} {Y} {Z} -90 0'): g.cmd(c)
         g.step(24,slot=0,keys='',ent=g.ent(T)[0],ey=1.4,om=9); log=said(g); S=dict(c=None,a=None,t=None,m=None,side=side_of(g,g.p,pos(g,T))); beside(g,g.who,T,S); g.put(virt=True,fps=120,fov=62); h=lambda q: beside(q,q.who,T,S); g.hooks.append(h)
         g.rec('final'); g.cmd(f'vexbot attack {g.who} {T}'); low=20
@@ -132,7 +142,5 @@ def final(g,tries=6):
         if won: return True
     return False
 if __name__=='__main__':
-    W=sys.argv[1:] or ['lost','demo','gift','cold','final']; g=Ashen(7); g.fast(); g.cmd('weather clear'); g.cmd('gamerule spawn_mobs false')
-    if g.sc('st')!=8: g.cmd('execute as AshenTheFox run trigger director set 108'); g.until(lambda: g.sc('st')==8,80); g.step(60)
-    belt(g); g.cmd('vexbot kill notpip'); g.cmd('tp @a[name=!AshenTheFox] -482 68 100')
+    W=sys.argv[1:] or ['lost','demo','gift','cold','final']; g=start()
     for w in W: dict(lost=lost,armor=lambda g: lost(g,name='armor',mat='diamond',swords=1,sword='My Other Sword',either=True),demo=demo,gift=gift,cold=cold,final=final)[w](g)

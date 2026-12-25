@@ -17,7 +17,7 @@ def bag(g):
     kit(g); g.cmd(f'item replace entity {A} hotbar.1 with minecraft:mace'); g.cmd(f'item replace entity {A} hotbar.2 with minecraft:wind_charge 16'); g.step(2)
 def scene(g,fox,yaw,tr,target=None,at=None):
     """fox, trainer and the man to hit, each on his place, nobody attacks"""
-    g.fast(); g.cmd('time set 3000'); bag(g); wall(g,5); g.cmd('kill @e[type=item]'); g.cmd(f'tp {A} {fox[0]} {fox[1]} {fox[2]} {yaw} 0')
+    g.fast(); g.cmd('time set 3000'); bag(g); score(g,5); g.cmd('kill @e[type=item]'); g.cmd(f'tp {A} {fox[0]} {fox[1]} {fox[2]} {yaw} 0')
     if target: g.foe(target,'castle',*at); g.cmd(f'vexbot attack stop {target}')
     else: g.real_rules(X,Y,Z)
     trainer(g,*tr); g.cmd(f'tp {A} {fox[0]} {fox[1]} {fox[2]} {yaw} 0')
@@ -122,7 +122,7 @@ def moving(g):
 MY='iron_sword[custom_name={text:"My Sword",italic:false}]'      # the sword he took from us in lesson.py lost
 def grub(g,tries=6):
     def ready():
-        g.fast(); g.cmd('time set 3000'); bag(g); wall(g,5,item='iron_sword'); g.cmd('kill @e[type=item]'); g.cmd(f'vexbot kill {T}'); g.cmd(f'tp {A} {X-5} {Y} {Z} -90 0'); g.foe(GRUB,'castle',X,Y,Z,bag=[MY]); g.cmd(f'item replace entity {A} hotbar.0 with minecraft:iron_sword'); [g.cmd(f'item replace entity {A} hotbar.{i} with minecraft:air') for i in (3,4,6,7,8)]; g.cmd(f'tp {A} {X-5} {Y} {Z} -90 0'); g.step(4,slot=0,ent=g.ent(GRUB)[0],ey=1.4,om=14); return dict(side=side_of(g,g.p,pos(g,GRUB)))
+        g.fast(); g.cmd('time set 3000'); bag(g); score(g,5); g.cmd('kill @e[type=item]'); g.cmd(f'vexbot kill {T}'); g.cmd(f'tp {A} {X-5} {Y} {Z} -90 0'); g.foe(GRUB,'castle',X,Y,Z,bag=[MY]); g.cmd(f'item replace entity {A} hotbar.0 with minecraft:iron_sword'); [g.cmd(f'item replace entity {A} hotbar.{i} with minecraft:air') for i in (3,4,6,7,8)]; g.cmd(f'tp {A} {X-5} {Y} {Z} -90 0'); g.step(4,slot=0,ent=g.ent(GRUB)[0],ey=1.4,om=14); return dict(side=side_of(g,g.p,pos(g,GRUB)))
     for n in range(tries):
         S=ready(); h=lambda q: pair(q,GRUB,S); log=said(g); roll(g,'grub_miss',h,30,56); g.fight([GRUB],lambda: g.d(g.ent(GRUB))<4.5 if g.ent(GRUB) else True,60,force=False); e=g.ent(GRUB); hp=e[6]; was=e[3:6]; f=throw(g,yawto(g.p,was),87); hi,ft,fs=fly(g,lambda: was,lambda v: g.p[1]-Y<2.4 and g.me.get('hite')!=GRUB); g.step(10,keys=''); g.step(24,ent=(g.ent(GRUB) or [0])[0],ey=1.45,om=8,keys=''); e=g.ent(GRUB)      # one second of silence for "How"
         ok=bool(fs and hi>7 and e and g.me['hp']>0 and A+' was' not in log() and 'smashed' not in log()); stop(g,'grub_miss',h,launch=f,top=ft,swing=fs,high=round(hi,1),missed=ok); g.cmd(f'vexbot kill {GRUB}')
@@ -142,7 +142,5 @@ def grub(g,tries=6):
         if ours: return True
     return False
 if __name__=='__main__':
-    W=sys.argv[1:] or ['up','still','moving','grub']; g=Ashen(7); g.fast(); g.cmd('weather clear'); g.cmd('gamerule spawn_mobs false')
-    if g.sc('st')!=8: g.cmd('execute as AshenTheFox run trigger director set 108'); g.until(lambda: g.sc('st')==8,80); g.step(60)
-    belt(g); g.cmd('vexbot kill notpip'); g.cmd('tp @a[name=!AshenTheFox] -482 68 100')
+    W=sys.argv[1:] or ['up','still','moving','grub']; g=start()
     for w in W: print(w,'PASSED' if dict(up=up,still=still,moving=moving,grub=grub)[w](g) else 'FAILED',flush=True)
