@@ -1,5 +1,7 @@
 """captions.py <voice folder> <out folder> <w> <h> <seconds>     word by word, the spoken word in yellow. CAPFPS=60
-The voice folder needs timings.json (lines) and words.json (every word with its seconds). A card disappears 0.28 s after its last word when the pause is longer than 0.55 s: old words over a new picture say the wrong thing."""
+The voice folder needs timings.json (lines) and words.json (every word with its seconds). A card disappears 0.28 s after its last word when the pause is longer than 0.55 s: old words over a new picture say the wrong thing.
+CAP_Y=0.70 where the words stand (upper edge, share of the height). CAP_Y_AT="5.75-8.79=0.285,11.2-12.0=0.10" another place for some seconds: words may never stand on the thing the voice is talking about.
+Cut the range exactly at the picture cut, a card that is held longer than the shot jumps back with it."""
 import sys, os, re, json, difflib
 from PIL import Image, ImageDraw, ImageFont
 FPS = int(os.environ.get("CAPFPS", 24)); WHITE = (255, 255, 255, 255)
@@ -18,6 +20,12 @@ def font(size):
             try: f.set_variation_by_name("ExtraBold")
             except Exception: pass
             return f
+def where(t):
+    """height of the words at second t"""
+    for x in filter(None, os.environ.get("CAP_Y_AT", "").replace(" ", "").split(",")):
+        r, y = x.split("="); a, b = r.split("-")
+        if float(a) - 1e-6 <= t < float(b) - 1e-6: return float(y)
+    return float(os.environ.get("CAP_Y", "0.64"))
 norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
 def word_times(vo_dir):
     lines = json.load(open(os.path.join(vo_dir, "timings.json"))); wh = json.load(open(os.path.join(vo_dir, "words.json")))
@@ -45,11 +53,11 @@ def chunks(sw, W=360, maxw=3):
         if re.search(r"[.!?,]$", x["w"]): out.append(cur); cur = []
     if cur: out.append(cur)
     return out
-def draw_chunk(W, H, chunk, active, scale=1.0):
+def draw_chunk(W, H, chunk, active, scale=1.0, cy=None):
     words = [c["t"] for c in chunk]; size = int(W * 0.13 * scale); f = font(size); sp = f.getlength(" "); ws = [f.getlength(t) for t in words]; tot = sum(ws) + sp * (len(words) - 1)
     while tot > W * 0.86 and size > 12:   # auto-shrink so long words never clip
         size = int(size * 0.92); f = font(size); sp = f.getlength(' '); ws = [f.getlength(t) for t in words]; tot = sum(ws) + sp * (len(words) - 1)
-    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = (W - tot) / 2; y = int(H * float(os.environ.get("CAP_Y", "0.64"))); sw_ = max(3, int(size * 0.16))
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = (W - tot) / 2; y = int(H * (where(-1) if cy is None else cy)); sw_ = max(3, int(size * 0.16))
     for i, t in enumerate(words):
         col = YELLOW if i == active else WHITE
         d.text((x + 2, y + 4), t, font=f, fill=(0, 0, 0, 150), stroke_width=sw_, stroke_fill=(0, 0, 0, 150))       # soft drop shadow
@@ -69,7 +77,7 @@ if __name__ == "__main__":
         for fi in range(int(D * J["fps"])):
             t = fi / J["fps"]; c = next((c for c in ch if c[0]["_w"][0] <= t < c[0]["_w"][1]), None)
             if not c or fi >= len(J["faces"]): continue
-            k = id(c); box[k] = box.get(k) or draw_chunk(W, H, c, 0).getchannel("A").getbbox(); x0, y0, x1, y1 = [v * 1080 / W for v in box[k]]
+            k = (id(c), where(t)); box[k] = box.get(k) or draw_chunk(W, H, c, 0, cy=k[1]).getchannel("A").getbbox(); x0, y0, x1, y1 = [v * 1080 / W for v in box[k]]
             for a0, b0, a1, b1 in J["faces"][fi]:
                 ov = max(0, min(x1, a1) - max(x0, a0)) * max(0, min(y1, b1) - max(y0, b0)); fa = (a1 - a0) * (b1 - b0)
                 if ov > .02 * fa and (a1 - a0) > 120: bad.setdefault(" ".join(q["t"] for q in c), []).append((round(t, 2), round(ov / fa, 2)))
@@ -83,10 +91,10 @@ if __name__ == "__main__":
             c0, c1 = c[0]["_w"]
             if c0 <= t < c1:
                 act = max([k for k, x in enumerate(c) if x["s"] <= t] or [0]); pop = min((t - c0) * 24, 3.0)
-                scale = [0.82, 1.08, 1.0, 1.0][int(pop)]; state = (id(c), act, scale); chunk = c; break
+                scale = [0.82, 1.08, 1.0, 1.0][int(pop)]; state = (id(c), act, scale, where(t)); chunk = c; break
         if state is None: im = blank
         else:
-            if state not in cache: cache[state] = draw_chunk(W, H, chunk, state[1], state[2])
+            if state not in cache: cache[state] = draw_chunk(W, H, chunk, state[1], state[2], state[3])
             im = cache[state]
         im.save(os.path.join(out, f"cap_{fi + 1:04d}.png"))
     print("captions", len(ch), "chunks,", n, "frames")
