@@ -55,7 +55,7 @@ If the files are on his PC, look in Downloads for `Myth episode upload.mp4`, the
 - Say it is a scripted story and that the other players are VexBot bots. Credit the music.
 
 ## 25 December: things fall, one sees far, everybody has his own face
-Who dies loses his things, and they stay on the floor long enough to see them. View distance 12. Grub keeps his face, the others get different ones, IsraelMe is default Steve. `act.py` does it by itself in `foe`, `spoils`, `skin`. The scenes with the trainer: `lesson.py`. The table with the reasons stands in `1 ASHEN MINECRAFT VIDEO.md`.
+Who dies loses his things, and they stay on the floor long enough to see them. View distance 12. Grub keeps his face, the others get different ones, IsraelMe is default Steve. `act.py` does it by itself in `foe`, `spoils`, `skin`. The scenes with the trainer: `lesson.py`, the three drills and the end against Grub: `drills.py`. The table with the reasons stands in `1 ASHEN MINECRAFT VIDEO.md`.
 
 ## The newest programs
 `Film rig 24 December` is yesterday's rig with every program change of 24 December put on top, in the same order. Everything compiles. New or changed most: `act.py` (sword fighting), `patch_gear.py` and the datapack (armor for 54 roles), `full.py` (films all 13 chapters with a saved world before each), `reshoot*.py`, `tc.py`, `mt.py`, `cut/epi.py` (the cut list), `cut/eng.py`, `cut/mix.py`, `cut/patch.py`.

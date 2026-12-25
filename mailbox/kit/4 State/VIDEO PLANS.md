@@ -1,4 +1,4 @@
-# All video plans on one page. 25 December 2026, 08:09 UTC
+# All video plans on one page. 25 December 2026, 11:15 UTC
 The one list for both channels. Change it here whenever something changes. Details: `topic_queue.md`, `script_packs.md`, the job folders. His time is UTC+7.
 
 **Dates fix themselves (his words, 25 Dec):** a missed or taken slot moves to the next free one, a taken topic moves to the next one, nobody asks him. What is already scheduled or public stays.
@@ -10,7 +10,7 @@ The one list for both channels. Change it here whenever something changes. Detai
 | 25 Dec 23:30 | 26 Dec 06:30 | Ashen | The Fox That Stole 100 Shoes | uploaded. Version 2 has better captions, the compile job (12:37 UTC) puts it in |
 | 26 Dec 14:10 | 21:10 | Ashen long | I Became Minecraft's Tuffest Player | uploaded, goes out by itself. Never touch |
 | 26 Dec 23:30 | 27 Dec 06:30 | ShoeBilly | the cat parachute story | uploaded |
-| 28 Dec 12:00 | 19:00 | Ashen | 12 Grapes Under The Table | finished, NOT uploaded, compile job on 26 or 27 Dec. Worthless after New Year |
+| 28 Dec 12:00 | 19:00 | Ashen | Why People Eat 12 Grapes Under The Table | finished, NOT uploaded. **Only the old compile job uploads it (26 or 27 Dec, 12:37 UTC, with Spanish and Filipino title).** ChatGPT wanted to do it too (25 Dec, 09:11 UTC): only if it is in nobody's list after 27 Dec 13:00 UTC. Worthless after New Year |
 | 28 Dec 23:30 | 29 Dec 06:30 | ShoeBilly | the emu war story | fox job makes it |
 | 29 Dec 23:30 | 30 Dec 06:30 | Ashen | The Octopus That Escaped An Aquarium | ChatGPT is making it. The old job wants to make the same topic on 27 Dec. By his rule it has to take the next one (the ferret); its text is not changed yet |
 | 9 Jan 14:10 | 21:10 | Ashen long | Myth: The Minecraft Mace That Shouldn't Exist | **SCHEDULED, done.** ChatGPT uploaded it once on 25 Dec. Claude judged the proof and compared YouTube's data: channel, title, description, tags, length, date, thumbnail v3, no notice. Goes out by itself |
@@ -20,7 +20,7 @@ The one list for both channels. Change it here whenever something changes. Detai
 Finished and waiting for his yes: **Why Do Staplers Have Two Settings? (V7).** Good typed questions for later: sinks with holes, QR codes with three squares.
 
 ## Ashen Shorts, true stories with the black fox (the goat is the bar)
-Octopus, then: ferret that cleaned a particle accelerator, the man who sold the Eiffel Tower twice, the squirrel that shut down the stock market, Wojtek the soldier bear, the Pig War. Script packs are finished for all of them.
+Octopus, then: ferret that cleaned a particle accelerator, the man who sold the Eiffel Tower (title without "twice": the second sale was only tried), the squirrel that shut down the stock market, Wojtek the soldier bear, the Pig War. Script packs are finished for all of them.
 
 ## Ashen long Minecraft, every second Saturday 14:10 UTC
 ### His own list (photo of his note, 25 December, 06:06 UTC). This is the master list, titles exactly as he wrote them

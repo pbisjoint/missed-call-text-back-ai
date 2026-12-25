@@ -48,6 +48,10 @@ def newpack(T, w):
     """real visible armor, 20 HP for everybody, enemies in red-trim iron, name tags as the game shows them, one potion a slot"""
     z = T / "myth_datapack.zip"; d = w / "datapacks/myth"
     if z.is_file(): shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True); zipfile.ZipFile(z).extractall(d); print("    newest armor and story pack is in the world")
+def world(src, w):
+    """copies his map beside its place and puts it there in one move. A copy that breaks off never looks like a finished world"""
+    q = w.with_name(w.name + ".part"); shutil.rmtree(q, ignore_errors=True); shutil.copytree(src, q); q.rename(w)
+def whole(src, w): return all((w / "region" / f.name).is_file() and (w / "region" / f.name).stat().st_size >= f.stat().st_size for f in (src / "region").glob("*.mca"))
 def setup(mail, target):
     M = pathlib.Path(mail).resolve(); T = pathlib.Path(target).resolve(); R, C, Y = T / "rig", T / "mc", T / "myth"
     if not (M / "myth/11_film_rig").is_dir(): die(f"{M} is not the folder 'mailbox' of the repo")
@@ -94,8 +98,10 @@ def setup(mail, target):
     q = M / NEW / "film_rig/mod/film.jar"; shutil.copy2(q if q.is_file() else M / "myth/11_film_rig/mod/film.jar", D / "film.jar")      # the newer camera has the human hand
     print("4/4 his map, skins, options"); z = T / "unpack"; zipfile.ZipFile(M / "myth/03_map_pack/MYTH Map Pack v3.zip").extractall(z)
     w = R / "game/saves/Kingsfall SMP"
+    o = next(q for q in z.rglob("Kingsfall SMP") if q.is_dir())
+    if w.exists() and not whole(o, w): w.rename(T / f"broken world {int(time.time())}"); print("    THE WORLD WAS NOT COMPLETE (a setup or a copy that broke off). Put aside, a new one is made")
     if w.exists(): print("    world is there already, kept")
-    else: shutil.copytree(next(q for q in z.rglob("Kingsfall SMP") if q.is_dir()), w)
+    else: world(o, w)
     newpack(T, w)
     for d in ("vexbot_skins", "vexbot_teamskins"):
         for q in z.rglob(d):
@@ -170,7 +176,7 @@ def fresh(target):
         if not w.exists(): break
         time.sleep(1)
     else: die(f"{w} cannot be deleted, some program still uses it. Close the game, then again")
-    shutil.copytree(next(q for q in (T / "unpack").rglob("Kingsfall SMP") if q.is_dir()), w); newpack(T, w); n = T / "player.txt"
+    world(next(q for q in (T / "unpack").rglob("Kingsfall SMP") if q.is_dir()), w); newpack(T, w); n = T / "player.txt"
     print("world is new.", "Say your player name again: rig.py own" if n.is_file() else "")
 def stop(T):
     p = pathlib.Path(T) / "game.pid"

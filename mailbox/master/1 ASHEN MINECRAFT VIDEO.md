@@ -41,9 +41,17 @@ He watched the fight against Grub and missed three things. All three come by the
 - After 30 s of fighting it was night: the story turns its clock 16 times too fast. After 20 s the whole town came and hit him too. Open lava lies 9 blocks beside the forge: it killed the fox and burned the loot, it has an iron grate now.
 - `armor(g, prot=0)` left the hero naked and said nothing. Now it works, and it stops with an error when the game refuses.
 - The arm needs a third of a second for a mace hit. The sword was back in the hand at once, so nobody ever saw the mace strike. `smash` waits now.
-- The changed rules stay in the world. Before you film story chapters again: `python RUN.py minecraft fresh`.
+- The changed rules stay in the world. Before you film story chapters again: `python RUN.py minecraft fresh`. It waits now until the game has saved and closed. Before 25 December, 11:00 UTC, it deleted the world while the game was still writing: half a world stayed, with forest where the forge is. The same after a setup that broke off: `setup` sees it now and makes a new one.
+- A film that was stopped in the middle left its camera hanging in the air, and the next one was filmed from up there without a word. Every film starts with his own eyes now.
 
 **The trainer film ("I Mastered The Minecraft Mace"): `python RUN.py minecraft film lesson.py lost | demo | gift | cold | final`.** Grub wins and takes our sword, IsraelMe shows one huge smash, he throws us his mace, the opening picture, the fox beats IsraelMe. Nothing in it is forced. Pictures: `proof/lesson.jpg`. His own fights with VexBot: a bot with a mace and wind charges on `preset hard` really jumps and smashes by himself.
+**The three drills and the end: `python RUN.py minecraft film drills.py up | still | moving | grub`.** Each drill fails first and works then, the trainer nods with two sneaks. `grub`: the miss, the win, then our own sword (it is called "My Sword") on the floor and back in the hand. Pictures: `proof/drills.jpg`. Every clip has a small `raw/<clip>.json` with the picture numbers of launch, top and hit.
+
+**How the mace really works, measured on 25 December (48 jumps, 8 flights at a running man):**
+- **Throw the wind charge first, jump one tick later: 11 blocks** (9 while running). Jump first, then throw: 6 (5.5). Jump two ticks too early: 3. In programs: `g.smash(..., high=True)`. From that height one hit killed a man in full iron with 20 HP every time in the drills (7 of 7). Grub drinks and eats, he took one or two.
+- **A man who runs AWAY, started 4 blocks behind him: 4 of 4 hit. Running towards you: 0 of 4**, you fly over him and nobody can turn round in the air. Good for a miss that looks honest.
+- A bot walks at once with `vexbot control <name> move forward` and `look <yaw> 0`. `vexbot goto` needs seconds and sometimes never starts.
+- The stone floor of the forge ends 4 blocks east of its middle. It is one step down, and no bot comes back up.
 
 ## The floor, measured in his own best cut. Go above it
 53 shots in 123 s, typical 2.2 s, longest 5 s. Every shot has a moving camera, zoom 1x to 8x. 36 punch-ins, 51 shakes, 41 picture elements (cards, counters, chat lines). 107 sounds of 30 kinds, 52 per minute. Speed from 0.4x to 2.8x. Black screens and one chat line as a punchline. Loudness -14. Captions Montserrat 900, capitals, thick black edge, the spoken word yellow, one key word per line in colour.
