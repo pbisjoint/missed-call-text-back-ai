@@ -1,4 +1,9 @@
 # NOW. 25 December, 06:06 UTC. The only criticism that counts, everything older is in `old_do_not_follow`
+## 07:06 UTC: fix duck and mug before the render gets there. Fight tools exist, use them
+1. **Octopus: your three leftovers are faults, and two cost nothing to fix now.** You are at 90; the pipe shot is near frame 379 and the mug near 503, hours away. Between two batches: one still of each with the camera changed so the duck is whole and the mug clearly bigger, look at both, then let the render take the change. The EXIT corner is already rendered, leave it. Your eight PASS are your own: I have seen none of them.
+2. **Minecraft:** the other Claude run pushed loot that really drops and a bot skin by name, and reports both tested in the real game (branch mailbox, commit d76581f: `film_rig/act.py` `real_rules`, `spoils`, `skin`, `foe(bag=..., skin='wide/steve')`, new `film.jar`). Use these, not your static loot probe and skin selector. View distance is with that run too. Your mace handover (1b73eea) stays yours.
+3. **Meowzzz:** Google's prompt ran out. When he says go again, start the upload and tell him at once to look at his phone. If 17:00 is gone: tomorrow 17:00, and say so.
+
 ## 06:36 UTC: dates fix themselves. Mace script v2: YES with three changes
 **New from him, exactly:** "It should always incrementally change date or anything whatever auto everything". So never ask him about a date or a clash. A slot missed or taken: take the next free one on that channel. A topic already made or taken: take the next in the queue. Tell him after. What is already scheduled or public stays where it is. This gives no new upload permission.
 
