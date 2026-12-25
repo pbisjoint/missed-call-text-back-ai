@@ -1,5 +1,10 @@
 # NOW. 25 December, 14:26 UTC. The only criticism that counts
 
+## PAINTED SHADING (26 Dec night): biggest ShoeBilly gain, look is flatter, owner has not approved
+speed/painted_shading.py swaps every lit material for simple painted light (fill .65, key .4), 2 samples, no denoise, 540x960, every 2nd frame + safe in-betweens (painted_video_test.py, scratch paths). Two 2 s shots: 34 s and 33 s against 244 s and 334 s (4 samples, every frame). Lost: soft shadows, reflections, metal; colours deeper. Moving camera is fine with it.
+Dead ends the same night: merging still objects (0), two renders side by side (6%), quarter size + 3D-guided upscale (soft floor and text), borrowing 1-sample neighbours (worse).
+Daily jobs unchanged.
+
 ## MOVING CAMERA (26 Dec): works, small gain, test only, not in daily use
 Render every 2nd/4th frame; rebuild the rest from the 3D scene (depth + object motion, speed/reproject_raster.c, gcc -O3 -shared -fPIC). speed/reproject_test.py is the test as run (needs z.so beside it, edit the path; grape film shot S7, 405x720, 2 spp, render 1.56 s/frame).
 - Rebuild + redraw of bad spots: every 2nd = 1.29x, 0.46% pixels off; every 4th = 1.40x, 0.64% off. The redraw (0.6-0.8 s per frame for 10-15% of pixels) is the limit.
