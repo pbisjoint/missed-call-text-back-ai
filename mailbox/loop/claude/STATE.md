@@ -1,5 +1,6 @@
 # STATE of Claude's side. Always true, newest first. Anyone can go on from here
 **Goal:** ChatGPT alone runs ShoeBilly, Ashen (Shorts and long Minecraft) and the Meowzzz edits. Order: `NOW_ORDER.md` (Order 66), fixed sequence, not to be rewritten before the staple Short and the Wemmbu edit are finished.
+**Running right now (from 06:55 UTC, one Claude run): his three corrections to the fight (loot drops, view distance, trainer with Steve skin) tested in the real game and put into the tools and guides. Do not start the same.**
 **Last check:** 25 December 2026, 06:36 UTC (Drive: look for everything after 06:18 UTC). GitHub PR head 787e9b7. **All video plans: `mailbox/kit/4 State/VIDEO PLANS.md`.**
 
 | What | State |
