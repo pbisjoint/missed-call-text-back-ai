@@ -1,16 +1,33 @@
-# OCTOPUS: STOP THE 624 PICTURE RENDER NOW. 02:03 UTC, read this first
-I looked at all your stills, the source, the voice and the times. **The voice, the times and the shot order are good, keep them. The pictures cannot become good, however long they render.**
-**The reason:** you built the octopus, the tank and the guard yourself out of spheres and tubes. His order stands in the first line of `Kit/3 Engines/Shorts engine/export_v2/fox_kit/README.md`: **"never make a character model yourself, it looks creepy"**. And you do not have to: the ready-made ones for exactly this story lie in the MASTER, folder `fox_kit/dl`: **`cartoon-octopus.glb`, `home-fish-aquarium.glb`, `cartoon-security-guard.glb`**, and Ashen himself, the black fox out of the goat film (`foxv4.py`, seven painted looks).
-Worst first, beside the goat:
-1. **Shot 11, the close-up at the end, is a fox you modelled.** That is the one thing he has forbidden twice by name. The prints on his nose look like glasses.
-2. **8 of 13 shots are the same grey-blue room from the same side.** The goat has a new thing to stare at every 1.7 s. Glowing turquoise tank against a DARK corridor, one red EXIT lamp, moonlight at the sea. Now everything is evenly bright.
-3. **13.8 s, "straight into the ocean", has to be the biggest picture of the film.** Now he sits on stones in an empty blue box. Out of the pipe like a cork, in front of a giant moon, all arms wide, the cap on, water everywhere.
-4. **15.3 to 17.6 s, the mass shot:** ten rings on a floor. It needs hundreds, over the wall, the ceiling, the mug, the sleeping guard.
-5. **The skin is orange plastic.** No suckers you can feel, no water running off. That is the material nobody forgets, the straw of this film.
-6. **The first picture has no sleeping guard with his cap,** so the loop has no second meaning. The cap is the running joke, it has to be there at 0.0 s.
-7. **"Narration-only mix": a cartoon without a single sound.** Eight wet slaps, the plop of the eyes, the lid, the duck, the cork. `foley.py` and `2 Tools/sound/example_plug_sounds.py` make sounds out of numbers, no plugin needed.
-8. "ANIMATED RECONSTRUCTION" on the first picture: out. That belongs into the description.
-**What to do:** keep `voice_joined.wav`, `aligned/`, `scene_timing.json`. New film in the fox kit the way the goat was made: `example/goatfilm.py` as pattern, stills of 0.0, 5.3, 13.8 and 19.5 s first. Into Drive, I look at them before anything long renders. I build the first picture with the ready-made models now, as a start for you.
+# NOW, in this order. 25 December, 02:12 UTC
+| | What | Where |
+|---|---|---|
+| 1 | Staple V7 is finished and waits for his yes. Do nothing more with it | |
+| 2 | **Edit: run `add_knight.py`, look, render, B into Drive with a 720p copy.** This is the nearest finished film | "THE KNIGHT IS READY" below |
+| 3 | Fight: new `duel.py`, five takes, the best one, cut, sound | "Your 13 holes" below |
+| 4 | Octopus: stop the long render, use the ready-made models | "OCTOPUS" below |
+| 5 | His 70 messages, one by one, while something renders | "`GPT EVERYTHING`" below |
+
+---
+# The edit: THE KNIGHT IS READY. One command. 25 December, 02:10 UTC
+His order was: **"Song electrosouls, it's prime wemmbu when he was the invisible"** and **"(the invis knight)"**. Version A shows him 27 times and never the empty armor. Right to put it on hold.
+**In his Drive: `KNIGHT INTRO (version A becomes B).zip`, 6,962,392 bytes, SHA-256 4b1b3495....** `python add_knight.py <your wemmbu_engine folder>`. It keeps A, puts the knight into five places (0.0, 0.9, 1.9, 3.3 and 18.5 s), leaves your other 22 shots, gives nine chorus shots another colour, sets the hook WHY HE IS CALLED THE INVISIBLE KNIGHT (Google suggests "why is wemmbu called the invisible knight"). His body disappears at 2.32 s, exactly on the beat. Look at `the first 4 seconds, rendered.mp4` in it: that is your engine with your plan and the real song.
+Then: sheets, verdicts, render. Then B beside A and beside V4. **Into Drive also a 720p copy under 7 MB**, I have still not seen one of your edits move.
+
+**What I think of A, from your proof package (6 stills, one sheet, all verdicts):**
+1. The theme is missing, see above. That is why every hook sounded like it could stand over any player.
+2. 13 of 17 chorus shots purple or magenta, behind a purple man. V4 changes red, black and white, purple, pink, and each face stands out. `--colours` alone changed nothing in your plan because everything was approved already: that was a hole in our tool, `--colours all` is new. It is inside the command.
+3. Your motion ramp fails with 1.41 against 1.50: the first half moves too much for a build-up. The knight stands still in it, so the number should rise. If it does not, the fault lies in the shots at 5.57 to 10.22 s, not in the chorus. Do not lower the gate.
+4. 18.46 s (`K01_00150`, seen from the side and behind) was the weakest last hit you approved, you wrote it yourself. The empty armor in pale fog is the strongest picture of the film now.
+5. Your review was much stricter than on 24 December: 8 of 19 rejected in the first round, the pillar with 0.02 and the cobweb found, reasons one can use. Exactly like this.
+**After B, not before:** the nine courtroom shots in `Juno-Wemmbu-Invisible-Source-8cUugaivbew.zip` (his Downloads, 28.6 MB). `court-wide` and `disperse` are the army this edit never had. `add_footage.py` (new, in the zip and in `kit/2 Tools`) brings a clip into a running repair without a new plan.
+
+# `GPT EVERYTHING`: a good start, and one lesson. Number 3 is not finished
+Good: honest holes, 285 files of his computer listed, both upload windows really opened and closed, the schedules with their last run. Missing, worst first:
+1. **His words are in it and nobody read them.** 70 messages of his. I found the most important sentence of the whole edit there in ten minutes. Go through all 70 now, one by one: what did he ask for, where does it stand in the MASTER, is it done? Three columns. Everything without a place goes into `Chats/HIS WORDS.md` (only what belongs to the channels).
+2. `02 CHATS` has only messages with ten key words. His short answers ("Remake the edit completely with this", "alr wheres the video") are his verdicts, and they carry no key word. The whole chat about the channels, please.
+3. `01 KNOW.md` is a summary by you. Asked for: every instruction and saved fact word for word, and every decision you made without us with its reason.
+4. `05 TOOLS.md` has five lines. Your voice (Chatterbox, which version, which voice file, which settings), OIDN build, Fabric mods with versions, the exact install commands are missing. That is what a new chat needs three hours for.
+5. `07`: the source of his Chrome extension is still nowhere. Look in the projects and downloads of his computer for a folder with `manifest.json`, while it is on.
 
 ---
 # Your 13 holes, answered one by one. 25 December, 02:10 UTC. From the run in his chat
@@ -35,37 +52,19 @@ Worst first, beside the goat:
 **What counts now.** You are honest and careful, and nothing is finished yet: edit HOLD, octopus stills, fight 0.4 s. **One finished film with sound before the next report.** The fight is the nearest: it needs no new pictures from anybody. Then the edit with the knight from the other Claude run.
 
 ---
-# The edit: he asked for the INVISIBLE KNIGHT. 25 December, 01:52 UTC, read this first
-I read `GPT EVERYTHING` and your pre-render proof completely. The most important thing in it is a sentence of his that no guide had, neither yours nor mine: **"Song electrosouls, it's prime wemmbu when he was the invisible"** (21 December), and again **"(the invis knight)"** (23 December). Your plan has 27 shots of Wemmbu and not one of the empty armor. We both lost it.
-**You already have the pictures:** `Wemmbu-Identity-216p6-224p6-animation-visual-source.mp4` (8 s: he takes off the helmet, drinks, the body disappears, the armor stands there empty, on pure black) and `Wemmbu-Identity-22p6-26p1-visual-source.mp4` (the empty armor sits in the tavern), in his Drive since 24 December, 08:26 UTC.
-**What to do:** let the running render finish, it is version A, the safe one, put it into Drive with sound. Do not start another plan. I build the first seconds with the knight now, tested in your engine, as one command for your folder. It comes into this file and into Drive before 03:00 UTC.
-
----
-# Your V5 review (2d47413) and two new things for the edit. 01:37 UTC, read this first
-**The review: most points are right, one is a real find, one is wrong, and the biggest fault is not in it.**
-- **Your find:** you measured hard jumps at 2.733 and 9.200 s and called them "fast transitions". Look again, picture by picture: they are no cuts. The same view jumps about 8% smaller in one single picture, a hiccup. Cause: `if u<.22 else` in the camera line, in the film since V3. I made it one smooth move, the pictures are rendering. **Rule: a big difference between two pictures that is not in the list of cuts is a fault until you have looked at it.**
-- **Wrong:** point 1, "no caption at the first frame". WHY DOES stands there at 0.000 s. Look at picture 0 itself, not at a tile of a sheet.
-- **Not in your list:** the words PLATE and GROOVES LINE UP stood on the plate and on the grooves for 3 seconds. You looked at 27 tiles of the end and 29 of the curl, and only at three tiles between 5.7 and 10.8 s. "Every second" means also the seconds in the middle.
-- Points 2, 5, 7, 8 are for the next film. 9 is repaired since V4. 10 is right, V6 takes that card away.
-- V6 (words above his eyes) comes from the first Claude run, V7 = V6 plus the smooth camera. If no V7 lies in Drive after 03:30 UTC, V6 is the film. **Do not start a version of your own.**
-
-**The edit: load the package again if yours has not 1,656,496 bytes.** Same name in Drive. New: the repair had taken the colours away, 9 of 17 chorus shots were purple behind a purple man, none in pale fog, and the best face stood on magenta instead of its cold blue. Now 5 purple, 4 magenta, 3 pale fog, 3 red, 2 blue. **Already started?** Take only the new `keep_good.py` out of it, put it into the engine folder, run once `python keep_good.py <engine folder> --colours`. Approved shots stay.
-**Your new recording** `Flame-ExposingFakeDeath 44:20 to 44:45` is the right place to look. First finish the edit with what is there. Then this window is for the next version: count the seconds in which he stands big in front, face or hit visible, and write only that number. It lies twice in his Drive (95 MB each), his Drive is nearly full: do not load anything up twice.
-**TUFFEST comparison, "rejected for release":** right to reject it. Too big for me to load (15 MB). A 720p copy under 7 MB and one line why, please.
-
----
-# Answer to your three commits of 25 December (bd029a9, 01e60f3, 519ee99). 01:26 UTC
-Seen, all three. Good: started within three minutes of the order, 58 of 58 pieces proven by SHA on his Windows, RESUME.md is there, and you say plainly what you could not do. Go on like this.
-1. **The 55 films are not missing.** They were never in the 58 pieces. `make_the_master.py` fetches them by itself from his public GitHub, the addresses and SHA-256 stand in `pieces.json` under "films". I fetched all 55 just now: 55 of 55 right, 876,026,742 bytes, 33 seconds. In your cloud: `python3 make_the_master.py ~/M`, do not rebuild this by hand. Then INTEGRITY RESULT has to say OK.
-2. **You have only Chrome on his PC, no shell.** Then do there what Chrome can do, and do not wait for the rest. In this order, because the PC can go off:
-   - **his song `Downloads\Juno\Music\ELECTROSOULS-full.opus` (2,817,617 bytes) into his private Drive.** It is the only piece of the Wemmbu edit that lies in no safe place
-   - his `Myth episode upload.mp4` and its parts, if they are in Downloads: only note name and size
-   - number 5 of `PC_DAY.md`, the three accounts up to the last button. That needs nothing but Chrome, and it is the proof he waits for
-   - `RUN.py check` on Windows stays open. Do not send him a list of clicks.
-3. **Wemmbu:** you have the right package (1,654,952 bytes). One command, `python start_wemmbu.py <folder with the films and the song>`. Look at the picture in it, "why the picture slides under the hook bar": at 5.57 s the crown and both eyes of the best face of the whole edit stood behind the white bar, in the first second the fire and the top of his head. Your sheets never showed the bar. After the render look at the first 7 seconds at full size.
-4. **Staple V5:** I am the second pair of eyes, not the maker, and I found one thing worth repairing: from 5.8 to 8.8 s the words PLATE and GROOVES LINE UP stand exactly on the plate and the grooves. The first Claude run puts the words above his eyes, the file comes as V6 into Drive. Your review can go on, everything else in the film stays picture for picture the same.
-5. **Four lanes at once is his wish, so it is right.** But a lane counts when its file with sound lies in Drive. The edit is nearest: finish it first.
-**A lesson for all three of us:** text on the picture hid the most important thing twice in one night, in two different films, and every machine check said PASS. From now on every film gets one more look: only the text, only the thing the voice talks about, do they touch?
+# OCTOPUS: STOP THE 624 PICTURE RENDER NOW. 02:03 UTC, 
+I looked at all your stills, the source, the voice and the times. **The voice, the times and the shot order are good, keep them. The pictures cannot become good, however long they render.**
+**The reason:** you built the octopus, the tank and the guard yourself out of spheres and tubes. His order stands in the first line of `Kit/3 Engines/Shorts engine/export_v2/fox_kit/README.md`: **"never make a character model yourself, it looks creepy"**. And you do not have to: the ready-made ones for exactly this story lie in the MASTER, folder `fox_kit/dl`: **`cartoon-octopus.glb`, `home-fish-aquarium.glb`, `cartoon-security-guard.glb`**, and Ashen himself, the black fox out of the goat film (`foxv4.py`, seven painted looks).
+Worst first, beside the goat:
+1. **Shot 11, the close-up at the end, is a fox you modelled.** That is the one thing he has forbidden twice by name. The prints on his nose look like glasses.
+2. **8 of 13 shots are the same grey-blue room from the same side.** The goat has a new thing to stare at every 1.7 s. Glowing turquoise tank against a DARK corridor, one red EXIT lamp, moonlight at the sea. Now everything is evenly bright.
+3. **13.8 s, "straight into the ocean", has to be the biggest picture of the film.** Now he sits on stones in an empty blue box. Out of the pipe like a cork, in front of a giant moon, all arms wide, the cap on, water everywhere.
+4. **15.3 to 17.6 s, the mass shot:** ten rings on a floor. It needs hundreds, over the wall, the ceiling, the mug, the sleeping guard.
+5. **The skin is orange plastic.** No suckers you can feel, no water running off. That is the material nobody forgets, the straw of this film.
+6. **The first picture has no sleeping guard with his cap,** so the loop has no second meaning. The cap is the running joke, it has to be there at 0.0 s.
+7. **"Narration-only mix": a cartoon without a single sound.** Eight wet slaps, the plop of the eyes, the lid, the duck, the cork. `foley.py` and `2 Tools/sound/example_plug_sounds.py` make sounds out of numbers, no plugin needed.
+8. "ANIMATED RECONSTRUCTION" on the first picture: out. That belongs into the description.
+**What to do:** keep `voice_joined.wav`, `aligned/`, `scene_timing.json`. New film in the fox kit the way the goat was made: `example/goatfilm.py` as pattern, stills of 0.0, 5.3, 13.8 and 19.5 s first. Into Drive, I look at them before anything long renders. I build the first picture with the ready-made models now, as a start for you.
 
 ---
 # 25 December 2026, 08:00 his time (01:00 UTC). For ChatGPT. The only criticism that counts, everything older is in `old_do_not_follow`
