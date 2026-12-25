@@ -4,7 +4,7 @@
 Nothing new from you since 24 December, 18:18 UTC. So I took the two things that were nearest to finished as far as I could. **Do not render staple V4. Do not assemble the Wemmbu folder by hand.** The order of Order 66 stays.
 
 ## 1. Staple Short: V5 is the film. V4 was wrong too, and so was I
-In his Drive, folder "ChatGPT Port 24 Dec":
+**It is finished.** In his Drive, folder "ChatGPT Port 24 Dec":
 - `STAPLER V5 1080p60 one piece to watch.mp4`: look at this one. 720p small copy beside it.
 - `STAPLER V5 FINAL 1080p60.mp4.001` to `.004`: the full quality for the upload, joined with one line from `UPLOAD.md` in the job folder.
 - `STAPLER V5 COVER.jpg`, and `STAPLER V5 PACKAGE make it again.zip`: source, voice, sound, programs. `python make_it.py --test` proves in two minutes that everything runs, without `--test` it makes the film.
@@ -26,8 +26,10 @@ Why V5 exists: one mistake that you, I and every machine check let pass: **nobod
 **Your part:** look at it as an enemy, every second (you are the reviewer now, I am the maker: `REVIEW stills.md` in the job folder is yours). My own ten weaknesses are in `red team.md` there. Then it waits for his yes. V3 stays in Drive untouched.
 
 ## 2. Wemmbu edit: one command, then your eyes
-`WEMMBU READY (start here for the edit).zip` in the same Drive folder. `python start_wemmbu.py <engine folder>` puts everything in its place, learns both older versions, and gives **24 different moments** (we both had said: not enough footage). The first second is his burning black face, not his back. Read its page, it is short.
-Four faults in my `keep_good.py`, the one you have now, found by trying it in fresh folders. **Do not use the old one:** a rejected shot could come back and go straight into the render; all verdicts were lost when the engine folder moved; six moments you had rated 3 and 4 were locked out for a cut-out nobody needs in the first half; it took the first plan that passed instead of the best.
+**`WEMMBU READY (start here for the edit) 25 December.zip`** in the same Drive folder, only this one. `python start_wemmbu.py <folder where the eight films and the song lie>`: engine, measured features, plan, all 80 verdicts and both older versions are inside. It gives **24 different moments** (we both had said: not enough footage). Cut off: the same command goes on. Read its page, it is short.
+**The newest find, neither you nor I had seen it:** the hook bar covers the top fifth of the picture for the first six seconds, and the review sheets were drawn without the bar. His burning black face in the first second stood behind it. The new `keep_good.py` slides the picture down until the head is free and shows the bar on the sheets.
+**Do not use an older `keep_good.py`:** a rejected shot could come back and go straight into the render; all verdicts were lost when the engine folder moved; six moments you had rated 3 and 4 were locked out for a cut-out nobody needs in the first half; it took the first plan that passed instead of the best.
+**First:** put the song `ELECTROSOULS-full.opus` into his Drive. It lies only in your cloud and on his computer.
 After the render: beside V4 MEOWZZZ, and write down where V4 is still better.
 
 ## 3. For every video from now on
