@@ -106,7 +106,7 @@ def key(K,t):
     return K[-1][1:]
 class Dec:
     def __init__(s,c,a):
-        s.p=subprocess.Popen(['ffmpeg','-v','error','-ss',f'{max(0,a/FPS-.0001):.4f}','-i',RAW+c+'.mkv','-vf',f'scale={W}:{H}:flags=lanczos','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE,bufsize=W*H*3*2); s.i=a-1; s.f=None
+        s.p=subprocess.Popen(['ffmpeg','-v','error','-ss',f'{max(0,a/FPS-.0001):.4f}','-i',RAW+c+'.mkv','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE,bufsize=W*H*3*2); s.i=a-1; s.f=None
     def get(s,i):
         while s.i<i:
             b=s.p.stdout.read(W*H*3)

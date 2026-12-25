@@ -3,7 +3,7 @@ import subprocess,sys,cv2,numpy as np,glob,os
 import eng
 from epi import *
 def hold(*runs): return [(a,b,(lambda a: lambda i:a-1)(a)) for a,b in runs]
-FIX={'06b':hold(*[(246, 250), (433, 437), (522, 530), (550, 553), (619, 625), (650, 655), (851, 854), (868, 871), (875, 884), (906, 917), (2440, 2452), (2960, 2963)]),'11d':hold(*[(549, 552)])}
+FIX={}
 C_={}
 def grab(c,i):
     if (c,i) not in C_:

@@ -7,6 +7,9 @@ def jump(g,n):
     for f in ('books','sable','oddly2','pit','hs'): g.cmd(f'scoreboard players reset #{f} once')
     g.cmd(f'function myth:jump/{n}'); g.until(lambda: g.sc('st')==n,200); g.step(100)
 def scene12(g):
+    g.put(rec=''); g.step(3); g.fast()
+    for it in ('splash_potion','potion','ender_pearl','totem_of_undying'): g.cmd(f'clear AshenTheFox minecraft:{it}')
+    g.cmd('kill @e[type=item]')
     jump(g,12); armor(g,skip=('chest',)); myth(g,False)
     g.cmd('item replace entity AshenTheFox armor.chest with minecraft:elytra[enchantments={"minecraft:unbreaking":3,"minecraft:mending":1}]')
     g.cmd('item replace entity AshenTheFox inventory.0 with minecraft:diamond_chestplate[enchantments={"minecraft:protection":3,"minecraft:unbreaking":3},trim={pattern:"minecraft:coast",material:"minecraft:resin"}]')
@@ -15,16 +18,30 @@ def scene12(g):
     kit(g,12); g.cmd('effect give AshenTheFox instant_health 1 3 true'); g.step(10)
     # a strength II bottle before the fight and again when it runs out, like any pot kit
     for k in range(10,18): g.cmd(f'item replace entity AshenTheFox inventory.{k} with minecraft:splash_potion[potion_contents={{potion:"minecraft:strong_healing"}}]')
-    g.cmd('item replace entity AshenTheFox inventory.18 with minecraft:totem_of_undying')
+    for k in (18,19,20): g.cmd(f'item replace entity AshenTheFox inventory.{k} with minecraft:totem_of_undying')
     boss=Ashen.boss
     def boss2(s,until,limit=6000,dodge=.85,low=8,home=None,each=None):
         last=[-9999]
-        seen=[-1]
+        seen=[-1]; stuck=[0]; hit=[-999]
         def cb():
+            if s.me['dead']: s.died=True
+            if s.me['g'] and not s.me['dead'] and 150<s.p[1]<155.9:       # down inside the tower, under the deck
+                stuck[0]+=1
+                if stuck[0]==8: s.go(*home,stop=2.0,limit=45)
+                if stuck[0]>40 and s.p[1]<155.9 and s.me['g']:
+                    ok=s.pearl((-642.0,156,66.5)); s.mark('pearl' if ok else 'pearl-miss'); stuck[0]=0
+            else: stuck[0]=0
+            e=s.ent('Nobody')
+            if e and s.sc('b')<-14 and s.me['g'] and not s.me['dead'] and s.me['hp']>9 and s.p[1]>155.9 and s.t-hit[0]>240 and 2<s.d(e)<15:      # his turn: wind charge up, come down with Myth
+                hit[0]=s.t
+                if s.hot('wind_charge') is None: s.cmd('item replace entity AshenTheFox hotbar.2 with minecraft:wind_charge 32'); s.step(2)
+                s.dbg=1; s.mark('smash'); s.smash(['Nobody'],chain=2,secs=5); s.step(1,keys='',slot=s.best())
             if s.t==seen[0]: s.step(1,keys='')
             seen[0]=s.t
             if each: each()
-            if s.p[1]<154.5 and s.me['g']: s.mark('tp'); s.cmd('tp AshenTheFox -644 157 66.5'); s.step(6,keys='')
+            if s.p[1]<155.2 and s.me['g'] and not s.me['dead']:      # knocked onto the ledge below: pearl back up
+                ok=s.pearl((max(-643.0,min(-628.0,s.p[0])),156,66.5),lip=(64,69)); s.mark('pearl' if ok else 'pearl-miss')
+                if not ok and s.p[1]<150: s.mark('tp'); s.cmd('tp AshenTheFox -644 157 66.5'); s.step(6,keys='')
             if s.sc('b')<30 and not s.me['dead'] and s.me['g']:
                 if s.hot('splash_potion') is None and s.inv('splash_potion'):
                     s.mark('refill'); s.open_inv()
@@ -36,8 +53,8 @@ def scene12(g):
                     s.close()
             if s.t-last[0]>1750 and s.sc('b')<30 and not s.me['dead'] and s.me['g']:
                 last[0]=s.t; drink(s)
-        first_belt(s); s.step(3)
-        return boss(s,until,9000,dodge,low,home,cb)
+        first_belt(s); s.step(3); s.died=False
+        return boss(s,lambda: until() or s.died,9000,.9,13,(-638.0,156,66.5),cb)
     Ashen.boss=boss2
     try: c12(g)
     finally: Ashen.boss=boss
@@ -46,7 +63,7 @@ def first_belt(g):
 def drink(g):
     if g.hot('potion') is None:
         if not g.inv('potion'): return
-        g.cmd('item replace entity AshenTheFox hotbar.2 with minecraft:potion[potion_contents={potion:"minecraft:strong_strength"}]'); g.step(2)
+        g.cmd('item replace entity AshenTheFox hotbar.4 with minecraft:potion[potion_contents={potion:"minecraft:strong_strength"}]'); g.step(2)
     h=g.hot('potion')
     if h is None: return
     y=g.openyaw(g.me['r'][0]+180); g.step(3,slot=h,look=[y,6],om=12)

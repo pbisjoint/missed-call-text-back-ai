@@ -5,8 +5,8 @@ This beats every older Minecraft guide, plan and kit file. It comes from the Min
 1. Episode version 1, 20:25, had fights with Myth used like a sword. He rejected it.
 2. Version 2, 20:05, had sword fights on the ground. He rejected the armor and the hidden health.
 3. Version 3, 20:11, everyone with real visible armor and 20 HP. Sent to him on 24 December as `Myth episode upload.mp4`, with raw footage zips and a full quality master in pieces. He then gave the list below.
-4. Version 4 is being filmed in that chat now. Until he says something else, that chat owns the Myth episode. Do not make a second Myth. Learn these rules and use them for every other Minecraft video and for your tests.
-The files of version 3 are cards in his Minecraft chat. If they are on his PC, look in Downloads for `Myth episode upload.mp4`, the raw zips and the `.part` files.
+4. **Version 4 is FINISHED: 20 min 10 s, 24 December, 23:54 UTC, files are cards in his Minecraft chat (`Myth episode upload.mp4`, 4 raw zips, 6 full quality parts with a join file).** He has not said anything about it yet. That chat owns the Myth episode, do not make a second Myth. All its programs are in this folder now (108 code changes put on top in the same order, camera mod compiled, sword fight tested in the real game).
+If the files are on his PC, look in Downloads for `Myth episode upload.mp4`, the raw zips and the `.part` files.
 
 ## His words, in order
 - "Try this do not make chat dialogues so they don't type in chat ... And then you add the voices. Lock tf in!"
@@ -35,7 +35,7 @@ The files of version 3 are cards in his Minecraft chat. If they are on his PC, l
 - Everybody has 20 HP. No hidden armor numbers, no hidden resistance, regeneration or immunity. Strength someone gets comes from a potion you see.
 - Everybody wears a full visible set that fits the rank: guards iron, elites better, bosses netherite, townspeople simple. Trims on all armor. Feather Falling on all boots. Nothing marked unbreakable. No enemy shields. Totems for some enemies. Elytra only late.
 - The hero wears one matching set in every shot. Check helmet and leggings in every take: they broke or were pushed out of the slot in five takes.
-- Enemies and friends never look alike. Enemies: iron with red trim and red name tags. Allies: green name tags. The elite guards had diamond with orange trim like the hero, so it looked as if he killed his own team.
+- Enemies and friends never look alike. Enemies: iron with red trim. **Name tags stay as the game shows them. His words, 24 December: "Don't color nametags cuh keep it vanilla… (almost)"**. The armor alone tells the sides apart. The elite guards had diamond with orange trim like the hero, so it looked as if he killed his own team.
 - Potions are never stacked. One per slot, like a real kit.
 - Food bar full in every scene, otherwise he can't sprint. A refill command once pushed the steak out of the hotbar and four scenes had to be filmed again.
 
@@ -61,3 +61,13 @@ Not in it: the 24 December footage, the 21 extra narration recordings, and the l
 ## Tested on 24 December, 22:42 his time
 `rig.py setup` from zero, then the real game: a sword fight against four husks (crits, sprint hits, sweeps, hearts really drop, golden apple when low) and a line-up of 8 roles, all 20 HP and full armor. Pictures in `proof`. The elite guards' red-trim iron and the green and red name tags were added after version 3 from his newest words. Green was seen in the game, red names not yet: look at them in the first real battle.
 Seen and not good yet: at night the fight is too dark, and the view turns like a machine.
+
+## New in version 4 (24 December, evening)
+- **Falling and coming back up is always a visible ender pearl:** pearl in the hand, throw, landing. Never a bare teleport. In the cut the throw and the landing run at real speed, the flight 2.6 times faster (`act.py` `pearl`, `cut/epi.py` `pearl()`). His question was "why not show use ender pearl".
+- **A mace sound only when the mace hits.** The story pack played the smash sound for misses too: 44 sounds, 4 real hits. That was "why mace do no damage from nobody". A miss now cracks stone, a hit takes about 5 hearts, and every third leap of Nobody hits (`act.py`, `boss`).
+- **One potion a slot,** also in chests and death drops. An old saved world can still carry stacks: look at the hotbar in every take.
+- **Pip's death in real slow motion:** filmed with 120 pictures a second from a close second camera (`re9.py`). He dies when the King really lands, not while he is still 8 blocks up.
+- **The watcher:** invisible, only netherite armor with amethyst flow trim, no words about him (`watcher.py`). Check with your own eyes that he is in the picture. The program said yes in five scenes, he was visible in one. In the hut he was put into the pictures afterwards from the same camera (`wp/`).
+- **Human hand:** in the camera mod itself (`hum`, `Cam.java` `hand()`), late eyes, quick flicks, tremor. Fingers too: keys change late and stay down (`act.py` `fingers`). A panic throw needs `hum=False` for a moment, otherwise he turns too slowly.
+- A fight that runs for minutes without a totem pop: the hits do not hurt. Look at the numbers after 60 s, not after the take.
+- Change something in `mod/src/film/*.java`: `python mailbox/tools/build_cam_mod.py <minecraft folder>`, needs a JDK 21.

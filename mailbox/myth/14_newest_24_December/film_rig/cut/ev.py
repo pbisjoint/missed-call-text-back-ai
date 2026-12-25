@@ -1,6 +1,22 @@
-import sys,json,os
-sys.path.insert(0,'.')
-from eng import *
-for c in sys.argv[1:]:
-    q=C=clip(c); L=sorted([(f,'%s: %s'%(w[:6],t[:60])) for f,w,t,i in q.say]+[(f,'## '+m) for m,f in q.marks.items()]); print(f'[{c}] {q.N}f {q.N/30:.0f}s | '+' | '.join(f'{f} {t}' for f,t in L))
-    hp=[(f,o['hp']) for f,o in sorted(q.tick.items())]; low=[f'{f}:{h:.0f}' for (f0,h0),(f,h) in zip(hp,hp[1:]) if h<h0-5]; print('   big hits taken',low[:14]); print('   mace hits',[f for f,k,_ in q.snd if 'mace.smash' in k][:40],'totem',[f for f,k,_ in q.snd if 'totem' in k])
+import json,sys
+def load(base,n):
+    say=[];smash=[];drop=[];marks=[];N=0;hp=None
+    for l in open(f'../raw/{base}{n}.jsonl'):
+        o=json.loads(l)
+        if 'say' in o: say.append((o['f'],o['say'][0],o['id']))
+        elif 'mark' in o: marks.append((o['f'],o['mark']))
+        else:
+            N=o['f']
+            for q in o.get('snd') or []:
+                f,k=q.split(' ')[:2]
+                if 'smash' in k and (not smash or int(f)-smash[-1]>5): smash.append(int(f))
+            h=o.get('hp')
+            if hp is not None and h is not None and h<hp-1.5: drop.append(o['f'])
+            hp=h
+    return N,say,smash,drop,marks
+for n in sys.argv[1:]:
+    for base in('r4/',''):
+        try: N,say,sm,dr,mk=load(base,n)
+        except FileNotFoundError: continue
+        print(f"{'old' if base else 'NEW'} {n} N={N} say={[(f,w[:3],i[-6:]) for f,w,i in say]}")
+        print(f"      smash={sm} hpdrop={dr[:30]} marks={mk[:40]}")

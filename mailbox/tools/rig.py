@@ -44,7 +44,7 @@ def java():
 def clean(): return {k: v for k, v in os.environ.items() if k not in ("JAVA_TOOL_OPTIONS", "_JAVA_OPTIONS")}
 NEW = "myth/14_newest_24_December"   # newest programs and armor of his Minecraft chat, put on top of the older rig and world
 def newpack(T, w):
-    """real visible armor, 20 HP for everybody, enemies in red-trim iron, name tags green and red"""
+    """real visible armor, 20 HP for everybody, enemies in red-trim iron, name tags as the game shows them, one potion a slot"""
     z = T / "myth_datapack.zip"; d = w / "datapacks/myth"
     if z.is_file(): shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True); zipfile.ZipFile(z).extractall(d); print("    newest armor and story pack is in the world")
 def setup(mail, target):
@@ -86,7 +86,7 @@ def setup(mail, target):
         x = next((x for x in J(f"https://api.modrinth.com/v2/project/{p}/version?game_versions=%5B%22{VER}%22%5D&loaders=%5B%22fabric%22%5D") if w in x["version_number"]), None) or die(f"{p} {w} is gone")
         k = next((k for k in x["files"] if k["primary"]), x["files"][0]); e = fetch((k["url"], D / k["filename"], k["hashes"]["sha1"])); print("   ", p, x["version_number"], e or "ok")
         if e: die("mod failed")
-    shutil.copy2(M / "myth/11_film_rig/mod/film.jar", D / "film.jar")
+    q = M / NEW / "film_rig/mod/film.jar"; shutil.copy2(q if q.is_file() else M / "myth/11_film_rig/mod/film.jar", D / "film.jar")      # the newer camera has the human hand
     print("4/4 his map, skins, options"); z = T / "unpack"; zipfile.ZipFile(M / "myth/03_map_pack/MYTH Map Pack v3.zip").extractall(z)
     w = R / "game/saves/Kingsfall SMP"
     if w.exists(): print("    world is there already, kept")

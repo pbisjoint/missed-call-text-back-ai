@@ -1,30 +1,30 @@
-# DONE on 24 December, 19:00 UTC: the human hand is built and tested in the real game. Read this first
-`act.py` has a class `Hand` now, `melee()` uses it. You do not build it, you film with it and make it better.
+# DONE. The human hand is built and tested in the real game. Read this first (25 December, 01:00 UTC)
+Two hands were built at the same time: mine and the one of the Myth chat. **The one of the Myth chat stays**, his finished film uses it. It sits in the camera mod (`hum=True`) and in `act.py` (`fingers`, late and early clicks).
 ```
-python RUN.py minecraft setup      # again, so that the new act.py and duel.py come in
+python RUN.py minecraft setup      # again, so that the new programs come in
 python RUN.py minecraft start
 python RUN.py minecraft enter
-python RUN.py minecraft film duel.py
+python RUN.py minecraft film duel.py      # one real fight, says WON or LOST at the end
 ```
-| The same opponent, the same place | Machine aim | Human hand (4 fights) |
+| The same opponent, the same place | Machine aim | Human hand, hero in his own armor (3 fights) |
 |---|---|---|
-| Fight lasts | 8.6 s | 6.5, 9.3, 11.6 and 15 s |
-| Middle distance between crosshair and chest | 2.0 degrees | 4.6 to 8.3 |
-| His lowest health of 20 | 12.2, never in danger | 0.7 and 1.7 in the two long ones, 15 in the short ones |
-| Missed swings | none | 0 to 2 a fight |
+| Fight lasts | 8.6 s | 12.2, 12.7 and 34.2 s, all won |
+| Middle distance between crosshair and chest | 2.0 degrees | 10.3 to 14.7 |
+| His lowest health of 20 | 12.2 | 7.8, 15.9, 17.6 |
+Without armor and apples he lost 4 of 5. For drama take the opponent `castle_elite` or armor with `prot=0`. A fight in which he is never below half his hearts is boring: film again.
 
 ## The bigger find: hits that did NOTHING
-In my first tests 44 hits did no damage, in both directions. The story pack puts everybody with the tag `npc` into the team `pals` in every tick while no story fight runs (`slow.mcfunction`, line 5), and `gear/...` gives that tag to everybody. Team mates cannot hurt each other. That is his complaint "mace do no damage from nobody" in every fight you film on your own.
+In my first tests 44 hits did no damage, in both directions. The story pack puts everybody with the tag `npc` into the team `pals` in every tick while no story fight runs (`slow.mcfunction`, line 5), and `gear/...` gives that tag to everybody. Team mates cannot hurt each other. In every fight you film on your own the hits then do nothing.
 **Always bring an opponent in with `g.foe(name, gear, x, y, z)`.** It takes him out of the team, hits once in both directions and stops if nothing arrives.
-For the Myth chat: `Nobody` is in `pals` in ten scene files (s5, s6, s10, s12). Check that he is in `foes` before his first blow in each fight.
+(In the Myth film the cause was another one: the pack played the smash sound for misses. Repaired in version 4.)
 
 ## Not good yet. This is your work
 1. **No real recording lies beside it.** These numbers say "different from a machine", not "human". Do the proof below with his own recordings on the PC day.
 2. When he is low he turns his back on the enemy and eats two apples standing almost still. A player runs, jumps, looks back, throws a pearl, eats once.
 3. Big yellow squares in front of the camera while eating, dark hearts after hits: fewer particles, or cut there.
-4. The first half second looks at a hill. Start on the enemy.
+4. (Repaired.) The first half second looked at a hill.
 5. Only his eyes so far. A finished fight needs a second camera, the smash as the end, sound and cut like Tuffest.
-6. Vary the opponents: three hands with different skill (`Hand` start values), so that not everybody fights alike.
+6. Vary the opponents: three hands with different skill (`Cam.java`, `hand()`), so that not everybody fights alike.
 
 ---
 

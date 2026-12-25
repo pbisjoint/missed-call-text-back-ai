@@ -10,33 +10,10 @@ MOBS={'zombie','husk','skeleton','stray','bogged','slime','spider','cave_spider'
 def wrap(a): return (a+180)%360-180
 def yawto(a,b): return math.degrees(math.atan2(-(b[0]-a[0]),b[2]-a[2]))
 def pitchto(a,b): return -math.degrees(math.atan2(b[1]-a[1],math.hypot(b[0]-a[0],b[2]-a[2])))
-class Hand:
-    """aims like a person: sees everything 3 to 4 ticks late, one quick movement that lands too short or too far, a rest, a correction. HUMAN MOVEMENT.md says why"""
-    def __init__(h,R): h.R=R; h.id=None; h.y=h.p=0.; h.sub=[]; h.rest=0; h.dead=2.5; h.H=[]; h.dr=[0.,0.]; h.last=None; h.t=-9; h.off=(0.,1.25); h.offn=0; h.gain=.85; h.k=3
-    def aim(h,s,e,ey=1.3):
-        """one tick -> yaw and pitch for look=. Call it every tick of the fight"""
-        R=h.R
-        if h.id!=e[0] or s.t-h.t>6:                                      # somebody new: first the eyes, then the hand
-            h.id=e[0]; h.y,h.p=s.me['r'][0],s.me['r'][1]; h.sub=[]; h.H=[]; h.last=None; h.rest=R.randint(2,5); h.offn=0
-        h.t=s.t; h.H.append(tuple(e[3:6])); h.H=h.H[-12:]; k=min(h.k,len(h.H)-1); a=h.H[-1-k]; b=h.H[max(0,len(h.H)-3-k)]; n=max(1,(len(h.H)-1-k)-max(0,len(h.H)-3-k))
-        q=[a[i]+(a[i]-b[i])/n*k*h.gain*(1,.5,1)[i] for i in range(3)]     # where he was, plus where he seemed to go
-        h.offn-=1
-        if h.offn<=0: h.offn=R.randint(12,30); h.off=(R.gauss(0,.13),ey*R.choice([1,1,1.08,.82,.62])); h.k=R.choice([2,3,3])
-        E=s.eye; d=max(.3,math.hypot(q[0]-E[0],q[2]-E[2])); Y=yawto(E,q)+math.degrees(math.atan2(h.off[0],d)); P=pitchto(E,[q[0],q[1]+h.off[1],q[2]])
-        if h.last:                                                       # the eye follows a moving man, never the whole way
-            g=.84 if d>1.2 else .5; h.y+=g*max(-22,min(22,wrap(Y-h.last[0]))); h.p+=.5*max(-10,min(10,P-h.last[1]))
-        h.last=(Y,P); ey_,ep=wrap(Y-h.y),P-h.p; m=math.hypot(ey_,ep)
-        if h.sub: a,b=h.sub.pop(0); h.y+=a; h.p+=b; h.rest=R.randint(1,4) if not h.sub else h.rest
-        elif h.rest>0: h.rest-=1
-        elif m>h.dead:                                                   # one movement: quick start, soft end, wrong by a little
-            f=R.gauss(1.05,.09) if m>25 else R.gauss(.94,.08); c=R.gauss(0,.035); n=2 if m<9 else 3 if m<40 else 4 if m<80 else 6; w={2:(.68,.32),3:(.42,.42,.16),4:(.26,.40,.25,.09),6:(.12,.24,.28,.20,.11,.05)}[n]
-            h.sub=[((ey_*f-ep*c)*x,(ep*f+ey_*c*.6)*x) for x in w]; h.dead=R.uniform(1.4,3.4); h.gain=R.uniform(.65,1.1); a,b=h.sub.pop(0); h.y+=a; h.p+=b
-        h.dr=[.72*h.dr[0]+R.gauss(0,.10),.72*h.dr[1]+R.gauss(0,.07)]
-        h.p=max(-89.,min(89.,h.p)); return [h.y+h.dr[0],max(-89.,min(89.,h.p+h.dr[1]))]
 class Ashen(Game):
     def __init__(s,seed=1):
         super().__init__(); s.put(virt=True,fps=30,noswap=True); s.nav=Nav(s); s.R=random.Random(seed); s.t=0; s.talker=None; s.talkend=0; s.voices=[(0,'','')]; s.name=None; s.quiet=False; s.camf=None; s.hooks.append(s._voice)
-        s.step(2,shake=.35,om=8)
+        s.step(2,shake=.35,om=8,hum=True); s._kc=''; s._kw=None; s._kwait=0; s._kheld=99; s._swing=.95
     # ---------- film
     def rec(s,name):
         os.makedirs('/home/claude/film/raw',exist_ok=True); s.name=name; s.log=open(f'/home/claude/film/raw/{name}.jsonl','w'); s.fast(False) if s.nr is not None else 0; s.put(norender=False); s.nr=False; s.step(2); s.put(rec=f'/home/claude/film/raw/{name}'); s.step(1); s._t0=time.time()
@@ -53,7 +30,7 @@ class Ashen(Game):
         s.cmd(f'vexbot kill {name}'); s.step(20); s.cmd(f'vexbot spawn {name} {x} {y} {z}')
         if not s.until(lambda: bool(s.ents([name])),400): raise RuntimeError(name+' did not come')
         s.step(8)
-        for c in (f'execute as {name} run function myth:gear/{gear}',f'tag {name} remove npc',f'tag {name} remove guard',f'gamemode survival {name}',f'team join foes {name}','vexbot settings targetplayers on',f'tp {name} {x} {y} {z}'): s.cmd(c)
+        for c in (f'execute as {name} run function myth:gear/{gear}',f'tag {name} remove npc',f'tag {name} remove guard',f'gamemode survival {name}',f'team join foes {name}','team modify foes color reset','team modify pals color reset','vexbot settings targetplayers on',f'tp {name} {x} {y} {z}'): s.cmd(c)
         s.step(5); a=s.cmd(f'damage {name} 4 minecraft:player_attack by {s.who}'); s.step(12); b=s.cmd(f'damage {s.who} 1 minecraft:player_attack by {name}'); s.step(12)
         if 'Applied' not in a or 'Applied' not in b: raise RuntimeError('hits do nothing: '+a+' | '+b+' | team, tag or gamerule pvp')
         for q in (name,s.who): s.cmd(f'effect give {q} minecraft:instant_health 1 20 true')
@@ -310,6 +287,20 @@ class Ashen(Game):
         if -157.5<rel<-22.5: k.append('left')
         if sprint and 'up' in k: k.append('sprint')
         return ' '.join(k+[extra]).strip()
+    def fingers(s,want):
+        """what the left hand really does: a new direction lands a few frames late and stays held a moment"""
+        w=set(want.split()); move=frozenset(w-{'jump','use','attack'}); quick=w&{'jump','use','attack'}
+        s._kheld+=1
+        if move!=s._kc and s._kheld>=s._kmin:
+            if s._kw!=move: s._kw=move; s._kwait=s.R.choice([1,2,2,3,3,4,5])
+            s._kwait-=1
+            if s._kwait<=0: s._kc=move; s._kheld=0; s._kmin=s.R.choice([3,4,4,5,6,8])
+        elif move==s._kc: s._kw=None
+        return ' '.join(list(s._kc or ())+sorted(quick))
+    _kmin=4
+    def offaim(s,pt):
+        yw,pc=s.me['r'][0],s.me['r'][1]
+        return math.hypot(wrap(yawto(s.eye,pt)-yw),pitchto(s.eye,pt)-pc)
     def ground(s,x,z,y,tol=2):
         """height of the floor near y at this spot, or None"""
         X,Z=math.floor(x)-s.nav.X0,math.floor(z)-s.nav.Z0; Y=math.floor(y-.01)-s.nav.Y0
@@ -347,13 +338,10 @@ class Ashen(Game):
         d=s.d(e); m=s.me; c=m['cd']; g=m['g']; vy=m['v'][1]; R=s.R
         W=s.__dict__.setdefault('_w',dict(side='left',n=0,tap=0,crit=0,air=0,last='crit',hp=m['hp'],tid=None))
         W['n']-=1; W['tap']-=1
-        H=s.__dict__.setdefault('_hand',Hand(R)); W.setdefault('lag',0); W.setdefault('rdy',0); W.setdefault('swung',0)
         if W['tid']!=e[0]: W['tid']=e[0]; W['crit']=0
         hurt=m['hp']<W['hp']-.4; W['hp']=m['hp']
-        turn={'left':'right','right':'left'}.get(W['side']) or R.choice(['left','right'])
-        if hurt and R.random()<.7 or W['swung']==1 and R.random()<.55 or d<1.5 and W['n']<6: W['side']=turn; W['n']=R.randint(6,24)       # he changes side because something happened
-        elif W['n']<=0: W['side']=R.choice([turn,turn,W['side'],'']); W['n']=R.randint(5,9) if not W['side'] else R.randint(7,28)
-        W['swung']=max(0,W['swung']-1)
+        if W['n']<=0:
+            W['side']=R.choice(['left','right'] if not W['side'] else ['left','right','right' if W['side']=='left' else 'left','']); W['n']=int(R.lognormvariate(2.45,.45))+4
         # crit: leave the ground so that the fall lines up with a full swing
         if not W['crit'] and g and d<4.8 and .3<c<.66 and (W['last']!='crit' or R.random()<crit*.45): W['crit']=1      # sprint hit, then crit
         k=[]
@@ -370,15 +358,19 @@ class Ashen(Game):
             elif d>2.3: k+=['up','sprint']
             elif d<1.7: k.append('down')
         if W['side'] and d<5.5: k.append(W['side'])
-        if (m['hc'] and g) or (hurt and g and not W['crit'] and R.random()<.7): k.append('jump')
-        o=dict(look=H.aim(s,e,dict(slime=.5,silverfish=.2,spider=.5,cave_spider=.3).get(e[2],1.3)),om=36,keys=' '.join(dict.fromkeys(k)))
+        if hurt and g and R.random()<.55: W['jr']=R.randint(1,4)        # jump reset, late by a few frames
+        W['jr']=W.get('jr',0)-1
+        if (m['hc'] and g) or W['jr']==0: k.append('jump')
+        o=dict(ent=e[0],ey=dict(slime=.5,silverfish=.2,spider=.5,cave_spider=.3).get(e[2],1.3),om=19,keys=s.fingers(' '.join(dict.fromkeys(k))))
         h=s.best()
         if m['slot']!=h: o['slot']=h
-        W['rdy']=W['rdy']+1 if c>=.93 and d<3.8 and m['slot']==h else 0
-        if W['rdy']>W['lag'] or W['rdy'] and W['crit']==3 and not g and vy<-.08:                       # a finger is never exact to the tick
-            on=m.get('hite')==e[1]; near=abs(wrap(yawto(s.eye,e[3:6])-m['r'][0]))<16
-            if ((W['crit']==3 and not g and vy<-.08) or (W['crit']==0 and (g or vy<0))) and (on or near and d<3.4 and R.random()<.22):      # sometimes he swings past him
-                o['tap']='attack'; W['tap']=R.randint(2,3); W['last']='crit' if W['crit']==3 else 'hit'; W['crit']=0; W['lag']=R.choice([0,0,1,1,2,3]); W['rdy']=0; W['swung']=2; W['hits']=W.get('hits',0)+on; W['misses']=W.get('misses',0)+(not on)
+        on=m.get('hite')==e[1]; off=s.offaim([e[3],e[4]+1.1,e[5]])
+        W['wait']=W.get('wait',0)-1
+        # a click is a decision made by eye: usually on a full bar, sometimes early, sometimes at thin air
+        if m['slot']==h and W['wait']<=0 and c>=s._swing and d<3.9 and (on or (off<22 and R.random()<.09)):
+            if (W['crit']==3 and not g and vy<-.08) or (W['crit']==0 and (g or vy<0)) or R.random()<.06:
+                o['tap']='attack'; W['tap']=R.randint(2,6) if R.random()<.8 else 0; W['last']='crit' if W['crit']==3 else 'hit'; W['crit']=0
+                s._swing=R.choice([.55,.75]) if R.random()<.09 else min(1.0,R.gauss(.955,.03)); W['wait']=R.randint(1,4)
         s.step(1,**o)
     def ashore(s):
         """swim to the nearest dry ground"""
@@ -392,13 +384,13 @@ class Ashen(Game):
         s.step(1,keys='')
     def dry(s,x,z,r=6):
         X,Z=math.floor(x)-s.nav.X0,math.floor(z)-s.nav.Z0; w=s.nav.wat[X-r:X+r+1,Z-r:Z+r+1,:80].any(2); return w.mean()<.08
-    def fight(s,names,until,limit=4000,low=8,each=None,smash=0,home=None,face=None):
+    def fight(s,names,until,limit=4000,low=8,each=None,smash=0,home=None,face=None,reach=99,level=99):
         s.arm()
         if s.me['slot']!=s.best(): s.step(1,slot=s.best())            # draw the sword
         for i in range(limit):
             if until(): break
             if each: each()
-            es=s.ents(names)
+            es=[q for q in s.ents(names) if s.d(q)<reach and abs(q[4]-s.p[1])<level]
             if s.me['dead']: s.step(1,keys=''); continue
             if s.me['w']: s.ashore(); continue
             if i and i%700==0: s.cmd('execute as @a[tag=foe] run damage @s 9 minecraft:player_attack by AshenTheFox')
@@ -419,7 +411,7 @@ class Ashen(Game):
         s.step(1,keys='')
     def boss(s,until,limit=6000,dodge=.85,low=8,home=None,each=None):
         """Nobody: run when he is above you, turn round and hit him while he is stuck in the ground"""
-        plan=None; s.arm(); s.step(1,slot=s.best())
+        plan=None; W_late=0; s.arm(); s.step(1,slot=s.best())
         for i in range(limit):
             if until(): break
             if each: each()
@@ -430,13 +422,15 @@ class Ashen(Game):
             if s.me['hp']<=low and not 40<b<100 and s.t-getattr(s,'_h',-99)>45: s._h=s.t; s.heal(e); continue
             if 45<=b<100:
                 if plan is None:
-                    base=yawto(s.p,home) if home and math.dist(s.p,home)>9 else s.R.uniform(-180,180); plan=(s.openyaw(base,6),s.R.random()<dodge)
-                y,go=plan
+                    base=yawto(s.p,home) if home and math.dist(s.p,home)>9 else s.R.uniform(-180,180); s.leaps=getattr(s,'leaps',0)+1; plan=(s.openyaw(base,6),s.leaps%3!=2); print(f'   leap {s.leaps} dodge {plan[1]}',flush=True)
+                y,go=plan; 
+                if W_late<=0: W_late=s.R.randint(4,11)
+                if b<45+W_late: s.step(1,ent=e[0],ey=1.0,om=12,keys=s.fingers('')); continue
                 if b<58: s.step(1,ent=e[0],ey=.8,om=12,keys=s.steer(y,sprint=False) if b<52 else '')     # watch him go up
                 elif go: s.step(1,look=[y+6*math.sin(i/5),4],om=17,keys=s.steer(y,'jump' if b==63 else ''))
                 else: s.step(1,ent=e[0],ey=.8,om=12,keys=s.steer(y,sprint=False))
                 continue
-            plan=None
+            plan=None; W_late=0
             if d>8 or not s.clear(s.eye,[e[3],e[4]+1.3,e[5]]):
                 s.step(1,ent=e[0],ey=1.2,om=14,keys='up sprint'+(' jump' if s.me['hc'] else ''))
             else: s.melee(e,crit=.6)
@@ -445,6 +439,40 @@ class Ashen(Game):
     def open_above(s,h=11):
         x,z=math.floor(s.p[0])-s.nav.X0,math.floor(s.p[2])-s.nav.Z0; y=math.floor(s.p[1]+.1)-s.nav.Y0
         return bool((s.nav.hh[x,z,y:y+h]==0).all())
+    def pearl_aim(s,to,lip=None,ahead=0):
+        """pitch and yaw that drop an ender pearl onto the spot, thrown from where and how fast we are now"""
+        e=list(s.eye); v=list(s.me['v']); g=s.me['g']; best=None
+        if not g:
+            for i in range(ahead):                          # aim from where the hand will be when it lets go
+                v[1]=(v[1]-.08)*.98; e[0]+=v[0]; e[1]+=v[1]; e[2]+=v[2]
+        yaw=yawto(e,to)
+        for dy in(0,-6,6,-12,12):
+            A=math.radians(yaw+dy)
+            for pit in range(-88,40,1):
+                P=math.radians(pit)
+                vx=-math.sin(A)*math.cos(P)*1.5+v[0]; vz=math.cos(A)*math.cos(P)*1.5+v[2]; vy=-math.sin(P)*1.5+(0 if g else v[1])
+                x,y,z=e[0],e[1]-.1,e[2]; edge=None
+                for i in range(90):
+                    vy-=.03; vx*=.99; vy*=.99; vz*=.99; x+=vx; y+=vy; z+=vz
+                    over=(lip[0]-.2<z<lip[1]+.2) if lip and not lip[0]<e[2]<lip[1] else math.hypot(x-e[0],z-e[2])>=1.6
+                    if edge is None and over: edge=y      # has to clear the lip of the platform
+                    if vy<0 and y<=to[1]: break
+                if y>to[1] or (edge if edge is not None else y)<to[1]+.12 or i>(70 if g else 48): continue
+                err=math.hypot(x-to[0],z-to[2])+abs(dy)*.05+i*.02
+                if best is None or err<best[0]: best=(err,yaw+dy,pit)
+        return best
+    def pearl(s,to,slot=None,lip=None):
+        """throw an ender pearl back up to safety, the way a player does it: swap, look, click"""
+        h=s.hot('ender_pearl') if slot is None else slot
+        if h is None: print('   ! no pearl'); return False
+        aim=s.pearl_aim(to,lip,ahead=3)                     # swap, flick, click: decided in one go
+        if aim is None: print('   ! out of pearl range'); return False
+        s.step(1,slot=h,keys='',look=[aim[1],aim[2]],hum=False,om=90); s.step(1,look=[aim[1],aim[2]],om=90)
+        print(f'   pearl err {aim[0]:.1f} pitch {aim[2]} yaw {aim[1]:.0f} look {s.me["r"][0]:.0f} {s.me["r"][1]:.0f} vy {s.me["v"][1]:.2f} y {s.p[1]:.1f}'); s.step(1,tap='use'); s.step(1); s.step(1,hum=True,om=8); y0=s.p[1]
+        for i in range(90):
+            s.step(1)
+            if s.p[1]>to[1]-.6 and s.me['g']: break
+        s.step(3); s.step(1,slot=s.best()); return s.p[1]>to[1]-1.5
     def smash(s,names,until=lambda:False,chain=4,secs=9):
         """wind charge under the feet, then come down on somebody with Myth. Wind Burst throws you back up, so go for the next one"""
         w=s.hot('wind_charge'); mc=s.hot('mace')
@@ -452,7 +480,7 @@ class Ashen(Game):
         es=s.ents(names)
         if not es: return False
         e=es[0]; y=yawto(s.p,e[3:6])
-        s.step(5,slot=w,look=[y,87],om=24,keys='up sprint'); s.step(1,tap='jump',keys='up sprint jump'); s.step(1,tap='use',keys='up sprint'); s.step(1,keys='up sprint'); s.step(1,slot=mc)
+        s.step(5,slot=w,look=[y,87],hum=False,om=30,keys='up sprint'); s.step(1,tap='jump',keys='up sprint jump'); s.step(1,tap='use',keys='up sprint'); s.step(1,keys='up sprint'); s.step(1,slot=mc)
         hits=0; t=s.t; tgt=e[0]; air=0; last=None; peak=s.p[1]
         while s.t-t<secs*20 and not until():
             es=s.ents(names)
@@ -466,7 +494,8 @@ class Ashen(Game):
             dh=math.hypot(e[3]-s.p[0],e[5]-s.p[2]); vy=s.me['v'][1]; ya=yawto(s.p,e[3:6])
             k=s.steer(ya) if dh>1.0 else ''
             o=dict(ent=e[0],ey=1.0,om=16 if vy>0 else 24,keys=k)
+            if getattr(s,'dbg',0) and vy<0: print('     ',round(s.p[1],1),round(peak-s.p[1],1),round(vy,2),'d',round(s.d(e),1),round(dh,1),'hit',s.me.get('hite'),e[1],'cd',round(s.me['cd'],2),'r',[round(v) for v in s.me['r']],'eye',round(math.dist(s.eye,[e[3],e[4]+1,e[5]]),1),flush=True)
             if vy<-.35 and peak-s.p[1]>1.7 and s.d(e)<4.6 and s.me.get('hite')==e[1] and s.me['cd']>.3 and math.dist(s.eye,[e[3],e[4]+1,e[5]])<3.6: o['tap']='attack'; hits+=1; peak=s.p[1]; tgt=None
             s.step(1,**o)
             if hits>=chain: break
-        s.step(1,keys='',slot=s.best()); return True
+        print(f'   smash hits {hits}',flush=True); s.step(1,keys='',slot=s.best(),hum=True,om=8); return True

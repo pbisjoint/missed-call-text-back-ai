@@ -1,4 +1,5 @@
 from ep3 import *
+from watcher import watch,gone
 def track(g,who='me',side=65,d=4.6,h=1.9,th=1.2,lag=.18):
     """camera that walks along beside you"""
     st={}
@@ -33,7 +34,9 @@ def c5(g):
     g.open_inv(); g.tobar('diamond_sword',0)
     i=g.find('totem_of_undying')
     if i is not None: g.hover(i); g.step(5,key=70)
-    g.tobar('splash_potion',7,'Healing'); g.step(6); g.close()
+    g.tobar('golden_apple',5); g.step(2)
+    for sl in (7,6,8): g.tobar('splash_potion',sl,'Healing'); g.step(3)
+    g.step(4); g.close()
     g.wear()
     g.step(4,slot=0); g.cut()
     g.fast()
@@ -41,8 +44,9 @@ def c5(g):
     if not g.inv('splash_potion'): print('   ! no potions from chest'); g.cmd('give AshenTheFox minecraft:splash_potion[potion_contents={potion:"minecraft:strong_healing"}] 3')
     g.step(4)
     g.fast(); g.go(-607,68,41); g.near('notpip',2.4); g.until(lambda: g.sc('t')>980,1300)
+    gone(g); watch(g,-603.5,68,73.5)
     g.rec('05e'); g.watch('notpip'); g.listen(lambda: g.sc('fight')==1,1500,default='notpip',me=.75,cine=.45)
-    H=(-620,69,59); g.go(*H,hop=True,stop=2); t=g.t; g.boss(lambda: g.sc('fight')==0 and g.t-t>100 or g.sc('t')>2900,3000,dodge=.75,low=9,home=H); g.cut()
+    H=(-620,69,59); g.go(*H,hop=True,stop=2); t=g.t; g.boss(lambda: g.sc('fight')==0 and g.t-t>100 or g.sc('t')>2900,3000,dodge=.8,low=11,home=H); g.cut(); gone(g)
     g.rec('05f'); g.near('notpip',3.0); g.listen(lambda: g.sc('st')==6,1200,default='notpip',me=.6,cine=.5); g.cut()
 def c6(g):
     g.fast(); clean(g); g.go(-448,68,66); g.step(40); g.eat(); tobar(g,'splash_potion',7,'Healing')

@@ -17,6 +17,9 @@ def main():
             else: g.until(lambda: g.sc('st')==c,600)
             if c>1:
                 g.fast(); snap(g,c)
+                if c==4:
+                    for it in('splash_potion','potion'): g.cmd(f'clear AshenTheFox minecraft:{it}')
+                    g.step(4)
                 if c>=5: g.wear(); g.step(1,slot=0)
                 if c>=6: supply(g)
             print('   offhand',[x[1] for x in g.me['inv'] if x[0]==40],end=' ')

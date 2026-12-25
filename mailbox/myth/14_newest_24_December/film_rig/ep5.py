@@ -1,7 +1,11 @@
 from ep4 import *
+from watcher import watch,gone
 CR=(-482,68,60)
 def c9(g):
     belt(g); g.fast(); g.eat(); g.go(-530,68,66)
+    g.until(lambda: g.sc('ph')==0,100)
+    for c in('vexbot follow notpip stop','vexbot path stop notpip','vexbot attack stop notpip','tp notpip -482 70 47 0 0'): g.cmd(c)
+    g.step(12); watch(g,-477.5,68,39.5)
     g.rec('09a'); g.go(-484,68,61.5,hop=True,stop=1.2,until=lambda: g.p[0]>-494); g.go(-483,68,60.5,sprint=False,stop=1.0,look=lambda: (-481.5,71.4,47))
     g.watch('notpip',1.3,om=6)
     # hold on people, no jokes, slow shots only
@@ -17,8 +21,15 @@ def c9(g):
             elif v=='Check the chat.': g.watch('notpip',1.1,om=5); return True
             g.watch('notpip',1.2,om=9); g.step(1)
         return False
-    g.until(scene,1500); g.until(lambda: g.ent('notpip') is None or g.ent('notpip')[6]<=0,200); g.mark('pip'); g.put(shake=.15); g.step(46)
-    g.shot('me',70,d0=3.4,d1=2.5,h=1.6,turn=8); g.lookat(-481.5,70.2,47,om=3); g.step(60); g.cut(); g.put(shake=.35)
+    g.until(scene,1500); g.step(14,**({'ent':g.ent('notpip')[0],'ey':1.1,'om':6} if g.ent('notpip') else {})); g.cut()
+    g.put(fps=120); g.rec('09p'); g.watch('notpip',1.1,om=4)
+    dead=lambda: g.ent('notpip') is None or g.ent('notpip')[6]<=0
+    for i in range(1400):
+        if dead(): break
+        g.step(1)
+    g.mark('pip'); g.step(150); g.cut(); g.put(fps=30)
+    g.rec('09b'); g.put(shake=.15); g.step(46)
+    g.shot('me',70,d0=3.4,d1=2.5,h=1.6,turn=8); g.lookat(-481.5,70.2,47,om=3); g.step(60); g.cut(); g.put(shake=.35); gone(g)
 def c10(g):
     g.fast(); g.until(lambda: g.sc('st')==10,400); g.step(10)
     g.rec('10a'); e=next((q for q in g.items(24) if 'shield' in q[1] or 'bread' in q[1]),None)
@@ -78,8 +89,15 @@ def c12(g):
     if math.dist(g.p,(-647,156,66))>12: g.fast(); g.cmd('tp AshenTheFox -648 156 66.5 -90 0'); g.step(10)
     g.fast(); belt(g); chest(g)
     g.rec('12b'); g.watch('Nobody'); g.listen(lambda: g.sc('k')==1,1200,default='Nobody',me=.7,cine=.45)
-    def back(): 
-        if g.p[1]<150: g.cmd('tp AshenTheFox -647 156 66.5 -90 0'); g.step(3)
+    if g.hot('ender_pearl') is None:
+        used={x[0] for x in g.me['inv']}; sl=next((k for k in (3,4) if k not in used),3)
+        g.cmd(f'item replace entity AshenTheFox hotbar.{sl} with minecraft:ender_pearl 16'); g.step(3)
+    print('   pearls in slot',g.hot('ender_pearl'),flush=True)
+    def back():
+        off=not 64.0<g.p[2]<69.0 and g.p[0]>-647                  # knocked over the side of the bridge
+        if (g.p[1]<(157.6 if off else 155.9)) and g.me['v'][1]<-.12 and not g.me['g'] and not g.me.get('dead'):
+            ok=g.pearl((max(-643.0,min(-628.0,g.p[0])),156,66.5),lip=(64,69)); g.mark('pearl' if ok else 'pearl-miss')
+            if not ok and g.p[1]<150: g.cmd('tp AshenTheFox -647 156 66.5 -90 0'); g.step(3)
     g.boss(lambda: g.sc('k')!=1,5200,dodge=.86,low=11,home=(-644,156,66.5),each=back); g.mark('dive')
     n=g.ent('Nobody'); y=g.openyaw(yawto((-617.5,0,66.5),g.p),3); 
     for i in range(20): g.step(1,**({'ent':g.ent('Nobody')[0],'ey':1.0,'om':10} if g.ent('Nobody') else {}),keys=g.steer(y,sprint=True) if i<9 else '')
@@ -93,6 +111,7 @@ def chest(g):
     if w.get(38)=='elytra' and g.inv('diamond_chestplate'): g.open_inv(); g.tobar('diamond_chestplate',8); g.close(); g.equip('diamond_chestplate'); g.step(1,slot=0)
 def c13(g):
     g.fast(); g.until(lambda: g.sc('st')==13,300); g.cmd('tp AshenTheFox -626 69 61 -45 5'); g.step(5)
+    watch(g,-605.5,69,78.5)
     g.rec('13a'); g.go(-620,69,64,sprint=False,stop=1.2); e=next((q for q in g.items(30) if q[1]=='item:mace'),None); print('   crown',e)
     if e: g.go(*e[3:6],stop=.9,sprint=False,look=lambda:e[3:6]); g.take(3)
     g.listen(lambda: g.voices[-1][2].startswith('No more maces') and g.t>g.talkend+4,1500,default='SableKnight',me=.9,cine=.5)
@@ -103,4 +122,4 @@ def c13(g):
     g.mark('throw'); g.step(4,tap='drop'); g.lookat(-616,68.4,71.5,om=5); ok=g.until(lambda: g.sc('k')==1,100)
     if not ok: print('   ! not burnt'); g.cmd('kill @e[type=item,distance=0..]'); g.cmd('loot spawn -613.5 70.5 72 loot myth:crown'); g.until(lambda: g.sc('k')==1,60)
     g.step(20,slot=0); g.watch('SableKnight',1.4,om=5); g.listen(lambda: g.voices[-1][2]=='Yeah.' and g.t>g.talkend,400,default='SableKnight')
-    g.shot('me',46,d0=3.2,d1=2.3,h=1.6,turn=10); g.lookat(g.p[0],g.p[1]+.9,g.p[2]+2,om=4); g.until(lambda: g.sc('st')==99,400); g.step(40); g.cut()
+    g.shot('me',46,d0=3.2,d1=2.3,h=1.6,turn=10); g.lookat(g.p[0],g.p[1]+.9,g.p[2]+2,om=4); g.until(lambda: g.sc('st')==99,400); g.step(40); g.cut(); gone(g)
