@@ -1,3 +1,5 @@
+# NEWEST (26 Dec): read MEOWZZZ_ONE_SHOT.md in this folder first. It is the complete edit order.
+
 ## 26 Dec: cost of each setting at 720p (cloud, fps; normal 8.8 and 9.0, noise about 0.3)
 view distance 6: 10.9 | mipmaps off: 10.4 | leaves simple 9.25 | smooth light off 9.06 | biome blend off 9.08 | entity shadows off 9.04 | entity distance half 8.90 | simulation distance 5: 8.79 | particles minimal 8.68 | clouds off 8.61 | weather radius 3: 8.58.
 Only view distance and mipmaps are above noise. Nothing changed in the rig.
