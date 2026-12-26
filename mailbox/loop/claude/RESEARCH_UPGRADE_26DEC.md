@@ -39,3 +39,8 @@ Phone, muted, then with sound, random order: who is the hero, what happened at t
 
 ## Required in the edit: meowzzz ending label
 Every Meowzzz edit, including FlameFrags V2, ENDS with the label "meowzzz" (lowercase, three z's). Readable on a phone, clear of player nametags. Check the last frames of the export and report yes or no. A version without it fails.
+
+## Owner reports: you OMITTED the "meowzzz" ending. Fix now
+- "No synthetic names" is about player nametags and identities. It does NOT remove the channel label.
+- Add "meowzzz" at the end of the current V2 and every later Meowzzz edit. Engine route: scripts/auto.py --watermark meowzzz. If you edit outside the engine, add it yourself.
+- Deliver a new version, then report the frame range that shows the label and why it was missing. Do not call an export finished without it.
