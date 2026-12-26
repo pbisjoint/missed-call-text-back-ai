@@ -36,3 +36,6 @@ Distracting candidates: edge lift on distant subjects, colour or intensity accen
 
 ## Acceptance test (A = rough, B = V2)
 Phone, muted, then with sound, random order: who is the hero, what happened at the three biggest hits, any name unreadable, any shot felt repeated. B passes only if it wins without losing a name or an action.
+
+## Required in the edit: meowzzz ending label
+Every Meowzzz edit, including FlameFrags V2, ENDS with the label "meowzzz" (lowercase, three z's). Readable on a phone, clear of player nametags. Check the last frames of the export and report yes or no. A version without it fails.
