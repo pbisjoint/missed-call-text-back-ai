@@ -1,0 +1,13 @@
+--- a/act.py	2026-12-26 05:37:43.516085711 +0000
++++ b/act.py	2026-12-26 05:37:43.530617817 +0000
+@@ -18,8 +18,10 @@
+         s.step(2,shake=.35,om=8,hum=True); s._kc=''; s._kw=None; s._kwait=0; s._kheld=99; s._swing=.95
+     # ---------- film
+     def rec(s,name):
++        if os.environ.get('RIG_DRY'): s.name=name; s.fast(True); s._t0=time.time(); return      # rehearsal: no pictures, nothing saved
+         os.makedirs('/home/claude/film/raw',exist_ok=True); s.name=name; s.log=open(f'/home/claude/film/raw/{name}.jsonl','w'); s.fast(False) if s.nr is not None else 0; s.put(norender=False); s.nr=False; s.step(2); s.put(rec=f'/home/claude/film/raw/{name}'); s.step(1); s._t0=time.time()
+     def cut(s):
++        if os.environ.get('RIG_DRY'): print(f'   dry {s.name}: {time.time()-s._t0:.1f}s',flush=True); s.name=None; return
+         f=s.s['f']; s.put(rec=''); s.step(1); s.log and s.log.close(); s.log=None; print(f'   film {s.name}: {f} frames, {f/30:.1f}s, {f/max(1,time.time()-s._t0):.1f} fps',flush=True); s.name=None
+     nr=False; gui=False
+     def fast(s,on=True): s.nr=on; s.put(norender=on)

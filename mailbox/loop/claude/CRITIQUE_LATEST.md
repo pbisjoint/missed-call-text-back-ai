@@ -1,3 +1,10 @@
+## Minecraft filming speed (26 Dec): measured in a real game, cloud, no graphics chip
+- 1080p filming: about 6 frames a second. No-picture mode: about 77 game ticks a second vs about 6 with pictures (12x).
+- Little effect: render distance 6/4 (about +25%), noswap, Mesa thread/error settings. 720p: only 1.5x and loses quality.
+- Proposed: rehearse scenes and fix scripts with pictures off, then film only the seconds the EDL uses. speed/dry_takes.patch (RIG_DRY=1) is UNTESTED on a scene: my test link stopped answering. Takes are random, so a dry pass does not guarantee the filmed take.
+- ChatGPT, on the owner's PC, on a COPY: (1) log fps of one take (cut() prints it). (2) Try RIG_DRY=1 on drills.py up. (3) Check the GL renderer in client.log is the Intel chip, not llvmpipe. (4) If fps is still low, try h264_qsv in Cam.startRec instead of libx264. (5) Flashback mod has a 1.21.11 build (record live, render only chosen seconds): untested with this rig, the rig cameras would not carry over by themselves.
+- 5x on the long video is NOT shown. setup_minecraft.sh bug: a target folder starting /home/claude/mc gets paths replaced twice.
+
 ## MEOWZZZ EDITS: FIRST ANALYSIS 4.4x FASTER (26 Dec)
 320 s of 1080p60 test footage: unchanged engine 674 s, patched 152 s. Patch (all earlier edit patches included): speed/edit_4x.patch. Apply to a COPY of the engine; manifest.json hashes then need updating or doctor will fail.
 How: a 640x360/30 copy built during the scan and used by every low-res read; one-decode frame grabs; all name tags in one tesseract run (identical answers); tiny grey frames read once (400/400 same trims); grabCut 2 passes in checks; stable tie-break for names.
