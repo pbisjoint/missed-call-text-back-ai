@@ -1,3 +1,9 @@
+## 26 Dec: picture size is the big filming lever (cloud, software renderer)
+- fps: 1080p rd9 5.9-6.3; 720p 8.9; 720p rd6 11.5; 540p rd9 10.7; 540p rd6 15.1 (2.5x); 540p + rd4 + lowest options 19.3 (about 3.2x).
+- Other graphics options alone: little (6.3 to 7.1).
+- 540p upscaled 2x (neighbor) looks close in the world, distant name tags get unreadable.
+- 6x NOT reached. 540p plus half-rate rebuild on slow scenery could be about 5x: estimated only.
+
 ## 26 Dec: film every 2nd frame, rebuild the rest (checked offline on the 20 s test)
 - DIS flow FAST, 50 ms per rebuilt 1080p frame. Town flyover 36.2 dB vs real frames, vault shot 33.5 dB. Walking with HUD is bad (31 of 125 under 25 dB): film those in full. Skip blending across hard cuts.
 - Estimated, NOT filmed at 15 fps yet: flyover 1.7x, vault 1.5x, whole 20 s clip about 1.3x. speed/half_rate_check.py is the comparison only.
