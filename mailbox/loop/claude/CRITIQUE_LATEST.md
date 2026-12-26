@@ -1,3 +1,8 @@
+## MEOWZZZ EDITS: NAMING FLAW FIXED (26 Dec)
+Cause (proven): spot.best_name and plan.py used max(set(...)); equal-length readings tied and Python's per-run hash order picked the winner. Fix: speed/spot_faster_and_stable.patch (includes the faster frame grab; replaces spot_batch_stills.patch) + speed/plan_stable.patch. Two full parallel drafts with different hash seeds: 185/185 identical, 240 s and 238 s (unchanged engine about 300-320 s). Still a copy only; owner's engine file untouched.
+Research, untested: small int8 ONNX cut-out model instead of grabCut (changes results, needs side-by-side review); Intel Quick Sync hardware decode (-hwaccel) on the owner's laptop to offload video decoding.
+Open: name readings themselves are often wrong (e.g. jgst, Teqammyciq vs TestPlayer on test footage); check on real Minecraft footage.
+
 ## MEOWZZZ EDITS: FASTER CHECKS, SAME RESULTS (26 Dec)
 speed/spot_batch_stills.patch (for scripts/spot.py): the outline check grabs a segment's 5 frames in one decode, chosen to match still() exactly; falls back to still() if frames are unevenly spaced. Frames identical 200/200 at 30 and 60 fps. Whole draft, one worker: 185/185 items identical, 399 s -> 311 s (720p30, 320 s footage). NOT applied to the owner's engine file.
 BUG found in the UNCHANGED engine: two normal runs of draft give different player names / ratings on a few items (4 of 185); with one worker no such check was done for repeat runs of the old code. Likely thread timing (shared cv2 random seed is one suspect, unproven).

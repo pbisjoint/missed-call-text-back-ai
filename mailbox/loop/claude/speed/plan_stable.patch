@@ -1,0 +1,11 @@
+--- /home/claude/meow_run/engine/scripts/plan.py	2026-12-25 19:36:48.792018906 +0000
++++ /home/claude/meow_run/bench/scripts/plan.py	2026-12-26 02:10:09.294260549 +0000
+@@ -191,7 +191,7 @@
+     shots = []; ac = [0]; ic = [0]; tc = [0]; bn = [0]
+     # the MAIN character: config "characters"[0], else the most kept name. The drop, the last shot and most portraits are his
+     names_ = [m.get("who", "").lower() for m in third if m.get("who")]; ch0 = [c.lower() for c in cfg.get("characters", [])][:1]
+-    main = ch0[0] if ch0 and any(ch0[0] in n for n in names_) else (max(set(names_), key=names_.count) if names_ else "")
++    main = ch0[0] if ch0 and any(ch0[0] in n for n in names_) else (max(dict.fromkeys(names_), key=names_.count) if names_ else "")
+     is_main = lambda m: bool(main) and main in m.get("who", "").lower()
+     best_first = lambda ls: sorted(ls, key=lambda m: -(m["score"] - 2.5 * prior.get(m["id"], 0) + 1.5 * m.get("iso", 0) + rng.random() * 1.2))
+     strong = lambda ls, n=4: [m for m in ls if m["score"] >= 3] if sum(m["score"] >= 3 for m in ls) >= n else ls   # filler (rating 1-2) only when nothing else exists
