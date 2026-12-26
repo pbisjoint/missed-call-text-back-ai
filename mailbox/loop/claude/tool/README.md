@@ -4,7 +4,7 @@ START_JUNO.cmd SHA256 5122313e9d461ea13b6e28306be4fe8d64adf7ae039e6ab4fe9f49b00e
 Keep the old controller. Put both new files next to it in 00_START_HERE.
 
 Tested on Linux with simulated Windows parts:
-- random process kills during rendering (2,600+) and first-time setup (1,700+): none left stuck; V5 got stuck in 17/600 and 21/200
+- random process kills on fixed versions, about 1,900 during rendering and 1,400 during first-time setup: none left stuck; V5 got stuck in 17/600 and 21/200
 - 3,000 damaged record files, 200,000 junk commands: no crash, nothing outside the allowed list accepted
 - 3,000 dashboard requests from 20 threads
 - full 24 s video through the real finisher, killed mid-encode: resumed in 78 s without redrawing; quality gate still blocks a failing file
