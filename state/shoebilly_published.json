@@ -799,5 +799,30 @@
   "search_phrase": "great emu war",
   "script_words": 65,
   "hook_words": 8
+ },
+ {
+  "date": "2026-12-26",
+  "slug": "gas-gauge-arrow",
+  "title": "What Does The Arrow On The Fuel Gauge Mean? | Everyday Object Secrets #7 ⛽",
+  "topic": "Fuel gauge arrow: points to the side of the car with the gas cap; common around 1990; the pump icon's hose is not a reliable guide",
+  "video_id": "zernio:6b2faa0fd2711f1bdc347b07",
+  "slot": "2026-12-26 12:30 America/New_York",
+  "status": "scheduled",
+  "gate": "PASS (GATE_V9=1; 22.83 s, -16.1 LUFS, -1.7 dBFS)",
+  "note": "SB-1 n=7 of 10; car class; Everyday Object Secrets #7",
+  "lane": "object",
+  "file": "shorts/2026-12-26_gas-gauge-arrow.mp4",
+  "series": "Everyday Object Secrets #7",
+  "script_words": 70,
+  "hook_words": 10,
+  "zernio_post_id": "6b2faa0fd2711f1bdc347b07",
+  "search_phrase": "what does the arrow on the fuel gauge mean",
+  "object_class": "car",
+  "gate_detail": {
+   "duration_s": 22.83,
+   "lufs": -16.1,
+   "peak_dbfs": -1.7,
+   "dup_ratio": 0.0
+  }
  }
 ]
