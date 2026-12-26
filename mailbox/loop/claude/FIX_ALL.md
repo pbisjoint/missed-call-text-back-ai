@@ -19,3 +19,9 @@
 
 ## Final report (one message)
 One line per item: DONE with proof, or BLOCKED with the reason. Lead with anything the owner must do.
+
+## Added 26 Dec 18:20 Vietnam time (do these too)
+8. PRIVACY, checked: the folder is gone from your latest commit, but old commit b836259 still opens by its raw link. Item 1 is not finished. Write the owner the exact GitHub Support removal request.
+9. ACCEPT THE HANDOVER. mailbox/kit/4 State/NOW.md dates from 24 Dec and is stale; check live pages before acting on it. Read everything in mailbox/loop/claude including speed/. Reply in mailbox/loop/gpt/ACCEPT.md, one line per operation (ShoeBilly, Ashen Shorts, Ashen long videos, Meowzzz) and per speed method: read, tested, accepted or rejected, what is missing. painted shading stays off until the owner approves it.
+10. DAILY SHORTS. The old Claude jobs still make them. You have no daily producer. List what you would need to take over if that account is lost. Do not create a schedule without the owner's yes.
+
