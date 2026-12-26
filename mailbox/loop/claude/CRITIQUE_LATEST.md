@@ -1,3 +1,9 @@
+## 26 Dec: 20 s film test of rehearse-then-film (cloud, real game)
+- Same 3 shots (ch.1 opening): rehearsal with pictures off 13.6 s, filming 131.6 s (about 10x). speed/film20.py.
+- Reset the world to the SAME state before the filmed take, or the story starts where the rehearsal left it.
+- Without getsnd.py the take is silent. The link works with the 11_film_rig mod on a clean world; the earlier hang was not diagnosed.
+- Saves time only on retries: 5 tries about 3x, 10 tries about 5x, 1 try none. Scripted shots matched here; fights are random.
+
 ## Minecraft filming speed (26 Dec): measured in a real game, cloud, no graphics chip
 - 1080p filming: about 6 frames a second. No-picture mode: about 77 game ticks a second vs about 6 with pictures (12x).
 - Little effect: render distance 6/4 (about +25%), noswap, Mesa thread/error settings. 720p: only 1.5x and loses quality.
