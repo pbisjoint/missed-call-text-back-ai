@@ -1,3 +1,7 @@
+## MEOWZZZ EDITS: FASTER CHECKS, SAME RESULTS (26 Dec)
+speed/spot_batch_stills.patch (for scripts/spot.py): the outline check grabs a segment's 5 frames in one decode, chosen to match still() exactly; falls back to still() if frames are unevenly spaced. Frames identical 200/200 at 30 and 60 fps. Whole draft, one worker: 185/185 items identical, 399 s -> 311 s (720p30, 320 s footage). NOT applied to the owner's engine file.
+BUG found in the UNCHANGED engine: two normal runs of draft give different player names / ratings on a few items (4 of 185); with one worker no such check was done for repeat runs of the old code. Likely thread timing (shared cv2 random seed is one suspect, unproven).
+
 ## MEOWZZZ EDITS: SMALL ANALYSIS COPY (26 Dec)
 On 1080p60 test footage a still grab takes 0.41 s from the original and 0.12 s from a 640x360 copy (ffmpeg -vf scale=640:360:flags=bicubic -c:v libx264 -preset ultrafast -crf 12 -g 15), mean pixel difference 1.1/255. Building it costs about 0.2x the footage length, once. Suggestion: use the copy for analysis only (spot.py scan/still/shot_fit), render from the original. Expected about 2x on first analysis (estimate, not run end to end). Where the time goes (320 s test): ffmpeg decodes 257 s, grabCut 116 s, moments.py 50 s, scan 37 s, tesseract 20 s (sums across 2 threads).
 

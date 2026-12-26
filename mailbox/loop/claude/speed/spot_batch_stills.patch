@@ -1,0 +1,54 @@
+--- /home/claude/meow_run/spot.orig.py	2026-12-26 01:47:29.798081193 +0000
++++ /home/claude/meow_run/spot.fast.py	2026-12-26 01:51:46.285744203 +0000
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env python3
+ """spot.py - PROTECTED FILE. Finds characters WITHOUT an AI: a Minecraft name tag always floats the same distance above the head and its letters are
+ always the same size in the game world, so tag height -> body box. Used to pre-fill work/review.json."""
+-import os, subprocess, sys
++import os, subprocess, sys, math
+ import cv2
+ import numpy as np
+ from common import *
+@@ -107,6 +107,31 @@
+     sk = exact_seek(max(0, t), 30); r = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-ss", "%.3f" % sk[0], "-t", "%.3f" % (0.12 + sk[1]), "-i", f["path"], "-an", "-vf", sk[2] + "scale=%d:%d" % (w, h), "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
+     return np.frombuffer(r[:w * h * 3], np.uint8).reshape(h, w, 3) if len(r) >= w * h * 3 else None
+ 
++_CFR = {}
++def _rate(path):
++    """frame rate if every frame is evenly spaced (no gaps), else 0 -> use the slow exact way"""
++    if path not in _CFR:
++        r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "packet=pts_time", "-of", "csv=p=0", path], capture_output=True, text=True).stdout
++        p = sorted(float(x.strip(",")) for x in r.split() if x.strip(",") not in ("", "N/A")); R = 0.0
++        if len(p) > 2 and p[-1] > p[0]:
++            R = (len(p) - 1) / (p[-1] - p[0])
++            if abs(p[0]) > 1e-3 or any(abs(x - p[0] - i / R) > 0.002 for i, x in enumerate(p)): R = 0.0
++        _CFR[path] = R
++    return _CFR[path]
++
++def stills(f, ts, w, h):
++    """same pictures as still() for each time, from ONE decode (times ascending, close together)"""
++    R = _rate(f["path"])
++    if not R or len(ts) < 2: return [still(f, t, w, h) for t in ts]
++    b = float("%.3f" % max(0.0, ts[0] - 1.5)); first = math.ceil(R * b - 1e-6); idx = []
++    for t in ts:
++        t = max(0.0, t); pre = min(t, 1.5); s = float("%.3f" % (t - pre)); n0 = math.ceil(float("%.4f" % pre) * 30 - 1e-6)
++        idx.append(math.ceil(R * (s + (n0 + 0.5) / 30) - 1e-6) - 1 - first)
++    u = sorted(set(idx)); sel = "+".join("eq(n\\,%d)" % i for i in u)
++    r = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-ss", "%.3f" % b, "-t", "%.3f" % (ts[-1] - b + 0.2), "-i", f["path"], "-an", "-vf", "select='%s',scale=%d:%d" % (sel, w, h), "-vsync", "0", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
++    if len(r) != len(u) * w * h * 3: return [still(f, t, w, h) for t in ts]
++    a = np.frombuffer(r, np.uint8).reshape(-1, h, w, 3); return [a[u.index(i)] for i in idx]
++
+ def outline_fit(im, b):
+     """0-1: how much of the cut-out's outline lies on a real edge of the picture (a mask that leaks into wall or floor has long edges where nothing changes)"""
+     import style
+@@ -239,8 +264,8 @@
+     fidx = {f["idx"]: f for f in foot}; isos = list(pool.map(lambda g: cutout_quality(fidx[g[0]], g[1], g[2], g[3], 3)[0], segs))
+     def fit(g):   # does the outline sit on real edges, in the start, middle and end of the range?
+         f = fidx[g[0]]; v = []
+-        for u in (0.12, 0.3, 0.5, 0.7, 0.88):
+-            t = g[2] + u * (g[3] - g[2]); im = still(f, t, 640, int(round(320 * f["height"] / f["width"])) * 2)
++        ts = [g[2] + u * (g[3] - g[2]) for u in (0.12, 0.3, 0.5, 0.7, 0.88)]
++        for t, im in zip(ts, stills(f, ts, 640, int(round(320 * f["height"] / f["width"])) * 2)):
+             if im is not None: v.append(outline_fit(im, [style.interp(g[1], t, k) for k in (1, 2, 3, 4)]))
+         return 0.5 * float(np.mean(v)) + 0.5 * sorted(v)[min(1, len(v) - 1)] if v else 0.0   # one bad moment (a cut, a turn) is forgiven
+     fits = list(pool.map(fit, segs)); main_ = (cfg.get("characters") or [""])[0]
