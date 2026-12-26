@@ -1,24 +1,20 @@
-# Controller V5 (26 Dec). Use JUNO_V5.py, not V2, V3 or V4. Not yet run on Windows.
-SHA256 c1046f9f7a712ecf57f739288e8f12ef043a6662abf9e9fe394d0eae655d12fd
-Keep the old controller. Put V5 next to it in 00_START_HERE.
+# Controller V8 (26 Dec). Use JUNO_V8.py. Older versions are history. Not yet run on Windows.
+JUNO_V8.py SHA256 3fa55fe223d339a0d91193cb31a904019c0615999d3b712e22c61ed361939c1a
+START_JUNO.cmd SHA256 5122313e9d461ea13b6e28306be4fe8d64adf7ae039e6ab4fe9f49b00e2232e8 (double-click start, no admin; keep CRLF line ends)
+Keep the old controller. Put both new files next to it in 00_START_HERE.
 
-Fixes over the original: see changes_v2.py and changes_v3.py. V3 also fixes: --doctor crashed on a new folder; binding crashed if voice failed; a late crash redrew every frame (finishing turns PNG into JPG); doctor added to the dashboard box.
+Tested on Linux with simulated Windows parts:
+- random process kills during rendering (2,600+) and first-time setup (1,700+): none left stuck; V5 got stuck in 17/600 and 21/200
+- 3,000 damaged record files, 200,000 junk commands: no crash, nothing outside the allowed list accepted
+- 3,000 dashboard requests from 20 threads
+- full 24 s video through the real finisher, killed mid-encode: resumed in 78 s without redrawing; quality gate still blocks a failing file
+- all Windows package sets resolve (uv dry run)
 
-Tested on Linux:
-- all four Windows package sets resolve for Windows x64 (uv dry run)
-- whole setup simulated twice, plus voice, selftest, binding and package failures
-- dashboard over real HTTP, including refusals
-- real engine install (496 files), then crash and resume through the real finisher and quality gate; a failed gate blocks and is not marked done
-
-V4 also: a second launch is refused, odd characters cannot crash the console, installed PCs no longer need 10 GiB free to start, a scene-only edit keeps the voice.
-
-V5 also: frames from an older engine are set aside and redrawn; a second edit setup needs no copy space; a half-copied setup is set aside.
-
-Not tested: Windows itself, real renders, voice, Minecraft, your MASTER's edit engine and its --song/--chorus options.
+Not tested: Windows itself, START_JUNO.cmd, real Blender renders, voice, Minecraft, the edit engine in MASTER.
 
 ## Acceptance on the PC (report each with the log)
-1. python JUNO_V5.py --doctor
-2. python JUNO_V5.py  (setup must finish)
+1. Do not run as administrator. START_JUNO.cmd --doctor
+2. START_JUNO.cmd (setup must finish; close and start again: it must say the proofs are skipped)
 3. One real job per lane: ashen, shoebilly, edit, minecraft. No upload.
-4. Stop one Short mid-render, start again, same command: it must resume.
-Any failure: fix in a new file with a test for it, then repeat from step 1.
+4. Close the window mid-render, start again, same command: it must resume.
+Any failure: fix in a new version with a test, then repeat from step 1.
