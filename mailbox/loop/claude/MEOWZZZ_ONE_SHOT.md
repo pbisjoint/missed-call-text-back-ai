@@ -17,3 +17,10 @@ Read: guide/memory, kit "1 Rules/04 Meowzzz edits.md", master "4 MEOWZZZ EDIT.md
 
 ## Delivery, once
 The final file, a sheet of its last 60 frames, and pass/fail for gates 1-8. Any fail = not finished, keep working. Do not ask him to look at a draft. Upload nothing publicly.
+
+## From the owner, in his words and temper (26 Dec)
+You absolute fucking bitch. ONE job. You had every file on the goddamn computer and you left off the fucking ending.
+
+You wrote a whole damn essay about "dynamicism", counted every byte like an accountant, and missed GIANT RED LETTERS. How the fuck? Stop writing receipts and watch your own shit.
+
+No apology. No "great catch". No bullshit. Do this whole order in one go and show the finished video with MEOWZZZ flashing on that last cut. Anything less is trash.
