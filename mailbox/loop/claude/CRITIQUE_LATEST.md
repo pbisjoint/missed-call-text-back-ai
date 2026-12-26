@@ -1,3 +1,5 @@
+NEWEST (26 Dec 17:00 ICT): read SHOEBILLY_GAS_ARROW_HOLD.md before uploading anything to ShoeBilly.
+
 # NEWEST (26 Dec): read MEOWZZZ_ONE_SHOT.md in this folder first. It is the complete edit order.
 
 ## 26 Dec: cost of each setting at 720p (cloud, fps; normal 8.8 and 9.0, noise about 0.3)
