@@ -1,0 +1,261 @@
+--- a/scripts/common.py
++++ b/scripts/common.py
+@@ -152,3 +152,29 @@
+     -> (seconds for -ss, extra seconds for -t, filter prefix)"""
+     pre = min(max(0.0, ss), 1.5)
+     return max(0.0, ss - pre), pre, "fps=%g:start_time=0,trim=start=%.4f,setpts=PTS-STARTPTS," % (fps, pre)
++
++
++# ---- small analysis copy (640x360, 30 fps): every low-res look reads it instead of the big recording. The final render never does.
++import re as _re, subprocess as _sp
++def low_name(path): return os.path.join(WORK, "low_" + os.path.basename(path) + ".mp4")
++def low(path):
++    q = low_name(path)   # never use a copy older than the recording it came from
++    return q if os.path.exists(q) and os.path.getmtime(q) >= os.path.getmtime(path) else path
++LOW_VF = "fps=30:start_time=0,scale=640:-2:flags=bicubic"
++LOW_OUT = ["-c:v", "libx264", "-preset", "ultrafast", "-crf", "12", "-g", "15", "-pix_fmt", "yuv420p", "-f", "mp4"]
++
++def _swap(cmd):
++    if not (isinstance(cmd, list) and cmd and cmd[0] == "ffmpeg" and "-i" in cmd and "-vf" in cmd): return cmd
++    i = cmd.index("-i") + 1; vf = cmd[cmd.index("-vf") + 1]; w = [int(x) for x in _re.findall(r"scale=(-?\d+)", vf)]
++    if not w or min(w) <= 0 or max(w) > 640 or not ("-an" in cmd or "-frames:v" in cmd): return cmd
++    q = low(cmd[i])
++    return cmd if q == cmd[i] else cmd[:i - 1] + ["-threads", "1", "-i", q] + cmd[i + 1:]
++
++_Popen = _sp.Popen
++if not getattr(_sp, "_low_on", False):
++    _sp._low_on = True
++    class _P(_Popen):
++        def __init__(self, cmd, *a, **k): super().__init__(_swap(cmd), *a, **k)
++    _sp.Popen = _P   # subprocess.run goes through Popen, so this covers both
++os.environ.setdefault("OMP_THREAD_LIMIT", "1")
++import cv2 as _cv2; _cv2.setNumThreads(1)   # our own thread pool already fills the processor
+--- a/scripts/spot.py
++++ b/scripts/spot.py
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env python3
+ """spot.py - PROTECTED FILE. Finds characters WITHOUT an AI: a Minecraft name tag always floats the same distance above the head and its letters are
+ always the same size in the game world, so tag height -> body box. Used to pre-fill work/review.json."""
+-import os, subprocess, sys
++import os, subprocess, sys, math
+ import cv2
+ import numpy as np
+ from common import *
+@@ -54,26 +54,41 @@
+     x0, y0, x1, y1, H = t; bh = BODY * H; top = y1 + GAP * H; cx = (x0 + x1) / 2; bw = bh * 0.50
+     return [(cx - bw / 2) / w, top / h, (cx + bw / 2) / w, (top + bh) / h]
+ 
+-def name_of(img, t):
+-    """reads the tag with tesseract (optional) -> name or ''"""
++def name_crop(img, t):
++    """the picture of one tag, ready for tesseract (None = nothing to read)"""
+     import shutil, tempfile
+-    if not shutil.which("tesseract"): return ""
++    if not shutil.which("tesseract"): return None
+     x0, y0, x1, y1, H = t; h, w = img.shape[:2]; c = img[max(0, int(y0 - 0.4 * H)):min(h, int(y1 + 0.5 * H)), max(0, int(x0 - 0.6 * H)):min(w, int(x1 + 0.6 * H))]
+-    if c.size < 50: return ""
++    if c.size < 50: return None
+     k = max(1.0, 48.0 / H); g = cv2.resize(c.min(axis=2), None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC); g = 255 - cv2.threshold(g, 160, 255, cv2.THRESH_BINARY)[1]; g = cv2.copyMakeBorder(g, 20, 20, 20, 20, cv2.BORDER_CONSTANT, value=255)
+-    f = tempfile.mktemp(suffix=".png"); cv2.imwrite(f, g)
+-    try: r = subprocess.run(["tesseract", f, "-", "--psm", "7", "-c", "tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_"], capture_output=True, text=True, timeout=10).stdout.strip()
+-    except Exception: r = ""
+-    os.remove(f); return r if len(r) >= 3 else ""
++    return g
+ 
+-def best_name(names, known):
++def read_names(crops):
++    """all tags in ONE tesseract run (same answers as one run per tag, about 9x faster)"""
++    import tempfile, shutil
++    d = tempfile.mkdtemp(); L = []
++    for i, g in enumerate(crops):
++        L.append(os.path.join(d, "%05d.png" % i)); cv2.imwrite(L[-1], g)
++    lf = os.path.join(d, "list.txt"); open(lf, "w").write("\n".join(L))
++    args = ["--psm", "7", "-c", "tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_"]
++    try: out = subprocess.run(["tesseract", lf, "-"] + args, capture_output=True, text=True, timeout=30 + len(L)).stdout.split("\x0c")
++    except Exception: out = []
++    if len(out) < len(L):   # anything odd: fall back to one at a time
++        out = []
++        for p in L:
++            try: out.append(subprocess.run(["tesseract", p, "-"] + args, capture_output=True, text=True, timeout=10).stdout)
++            except Exception: out.append("")
++    shutil.rmtree(d, ignore_errors=True)
++    return [r.strip() if len(r.strip()) >= 3 else "" for r in out[:len(L)]]
++
++def best_name(names, known, seen=None):
+     """tag readings are noisy: vote, and snap to a known character when close"""
+     import difflib
+     names = [n for n in names if n]
+     if not names: return ""
+     for k in known:
+         if any(difflib.SequenceMatcher(None, k.lower(), n.lower()).ratio() > 0.62 for n in names): return k
+-    return max(set(names), key=lambda n: (names.count(n), len(n)))
++    seen = seen or {}; return max(dict.fromkeys(names), key=lambda n: (names.count(n), seen.get(n, 0), len(n)))   # ties: the name read most in the whole footage, then first seen (a set here changed from run to run)
+ 
+ def snap(f, box, t0, t1):
+     """loose boxes made by hand or by an AI: when the name tag is readable, the top of the head is known exactly -> (corrected box, number of corrected keys)"""
+@@ -107,6 +122,31 @@
+     sk = exact_seek(max(0, t), 30); r = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-ss", "%.3f" % sk[0], "-t", "%.3f" % (0.12 + sk[1]), "-i", f["path"], "-an", "-vf", sk[2] + "scale=%d:%d" % (w, h), "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
+     return np.frombuffer(r[:w * h * 3], np.uint8).reshape(h, w, 3) if len(r) >= w * h * 3 else None
+ 
++_CFR = {}
++def _rate(path):
++    """frame rate if every frame is evenly spaced (no gaps), else 0 -> use the slow exact way"""
++    if path not in _CFR:
++        r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "packet=pts_time", "-of", "csv=p=0", path], capture_output=True, text=True).stdout
++        p = sorted(float(x.strip(",")) for x in r.split() if x.strip(",") not in ("", "N/A")); R = 0.0
++        if len(p) > 2 and p[-1] > p[0]:
++            R = (len(p) - 1) / (p[-1] - p[0])
++            if abs(p[0]) > 1e-3 or any(abs(x - p[0] - i / R) > 0.002 for i, x in enumerate(p)): R = 0.0
++        _CFR[path] = R
++    return _CFR[path]
++
++def stills(f, ts, w, h):
++    """same pictures as still() for each time, from ONE decode (times ascending, close together)"""
++    src = low(f["path"]) if w <= 640 else f["path"]; R = _rate(src)
++    if not R or len(ts) < 2: return [still(f, t, w, h) for t in ts]
++    b = float("%.3f" % max(0.0, ts[0] - 1.5)); first = math.ceil(R * b - 1e-6); idx = []
++    for t in ts:
++        t = max(0.0, t); pre = min(t, 1.5); s = float("%.3f" % (t - pre)); n0 = math.ceil(float("%.4f" % pre) * 30 - 1e-6)
++        idx.append(math.ceil(R * (s + (n0 + 0.5) / 30) - 1e-6) - 1 - first)
++    u = sorted(set(idx)); sel = "+".join("eq(n\\,%d)" % i for i in u)
++    r = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-ss", "%.3f" % b, "-t", "%.3f" % (ts[-1] - b + 0.2), "-i", src, "-an", "-vf", "select='%s',scale=%d:%d" % (sel, w, h), "-vsync", "0", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
++    if len(r) != len(u) * w * h * 3: return [still(f, t, w, h) for t in ts]
++    a = np.frombuffer(r, np.uint8).reshape(-1, h, w, 3); return [a[u.index(i)] for i in idx]
++
+ def outline_fit(im, b):
+     """0-1: how much of the cut-out's outline lies on a real edge of the picture (a mask that leaks into wall or floor has long edges where nothing changes)"""
+     import style
+@@ -135,8 +175,13 @@
+ 
+ def scan(f, cfg, fps=4.0):
+     """whole file at 4 fps -> character tracks and per-frame tag counts"""
+-    w = min(1280, f["width"]); h = int(round(w * f["height"] / f["width"] / 2)) * 2; p = subprocess.Popen(["ffmpeg", "-v", "error", "-nostdin", "-i", f["path"], "-an", "-vf", "fps=%g:start_time=0:round=up,scale=%d:%d" % (fps, w, h), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE, bufsize=10 ** 8)
+-    n = w * h * 3; k = 0; live, done, crowd, far = [], [], [], []
++    w = min(1280, f["width"]); h = int(round(w * f["height"] / f["width"] / 2)) * 2; cmd = ["ffmpeg", "-v", "error", "-nostdin", "-i", f["path"], "-an", "-vf", "fps=%g:start_time=0:round=up,scale=%d:%d" % (fps, w, h), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"]
++    tmp = None
++    if w > 640 and not os.path.exists(low_name(f["path"])):   # one decode makes both the scan frames and the small copy
++        tmp = low_name(f["path"]) + ".tmp"; a = cmd.index("-vf")
++        cmd = cmd[:a] + ["-filter_complex", "[0:v]split=2[a][b];[a]%s[s];[b]%s[l]" % (cmd[a + 1], LOW_VF), "-map", "[s]"] + cmd[a + 2:] + ["-map", "[l]"] + LOW_OUT + ["-y", tmp]
++    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, bufsize=10 ** 8)
++    n = w * h * 3; k = 0; live, done, crowd, far = [], [], [], []; pend = []
+     while True:
+         b = p.stdout.read(n)
+         if len(b) < n: break
+@@ -150,9 +195,14 @@
+             else: tr = dict(box=[], names=[]); live.append(tr)
+             tr["hit"] = True; tr["box"].append([round(t, 3)] + [round(float(v), 4) for v in q])
+             
+-            if len(tr["box"]) in (2, 5) or (q[3] - q[1]) > 1.35 * tr.get("big", 9): tr["names"].append(name_of(im, x)); tr["big"] = q[3] - q[1]
++            if len(tr["box"]) in (2, 5) or (q[3] - q[1]) > 1.35 * tr.get("big", 9): pend.append((tr["names"], len(tr["names"]), name_crop(im, x))); tr["names"].append(""); tr["big"] = q[3] - q[1]
+         done += [tr for tr in live if tr["box"][-1][0] < t - 0.3]; live = [tr for tr in live if tr["box"][-1][0] >= t - 0.3]
+     p.stdout.close(); p.wait()
++    todo = [q for q in pend if q[2] is not None]
++    if todo and __import__("shutil").which("tesseract"):
++        for (names, at, _), r in zip(todo, read_names([q[2] for q in todo])): names[at] = r
++    p.wait()
++    if tmp and p.returncode == 0: os.replace(tmp, low_name(f["path"]))
+     return done + live, crowd, far
+ 
+ def shot_fit(s, aspect=1.0):
+@@ -181,6 +231,9 @@
+     from review import cutout_quality, trim_at_cuts, grab
+     foot = jload(os.path.join(WORK, "footage.json")); sig = str([(f["path"], f["duration"]) for f in foot]); old = jload(os.path.join(WORK, "draft.json"), {})
+     if old.get("sig") == sig: return old["items"]
++    from concurrent.futures import ThreadPoolExecutor
++    pool = ThreadPoolExecutor(max(2, os.cpu_count() or 2)); fps_ = 4.0 if sum(f["duration"] for f in foot) < 1200 else 2.0
++    scans = dict(zip([f["idx"] for f in foot], pool.map(lambda f: scan(f, cfg, fps_), foot)))
+     subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "moments.py"), "--top", str(int(min(120, 24 + sum(f["duration"] for f in foot) / 12)))], cwd=ROOT, stdout=subprocess.DEVNULL)
+     mo = jload(os.path.join(WORK, "moments.json"), {"hero": [], "action": []}); known = [c for c in cfg.get("characters", [])] + ["FlameFrags", "Wemmbu", "ClownPierce", "Spoke"]; items = []
+     def add(src, t0, t1, role, rating, box, who, what, scene, iso=0.0, ft=0.0):
+@@ -195,9 +248,7 @@
+         d = dict(src=src, fit=round(ft, 2), t0=round(t0, 2), t1=round(t1, 2), role=role, rating=int(rating), box=box, who=who or "group", what=what, iso=round(iso, 2))
+         if scene: d["scene"] = True
+         items.append(d)
+-    from concurrent.futures import ThreadPoolExecutor
+-    pool = ThreadPoolExecutor(max(2, os.cpu_count() or 2)); fps_ = 4.0 if sum(f["duration"] for f in foot) < 1200 else 2.0
+-    scans = dict(zip([f["idx"] for f in foot], pool.map(lambda f: scan(f, cfg, fps_), foot))); segs = []
++    segs = []
+     act = {}
+     for c in mo["action"]:
+         if c["score"] > -3 and (c["hud"] or c["boom"] > 0.02): act.setdefault(c["src"], []).append(c["peak"])   # calm cinematic shots are not fights
+@@ -239,8 +290,8 @@
+     fidx = {f["idx"]: f for f in foot}; isos = list(pool.map(lambda g: cutout_quality(fidx[g[0]], g[1], g[2], g[3], 3)[0], segs))
+     def fit(g):   # does the outline sit on real edges, in the start, middle and end of the range?
+         f = fidx[g[0]]; v = []
+-        for u in (0.12, 0.3, 0.5, 0.7, 0.88):
+-            t = g[2] + u * (g[3] - g[2]); im = still(f, t, 640, int(round(320 * f["height"] / f["width"])) * 2)
++        ts = [g[2] + u * (g[3] - g[2]) for u in (0.12, 0.3, 0.5, 0.7, 0.88)]
++        for t, im in zip(ts, stills(f, ts, 640, int(round(320 * f["height"] / f["width"])) * 2)):
+             if im is not None: v.append(outline_fit(im, [style.interp(g[1], t, k) for k in (1, 2, 3, 4)]))
+         return 0.5 * float(np.mean(v)) + 0.5 * sorted(v)[min(1, len(v) - 1)] if v else 0.0   # one bad moment (a cut, a turn) is forgiven
+     fits = list(pool.map(fit, segs)); main_ = (cfg.get("characters") or [""])[0]
+@@ -252,8 +303,10 @@
+     canon = {}
+     for n in sorted(vote, key=lambda n: -vote[n]):   # misread versions of one tag are merged into the most common reading
+         hit = [k for k in known + list(dict.fromkeys(canon.values())) if difflib.SequenceMatcher(None, k.lower(), n.lower()).ratio() > 0.60]; canon[n] = hit[0] if hit else n
++    total = {}
++    for n, v in vote.items(): total[canon[n]] = total.get(canon[n], 0) + v
+     for (i, seg, t0, t1, names), iso, ft_ in zip(segs, isos, fits):
+-        who = best_name([canon[n] for n in names if n], known); sure = not vote or (who and (who in known or sum(v for n, v in vote.items() if canon[n] == who) >= 2))   # a "tag" nobody can read twice is usually a sign, chat or bright blocks
++        who = best_name([canon[n] for n in names if n], known, total); sure = not vote or (who and (who in known or sum(v for n, v in vote.items() if canon[n] == who) >= 2))   # a "tag" nobody can read twice is usually a sign, chat or bright blocks
+         mid_ = seg[len(seg) // 2]; cut_off = mid_[1] < -0.02 or mid_[3] > 1.02 or mid_[4] > 1.12; size = float(np.median([x[4] - x[2] for x in seg])); fight = any(t0 - 0.3 < p < t1 + 0.3 for p in act.get(i, []))
+         add(i, t0, t1, "fight" if fight else "third", (1 if not sure else 1 if ft_ < 0.35 else 2 if cut_off or iso < 0.4 or ft_ < (0.45 if who and who == main_ else 0.70) else min(5, 3 + (size > 0.42) + (iso > 0.8 and ft_ > 0.8))), seg, who, "%s %s, body %d%% of the frame" % (who or "player", "in a fight" if fight else "visible with name tag", round(100 * size)), False, iso, ft_)
+     for c in sorted(mo["action"], key=lambda c: -c["score"]):
+--- a/scripts/review.py
++++ b/scripts/review.py
+@@ -9,6 +9,7 @@
+ import numpy as np, cv2
+ import floors, fx, style
+ from common import *
++import math
+ from render import Renderer
+ 
+ ABC = "ACDEFHJKLMNPRTUVWXY34679"
+@@ -180,11 +181,23 @@
+     r = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-ss", "%.3f" % exact_seek(t)[0], "-t", "%.3f" % (exact_seek(t)[1] + 0.2), "-i", f["path"], "-vf", exact_seek(t)[2] + "scale=%d:%d" % (w, h), "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
+     return np.frombuffer(r, np.uint8).reshape(h, w, 3) if len(r) == w * h * 3 else None
+ 
++_GRAY = {}
++def _gray(path, a, dur):
++    """tiny grey frames from time a. With the small copy on disk, the whole file is read ONCE and every later look is a slice of memory."""
++    q = low(path)
++    if q == path:
++        ss, pre, vf = exact_seek(a, 30)
++        return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-ss", "%.3f" % ss, "-t", "%.3f" % (dur + pre), "-i", path, "-an", "-vf", vf + "fps=30,scale=64:36,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout, np.uint8)
++    if q not in _GRAY:
++        _GRAY[q] = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", q, "-an", "-vf", "scale=64:36,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout, np.uint8)
++    ss, pre, _ = exact_seek(a, 30); s = float("%.3f" % ss); n0 = math.ceil(float("%.4f" % pre) * 30 - 1e-6)
++    first = math.ceil(30 * (s + (n0 + 0.5) / 30) - 1e-6) - 1; count = int(round((float("%.3f" % (dur + pre)) - pre) * 30))
++    return _GRAY[q][max(0, first) * 2304:max(0, first + count) * 2304]
++
+ def trim_at_cuts(f, t0, t1):
+     """source videos have their own hard cuts: a range must not cross one (the frame interpolation would melt two scenes together)"""
+     a = max(0.0, t0 - 0.2); fps = 30.0
+-    raw = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-ss", "%.3f" % exact_seek(a, 30)[0], "-t", "%.3f" % (t1 - a + 0.35 + exact_seek(a, 30)[1]), "-i", f["path"], "-an", "-vf", exact_seek(a, 30)[2] + "fps=30,scale=64:36,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+-    G = np.frombuffer(raw, np.uint8); n = len(G) // (64 * 36)
++    G = _gray(f["path"], a, t1 - a + 0.35); n = len(G) // (64 * 36)
+     if n < 8: return t0, t1
+     G = G[:n * 64 * 36].reshape(n, 36, 64).astype(np.float32); G -= G.mean(axis=(1, 2), keepdims=True); d = np.abs(G[1:] - G[:-1]).mean(axis=(1, 2))
+     cuts = []
+--- a/scripts/style.py
++++ b/scripts/style.py
+@@ -121,7 +121,7 @@
+             if self.prev is None:   # the first cut decides the whole shot and starts from random clusters: do it five times and let them vote
+                 runs = []
+                 for sd in range(1, self.votes + 1):
+-                    cv2.setRNGSeed(sd); q_, b_, f_ = m.copy(), np.zeros((1, 65)), np.zeros((1, 65)); cv2.grabCut(lab, q_, None, b_, f_, 4, cv2.GC_INIT_WITH_MASK); runs.append(((q_ & 1), b_, f_))
++                    cv2.setRNGSeed(sd); q_, b_, f_ = m.copy(), np.zeros((1, 65)), np.zeros((1, 65)); cv2.grabCut(lab, q_, None, b_, f_, 2 if self.votes == 1 else 4, cv2.GC_INIT_WITH_MASK); runs.append(((q_ & 1), b_, f_))
+                 vote = (np.sum([r[0] for r in runs], axis=0) * 2 > self.votes).astype(np.uint8); k = min(runs, key=lambda r: int((r[0] != vote).sum())); self.bg, self.fg = k[1], k[2]; m = np.where(vote > 0, 3, 2).astype(np.uint8)
+             else: cv2.grabCut(lab, m, None, self.bg, self.fg, 1, cv2.GC_EVAL)
+         except cv2.error:
+--- a/scripts/plan.py
++++ b/scripts/plan.py
+@@ -191,7 +191,7 @@
+     shots = []; ac = [0]; ic = [0]; tc = [0]; bn = [0]
+     # the MAIN character: config "characters"[0], else the most kept name. The drop, the last shot and most portraits are his
+     names_ = [m.get("who", "").lower() for m in third if m.get("who")]; ch0 = [c.lower() for c in cfg.get("characters", [])][:1]
+-    main = ch0[0] if ch0 and any(ch0[0] in n for n in names_) else (max(set(names_), key=names_.count) if names_ else "")
++    main = ch0[0] if ch0 and any(ch0[0] in n for n in names_) else (max(dict.fromkeys(names_), key=names_.count) if names_ else "")
+     is_main = lambda m: bool(main) and main in m.get("who", "").lower()
+     best_first = lambda ls: sorted(ls, key=lambda m: -(m["score"] - 2.5 * prior.get(m["id"], 0) + 1.5 * m.get("iso", 0) + rng.random() * 1.2))
+     strong = lambda ls, n=4: [m for m in ls if m["score"] >= 3] if sum(m["score"] >= 3 for m in ls) >= n else ls   # filler (rating 1-2) only when nothing else exists

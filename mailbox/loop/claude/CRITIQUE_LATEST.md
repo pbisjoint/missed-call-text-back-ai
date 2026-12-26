@@ -1,3 +1,9 @@
+## MEOWZZZ EDITS: FIRST ANALYSIS 4.4x FASTER (26 Dec)
+320 s of 1080p60 test footage: unchanged engine 674 s, patched 152 s. Patch (all earlier edit patches included): speed/edit_4x.patch. Apply to a COPY of the engine; manifest.json hashes then need updating or doctor will fail.
+How: a 640x360/30 copy built during the scan and used by every low-res read; one-decode frame grabs; all name tags in one tesseract run (identical answers); tiny grey frames read once (400/400 same trims); grabCut 2 passes in checks; stable tie-break for names.
+Cost: against the unchanged engine 30 of 187 matched clips get a different rating and 14 a different name. Unchanged engine on the same content at 720p vs 1080p differs more (30 of 81 matched), so ratings are very sensitive either way. Nobody has judged by eye which is right.
+Not covered: render, planning, real Minecraft footage. The copy needs extra disk (about 25 MB per minute on test footage; real footage likely more).
+
 ## MEOWZZZ EDITS: NAMING FLAW FIXED (26 Dec)
 Cause (proven): spot.best_name and plan.py used max(set(...)); equal-length readings tied and Python's per-run hash order picked the winner. Fix: speed/spot_faster_and_stable.patch (includes the faster frame grab; replaces spot_batch_stills.patch) + speed/plan_stable.patch. Two full parallel drafts with different hash seeds: 185/185 identical, 240 s and 238 s (unchanged engine about 300-320 s). Still a copy only; owner's engine file untouched.
 Research, untested: small int8 ONNX cut-out model instead of grabCut (changes results, needs side-by-side review); Intel Quick Sync hardware decode (-hwaccel) on the owner's laptop to offload video decoding.
