@@ -1,3 +1,8 @@
+## 26 Dec: film every 2nd frame, rebuild the rest (checked offline on the 20 s test)
+- DIS flow FAST, 50 ms per rebuilt 1080p frame. Town flyover 36.2 dB vs real frames, vault shot 33.5 dB. Walking with HUD is bad (31 of 125 under 25 dB): film those in full. Skip blending across hard cuts.
+- Estimated, NOT filmed at 15 fps yet: flyover 1.7x, vault 1.5x, whole 20 s clip about 1.3x. speed/half_rate_check.py is the comparison only.
+- First frame of f1 is a leftover from the previous screen: trim it.
+
 ## 26 Dec: 20 s film test of rehearse-then-film (cloud, real game)
 - Same 3 shots (ch.1 opening): rehearsal with pictures off 13.6 s, filming 131.6 s (about 10x). speed/film20.py.
 - Reset the world to the SAME state before the filmed take, or the story starts where the rehearsal left it.
