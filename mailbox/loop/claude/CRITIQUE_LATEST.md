@@ -1,3 +1,7 @@
+## 26 Dec: more filming levers
+- No gain: LP_NATIVE_VECTOR_WIDTH=512 (at 1080p), SerialGC, ParallelGC. LP_NUM_THREADS=1 is worse. 1.74 of 2 cores already busy at 1080p, so a second game instance will not help much.
+- Still-shot trick: 5 s push-in from ONE frame, 3.2 s against 23 s of filming (about 7x). speed/still_push_in.py. Only for shots with nothing moving; torches and particles freeze; it is a zoom, not a real camera move.
+
 ## 26 Dec: picture size is the big filming lever (cloud, software renderer)
 - fps: 1080p rd9 5.9-6.3; 720p 8.9; 720p rd6 11.5; 540p rd9 10.7; 540p rd6 15.1 (2.5x); 540p + rd4 + lowest options 19.3 (about 3.2x).
 - Other graphics options alone: little (6.3 to 7.1).
