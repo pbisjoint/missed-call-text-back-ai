@@ -1,3 +1,7 @@
+## OWNER DECISION 26 Dec: film Minecraft at 720p
+- Owner said: "keep at 720p". Film at 1280x720, not 540p. This replaces the 1920x1080 start for filming.
+- Measured in the cloud: 1.5x faster than 1080p (1.9x with view distance 6, which the owner did not choose; keep view distance as it is).
+
 ## 26 Dec: more filming levers
 - No gain: LP_NATIVE_VECTOR_WIDTH=512 (at 1080p), SerialGC, ParallelGC. LP_NUM_THREADS=1 is worse. 1.74 of 2 cores already busy at 1080p, so a second game instance will not help much.
 - Still-shot trick: 5 s push-in from ONE frame, 3.2 s against 23 s of filming (about 7x). speed/still_push_in.py. Only for shots with nothing moving; torches and particles freeze; it is a zoom, not a real camera move.
