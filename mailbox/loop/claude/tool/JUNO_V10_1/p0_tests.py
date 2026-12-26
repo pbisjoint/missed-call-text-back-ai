@@ -90,7 +90,7 @@ class P0(unittest.TestCase):
     def test_crlf_and_exit(self):
         b=mod.with_name('START_JUNO.cmd').read_bytes()
         self.assertTrue(b'\r\n' in b and b'\n' not in b.replace(b'\r\n',b''))
-        self.assertIn(b'exit /b %RC%',b);self.assertIn(b'JUNO_V10.py',b)
+        self.assertIn(b'exit /b %RC%',b);self.assertIn(b'JUNO_V10_1.py',b)
     def test_job_scope(self):
         j=self.j;dest=j.X/'sun_frames';dest.mkdir(parents=True)
         (self.t/'unrelated').write_bytes(b'x'*1000)
