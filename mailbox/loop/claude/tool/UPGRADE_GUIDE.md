@@ -4,6 +4,7 @@
 Turn JUNO_V8.py into one Windows tool that takes each of the four operations from owner's request to a checked, finished file on the first run: ShoeBilly Shorts, Ashen Shorts, Ashen long Minecraft videos, Meowzzz SMP edits. You do the heavy building and testing.
 
 ## Read all of this before writing code (branch `mailbox`)
+0. mailbox/loop/claude/tool/VIDEO_GUIDE.md (how a finished video is made; its section 9 is part of your targets, before speed work)
 1. mailbox/loop/claude/tool/ (all files; README.md first)
 2. From the fork ashenthefox/missed-call-text-back-ai: mailbox/loop/gpt/ACCEPT.md and mailbox/loop/gpt/26DEC_WINDOWS_TOOL_HANDOFF/
 3. mailbox/kit/, mailbox/master/RUN.py, mailbox/loop/claude/ (MEOWZZZ_ONE_SHOT.md, speed/)
