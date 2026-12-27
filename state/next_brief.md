@@ -1,10 +1,11 @@
-# NEXT BRIEF (rewritten 2026-12-27 00:35Z by stats job)
-1) BIGGEST BLOCK: ShoeBilly last-10 median 1,245.5 vs 2,000; viewers leave at 4-6 s (bottle caps loss46 0.18 vs 0.10). Ashen: 17 Shorts-feed views since 12-15.
-2) NEXT SB MAKE (topic 8, then 9): the HERO itself must visibly change by 4.5 s (gas arrow landed at 5.0 s). Under 3 unused topics = write replacements (0b).
-3) FOX JOB 12-27: ferret, then L12 Tama, L13 Jack; real 3D movement in frame 0-1 s. 12-28 13:03Z run: check grapes 7IGQ3iCd_FM is public (due 12:00Z); if not, notify the owner; do not publish or re-upload.
-4) WINDSOR READS PAUSED (free plan). COMPARE and all reads: ANALYTICS FALLBACK at the end of jobs/stats.md. Do not disconnect or buy. Zapier: 100 tasks/month from 01-05.
-5) DAILY COMPILE IS OFF (owner). Do NOT re-enable. No runner: 12-27 weekly review, bet reads (SB-1 ~01-03, A-1 01-05), Reels, comments, feed gate.
-6) ASHEN CRON still 0,1,3,4,5: auto mode BLOCKED the change on 12-26. No job retries or works around it.
-7) Never publish c4dRBkvQHsQ, cTzL6UvfnK0, KTFZPo9MP-k. Shoe thief v2 first look 12-28.
-8) Reads due: plug 72 h 12-27 17:30Z (1,696 at ~54 h); microwave 12-28 17:30Z (1,202 at ~30 h); gas arrow 12-29 17:30Z; goat had 0 search views through 12-24.
-9) WEAK (stats 12-27): told the owner stats were blocked before checking the documented fallback; had to send a correction.
+# NEXT BRIEF (rewritten 2026-12-27 02:30Z by compare job; full numbers: reports/2026-12-27_compare.md)
+1) BIGGEST BLOCK: ShoeBilly median 1,222 vs Segment Zero 142,916 (117x). rel5 0.36-0.43 on 4 bet Shorts (target 0.65), rel1 0.49-0.54 (target 0.70). SB-1 cannot reach median 2,000 at N=10; SB-2 is coming unless one hits 6k.
+2) SB MAKE (topic 8, then 9): SB-1 stays frozen (same look). Win second 0-1: the hero moves big from frame 0; the HERO visibly changes by 4.5 s. Under 3 unused topics = write replacements (0b). Do NOT add the SB-2 ideas yet.
+3) FOX JOB 12-27: ferret, then L12 Tama, L13 Jack. Fox close-up AND counter at frame 0 (shoe thief had no counter), real place, 3+ settings, open the source pages.
+4) 12-28 13:03Z run: check grapes 7IGQ3iCd_FM is public (due 12:00Z); if not, notify the owner; do not publish or re-upload.
+5) WINDSOR READS PAUSED (free plan): use ANALYTICS FALLBACK at the end of jobs/stats.md. Public YouTube feeds (feeds/videos.xml) also work from the shell. Do not disconnect or buy. Zapier: 100 tasks/month from 01-05.
+6) DAILY COMPILE IS OFF (owner). Do NOT re-enable. No runner: 12-27 weekly review (2 proposals waiting), bet reads (SB-1 ~01-03, A-1 01-05), Reels, comments, feed gate.
+7) ASHEN CRON still 0,1,3,4,5: auto mode BLOCKED the change on 12-26. No job retries or works around it.
+8) Never publish c4dRBkvQHsQ, cTzL6UvfnK0, KTFZPo9MP-k. Shoe thief v2 first look 12-28.
+9) Reads due: plug 72 h 12-27 17:30Z; microwave 12-28 17:30Z; gas arrow 12-29 17:30Z.
+10) WEAK (compare 12-27): benchmark lengths UNKNOWN; teardown rests on 5 samples per video, so proof-by-5 s for winners is unproven.
