@@ -824,5 +824,30 @@
    "peak_dbfs": -1.7,
    "dup_ratio": 0.0
   }
+ },
+ {
+  "date": "2026-12-27",
+  "slug": "golf-ball-dimples",
+  "title": "Why Do Golf Balls Have Dimples? | Everyday Object Secrets #8 ⛳",
+  "topic": "Golf ball dimples: rough up the air so it clings longer, smaller wake, less drag, nearly twice as far as a smooth ball; learned from scuffed old balls; most have 300 to 500",
+  "video_id": "zernio:6b310990d33fb11bc7baf4e1",
+  "slot": "2026-12-27 12:30 America/New_York",
+  "status": "scheduled",
+  "gate": "PASS (GATE_V9=1; 22.74 s, -16.3 LUFS, -2.6 dBFS)",
+  "note": "SB-1 n=8 of 10; sport class; Everyday Object Secrets #8",
+  "lane": "object",
+  "file": "shorts/2026-12-27_golf-ball-dimples.mp4",
+  "series": "Everyday Object Secrets #8",
+  "script_words": 70,
+  "hook_words": 7,
+  "zernio_post_id": "6b310990d33fb11bc7baf4e1",
+  "search_phrase": "why do golf balls have dimples",
+  "object_class": "sport",
+  "gate_detail": {
+   "duration_s": 22.74,
+   "lufs": -16.3,
+   "peak_dbfs": -2.6,
+   "dup_ratio": 0.0
+  }
  }
 ]
