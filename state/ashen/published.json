@@ -375,5 +375,23 @@
   "note": "Old explainer that published on its old schedule with no state entry (found 12-23). KEPT public under the catalog freeze (compile.md 3f). Counts toward no bet.",
   "instagram": "skip: December explainer",
   "tiktok": "skip: December explainer"
+ },
+ {
+  "date": "2026-12-27",
+  "slug": "ferret-accelerator",
+  "title": "The Ferret That Cleaned A Particle Accelerator ⚛️",
+  "publish_at": "2026-12-30T23:30:00Z",
+  "video_id": "A1RUHmfcqvg",
+  "gate": "PASS",
+  "series": "animals_really_did_this",
+  "lane": "weird-true-story",
+  "bet": "A-1",
+  "n": 2,
+  "pack": "L10 ferret",
+  "file": "shorts/2026-12-27_ferret.mp4",
+  "length_s": 22,
+  "mascot": true,
+  "note": "Scheduled private. Slot one day after ChatGPT's octopus (12-29).",
+  "instagram": "pending compile"
  }
 ]
