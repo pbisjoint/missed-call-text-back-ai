@@ -849,5 +849,30 @@
    "peak_dbfs": -2.6,
    "dup_ratio": 0.0
   }
+ },
+ {
+  "date": "2026-12-31",
+  "slug": "fj-keys-bumps",
+  "title": "Why Do F And J Keys Have Bumps? | Everyday Object Secrets #9 ⌨️",
+  "topic": "F and J key bumps: tactile markers so index fingers find the home row without looking",
+  "video_id": "zernio:6b363cdf990b57da9623995e",
+  "slot": "2026-12-31 12:30 America/New_York",
+  "status": "scheduled",
+  "gate": "PASS (GATE_V9=1; 23.17 s, -16.2 LUFS, -1.8 dBFS)",
+  "note": "SB-1 n=9 of 10; desk class; Everyday Object Secrets #9",
+  "lane": "object",
+  "file": "shorts/2026-12-31_fj-keys-bumps.mp4",
+  "series": "Everyday Object Secrets #9",
+  "script_words": 71,
+  "hook_words": 10,
+  "zernio_post_id": "6b363cdf990b57da9623995e",
+  "search_phrase": "why do f and j keys have bumps",
+  "object_class": "desk",
+  "gate_detail": {
+   "duration_s": 23.17,
+   "lufs": -16.2,
+   "peak_dbfs": -1.8,
+   "dup_ratio": 0.0
+  }
  }
 ]

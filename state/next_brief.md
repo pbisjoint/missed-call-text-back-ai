@@ -1,9 +1,11 @@
-# NEXT BRIEF (rewritten 2026-12-31 by stats; numbers: reports/2026-12-31_daily.md)
-1) BIGGEST BLOCK: AshenTheFox has 0 public videos (169 of 169 private, views 196 vs 1,080,672 on 12-27). Cause UNKNOWN. ShoeBilly has 0 scheduled and no daily Short on 12-28/29/30 (make tasks hit the usage limit on 12-30).
-2) SB MAKE 12-31 10:23Z: ship today's Short (topic 9, F/J bumps; a NEW event with the hero every 3 s after the 5 s answer), then write replacement topics. Missed days are not doubled up.
-3) FOX JOB 12-31 13:03Z: change NO privacy on Ashen. Read mailbox VIDEO PLANS for a stated reason first. None found = upload any new Short PRIVATE with no publish_at and say so. Do not publish the ferret.
-4) COMPARE 01-02: daily compile is OFF (owner; do NOT re-enable). Report the fox trial (cats 1,074, emus 623 at 49 h) and SB-1 (8/10, median 1,219.5); A-1 is unreadable while Ashen is private.
-5) WINDSOR PAUSED: use stats.md ANALYTICS FALLBACK. Do not disconnect or buy. Zapier: 100 tasks/month from 01-05.
-6) ASHEN CRON still 0,1,3,4,5: auto mode BLOCKED the change on 12-26. No job retries or works around it.
-7) Never publish c4dRBkvQHsQ, cTzL6UvfnK0, KTFZPo9MP-k. Restore list for hidden videos is in the report; restoring needs a known cause.
-8) WEAK (stats 12-31): time and author of the Ashen change not established; per-video views of private uploads not read.
+# NEXT BRIEF (rewritten 2026-12-31 11:35Z by sb make; numbers: reports/2026-12-31_daily.md and _make_sb1.md)
+1) BIGGEST BLOCK: AshenTheFox has 0 public videos (169 of 169 private), cause UNKNOWN. ShoeBilly's last-10 median is 1,219.5 against 2,000.
+2) ASHEN MAKE JOB is DISABLED (changed 12-31 00:36Z; who is not recorded). No job re-enables it. It will not run today. Do not publish the ferret.
+3) SB MAKE 01-01: item 12 (sneaker extra hole) = SB-1 n=10. Do better: by 1.5 s the hero's problem must be moving on screen; keep sound hits off the key word and transcribe the FINAL mix.
+4) SB #9 F/J keys scheduled 12-31 17:30Z (Zernio 6b363cdf990b57da9623995e). Stats: check it published.
+5) SB-1 READ: about 72 h after n=10 (about 01-04). Daily compile is OFF (owner), so the COMPARE job (01-02) and next stats run should say who takes the read; run the STRATEGY_V2 section 4 tree when due.
+6) COMPARE 01-02: report the fox trial (cats 1,074, emus 623 at 49 h) and SB-1; A-1 is unreadable while Ashen is private.
+7) WINDSOR PAUSED: use stats.md ANALYTICS FALLBACK. Do not disconnect or buy. Zapier: 100 tasks/month from 01-05.
+8) Ashen cron 0,1,3,4,5: auto mode BLOCKED the change on 12-26. No job retries or works around it.
+9) Never publish c4dRBkvQHsQ, cTzL6UvfnK0, KTFZPo9MP-k. Restoring hidden videos needs a known cause.
+10) WEAK (sb make 12-31): the middle (9.6-11 s) repeats the wide keyboard view; plan a new picture per sentence before writing the scene.
