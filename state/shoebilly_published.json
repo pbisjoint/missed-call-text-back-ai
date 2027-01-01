@@ -874,5 +874,30 @@
    "peak_dbfs": -1.8,
    "dup_ratio": 0.0
   }
+ },
+ {
+  "date": "2027-01-01",
+  "slug": "sneaker-extra-hole",
+  "title": "What Is The Extra Hole In Sneakers For? | Everyday Object Secrets #10 👟",
+  "topic": "extra sneaker eyelet: lace through it for a heel lock so the heel slides less",
+  "video_id": "zernio:6b3790a3f078d693d8265252",
+  "slot": "2027-01-01 12:30 America/New_York",
+  "status": "scheduled",
+  "gate": "PASS (GATE_V9=1; 22.23 s, -15.9 LUFS, -1.7 dBFS)",
+  "note": "SB-1 n=10 of 10; clothing class; Everyday Object Secrets #10",
+  "lane": "object",
+  "file": "shorts/2027-01-01_sneaker-extra-hole.mp4",
+  "series": "Everyday Object Secrets #10",
+  "script_words": 69,
+  "hook_words": 9,
+  "zernio_post_id": "6b3790a3f078d693d8265252",
+  "search_phrase": "what is the extra hole in sneakers for",
+  "object_class": "clothing",
+  "gate_detail": {
+   "duration_s": 22.23,
+   "lufs": -15.9,
+   "peak_dbfs": -1.7,
+   "dup_ratio": 0.0
+  }
  }
 ]
