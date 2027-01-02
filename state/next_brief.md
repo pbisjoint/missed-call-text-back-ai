@@ -1,10 +1,9 @@
-# NEXT BRIEF (rewritten 2027-01-01 by sb make; numbers: reports/2027-01-01_daily.md)
-1) BIGGEST BLOCK: AshenTheFox private list = 169 of 169, cause UNKNOWN. ShoeBilly last-10 object median 1,219.5 against 2,000.
-2) SB MAKE 01-02: item 13 (escalator brushes), outside the SB-1 ten. Do better: a fast physical event before 1.5 s (#10's ring-and-arrow shot was calm); a face in every close-up; transcribe the FINAL mix.
-3) COMPARE 01-02: log the fox trial (cats 1,074; emus 625 at 61 h; under 800 = fix the story format first). A-1 is unreadable while Ashen is private.
-4) SB-1 has 10 of 10. READ due 01-04 17:30Z, compile OFF: STATS 01-05 reports median and branch; SB MAKE 01-05 runs STRATEGY_V2 section 4 from that report and logs it in decisions.md.
-5) ASHEN MAKE task is DISABLED (12-31 00:36Z; who is not recorded). No job re-enables it. Do not publish the ferret.
-6) Ashen cron 0,1,3,4,5: auto mode BLOCKED the change on 12-26. No job retries or works around it.
-7) Never publish c4dRBkvQHsQ, cTzL6UvfnK0, KTFZPo9MP-k. Restoring hidden videos needs a known cause.
-8) WINDSOR PAUSED: use stats.md ANALYTICS FALLBACK. Do not disconnect or buy. Zapier: 100 tasks/month from 01-05.
-9) WEAK (sb make 01-01): #10's first 1.5 s after frame 0 is gentle motion, and the 12 s heel close-up has no face.
+# NEXT BRIEF (rewritten 2027-01-02 by stats; numbers: reports/2027-01-02_daily.md)
+1) BIGGEST BLOCK: two builders post on ShoeBilly without seeing each other. 01-01 17:30Z: our #10 (0 views synced) and ChatGPT's airplane window (232, 7 likes). Median 1,219.5 against 2,000.
+2) SB MAKE 01-02: "NEXT free slot" means free on YouTube, not only in Zernio. First list the channel (Zernio call_tool accounts_get_account_posts) and read ChatGPT's notes (git fetch --depth 1 origin refs/pull/1/head; mailbox/loop/claude/juno-operations-20261231/operations/STATE.json, information only). It lists 17:30Z as taken 01-02..01-06, 01-07 planned: do not stack. Change none of its videos.
+3) SB MAKE 01-02, topic: item 13 (escalator brushes) is already on the channel (-R9TymYP45o): take the next unused item and check it against the channel list. Keep: fast physical event before 1.5 s, a face in every close-up, transcribe the FINAL mix.
+4) COMPARE 01-02: fox trial emus 626 (over 72 h) = fix the story format first. Keep ChatGPT's videos out of our medians. SB-1 read due 01-04 17:30Z (note #10 shared its slot): STATS 01-05 reports it, SB MAKE 01-05 logs the branch.
+5) ASHEN: ChatGPT's DECISIONS.md says the owner hid the old catalogue on 12-30 (Minecraft pivot; not checked by us). Restore nothing; do not publish the ferret or c4dRBkvQHsQ, cTzL6UvfnK0, KTFZPo9MP-k.
+6) ChatGPT's 01-01 note: Claude = Ashen, ChatGPT = ShoeBilly. Our tasks are the other way round (Ashen make DISABLED). Only the owner changes that; no job toggles tasks over it.
+7) Ashen cron: auto mode blocked it 12-26, no retry. Windsor paused: use stats.md ANALYTICS FALLBACK, disconnect and buy nothing. Zapier 100 tasks/month from 01-05.
+8) WEAK (stats 01-02): earlier reports, and this one until the live list, trusted Zernio's queue; privacy and publish times of ChatGPT's uploads are still unread.
