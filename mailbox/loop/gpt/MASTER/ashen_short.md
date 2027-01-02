@@ -1,0 +1,17 @@
+# Order 59 — Ashen Shorts decisions
+Current FOX house rules supersede older Ice-specific production settings: 45–70 words, <=25s, first sentence <=8 words, render 720×1280 then deliver 1080×1920/60fps. Verify facts with two credible sources, -16 LUFS, TP aim<=-1.5dBFS, no black/frozen or caption clipping. No added music or cloned creator voice. The 80–95 words/540×960/26–32s specification belonged to the older owner-requested Ice repair only; never reuse it as current Ashen house specification.
+Ice v3 owner-reported black0, -16 LUFS, brightness98 yet blotchy water falsely caused 6–7/255 motion, no clear droplets/steam/bubbles. V4 requires smooth translucent blue, upright 45–55% hero, brightness95–115, ice shrink1→.6 and real object motion >3× same-pose noise floor. One still per shot plus effect-beat stills actually viewed before long render; 12 final frames and word transcript afterward. No pass absent evidence.
+Old bright face/reaction and absurd object formats performed better than new isolated object explanations per Dec24 account report; causal effect unproved, feed regime and video age differ. Test a single change and age-matched retention/stayed-to-watch. Owner fox/own assets; no creator voice copying. Long Minecraft + Shorts are separate. No approved new Ashen Short in Order59; source-frame archive retained; no channel changes before SWITCH.
+
+## Decisions and alternatives
+| Chosen | Rejected | Reason / evidence | Wrong if |
+|---|---|---|---|
+| Original ZIP pipeline with actual gate | improvised rendering | prior 30fps/frozen files despite Final label | user explicitly changes pipeline and new full inspection passes |
+| Smooth water with visible waterline | procedural camouflage/noise | owner reported misleading 6–7/255 frame difference in v3 | controlled same-pose noise floor is <=2 and clear texture verified on viewed stills |
+| Object motion and exact spoken beat | camera shake or metronome cuts | required bubbles/droplets/steam/ice shrink and word-led cuts | real audio alignment or visible motion fails |
+| Fact verification before script | guessing contested mechanism | owner requested two credible confirmations | claim cannot be confirmed, then soften/cut |
+| Short bright reaction test, not blind imitation | continue dark object explainer automatically | latest prior account data suggests audience mismatch, not proved cause | comparable new experiment contradicts |
+| no posting until SWITCH | let automated recurring schedule publish | explicit owner instruction | owner writes SWITCH |
+
+## Concrete craft test, current octopus concept
+A: arm through a gap first (motion and impossible action in 0.2s), B: empty tank with trail first (strong detective mystery, no character), C: fox watching tank (host recognizable, subject smaller). Pick A and save B for the evidence turn; C only after octopus introduced. If a 90px screen cannot identify the arm and gap, B could win on clarity. Draft 49 words, about16.9s at2.9wps; before: “In 2016, at a New Zealand aquarium, an octopus...” (place/date first, no action); after: “This octopus squeezed out of its tank.” (verb and action first). Staff inferred route from wet trail (show that evidence, not a factual claim of observed camera footage). Joke should belong to fox's attitude: e.g. he silently slides a departure sign toward the empty tank; no quoted line presented as a real staff statement. Actual stills not yet rendered. See ORDER63_NEXT_SHORT_CRAFT.md for sources.
