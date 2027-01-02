@@ -899,5 +899,30 @@
    "peak_dbfs": -1.7,
    "dup_ratio": 0.0
   }
+ },
+ {
+  "date": "2027-01-02",
+  "slug": "padlock-hole",
+  "title": "Why Do Padlocks Have A Small Hole? | Everyday Object Secrets #11 🔒",
+  "topic": "padlock small hole: drains rainwater so insides do not rust, and takes lock lubricant",
+  "video_id": "zernio:6b38e10b1119be904543adc0",
+  "slot": "2027-01-08 12:30 America/New_York",
+  "status": "scheduled",
+  "gate": "PASS (GATE_V9=1; 22.14 s, -16.4 LUFS, -1.7 dBFS)",
+  "note": "SB-1 recipe, outside the 10 counted; hardware class; Everyday Object Secrets #11",
+  "lane": "object",
+  "file": "shorts/2027-01-08_padlock-hole-v2.mp4",
+  "series": "Everyday Object Secrets #11",
+  "script_words": 66,
+  "hook_words": 9,
+  "zernio_post_id": "6b38e10b1119be904543adc0",
+  "search_phrase": "why do padlocks have a small hole",
+  "object_class": "hardware",
+  "gate_detail": {
+   "duration_s": 22.14,
+   "lufs": -16.4,
+   "peak_dbfs": -1.7,
+   "dup_ratio": 0.0
+  }
  }
 ]
